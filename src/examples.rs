@@ -24,6 +24,30 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="forms-example">"Form wizard"</button>
                 <button aria-pressed="false" aria-controls="kanban-example">"Kanban board"</button>
                 <button aria-pressed="false" aria-controls="editor-example">"Markdown editor"</button>
+                <button aria-pressed="false" aria-controls="tree-example">"File explorer"</button>
+                <button aria-pressed="false" aria-controls="timeline-example">"Project timeline"</button>
+                <button aria-pressed="false" aria-controls="command-example">"Command palette"</button>
+            </div>
+            <div class="example" id="tree-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Browse a Rust project, rename files and edit drafts with Topcoat Editor."</p>
+                    <a href="/tree">"Tree docs"</a>
+                </div>
+                <iframe src="/tree?embed=1" loading="lazy" title="Topcoat Tree demo"></iframe>
+            </div>
+            <div class="example" id="timeline-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Drag a task to see how its dependencies affect the opening date."</p>
+                    <a href="/timeline">"Timeline docs"</a>
+                </div>
+                <iframe src="/timeline?embed=1" loading="lazy" title="Topcoat Timeline demo"></iframe>
+            </div>
+            <div class="example" id="command-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Search and run commands to update a release checklist."</p>
+                    <a href="/command">"Command docs"</a>
+                </div>
+                <iframe src="/command?embed=1" loading="lazy" title="Topcoat Command demo"></iframe>
             </div>
             <div class="example" id="forms-example" hidden=(true)>
                 <div class="caption">

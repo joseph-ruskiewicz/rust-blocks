@@ -1,17 +1,13 @@
 #!/bin/sh
-# Assemble the homepage and the eight documentation functions in one Build Output API v3 deployment.
+# Assemble the homepage and the eleven documentation functions in one Build Output API v3 deployment.
 set -eu
 cd "$(dirname "$0")"
+apps="graph prompt grid calendar flow forms kanban editor tree timeline command"
 if [ "${1:-}" != --assemble-only ]; then
     sh export.sh
-    ../topcoat-graph/scripts/build-vercel.sh
-    ../topcoat-prompt/scripts/build-vercel.sh
-    ../topcoat-grid/scripts/build-vercel.sh
-    ../topcoat-calendar/scripts/build-vercel.sh
-    ../topcoat-flow/scripts/build-vercel.sh
-    ../topcoat-forms/scripts/build-vercel.sh
-    ../topcoat-kanban/scripts/build-vercel.sh
-    ../topcoat-editor/scripts/build-vercel.sh
+    for app in $apps; do
+        "../topcoat-$app/scripts/build-vercel.sh"
+    done
 fi
 test -s dist/index.html
 mkdir -p .vercel
@@ -19,10 +15,10 @@ out=$(mktemp -d .vercel/build.XXXXXX)
 mkdir -p "$out/static/_topcoat/assets"
 cp vercel/config.json "$out/config.json"
 cp -R dist/. "$out/static/"
-for app in graph prompt grid calendar flow forms kanban editor; do
+for app in $apps; do
     case "$app" in
-        grid|calendar|flow|forms|kanban|editor) executable="$app-demo" ;;
-        *) executable=site ;;
+        graph|prompt) executable=site ;;
+        *) executable="$app-demo" ;;
     esac
     bin="../topcoat-$app/target/x86_64-unknown-linux-musl/release"
     test -x "$bin/$executable"

@@ -95,7 +95,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <main id="home">
         <section class="hero">
             <h1>"UI components for Rust"</h1>
-            <p>"Build Topcoat apps with eight Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install each component as editable Rust source."</p>
+            <p>"Build Topcoat apps with eleven Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install each component as editable Rust source."</p>
             <div class="actions">
                 <a href="/prompt">icon(data:iconify_icon!("lucide:message-square")) "topcoat-prompt"</a>
                 <a href="/graph">icon(data:iconify_icon!("lucide:chart-column")) "topcoat-graph"</a>
@@ -105,6 +105,9 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <a href="/forms">icon(data:iconify_icon!("lucide:clipboard-list")) "topcoat-forms"</a>
                 <a href="/kanban">icon(data:iconify_icon!("lucide:columns-3")) "topcoat-kanban"</a>
                 <a href="/editor">icon(data:iconify_icon!("lucide:square-pen")) "topcoat-editor"</a>
+                <a href="/tree">icon(data:iconify_icon!("lucide:folder-tree")) "topcoat-tree"</a>
+                <a href="/timeline">icon(data:iconify_icon!("lucide:chart-gantt")) "topcoat-timeline"</a>
+                <a href="/command">icon(data:iconify_icon!("lucide:command")) "topcoat-command"</a>
             </div>
         </section>
         <div class="repos">
@@ -117,6 +120,9 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <a href="https://github.com/joseph-ruskiewicz/topcoat-forms" target="_blank" rel="noopener">"topcoat-forms ↗"</a>
             <a href="https://github.com/joseph-ruskiewicz/topcoat-kanban" target="_blank" rel="noopener">"topcoat-kanban ↗"</a>
             <a href="https://github.com/joseph-ruskiewicz/topcoat-editor" target="_blank" rel="noopener">"topcoat-editor ↗"</a>
+            <a href="https://github.com/joseph-ruskiewicz/topcoat-tree" target="_blank" rel="noopener">"topcoat-tree ↗"</a>
+            <a href="https://github.com/joseph-ruskiewicz/topcoat-timeline" target="_blank" rel="noopener">"topcoat-timeline ↗"</a>
+            <a href="https://github.com/joseph-ruskiewicz/topcoat-command" target="_blank" rel="noopener">"topcoat-command ↗"</a>
         </div>
         <section class="demo" id="prompt">
             <div class="tools"><span><i></i>"topcoat-prompt"</span>"Sample data"
@@ -168,6 +174,8 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <div class="terminal"><pre><code>"cargo add topcoat-grid\ntopcoat ui add data_grid --registry topcoat-grid\ncargo add topcoat-calendar --git https://github.com/joseph-ruskiewicz/topcoat-calendar.git\ntopcoat ui add date_range_picker --registry topcoat-calendar\ncargo add topcoat-flow --git https://github.com/joseph-ruskiewicz/topcoat-flow.git\ntopcoat ui add flow_canvas --registry topcoat-flow"</code></pre></div>
         <p>"Install Forms, Kanban and Editor from GitHub. Each library’s docs include the CSS and JavaScript setup."</p>
         <div class="terminal"><pre><code>"cargo add topcoat-forms --git https://github.com/joseph-ruskiewicz/topcoat-forms.git\ntopcoat ui add form_wizard --registry topcoat-forms\ncargo add topcoat-kanban --git https://github.com/joseph-ruskiewicz/topcoat-kanban.git\ntopcoat ui add kanban_board --registry topcoat-kanban\ncargo add topcoat-editor --git https://github.com/joseph-ruskiewicz/topcoat-editor.git\ntopcoat ui add markdown_editor --registry topcoat-editor"</code></pre></div>
+        <p>"Install Tree, Timeline and Command from GitHub."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-tree --git https://github.com/joseph-ruskiewicz/topcoat-tree.git\ntopcoat ui add file_tree --registry topcoat-tree\ncargo add topcoat-timeline --git https://github.com/joseph-ruskiewicz/topcoat-timeline.git\ntopcoat ui add project_timeline --registry topcoat-timeline\ncargo add topcoat-command --git https://github.com/joseph-ruskiewicz/topcoat-command.git\ntopcoat ui add command_palette --registry topcoat-command"</code></pre></div>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>
         </main>
