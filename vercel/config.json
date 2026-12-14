@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "routes": [
+    { "src": "^/$", "dest": "/index.html" },
+    { "handle": "filesystem" },
+    { "src": "^/graph(?:/.*)?$", "dest": "/graph" },
+    { "src": "^/_topcoat/(?:fonts|runtime)/.*$", "dest": "/graph" }
+  ]
+}

@@ -1,8 +1,3 @@
 {
-  "outputDirectory": "dist",
-  "rewrites": [
-    { "source": "/graph", "destination": "https://topcoat-graph.fly.dev/graph" },
-    { "source": "/graph/:path*", "destination": "https://topcoat-graph.fly.dev/graph/:path*" },
-    { "source": "/_topcoat/:path*", "destination": "https://topcoat-graph.fly.dev/_topcoat/:path*" }
-  ]
+  "buildCommand": "sh build-vercel.sh"
 }

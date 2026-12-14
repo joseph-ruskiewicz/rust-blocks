@@ -8,15 +8,28 @@ Grid is a private preview. Clone `joseph-ruskiewicz/topcoat-grid` next to this r
 
 The Daily metrics example renders both months of chart data with Grid. The static site handles search, month filtering, sorting, column visibility, paging and CSV export in `static/demo.js`. Exports include all matching days and only visible columns.
 
-Run `topcoat asset bundle && cargo run` to serve the app locally. For static hosting run `sh export.sh`. It starts a short-lived server on 127.0.0.1:39280 and writes the homepage and assets to dist/. Run `vercel deploy --prod` after exporting to publish the current build.
+Run `topcoat asset bundle && cargo run` to serve the app locally. For static hosting run `sh export.sh`. It starts a short-lived server on 127.0.0.1:39280 and writes the homepage and assets to dist/.
 
 Try “Show signups as bars”, “API errors as a line” or “Downloads as an area chart”.
 
 The inline gallery in src/examples.rs includes a weather chat, answer picker, season dashboard and ranked bars. The Rust Blocks answer picker switches between pre-rendered responses in static/demo.js. The other examples come from the topcoat-prompt and topcoat-graph repositories.
 
-## Graph docs
+## Deploy Rust Blocks and Graph
 
-Vercel proxies /graph and its subpages to the Topcoat Graph server on Fly.io.
-The playground posts updates to its current URL. Keep these paths intact.
-The /_topcoat fallback serves fonts, hashed assets and theme procedures that
-aren't in the static export. The Rust Blocks homepage keeps its own local assets.
+Clone `joseph-ruskiewicz/topcoat-graph` beside this checkout. Install Zig 0.14.1,
+the Topcoat CLI, and the Rust Linux target with `rustup target add x86_64-unknown-linux-musl`.
+Link the Vercel CLI to the rust-blocks project. Build locally from this directory.
+
+```sh
+./build-vercel.sh
+vercel deploy --prebuilt
+```
+
+On the preview, check the homepage, /graph, /graph/blocks and the horizontal
+toggle at /graph/docs/bar_chart. After those pass, run
+`vercel deploy --prebuilt --prod` with the same output.
+
+The Build Output API routes in `vercel/config.json` send Graph pages, generated
+font CSS and Topcoat runtime requests to a Rust function. The homepage and
+hashed assets are static. Use `--assemble-only` to repackage existing builds
+when only the routes have changed. Fly.io handles legacy URLs separately.

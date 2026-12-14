@@ -1,0 +1,7 @@
+{
+  "runtime": "executable",
+  "runtimeLanguage": "rust",
+  "handler": "executable",
+  "architecture": "x86_64",
+  "supportsResponseStreaming": true
+}
