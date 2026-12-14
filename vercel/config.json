@@ -3,6 +3,7 @@
   "routes": [
     { "src": "^/$", "dest": "/index.html" },
     { "handle": "filesystem" },
+    { "src": "^/prompt(?:/.*)?$", "dest": "/prompt" },
     { "src": "^/graph(?:/.*)?$", "dest": "/graph" },
     { "src": "^/_topcoat/(?:fonts|runtime)/.*$", "dest": "/graph" }
   ]

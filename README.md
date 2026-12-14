@@ -14,9 +14,9 @@ Try “Show signups as bars”, “API errors as a line” or “Downloads as an
 
 The inline gallery in src/examples.rs includes a weather chat, answer picker, season dashboard and ranked bars. The Rust Blocks answer picker switches between pre-rendered responses in static/demo.js. The other examples come from the topcoat-prompt and topcoat-graph repositories.
 
-## Deploy Rust Blocks and Graph
+## Deploy Rust Blocks, Graph and Prompt
 
-Clone `joseph-ruskiewicz/topcoat-graph` beside this checkout. Install Zig 0.14.1,
+Clone `joseph-ruskiewicz/topcoat-graph` and `joseph-ruskiewicz/topcoat-prompt` beside this checkout. Install Zig 0.14.1,
 the Topcoat CLI, and the Rust Linux target with `rustup target add x86_64-unknown-linux-musl`.
 Link the Vercel CLI to the rust-blocks project. Build locally from this directory.
 
@@ -25,11 +25,11 @@ Link the Vercel CLI to the rust-blocks project. Build locally from this director
 vercel deploy --prebuilt
 ```
 
-On the preview, check the homepage, /graph, /graph/blocks and the horizontal
+On the preview, check the homepage, /prompt, /prompt/docs/message, /prompt/blocks, /prompt/showcase, /graph, /graph/blocks and the horizontal
 toggle at /graph/docs/bar_chart. After those pass, run
 `vercel deploy --prebuilt --prod` with the same output.
 
-The Build Output API routes in `vercel/config.json` send Graph pages, generated
-font CSS and Topcoat runtime requests to a Rust function. The homepage and
+The Build Output API routes in `vercel/config.json` send /prompt and /prompt/actions to the Prompt function. The two WebSocket chat demos redirect to Fly.io. Graph pages, generated
+font CSS and Topcoat runtime requests go to the Graph function. The homepage and
 hashed assets are static. Use `--assemble-only` to repackage existing builds
 when only the routes have changed. Fly.io handles legacy URLs separately.
