@@ -113,12 +113,12 @@ h2,strong{font-weight:650}
 }
 .actions{flex-wrap:wrap;max-width:876px;margin:auto}
 .actions a{justify-content:center;flex:0 0 calc((100% - 36px)/4);padding-inline:8px}
-.repos{max-width:890px;padding-inline:10px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px 14px;justify-items:center}
-.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.repos{max-width:890px;padding-inline:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px 14px;justify-items:center}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .choices button{justify-content:center;padding-inline:4px}
 #tree-example iframe{height:790px}
 @media(max-width:810px){#tree-example iframe{height:1020px}#command-example iframe{height:950px}}
-@media(max-width:600px){.choices{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .example iframe{display:block;width:100%;height:680px;border:0}
 #editor-example iframe{height:750px}
 @media(max-width:900px){.actions a{padding-inline:6px;font-size:13px}.repos{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}}
@@ -152,7 +152,13 @@ h2,strong{font-weight:650}
   .actions a{justify-content:center}
   .repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;padding-inline:12px;gap:8px;justify-items:center}
 
-  .actions a:last-child{grid-column:1/-1}
+  .repos span{grid-column:1/-1}
 }
 
 @media(max-width:480px){#flow-example iframe{height:700px}}
+
+#diff-example iframe{height:820px}
+#upload-example iframe{height:590px}
+@media(max-width:900px){.repos span{grid-column:1/-1}.repos{grid-template-columns:repeat(2,1fr);max-width:430px}}
+@media(max-width:800px){.choices{grid-template-columns:repeat(3,minmax(0,1fr))}#layout-example iframe{height:915px}#upload-example iframe{height:780px}}
+@media(max-width:540px){nav a[href="#start"]{display:none}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.choices button:last-child{grid-column:1/-1}.actions a{padding-inline:4px}}

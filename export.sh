@@ -10,3 +10,4 @@ trap 'kill "$pid" 2>/dev/null || true' EXIT
 sleep 1
 kill -0 "$pid"
 curl -fsS http://127.0.0.1:39280/ -o dist/index.html
+python3 package-templates.py

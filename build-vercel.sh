@@ -1,15 +1,18 @@
 #!/bin/sh
-# Assemble the homepage and the eleven documentation functions in one Build Output API v3 deployment.
+# Assemble the homepage and two static demos and twelve documentation functions in one Build Output API v3 deployment.
 set -eu
 cd "$(dirname "$0")"
-apps="graph prompt grid calendar flow forms kanban editor tree timeline command"
+apps="graph prompt grid calendar flow forms kanban editor tree timeline command upload"
 if [ "${1:-}" != --assemble-only ]; then
     sh export.sh
+    sh export-demos.sh
     for app in $apps; do
         "../topcoat-$app/scripts/build-vercel.sh"
     done
 fi
 test -s dist/index.html
+test -s dist/layout.html
+test -s dist/diff.html
 mkdir -p .vercel
 out=$(mktemp -d .vercel/build.XXXXXX)
 mkdir -p "$out/static/_topcoat/assets"

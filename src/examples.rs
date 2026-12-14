@@ -27,6 +27,30 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="tree-example">"File explorer"</button>
                 <button aria-pressed="false" aria-controls="timeline-example">"Project timeline"</button>
                 <button aria-pressed="false" aria-controls="command-example">"Command palette"</button>
+                <button aria-pressed="false" aria-controls="layout-example">"Split layout"</button>
+                <button aria-pressed="false" aria-controls="upload-example">"File upload"</button>
+                <button aria-pressed="false" aria-controls="diff-example">"Code diff"</button>
+            </div>
+            <div class="example" id="layout-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Resize the inbox panes, rearrange them or hide the customer details."</p>
+                    <a href="/layout">"Layout docs"</a>
+                </div>
+                <iframe src="/layout?embed=1" loading="lazy" title="Topcoat Layout demo"></iframe>
+            </div>
+            <div class="example" id="upload-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Add a sample file to test a real transfer. The server discards each upload."</p>
+                    <a href="/upload">"Upload docs"</a>
+                </div>
+                <iframe src="/upload?embed=1" loading="lazy" title="Topcoat Upload demo"></iframe>
+            </div>
+            <div class="example" id="diff-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Review a Rust change or compare two snippets in your browser."</p>
+                    <a href="/diff">"Diff docs"</a>
+                </div>
+                <iframe src="/diff?embed=1" loading="lazy" title="Topcoat Diff demo"></iframe>
             </div>
             <div class="example" id="tree-example" hidden=(true)>
                 <div class="caption">
