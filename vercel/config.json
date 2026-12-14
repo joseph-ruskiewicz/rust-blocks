@@ -4,6 +4,7 @@
     { "src": "^/$", "dest": "/index.html" },
     { "handle": "filesystem" },
     { "src": "^/prompt(?:/.*)?$", "dest": "/prompt" },
+    { "src": "^/flow(?:/.*)?$", "dest": "/flow" },
     { "src": "^/calendar(?:/.*)?$", "dest": "/calendar" },
     { "src": "^/grid(?:/.*)?$", "dest": "/grid" },
     { "src": "^/graph(?:/.*)?$", "dest": "/graph" },

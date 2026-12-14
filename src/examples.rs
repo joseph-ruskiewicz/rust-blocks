@@ -20,6 +20,14 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="season">"Season dashboard"</button>
                 <button aria-pressed="false" aria-controls="calendar-example">"Date ranges"</button>
                 <button aria-pressed="false" aria-controls="ranked">"Ranked bars"</button>
+                <button aria-pressed="false" aria-controls="flow-example">"Workflow editor"</button>
+            </div>
+            <div class="example" id="flow-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Connect steps and run a simulated pull request pipeline with topcoat-flow."</p>
+                    <a href="/flow">"Flow docs"</a>
+                </div>
+                <iframe src="/flow?embed=1" loading="lazy" title="Topcoat Flow workflow editor"></iframe>
             </div>
             <div class="example" id="forecast">
                 <div class="caption"><p>"Expand the tool call to see the sample forecast data."</p>

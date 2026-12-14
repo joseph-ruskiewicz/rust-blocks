@@ -14,9 +14,9 @@ Try “Show signups as bars”, “API errors as a line” or “Downloads as an
 
 The inline gallery in src/examples.rs includes a weather chat, answer picker, season dashboard and ranked bars. The Rust Blocks answer picker switches between pre-rendered responses in static/demo.js. The other examples come from the topcoat-prompt and topcoat-graph repositories.
 
-## Deploy Rust Blocks and the four documentation sites
+## Deploy Rust Blocks and the five documentation sites
 
-Alongside Grid and [Calendar](https://github.com/joseph-ruskiewicz/topcoat-calendar), clone `joseph-ruskiewicz/topcoat-graph` and `joseph-ruskiewicz/topcoat-prompt` beside this checkout. Install Zig 0.14.1,
+Alongside Grid, [Flow](https://github.com/joseph-ruskiewicz/topcoat-flow) and [Calendar](https://github.com/joseph-ruskiewicz/topcoat-calendar), clone `joseph-ruskiewicz/topcoat-graph` and `joseph-ruskiewicz/topcoat-prompt` beside this checkout. Install Zig 0.14.1,
 the Topcoat CLI, and the Rust Linux target with `rustup target add x86_64-unknown-linux-musl`.
 Link the Vercel CLI to the rust-blocks project. Build locally from this directory.
 
@@ -25,9 +25,11 @@ Link the Vercel CLI to the rust-blocks project. Build locally from this director
 vercel deploy --prebuilt
 ```
 
-On the preview, check the homepage, /calendar, /calendar?preset=7d, /grid, /grid?filter_plan=Pro, /grid/teams.csv, /prompt, /prompt/docs/message, /prompt/blocks, /prompt/showcase, /graph, /graph/blocks and the horizontal
+On the preview, check the homepage, /flow, /flow?embed=1, /calendar, /calendar?preset=7d, /grid, /grid?filter_plan=Pro, /grid/teams.csv, /prompt, /prompt/docs/message, /prompt/blocks, /prompt/showcase, /graph, /graph/blocks and the horizontal
 toggle at /graph/docs/bar_chart. After those pass, run
 `vercel deploy --prebuilt --prod` with the same output.
+
+Flow serves the workflow editor and docs under /flow. The gallery loads /flow?embed=1 from the same deployment.
 
 Calendar serves the date range picker and traffic report under /calendar. The homepage gallery submits the selected dates to this route.
 Grid serves its documentation, scripts, CSS and CSV downloads under /grid.
