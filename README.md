@@ -4,7 +4,7 @@ A Topcoat app combining topcoat-prompt conversation, message and prompt input co
 
 Use Rust 1.99 or later and install the CLI with `cargo install topcoat-cli --version 0.12.1 --locked`.
 
-Grid is a private preview. Clone `joseph-ruskiewicz/topcoat-grid` next to this repository before building. Cargo reads the library from `../topcoat-grid/crates/topcoat-grid`.
+Clone [topcoat-grid](https://github.com/joseph-ruskiewicz/topcoat-grid) next to this repository before building. Cargo reads the library from `../topcoat-grid/crates/topcoat-grid`.
 
 The Daily metrics example renders both months of chart data with Grid. The static site handles search, month filtering, sorting, column visibility, paging and CSV export in `static/demo.js`. Exports include all matching days and only visible columns.
 

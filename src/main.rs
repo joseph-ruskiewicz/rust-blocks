@@ -106,6 +106,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <span>"GitHub"</span>
             <a href="https://github.com/joseph-ruskiewicz/topcoat-prompt" target="_blank" rel="noopener">"topcoat-prompt ↗"</a>
             <a href="https://github.com/joseph-ruskiewicz/topcoat-graph" target="_blank" rel="noopener">"topcoat-graph ↗"</a>
+            <a href="https://github.com/joseph-ruskiewicz/topcoat-grid" target="_blank" rel="noopener">"topcoat-grid ↗"</a>
         </div>
         <section class="demo" id="prompt">
             <div class="tools"><span><i></i>"topcoat-prompt"</span>"Sample data"
@@ -153,8 +154,8 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <h2>"Get started"</h2>
         <p>"In a Topcoat app with Tailwind, a theme and Lucide icons, install Prompt and Graph."</p>
         <div class="terminal"><button id="copy">"Copy"</button><pre><code>"cargo add topcoat-prompt topcoat-graph\ntopcoat ui add conversation message prompt_input tool_call branch_picker copy_button --registry topcoat-prompt\ntopcoat ui add area_chart bar_chart line_chart pie_chart --registry topcoat-graph\ntopcoat ui add card"</code></pre></div>
-        <p>"Grid is in private preview. If you have a topcoat-grid checkout beside your app, run these commands."</p>
-        <div class="terminal"><pre><code>"cargo add --path ../topcoat-grid/crates/topcoat-grid\ntopcoat ui add data_grid --registry topcoat-grid"</code></pre></div>
+        <p>"Install Grid directly from GitHub."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-grid --git https://github.com/joseph-ruskiewicz/topcoat-grid.git\ntopcoat ui add data_grid --registry topcoat-grid"</code></pre></div>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>
         </main>
