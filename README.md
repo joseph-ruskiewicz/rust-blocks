@@ -1,0 +1,11 @@
+# Rust Blocks
+
+A Topcoat app combining topcoat-prompt conversation, message and prompt input components with topcoat-graph area, line and bar charts. The rows in src/data.rs are simulated. Local keyword matching in static/demo.js switches between the chart views rendered in Rust. No model or user data storage is involved.
+
+Use Rust 1.99 or later and install the CLI with `cargo install topcoat-cli --version 0.12.1 --locked`.
+
+Run `topcoat asset bundle && cargo run` to serve the app locally. For static hosting run `sh export.sh`. It starts a short-lived server on 127.0.0.1:39280 and writes the homepage and assets to dist/. Run `vercel deploy --prod` after exporting to publish the current build.
+
+Try “Show signups as bars”, “API errors as a line” or “Downloads as an area chart”.
+
+The inline gallery in src/examples.rs includes a weather chat, answer picker, season dashboard and ranked bars. The Rust Blocks answer picker switches between pre-rendered responses in static/demo.js. The other examples come from the topcoat-prompt and topcoat-graph repositories.
