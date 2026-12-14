@@ -13,3 +13,10 @@ Run `topcoat asset bundle && cargo run` to serve the app locally. For static hos
 Try “Show signups as bars”, “API errors as a line” or “Downloads as an area chart”.
 
 The inline gallery in src/examples.rs includes a weather chat, answer picker, season dashboard and ranked bars. The Rust Blocks answer picker switches between pre-rendered responses in static/demo.js. The other examples come from the topcoat-prompt and topcoat-graph repositories.
+
+## Graph docs
+
+Vercel proxies /graph and its subpages to the Topcoat Graph server on Fly.io.
+The playground posts updates to its current URL. Keep these paths intact.
+The /_topcoat fallback serves fonts, hashed assets and theme procedures that
+aren't in the static export. The Rust Blocks homepage keeps its own local assets.
