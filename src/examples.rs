@@ -21,6 +21,30 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="calendar-example">"Date ranges"</button>
                 <button aria-pressed="false" aria-controls="ranked">"Ranked bars"</button>
                 <button aria-pressed="false" aria-controls="flow-example">"Workflow editor"</button>
+                <button aria-pressed="false" aria-controls="forms-example">"Form wizard"</button>
+                <button aria-pressed="false" aria-controls="kanban-example">"Kanban board"</button>
+                <button aria-pressed="false" aria-controls="editor-example">"Markdown editor"</button>
+            </div>
+            <div class="example" id="forms-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Try conditional fields and server validation with sample onboarding details."</p>
+                    <a href="/forms">"Forms docs"</a>
+                </div>
+                <iframe src="/forms?embed=1" loading="lazy" title="Topcoat Forms demo"></iframe>
+            </div>
+            <div class="example" id="kanban-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Move tasks between columns and see how work limits affect a launch plan."</p>
+                    <a href="/kanban">"Kanban docs"</a>
+                </div>
+                <iframe src="/kanban?embed=1" loading="lazy" title="Topcoat Kanban demo"></iframe>
+            </div>
+            <div class="example" id="editor-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Format sample Markdown, preview the result and download the draft."</p>
+                    <a href="/editor">"Editor docs"</a>
+                </div>
+                <iframe src="/editor?embed=1" loading="lazy" title="Topcoat Editor demo"></iframe>
             </div>
             <div class="example" id="flow-example" hidden=(true)>
                 <div class="caption">

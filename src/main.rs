@@ -78,7 +78,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
-            <title>"Rust Blocks · Chat, charts, grids, calendars and workflows for Topcoat"</title>
+            <title>"Rust Blocks · UI components for Topcoat"</title>
             <link rel="icon" href="/mark.svg">
             <link rel="stylesheet" href=(tailwind::stylesheet!())>
             <link rel="stylesheet" href="/style.css">
@@ -95,13 +95,16 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <main id="home">
         <section class="hero">
             <h1>"UI components for Rust"</h1>
-            <p>"Build Topcoat apps with AI chat, charts, data grids, date pickers and workflows." <br class="wide">" Install each component as editable Rust source."</p>
+            <p>"Build Topcoat apps with eight Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install each component as editable Rust source."</p>
             <div class="actions">
                 <a href="/prompt">icon(data:iconify_icon!("lucide:message-square")) "topcoat-prompt"</a>
                 <a href="/graph">icon(data:iconify_icon!("lucide:chart-column")) "topcoat-graph"</a>
                 <a href="/grid">icon(data:iconify_icon!("lucide:table-2")) "topcoat-grid"</a>
                 <a href="/calendar">icon(data:iconify_icon!("lucide:calendar-days")) "topcoat-calendar"</a>
                 <a href="/flow">icon(data:iconify_icon!("lucide:workflow")) "topcoat-flow"</a>
+                <a href="/forms">icon(data:iconify_icon!("lucide:clipboard-list")) "topcoat-forms"</a>
+                <a href="/kanban">icon(data:iconify_icon!("lucide:columns-3")) "topcoat-kanban"</a>
+                <a href="/editor">icon(data:iconify_icon!("lucide:square-pen")) "topcoat-editor"</a>
             </div>
         </section>
         <div class="repos">
@@ -111,6 +114,9 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <a href="https://github.com/joseph-ruskiewicz/topcoat-grid" target="_blank" rel="noopener">"topcoat-grid ↗"</a>
             <a href="https://github.com/joseph-ruskiewicz/topcoat-calendar" target="_blank" rel="noopener">"topcoat-calendar ↗"</a>
             <a href="https://github.com/joseph-ruskiewicz/topcoat-flow" target="_blank" rel="noopener">"topcoat-flow ↗"</a>
+            <a href="https://github.com/joseph-ruskiewicz/topcoat-forms" target="_blank" rel="noopener">"topcoat-forms ↗"</a>
+            <a href="https://github.com/joseph-ruskiewicz/topcoat-kanban" target="_blank" rel="noopener">"topcoat-kanban ↗"</a>
+            <a href="https://github.com/joseph-ruskiewicz/topcoat-editor" target="_blank" rel="noopener">"topcoat-editor ↗"</a>
         </div>
         <section class="demo" id="prompt">
             <div class="tools"><span><i></i>"topcoat-prompt"</span>"Sample data"
@@ -158,8 +164,10 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <h2>"Get started"</h2>
         <p>"In a Topcoat app with Tailwind, a theme and Lucide icons, install Prompt and Graph."</p>
         <div class="terminal"><button id="copy">"Copy"</button><pre><code>"cargo add topcoat-prompt topcoat-graph\ntopcoat ui add conversation message prompt_input tool_call branch_picker copy_button --registry topcoat-prompt\ntopcoat ui add area_chart bar_chart line_chart pie_chart --registry topcoat-graph\ntopcoat ui add card"</code></pre></div>
-        <p>"Install Grid from crates.io and both Calendar and Flow from GitHub."</p>
+        <p>"Install Grid from crates.io and Calendar and Flow from GitHub."</p>
         <div class="terminal"><pre><code>"cargo add topcoat-grid\ntopcoat ui add data_grid --registry topcoat-grid\ncargo add topcoat-calendar --git https://github.com/joseph-ruskiewicz/topcoat-calendar.git\ntopcoat ui add date_range_picker --registry topcoat-calendar\ncargo add topcoat-flow --git https://github.com/joseph-ruskiewicz/topcoat-flow.git\ntopcoat ui add flow_canvas --registry topcoat-flow"</code></pre></div>
+        <p>"Install Forms, Kanban and Editor from GitHub. Each library’s docs include the CSS and JavaScript setup."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-forms --git https://github.com/joseph-ruskiewicz/topcoat-forms.git\ntopcoat ui add form_wizard --registry topcoat-forms\ncargo add topcoat-kanban --git https://github.com/joseph-ruskiewicz/topcoat-kanban.git\ntopcoat ui add kanban_board --registry topcoat-kanban\ncargo add topcoat-editor --git https://github.com/joseph-ruskiewicz/topcoat-editor.git\ntopcoat ui add markdown_editor --registry topcoat-editor"</code></pre></div>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>
         </main>
