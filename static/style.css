@@ -133,3 +133,14 @@ h2,strong{font-weight:650}
   .metrics :is(th button,td){padding:11px 6px;font-size:12px}
   .metrics [aria-live]{width:100%}
 }
+#calendar-example form{display:flex;align-items:end;flex-wrap:wrap;gap:16px;padding:24px}
+#calendar-example label{display:grid;gap:6px;flex:1;font-size:14px;font-weight:550}
+#calendar-example input,#calendar-example button{border:1px solid var(--line);border-radius:9px;padding:10px 14px;min-height:44px;font-size:15px}
+#calendar-example button{background:var(--ink);color:var(--paper);cursor:pointer}
+@media(max-width:720px){
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:390px;margin:auto}
+  .actions a{justify-content:center}
+  .repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;padding-inline:12px;gap:8px;justify-items:center}
+  .repos span{grid-column:1/-1}
+  .choices button:last-child{grid-column:1/-1}
+}

@@ -14,9 +14,9 @@ Try “Show signups as bars”, “API errors as a line” or “Downloads as an
 
 The inline gallery in src/examples.rs includes a weather chat, answer picker, season dashboard and ranked bars. The Rust Blocks answer picker switches between pre-rendered responses in static/demo.js. The other examples come from the topcoat-prompt and topcoat-graph repositories.
 
-## Deploy Rust Blocks, Graph, Prompt and Grid
+## Deploy Rust Blocks and the four documentation sites
 
-Alongside Grid, clone `joseph-ruskiewicz/topcoat-graph` and `joseph-ruskiewicz/topcoat-prompt` beside this checkout. Install Zig 0.14.1,
+Alongside Grid and [Calendar](https://github.com/joseph-ruskiewicz/topcoat-calendar), clone `joseph-ruskiewicz/topcoat-graph` and `joseph-ruskiewicz/topcoat-prompt` beside this checkout. Install Zig 0.14.1,
 the Topcoat CLI, and the Rust Linux target with `rustup target add x86_64-unknown-linux-musl`.
 Link the Vercel CLI to the rust-blocks project. Build locally from this directory.
 
@@ -25,10 +25,11 @@ Link the Vercel CLI to the rust-blocks project. Build locally from this director
 vercel deploy --prebuilt
 ```
 
-On the preview, check the homepage, /grid, /grid?filter_plan=Pro, /grid/teams.csv, /prompt, /prompt/docs/message, /prompt/blocks, /prompt/showcase, /graph, /graph/blocks and the horizontal
+On the preview, check the homepage, /calendar, /calendar?preset=7d, /grid, /grid?filter_plan=Pro, /grid/teams.csv, /prompt, /prompt/docs/message, /prompt/blocks, /prompt/showcase, /graph, /graph/blocks and the horizontal
 toggle at /graph/docs/bar_chart. After those pass, run
 `vercel deploy --prebuilt --prod` with the same output.
 
+Calendar serves the date range picker and traffic report under /calendar. The homepage gallery submits the selected dates to this route.
 Grid serves its documentation, scripts, CSS and CSV downloads under /grid.
 The Build Output API routes in `vercel/config.json` send /prompt and /prompt/actions to the Prompt function. The chat demos at `/prompt/full/chat-app` and `/prompt/full/live` use the Prompt function for WebSocket rendering and actions. Reloads and disconnects reset each session. Graph pages, generated
 font CSS and Topcoat runtime requests go to the Graph function. The homepage and

@@ -18,6 +18,7 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="true" aria-controls="forecast">"Weather chat"</button>
                 <button aria-pressed="false" aria-controls="versions">"Answer picker"</button>
                 <button aria-pressed="false" aria-controls="season">"Season dashboard"</button>
+                <button aria-pressed="false" aria-controls="calendar-example">"Date ranges"</button>
                 <button aria-pressed="false" aria-controls="ranked">"Ranked bars"</button>
             </div>
             <div class="example" id="forecast">
@@ -37,6 +38,18 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-graph/blob/main/site/src/examples/block_season.rs" target="_blank" rel="noopener">"View Rust source ↗"</a>
                 </div>
                 block_season::example()
+            </div>
+            <div class="example" id="calendar-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Compare site visits with the previous period using topcoat-calendar."</p>
+                    <a href="/calendar">"Calendar docs"</a>
+                </div>
+                <form method="get" action="/calendar">
+                    <label>"Start"<input name="start" type="date" required=(true) value="2024-02-24"></label>
+                    <label>"End"<input name="end" type="date" required=(true) value="2024-03-01"></label>
+                    <input type="hidden" name="compare" value="1">
+                    <button type="submit">"Open report →"</button>
+                </form>
             </div>
             <div class="example" id="ranked" hidden=(true)>
                 <div class="caption"><p>"Compare how often winning decks included each card."</p>

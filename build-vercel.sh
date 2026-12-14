@@ -1,5 +1,5 @@
 #!/bin/sh
-# Assemble the homepage and the Graph, Prompt and Grid functions in one Build Output API v3 deployment.
+# Assemble the homepage and the four documentation functions in one Build Output API v3 deployment.
 set -eu
 cd "$(dirname "$0")"
 if [ "${1:-}" != --assemble-only ]; then
@@ -7,6 +7,7 @@ if [ "${1:-}" != --assemble-only ]; then
     ../topcoat-graph/scripts/build-vercel.sh
     ../topcoat-prompt/scripts/build-vercel.sh
     ../topcoat-grid/scripts/build-vercel.sh
+    ../topcoat-calendar/scripts/build-vercel.sh
 fi
 test -s dist/index.html
 mkdir -p .vercel
@@ -14,9 +15,11 @@ out=$(mktemp -d .vercel/build.XXXXXX)
 mkdir -p "$out/static/_topcoat/assets"
 cp vercel/config.json "$out/config.json"
 cp -R dist/. "$out/static/"
-for app in graph prompt grid; do
-    executable=site
-    if [ "$app" = grid ]; then executable=grid-demo; fi
+for app in graph prompt grid calendar; do
+    case "$app" in
+        grid|calendar) executable="$app-demo" ;;
+        *) executable=site ;;
+    esac
     bin="../topcoat-$app/target/x86_64-unknown-linux-musl/release"
     test -x "$bin/$executable"
     test -s "$bin/assets/manifest.toml"

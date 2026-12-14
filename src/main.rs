@@ -78,7 +78,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
-            <title>"Rust Blocks · Chat, charts and data grids for Topcoat"</title>
+            <title>"Rust Blocks · Chat, charts, grids and calendars for Topcoat"</title>
             <link rel="icon" href="/mark.svg">
             <link rel="stylesheet" href=(tailwind::stylesheet!())>
             <link rel="stylesheet" href="/style.css">
@@ -94,12 +94,13 @@ async fn home(cx: &Cx) -> Result<impl View> {
         </nav></header>
         <main id="home">
         <section class="hero">
-            <h1>"Chat, charts and grids for Rust"</h1>
-            <p>"Add AI chat, interactive charts and sortable tables to your Topcoat app" <br class="wide">" with editable Rust components."</p>
+            <h1>"UI components for Rust"</h1>
+            <p>"Build Topcoat apps with AI chat, charts, data grids and date pickers." <br class="wide">" Install each component as editable Rust source."</p>
             <div class="actions">
                 <a href="/prompt">icon(data:iconify_icon!("lucide:message-square")) "topcoat-prompt"</a>
                 <a href="/graph">icon(data:iconify_icon!("lucide:chart-column")) "topcoat-graph"</a>
                 <a href="/grid">icon(data:iconify_icon!("lucide:table-2")) "topcoat-grid"</a>
+                <a href="/calendar">icon(data:iconify_icon!("lucide:calendar-days")) "topcoat-calendar"</a>
             </div>
         </section>
         <div class="repos">
@@ -107,6 +108,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <a href="https://github.com/joseph-ruskiewicz/topcoat-prompt" target="_blank" rel="noopener">"topcoat-prompt ↗"</a>
             <a href="https://github.com/joseph-ruskiewicz/topcoat-graph" target="_blank" rel="noopener">"topcoat-graph ↗"</a>
             <a href="https://github.com/joseph-ruskiewicz/topcoat-grid" target="_blank" rel="noopener">"topcoat-grid ↗"</a>
+            <a href="https://github.com/joseph-ruskiewicz/topcoat-calendar" target="_blank" rel="noopener">"topcoat-calendar ↗"</a>
         </div>
         <section class="demo" id="prompt">
             <div class="tools"><span><i></i>"topcoat-prompt"</span>"Sample data"
@@ -154,8 +156,8 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <h2>"Get started"</h2>
         <p>"In a Topcoat app with Tailwind, a theme and Lucide icons, install Prompt and Graph."</p>
         <div class="terminal"><button id="copy">"Copy"</button><pre><code>"cargo add topcoat-prompt topcoat-graph\ntopcoat ui add conversation message prompt_input tool_call branch_picker copy_button --registry topcoat-prompt\ntopcoat ui add area_chart bar_chart line_chart pie_chart --registry topcoat-graph\ntopcoat ui add card"</code></pre></div>
-        <p>"Install Grid directly from GitHub."</p>
-        <div class="terminal"><pre><code>"cargo add topcoat-grid --git https://github.com/joseph-ruskiewicz/topcoat-grid.git\ntopcoat ui add data_grid --registry topcoat-grid"</code></pre></div>
+        <p>"Install Grid from crates.io and Calendar from GitHub."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-grid\ntopcoat ui add data_grid --registry topcoat-grid\ncargo add topcoat-calendar --git https://github.com/joseph-ruskiewicz/topcoat-calendar.git\ntopcoat ui add date_range_picker --registry topcoat-calendar"</code></pre></div>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>
         </main>
