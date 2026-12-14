@@ -1,11 +1,12 @@
 #!/bin/sh
-# Assemble the homepage and the Graph and Prompt functions in one Build Output API v3 deployment.
+# Assemble the homepage and the Graph, Prompt and Grid functions in one Build Output API v3 deployment.
 set -eu
 cd "$(dirname "$0")"
 if [ "${1:-}" != --assemble-only ]; then
     sh export.sh
     ../topcoat-graph/scripts/build-vercel.sh
     ../topcoat-prompt/scripts/build-vercel.sh
+    ../topcoat-grid/scripts/build-vercel.sh
 fi
 test -s dist/index.html
 mkdir -p .vercel
@@ -13,14 +14,16 @@ out=$(mktemp -d .vercel/build.XXXXXX)
 mkdir -p "$out/static/_topcoat/assets"
 cp vercel/config.json "$out/config.json"
 cp -R dist/. "$out/static/"
-for app in graph prompt; do
+for app in graph prompt grid; do
+    executable=site
+    if [ "$app" = grid ]; then executable=grid-demo; fi
     bin="../topcoat-$app/target/x86_64-unknown-linux-musl/release"
-    test -x "$bin/site"
+    test -x "$bin/$executable"
     test -s "$bin/assets/manifest.toml"
     fn="$out/functions/$app.func"
     mkdir -p "$fn/assets"
     cp vercel/rust.json "$fn/.vc-config.json"
-    cp "$bin/site" "$fn/executable"
+    cp "$bin/$executable" "$fn/executable"
     cp "$bin/assets/manifest.toml" "$fn/assets/"
     for asset in "$bin"/assets/*; do
         case "$asset" in

@@ -4,6 +4,7 @@
     { "src": "^/$", "dest": "/index.html" },
     { "handle": "filesystem" },
     { "src": "^/prompt(?:/.*)?$", "dest": "/prompt" },
+    { "src": "^/grid(?:/.*)?$", "dest": "/grid" },
     { "src": "^/graph(?:/.*)?$", "dest": "/graph" },
     { "src": "^/_topcoat/(?:fonts|runtime)/.*$", "dest": "/graph" }
   ]

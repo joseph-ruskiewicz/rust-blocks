@@ -75,7 +75,7 @@ pub async fn daily_metrics(cx: &Cx) -> Result<impl View> {
         <section id="grid" class="demo">
             <div class="tools">
                 <span><i></i>"topcoat-grid"</span>
-                "Preview"
+                <a href="/grid">"Documentation"</a>
                 <button id="csv" type="button">"Export CSV"</button>
             </div>
             <div class="metrics">

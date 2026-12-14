@@ -99,7 +99,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <div class="actions">
                 <a href="/prompt">icon(data:iconify_icon!("lucide:message-square")) "topcoat-prompt"</a>
                 <a href="/graph">icon(data:iconify_icon!("lucide:chart-column")) "topcoat-graph"</a>
-                <a href="#grid">icon(data:iconify_icon!("lucide:table-2")) "topcoat-grid"</a>
+                <a href="/grid">icon(data:iconify_icon!("lucide:table-2")) "topcoat-grid"</a>
             </div>
         </section>
         <div class="repos">
