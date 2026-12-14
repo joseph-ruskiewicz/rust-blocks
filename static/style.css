@@ -111,3 +111,25 @@ h2,strong{font-weight:650}
   #ranked [data-chart="tick"]:nth-of-type(even){visibility:hidden}
   #ranked .max-w-32{max-width:6rem}
 }
+.actions{flex-wrap:wrap}
+#grid{margin-top:48px;scroll-margin-top:24px}
+.metrics{padding:26px 5%}
+.metrics h3{font-size:22px;font-weight:630;letter-spacing:-.035em}
+.metrics p{font-size:14px;color:var(--sub);margin:4px 0 18px}
+.metrics input[type=search]{min-width:140px}
+.metrics input[type=checkbox]{accent-color:var(--accent)}
+.metrics details>div{align-items:center}
+.metrics td,.metrics th{font-variant-numeric:tabular-nums}
+.metrics th[aria-sort]{color:var(--ink)}
+.metrics th[aria-sort] span{color:var(--accent)}
+.metrics tr:hover{background:var(--soft)}
+.metrics [hidden]{display:none}
+#csv{font-weight:600;color:var(--ink)}
+#csv:disabled{opacity:.5}
+@media(max-width:600px){
+  .actions a{font-size:12px;padding:9px 7px}
+  .actions svg{display:none}
+  .metrics{padding:18px 12px}
+  .metrics :is(th button,td){padding:11px 6px;font-size:12px}
+  .metrics [aria-live]{width:100%}
+}

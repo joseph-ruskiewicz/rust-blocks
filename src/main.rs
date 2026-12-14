@@ -2,6 +2,7 @@
 mod components;
 mod data;
 mod examples;
+mod grid;
 use components::{
     area_chart::area_chart,
     bar_chart::bar_chart,
@@ -77,7 +78,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
-            <title>"Rust Blocks · Chat and charts for Topcoat"</title>
+            <title>"Rust Blocks · Chat, charts and data grids for Topcoat"</title>
             <link rel="icon" href="/mark.svg">
             <link rel="stylesheet" href=(tailwind::stylesheet!())>
             <link rel="stylesheet" href="/style.css">
@@ -93,11 +94,12 @@ async fn home(cx: &Cx) -> Result<impl View> {
         </nav></header>
         <main id="home">
         <section class="hero">
-            <h1>"Chat and charts for Rust"</h1>
-            <p>"Two open-source libraries for Topcoat. Add AI chat and interactive" <br class="wide">" charts to your app as editable Rust components."</p>
+            <h1>"Chat, charts and grids for Rust"</h1>
+            <p>"Add AI chat, interactive charts and sortable tables to your Topcoat app" <br class="wide">" with editable Rust components."</p>
             <div class="actions">
                 <a href="#prompt">icon(data:iconify_icon!("lucide:message-square")) "topcoat-prompt"</a>
                 <a href="#graph">icon(data:iconify_icon!("lucide:chart-column")) "topcoat-graph"</a>
+                <a href="#grid">icon(data:iconify_icon!("lucide:table-2")) "topcoat-grid"</a>
             </div>
         </section>
         <div class="repos">
@@ -145,11 +147,14 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 )
             </div>
         </section>
+        grid::daily_metrics()
         examples::gallery()
         <section id="start">
         <h2>"Get started"</h2>
-        <p>"In a Topcoat app with Tailwind, a theme and Lucide icons, install both libraries."</p>
+        <p>"In a Topcoat app with Tailwind, a theme and Lucide icons, install Prompt and Graph."</p>
         <div class="terminal"><button id="copy">"Copy"</button><pre><code>"cargo add topcoat-prompt topcoat-graph\ntopcoat ui add conversation message prompt_input tool_call branch_picker copy_button --registry topcoat-prompt\ntopcoat ui add area_chart bar_chart line_chart pie_chart --registry topcoat-graph\ntopcoat ui add card"</code></pre></div>
+        <p>"Grid is in private preview. If you have a topcoat-grid checkout beside your app, run these commands."</p>
+        <div class="terminal"><pre><code>"cargo add --path ../topcoat-grid/crates/topcoat-grid\ntopcoat ui add data_grid --registry topcoat-grid"</code></pre></div>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>
         </main>

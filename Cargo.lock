@@ -1069,6 +1069,7 @@ dependencies = [
  "tokio",
  "topcoat",
  "topcoat-graph",
+ "topcoat-grid",
  "topcoat-prompt",
 ]
 
@@ -1668,6 +1669,10 @@ name = "topcoat-graph"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ada9cd20ec1cd32ce7bcc3f9513d7d25c1caf5a7b47e7936c796d2e638dd9f3f"
+
+[[package]]
+name = "topcoat-grid"
+version = "0.1.0"
 
 [[package]]
 name = "topcoat-icon"

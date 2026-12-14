@@ -68,6 +68,10 @@ file = "src/components/line_chart.rs"
 hash = "sha256:5b0e6ee3bbb9ca4cf17d5a16d0e9a5da0dea7bc0bfbbf30d8b982e7ca1739d30"
 file = "src/components/pie_chart.rs"
 
+[registries.topcoat-grid.components.data_grid]
+hash = "sha256:fd340e4801f3ba7f475bb6f3c21aad6193b9ffa7760d4edf1d1c97bcf351ddd4"
+file = "src/components/data_grid.rs"
+
 [registries.topcoat-prompt.components.branch_picker]
 hash = "sha256:eeb2ece9cee1ce987e696d8c5df446d14b113ef191783ff5f2dd46ec56711219"
 file = "src/components/branch_picker.rs"

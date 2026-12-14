@@ -19,3 +19,4 @@ pub mod branch_picker;
 pub mod copy_button;
 pub mod badge;
 pub mod card;
+pub mod data_grid;
