@@ -1,0 +1,301 @@
+// Keep the live DOM in place so switching tabs preserves edits and iframe state.
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+
+.rb-local{margin:16px 0}.rb-local summary{cursor:pointer;font-weight:600}
+.rb-home,.rb-related{font:500 14px/1.5 system-ui,sans-serif;letter-spacing:normal}
+.rb-home{display:inline-block;color:inherit;text-decoration:none;margin:0 0 20px}
+.rb-related{margin:40px 0 10px;padding-top:22px;border-top:1px solid #7774}
+.rb-related a{color:inherit;text-decoration:none}
+.rb-related>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin-top:14px}
+.rb-related>div a{display:grid;gap:4px;border:1px solid #8885;border-radius:12px;padding:18px}
+.rb-related span{font-weight:400;opacity:.8}
+.rb-home:hover,.rb-related>a:hover{text-decoration:underline}
+.rb-related>div a:hover{border-color:currentColor}
+main.h-dvh>.rb-tabs{padding:0 16px;margin:0;position:relative;z-index:45;flex-shrink:0}
+main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
+.rb-tabs summary{cursor:pointer}
+.rb-tabs .rb-related{position:absolute;right:12px;top:100%;background:Canvas;color:CanvasText;border:1px solid #8885;border-radius:12px;padding:15px;margin:0;max-width:92vw}
+@media(max-width:550px){main.h-dvh>.rb-tabs{gap:5px 12px}main.h-dvh>.rb-tabs .rb-home{width:100%;padding-top:6px}}
+.rb-tabs,.rb-file{display:flex;align-items:center;gap:12px;font:500 14px/1.4 system-ui,sans-serif;flex-wrap:wrap}
+.rb-tabs{color:inherit;border-bottom:1px solid #85858542;margin-bottom:14px}
+.demo>.rb-tabs,.example>.rb-tabs{margin:0;padding:0 16px}
+.rb-tabs button,.rb-file button{cursor:pointer;border:0;color:inherit;background:transparent;font:inherit;padding:11px 4px;border-bottom:2px solid transparent}
+.rb-tabs button[aria-selected=true]{border-color:currentColor;font-weight:650}
+.rb-tabs button[aria-selected=false]{opacity:.68}
+.rb-tabs a{margin-left:auto;color:inherit;font-size:13px;text-decoration:none}
+.rb-tabs a:hover{text-decoration:underline}
+.rb-code{background:#172126;color:#eef4f2;border-radius:12px;overflow:hidden;min-width:0;margin:12px 0}
+.rb-code .rb-file{padding:8px 16px;border-bottom:1px solid #ffffff30}
+.rb-file select{max-width:70%;background:#25363e;color:white;padding:6px 9px;border:1px solid #ffffff40;border-radius:6px;font:inherit}
+.rb-file button{margin-left:auto;padding:6px}
+.rb-code pre{margin:0;padding:18px;background:transparent;color:inherit;white-space:pre;overflow:auto;max-height:min(65vh,680px);font:13px/1.65 ui-monospace,monospace;tab-size:4;text-align:left}
+.rb-code[hidden],.rb-away{display:none!important}
+`;
+  document.head.append(style);
+  function mount(slug, preview, github, label, extra) {
+    if (!preview.length) return;
+    const id = "rb-" + slug;
+    const bar = document.createElement("div");
+    bar.className = "rb-tabs";
+    bar.innerHTML =
+      '<div role="tablist"><button type="button" role="tab">Preview</button> <button type="button" role="tab">Code</button></div>';
+    bar.firstChild.setAttribute("aria-label", label);
+    {
+      const a = document.createElement("a");
+      a.href = github || "/code/" + slug + ".html";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = github ? "GitHub ↗" : "Open source ↗";
+      bar.append(a);
+    }
+    const panel = document.createElement("div");
+    panel.className = "rb-code";
+    panel.id = id + "-code";
+    panel.setAttribute("role", "tabpanel");
+    panel.innerHTML =
+      '<div class="rb-file"><select aria-label="Source file"></select><button type="button">Copy</button></div><pre tabindex="0"><code></code></pre>';
+    const file = panel.querySelector("select"),
+      copy = panel.querySelector("button"),
+      code = panel.querySelector("code");
+    let loading = false;
+    async function load() {
+      if (loading) return;
+      loading = true;
+      copy.disabled = true;
+      code.textContent = "Loading source…";
+      try {
+        const response = await fetch("/code/" + slug + ".html");
+        if (!response.ok) throw Error();
+        const page = new DOMParser().parseFromString(
+          await response.text(),
+          "text/html",
+        );
+        const docs = Array.from(page.querySelectorAll("section"), (s) => [
+          s.querySelector("h2").firstChild.textContent.trim(),
+          s.querySelector("code").textContent,
+        ]);
+        if (!docs.length) throw Error();
+        docs.forEach(([title], i) => file.add(new Option(title, i)));
+        file.onchange = () => {
+          code.textContent = docs[file.value][1];
+          code.parentElement.scrollTo(0, 0);
+          copy.textContent = "Copy";
+        };
+        file.onchange();
+        copy.disabled = false;
+      } catch {
+        loading = false;
+        code.textContent = "Source unavailable. Reopen Code to retry.";
+      }
+    }
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copy.textContent = "Copied";
+      } catch {
+        window.getSelection().selectAllChildren(code);
+        copy.textContent = "Selected";
+      }
+      setTimeout(() => (copy.textContent = "Copy"), 1600);
+    };
+    const tabs = [...bar.querySelectorAll("button")];
+    if (!preview[0].id) preview[0].id = id + "-preview";
+    preview[0].before(bar, panel);
+    panel.setAttribute("aria-labelledby", id + "-tab-1");
+    function select(index) {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute("aria-selected", String(index === i));
+        tab.tabIndex = index === i ? 0 : -1;
+      });
+      for (const el of [...preview, ...extra])
+        el.classList.toggle("rb-away", index === 1);
+      panel.hidden = index === 0;
+      if (index) load();
+    }
+    tabs.forEach((tab, i) => {
+      tab.id = id + "-tab-" + i;
+      tab.setAttribute(
+        "aria-controls",
+        i
+          ? panel.id
+          : preview
+              .map((el, j) => el.id || (el.id = id + "-part-" + j))
+              .join(" "),
+      );
+      tab.onclick = () => select(i);
+      tab.onkeydown = (e) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+        e.preventDefault();
+        const next = e.key === "Home" ? 0 : e.key === "End" ? 1 : 1 - i;
+        select(next);
+        tabs[next].focus();
+      };
+    });
+    select(0);
+  }
+  const pairings = {
+    grid: ["sheet", "graph", "calendar"],
+    sheet: ["grid", "graph", "upload"],
+    calendar: ["graph", "grid", "timeline"],
+    map: ["grid", "sheet", "tree"],
+    notify: ["upload", "forms", "command"],
+    flow: ["tree", "layout", "command"],
+    forms: ["upload", "calendar", "notify"],
+    kanban: ["timeline", "editor", "command"],
+    editor: ["diff", "upload", "prompt"],
+    tree: ["layout", "command", "upload"],
+    timeline: ["calendar", "kanban", "flow"],
+    command: ["layout", "tree", "notify"],
+    layout: ["tree", "editor", "command"],
+    upload: ["forms", "notify", "sheet"],
+    diff: ["editor", "tree", "layout"],
+    prompt: ["graph", "upload", "command"],
+  };
+  const summaries = {
+    grid: "Sort and filter tables",
+    sheet: "Edit spreadsheet formulas",
+    calendar: "Pick a date range",
+    graph: "Plot interactive charts",
+    prompt: "Build a chat interface",
+    upload: "Add file attachments",
+    tree: "Browse nested folders",
+    editor: "Write and preview Markdown",
+    diff: "Compare code changes",
+    notify: "Show alerts and progress",
+    layout: "Arrange resizable panels",
+    timeline: "Plan project milestones",
+    kanban: "Move tasks between columns",
+    command: "Search actions and shortcuts",
+    flow: "Connect workflow steps",
+    forms: "Validate multi-step forms",
+  };
+  function promote(main, name) {
+    const back = document.createElement("a");
+    back.className = "rb-home";
+    back.href = "/";
+    back.textContent = "← Back to Rust Blocks";
+    const related = document.createElement("div");
+    related.className = "rb-related";
+    related.innerHTML =
+      '<a href="/#home">More from Rust Blocks ↗</a><div></div>';
+    for (const app of pairings[name]) {
+      const link = document.createElement("a");
+      link.href = "/" + app;
+      link.innerHTML =
+        "<strong>topcoat-" +
+        app +
+        " ↗</strong><span>" +
+        summaries[app] +
+        "</span>";
+      related.lastChild.append(link);
+    }
+    if (name === "prompt") {
+      const bar = main.querySelector(".rb-tabs");
+      bar.prepend(back);
+      const more = document.createElement("details");
+      more.innerHTML = "<summary>Libraries</summary>";
+      more.append(related);
+      bar.append(more);
+    } else {
+      main.prepend(back);
+      main.append(related);
+    }
+  }
+  function installation(main, name) {
+    const install = main.querySelector("#install");
+    if (!install) return;
+    const heading = install.matches("h2")
+      ? install
+      : install.querySelector("h2");
+    const block = Array.from(
+      install.parentElement.querySelectorAll("pre"),
+    ).find((el) => el.textContent.includes("cargo add topcoat-" + name));
+    if (!heading || !block) return;
+    const crate = "topcoat-" + name;
+    const git = block.textContent.includes(" --git ");
+    heading.textContent = git
+      ? "Install from GitHub"
+      : "Install from crates.io";
+    const details = document.createElement("details");
+    details.className = "rb-local";
+    const summary = document.createElement("summary");
+    summary.textContent = "Install from a local checkout";
+    const instructions = document.createElement("p");
+    instructions.textContent =
+      "Clone " +
+      crate +
+      " beside your app. Run these commands in your app directory.";
+    const pre = document.createElement("pre");
+    const source = document.createElement("code");
+    source.textContent = block.textContent
+      .trim()
+      .replace(
+        /cargo add topcoat-[^\n]+/,
+        "cargo add --path ../" + crate + "/crates/" + crate,
+      );
+    pre.append(source);
+    details.append(summary, instructions, pre);
+    block.after(details);
+    if (!git) {
+      const link = document.createElement("a");
+      link.href = "https://crates.io/crates/" + crate;
+      link.textContent = crate + " on crates.io ↗";
+      block.after(link);
+    }
+  }
+  const name = location.pathname.split("/")[1];
+  if (name === "prompt") {
+    const main = document.querySelector("main");
+    const slug = location.pathname.split("/").filter(Boolean).pop();
+    const source = main.querySelector('a[href*="/blob/main/site/src/"]');
+    const content = [...main.children].filter(
+      (el) => !el.matches("style,script,a"),
+    );
+    mount("prompt-" + slug, content, source?.href, "Prompt", []);
+    if (source?.parentElement === main) source.remove();
+    promote(main, name);
+    return;
+  }
+  if (name) {
+    if (document.body.classList.contains("embed")) return;
+    const main = document.querySelector("main");
+    installation(main, name);
+    const nodes = [...main.children];
+    promote(main, name);
+    const end = nodes.findIndex((el) => el.matches("article,.docs,.guide"));
+    if (end < 1) return;
+    const start = name === "grid" || name === "calendar" ? 2 : 0;
+    mount(
+      "topcoat-" + name,
+      nodes.slice(start, end),
+      "https://github.com/joseph-ruskiewicz/topcoat-" +
+        name +
+        "/blob/main/site/src/" +
+        name +
+        ".rs",
+      name,
+      [],
+    );
+    return;
+  }
+  for (const box of document.querySelectorAll(
+    "#prompt,#grid,#examples .example",
+  )) {
+    const head = box.querySelector(".caption,.tools");
+    const link = [...head.querySelectorAll("a")].find((a) =>
+      a.textContent.includes("View code"),
+    );
+    if (!link) continue;
+    const local = link.pathname.startsWith("/code/");
+    const slug = box.id.endsWith("-example")
+      ? link.pathname.split("/")[2]
+      : box.id;
+    const preview = [...box.children].filter((el) => el !== head);
+    mount(slug, preview, local ? null : link.href, box.id, [
+      ...head.querySelectorAll("button"),
+    ]);
+    link.remove();
+  }
+})();

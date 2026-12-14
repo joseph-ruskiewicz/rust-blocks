@@ -1,0 +1,101 @@
+"""Publish only the Rust and JavaScript used by the homepage demos."""
+import re
+from html import escape
+from pathlib import Path
+from textwrap import dedent
+
+
+def read(path):
+    return Path(path).read_text(encoding="utf-8")
+
+
+def section(source, start, end):
+    begin = source.index(start)
+    return dedent(source[begin:source.index(end, begin)]).strip()
+
+
+def publish(slug, title, files):
+    panels = []
+    for label, code in files:
+        panels.append(f"""<section>
+        <h2>{escape(label)} <button type="button">Copy</button></h2>
+        <pre tabindex="0"><code>{escape(code.strip())}</code></pre>
+        </section>""")
+    back = "/" + slug[8:] if slug.startswith("topcoat-") else "/#" + ("examples" if slug in ("versions","calendar-example") else slug)
+    if slug.startswith("prompt-"):
+        back = "/prompt/showcase" if slug == "prompt-showcase" else "/prompt/full/" + slug[7:]
+    out = Path("dist/code")
+    out.mkdir(exist_ok=True)
+    (out / f"{slug}.html").write_text(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} source · Rust Blocks</title>
+<style>
+body{{font:16px/1.5 system-ui;margin:32px auto;max-width:960px;padding:0 16px;color:#202224}}
+a{{color:#ac3505}}h1{{letter-spacing:-.04em}}h2{{font-size:16px;display:flex;justify-content:space-between;align-items:center}}
+section{{margin:36px 0}}button{{cursor:pointer;background:white;border:1px solid #ccd1d4;border-radius:7px;padding:6px 15px}}
+pre{{overflow:auto;padding:20px;background:#192226;color:#edf4ef;border-radius:12px;font:14px/1.6 monospace}}
+</style></head><body>
+<a href="{back}">← Rust Blocks</a><h1>{title}</h1>
+{''.join(panels)}
+<script>
+for(const button of document.querySelectorAll('button')) button.onclick=async()=>{{
+ const code=button.closest('section').querySelector('code')
+ try{{await navigator.clipboard.writeText(code.textContent);button.textContent='Copied'}}
+ catch{{window.getSelection().selectAllChildren(code);button.textContent='Selected'}}
+ setTimeout(()=>button.textContent='Copy',1600)
+}}
+</script></body></html>""", encoding="utf-8")
+
+
+main = read("src/main.rs")
+js = read("static/demo.js")
+data = ("src/data.rs", read("src/data.rs"))
+selector = js.splitlines()[0] + "\n"
+publish("prompt", "Chat with charts", [
+    ("Rust · inside view!", section(main, '        <section class="demo" id="prompt">', '        grid::daily_metrics()')),
+    ("Rust · comparison charts", section(main, "#[component]\nasync fn comparison", "#[page]")),
+    ("JavaScript · prompts and chart controls", js[:js.index("$('#theme')")]),
+    data,
+])
+publish("grid", "Daily metrics", [
+    ("src/grid.rs", read("src/grid.rs")),
+    ("JavaScript · grid controls", selector + js[js.index("function setupMetrics"):]),
+    data,
+])
+publish("versions", "Answer picker", [
+    ("src/examples/versions.rs", read("src/examples/versions.rs")),
+    ("JavaScript · answer controls", section(js, "const versions =", "// Static hosting")),
+])
+publish("calendar-example", "Date ranges", [
+    ("Rust · inside view!", section(read("src/examples.rs"), '                <form method="get" action="/calendar">', '            </div>')),
+])
+
+# Public demo routes. Include only files that implement the example.
+libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify"
+for name in libraries.split():
+    root = Path("../topcoat-" + name) / "site/src"
+    paths = [name + ".rs", "demo.js", "project.js"]
+    files = [(path, read(root / path)) for path in paths if (root / path).is_file()]
+    assert files and files[0][0] == name + ".rs"
+    if name == "calendar":
+        files.append(("Date range form", section(read("src/examples.rs"),
+                     '                <form method="get" action="/calendar">', '            </div>')))
+    publish("topcoat-" + name, "Topcoat " + name.title(), files)
+
+for slug, name in (("forecast", "block_chart_answer"), ("ranked", "block_ranked_bars"),
+                   ("season", "block_season")):
+    publish(slug, name.replace("_", " ").title(), [
+        (name + ".rs", read("src/examples/" + name + ".rs")),
+    ])
+
+# Full-page versions of the public Prompt examples run outside the docs shell.
+prompt = Path("../topcoat-prompt/site/src")
+for slug, module in re.findall(r'slug: "([a-z-]+)",\s*example: example!\(\s*(\w+),',
+                               read(prompt / "catalog.rs")):
+    publish("prompt-" + slug, slug.replace("-", " ").title(), [
+        (module + ".rs", read(prompt / "examples" / (module + ".rs"))),
+    ])
+for slug, files in [("live", ["live/view.rs", "live/chat.rs"]),
+                    ("showcase", ["showcase.rs", "showcase/player.js", "showcase/style.css"])]:
+    publish("prompt-" + slug, "Prompt " + slug.title(), [(f, read(prompt / f)) for f in files])

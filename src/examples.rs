@@ -30,11 +30,15 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="layout-example">"Split layout"</button>
                 <button aria-pressed="false" aria-controls="upload-example">"File upload"</button>
                 <button aria-pressed="false" aria-controls="diff-example">"Code diff"</button>
+                <button aria-pressed="false" aria-controls="sheet-example">"Spreadsheet"</button>
+                <button aria-pressed="false" aria-controls="map-example">"Map"</button>
+                <button aria-pressed="false" aria-controls="notify-example">"Notifications"</button>
             </div>
             <div class="example" id="layout-example" hidden=(true)>
                 <div class="caption">
                     <p>"Resize the inbox panes, rearrange them or hide the customer details."</p>
                     <a href="/layout">"Layout docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-layout/blob/main/site/src/layout.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/layout?embed=1" loading="lazy" title="Topcoat Layout demo"></iframe>
             </div>
@@ -42,13 +46,39 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <div class="caption">
                     <p>"Add a sample file to test a real transfer. The server discards each upload."</p>
                     <a href="/upload">"Upload docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-upload/blob/main/site/src/upload.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/upload?embed=1" loading="lazy" title="Topcoat Upload demo"></iframe>
+            </div>
+            <div class="example" id="sheet-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Edit the budget, paste a range or import a CSV file."</p>
+                    <a href="/sheet">"Sheet docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-sheet/blob/main/site/src/sheet.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/sheet?embed=1" loading="lazy" title="Topcoat Sheet demo"></iframe>
+            </div>
+            <div class="example" id="map-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Explore studio locations by selecting a marker or a city."</p>
+                    <a href="/map">"Map docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-map/blob/main/site/src/map.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/map?embed=1" loading="lazy" title="Topcoat Map demo"></iframe>
+            </div>
+            <div class="example" id="notify-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Send a toast, follow an export or filter unread notifications."</p>
+                    <a href="/notify">"Notify docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-notify/blob/main/site/src/notify.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/notify?embed=1" loading="lazy" title="Topcoat Notify demo"></iframe>
             </div>
             <div class="example" id="diff-example" hidden=(true)>
                 <div class="caption">
                     <p>"Review a Rust change or compare two snippets in your browser."</p>
                     <a href="/diff">"Diff docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-diff/blob/main/site/src/diff.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/diff?embed=1" loading="lazy" title="Topcoat Diff demo"></iframe>
             </div>
@@ -56,6 +86,7 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <div class="caption">
                     <p>"Browse a Rust project, rename files and edit drafts with Topcoat Editor."</p>
                     <a href="/tree">"Tree docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-tree/blob/main/site/src/tree.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/tree?embed=1" loading="lazy" title="Topcoat Tree demo"></iframe>
             </div>
@@ -63,6 +94,7 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <div class="caption">
                     <p>"Drag a task to see how its dependencies affect the opening date."</p>
                     <a href="/timeline">"Timeline docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-timeline/blob/main/site/src/timeline.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/timeline?embed=1" loading="lazy" title="Topcoat Timeline demo"></iframe>
             </div>
@@ -70,6 +102,7 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <div class="caption">
                     <p>"Search and run commands to update a release checklist."</p>
                     <a href="/command">"Command docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-command/blob/main/site/src/command.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/command?embed=1" loading="lazy" title="Topcoat Command demo"></iframe>
             </div>
@@ -77,6 +110,7 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <div class="caption">
                     <p>"Try conditional fields and server validation with sample onboarding details."</p>
                     <a href="/forms">"Forms docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-forms/blob/main/site/src/forms.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/forms?embed=1" loading="lazy" title="Topcoat Forms demo"></iframe>
             </div>
@@ -84,6 +118,7 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <div class="caption">
                     <p>"Move tasks between columns and see how work limits affect a launch plan."</p>
                     <a href="/kanban">"Kanban docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-kanban/blob/main/site/src/kanban.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/kanban?embed=1" loading="lazy" title="Topcoat Kanban demo"></iframe>
             </div>
@@ -91,6 +126,7 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <div class="caption">
                     <p>"Format sample Markdown, preview the result and download the draft."</p>
                     <a href="/editor">"Editor docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-editor/blob/main/site/src/editor.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/editor?embed=1" loading="lazy" title="Topcoat Editor demo"></iframe>
             </div>
@@ -98,24 +134,25 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <div class="caption">
                     <p>"Connect steps and run a simulated pull request pipeline with topcoat-flow."</p>
                     <a href="/flow">"Flow docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-flow/blob/main/site/src/flow.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/flow?embed=1" loading="lazy" title="Topcoat Flow workflow editor"></iframe>
             </div>
             <div class="example" id="forecast">
                 <div class="caption"><p>"Expand the tool call to see the sample forecast data."</p>
-                    <a href="https://github.com/joseph-ruskiewicz/topcoat-prompt/blob/main/site/src/examples/block_chart_answer.rs" target="_blank" rel="noopener">"View Rust source ↗"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-prompt/blob/main/site/src/examples/block_chart_answer.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 block_chart_answer::example()
             </div>
             <div class="example" id="versions" hidden=(true)>
                 <div class="caption"><p>"Compare three drafts and copy the one you prefer."</p>
-                    <details><summary>"View Rust source"</summary><pre>(include_str!("examples/versions.rs"))</pre></details>
+                    <a href="/code/versions.html" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 versions::example()
             </div>
             <div class="example" id="season" hidden=(true)>
                 <div class="caption"><p>"Explore 260 games across 12 weeks with four charts."</p>
-                    <a href="https://github.com/joseph-ruskiewicz/topcoat-graph/blob/main/site/src/examples/block_season.rs" target="_blank" rel="noopener">"View Rust source ↗"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-graph/blob/main/site/src/examples/block_season.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 block_season::example()
             </div>
@@ -123,6 +160,8 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <div class="caption">
                     <p>"Compare site visits with the previous period using topcoat-calendar."</p>
                     <a href="/calendar">"Calendar docs"</a>
+                    <a href="/code/calendar-example.html" target="_blank" rel="noopener">"Form code ↗"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-calendar/blob/main/site/src/calendar.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <form method="get" action="/calendar">
                     <label>"Start"<input name="start" type="date" required=(true) value="2024-02-24"></label>
@@ -133,7 +172,7 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
             </div>
             <div class="example" id="ranked" hidden=(true)>
                 <div class="caption"><p>"Compare how often winning decks included each card."</p>
-                    <a href="https://github.com/joseph-ruskiewicz/topcoat-graph/blob/main/site/src/examples/block_ranked_bars.rs" target="_blank" rel="noopener">"View Rust source ↗"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-graph/blob/main/site/src/examples/block_ranked_bars.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 block_ranked_bars::example()
             </div>

@@ -84,6 +84,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <link rel="stylesheet" href="/style.css">
             topcoat::runtime::script()
             <script defer=(true) src="/demo.js"></script>
+            <script defer=(true) src="/example-tabs.js"></script>
         </head>
         <body>
         <header><nav>
@@ -96,7 +97,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <main id="home">
         <section class="hero">
             <h1>"UI components for Rust"</h1>
-            <p>"Build Topcoat apps with fourteen Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install each component as editable Rust source."</p>
+            <p>"Build Topcoat apps with seventeen Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install each component as editable Rust source."</p>
             <div class="actions">
                 <a href="/prompt">icon(data:iconify_icon!("lucide:message-square")) "topcoat-prompt"</a>
                 <a href="/graph">icon(data:iconify_icon!("lucide:chart-column")) "topcoat-graph"</a>
@@ -112,27 +113,103 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <a href="/layout">icon(data:iconify_icon!("lucide:panels-left-bottom")) "topcoat-layout"</a>
                 <a href="/upload">icon(data:iconify_icon!("lucide:upload")) "topcoat-upload"</a>
                 <a href="/diff">icon(data:iconify_icon!("lucide:git-compare")) "topcoat-diff"</a>
+                <a href="/sheet">icon(data:iconify_icon!("lucide:sheet")) "topcoat-sheet"</a>
+                <a href="/map">icon(data:iconify_icon!("lucide:map-pin")) "topcoat-map"</a>
+                <a href="/notify">icon(data:iconify_icon!("lucide:bell")) "topcoat-notify"</a>
             </div>
         </section>
-        <div class="repos">
-            <span>"GitHub"</span>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-prompt" target="_blank" rel="noopener">"topcoat-prompt ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-graph" target="_blank" rel="noopener">"topcoat-graph ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-grid" target="_blank" rel="noopener">"topcoat-grid ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-calendar" target="_blank" rel="noopener">"topcoat-calendar ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-flow" target="_blank" rel="noopener">"topcoat-flow ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-forms" target="_blank" rel="noopener">"topcoat-forms ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-kanban" target="_blank" rel="noopener">"topcoat-kanban ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-editor" target="_blank" rel="noopener">"topcoat-editor ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-tree" target="_blank" rel="noopener">"topcoat-tree ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-timeline" target="_blank" rel="noopener">"topcoat-timeline ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-command" target="_blank" rel="noopener">"topcoat-command ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-layout" target="_blank" rel="noopener">"topcoat-layout ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-upload" target="_blank" rel="noopener">"topcoat-upload ↗"</a>
-            <a href="https://github.com/joseph-ruskiewicz/topcoat-diff" target="_blank" rel="noopener">"topcoat-diff ↗"</a>
-        </div>
+        <details class="sources">
+            <summary>"GitHub repositories and crates.io packages"</summary>
+            <div class="repos">
+                <div>
+                    <span>"topcoat-prompt"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-prompt" aria-label="topcoat-prompt on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-prompt" aria-label="topcoat-prompt on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-graph"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-graph" aria-label="topcoat-graph on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-graph" aria-label="topcoat-graph on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-grid"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-grid" aria-label="topcoat-grid on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-grid" aria-label="topcoat-grid on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-calendar"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-calendar" aria-label="topcoat-calendar on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-calendar" aria-label="topcoat-calendar on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-flow"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-flow" aria-label="topcoat-flow on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-flow" aria-label="topcoat-flow on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-forms"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-forms" aria-label="topcoat-forms on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-forms" aria-label="topcoat-forms on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-kanban"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-kanban" aria-label="topcoat-kanban on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-kanban" aria-label="topcoat-kanban on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-editor"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-editor" aria-label="topcoat-editor on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-editor" aria-label="topcoat-editor on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-tree"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-tree" aria-label="topcoat-tree on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-tree" aria-label="topcoat-tree on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-timeline"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-timeline" aria-label="topcoat-timeline on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-timeline" aria-label="topcoat-timeline on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-command"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-command" aria-label="topcoat-command on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-command" aria-label="topcoat-command on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-layout"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-layout" aria-label="topcoat-layout on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-layout" aria-label="topcoat-layout on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-upload"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-upload" aria-label="topcoat-upload on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-upload" aria-label="topcoat-upload on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-diff"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-diff" aria-label="topcoat-diff on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-diff" aria-label="topcoat-diff on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-sheet"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-sheet" aria-label="topcoat-sheet on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-sheet" aria-label="topcoat-sheet on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-map"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-map" aria-label="topcoat-map on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-map" aria-label="topcoat-map on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-notify"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-notify" aria-label="topcoat-notify on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-notify" aria-label="topcoat-notify on crates.io">"crates.io ↗"</a>
+                </div>
+            </div>
+        </details>
         <section class="demo" id="prompt">
-            <div class="tools"><span><i></i>"topcoat-prompt"</span>"Sample data"
+            <div class="tools"><span><i></i>"topcoat-prompt"</span><a href="/code/prompt.html" target="_blank" rel="noopener">"View code ↗"</a>
             <button id="play">icon(data:iconify_icon!("lucide:rotate-ccw")) "Replay"</button></div>
             <div class="thread">
                 conversation(conversation_content(
@@ -177,14 +254,16 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <h2>"Get started"</h2>
         <p>"In a Topcoat app with Tailwind, a theme and Lucide icons, install Prompt and Graph."</p>
         <div class="terminal"><button id="copy">"Copy"</button><pre><code>"cargo add topcoat-prompt topcoat-graph\ntopcoat ui add conversation message prompt_input tool_call branch_picker copy_button --registry topcoat-prompt\ntopcoat ui add area_chart bar_chart line_chart pie_chart --registry topcoat-graph\ntopcoat ui add card"</code></pre></div>
-        <p>"Install Grid from crates.io and Calendar and Flow from GitHub."</p>
-        <div class="terminal"><pre><code>"cargo add topcoat-grid\ntopcoat ui add data_grid --registry topcoat-grid\ncargo add topcoat-calendar --git https://github.com/joseph-ruskiewicz/topcoat-calendar.git\ntopcoat ui add date_range_picker --registry topcoat-calendar\ncargo add topcoat-flow --git https://github.com/joseph-ruskiewicz/topcoat-flow.git\ntopcoat ui add flow_canvas --registry topcoat-flow"</code></pre></div>
-        <p>"Install Forms, Kanban and Editor from GitHub. Each library’s docs include the CSS and JavaScript setup."</p>
-        <div class="terminal"><pre><code>"cargo add topcoat-forms --git https://github.com/joseph-ruskiewicz/topcoat-forms.git\ntopcoat ui add form_wizard --registry topcoat-forms\ncargo add topcoat-kanban --git https://github.com/joseph-ruskiewicz/topcoat-kanban.git\ntopcoat ui add kanban_board --registry topcoat-kanban\ncargo add topcoat-editor --git https://github.com/joseph-ruskiewicz/topcoat-editor.git\ntopcoat ui add markdown_editor --registry topcoat-editor"</code></pre></div>
-        <p>"Install Tree, Timeline and Command from GitHub."</p>
-        <div class="terminal"><pre><code>"cargo add topcoat-tree --git https://github.com/joseph-ruskiewicz/topcoat-tree.git\ntopcoat ui add file_tree --registry topcoat-tree\ncargo add topcoat-timeline --git https://github.com/joseph-ruskiewicz/topcoat-timeline.git\ntopcoat ui add project_timeline --registry topcoat-timeline\ncargo add topcoat-command --git https://github.com/joseph-ruskiewicz/topcoat-command.git\ntopcoat ui add command_palette --registry topcoat-command"</code></pre></div>
-        <p>"Install Layout, Upload and Diff from GitHub."</p>
-        <div class="terminal"><pre><code>"cargo add topcoat-layout --git https://github.com/joseph-ruskiewicz/topcoat-layout.git\ntopcoat ui add split_layout --registry topcoat-layout\ncargo add topcoat-upload --git https://github.com/joseph-ruskiewicz/topcoat-upload.git\ntopcoat ui add file_upload --registry topcoat-upload\ncargo add topcoat-diff --git https://github.com/joseph-ruskiewicz/topcoat-diff.git\ntopcoat ui add code_diff --registry topcoat-diff"</code></pre></div>
+        <p>"Install Grid, Calendar and Flow from crates.io."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-grid\ntopcoat ui add data_grid --registry topcoat-grid\ncargo add topcoat-calendar\ntopcoat ui add date_range_picker --registry topcoat-calendar\ncargo add topcoat-flow\ntopcoat ui add flow_canvas --registry topcoat-flow"</code></pre></div>
+        <p>"Install Forms, Kanban and Editor from crates.io. Each library’s docs include the CSS and JavaScript setup."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-forms\ntopcoat ui add form_wizard --registry topcoat-forms\ncargo add topcoat-kanban\ntopcoat ui add kanban_board --registry topcoat-kanban\ncargo add topcoat-editor\ntopcoat ui add markdown_editor --registry topcoat-editor"</code></pre></div>
+        <p>"Install Tree, Timeline and Command from crates.io."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-tree\ntopcoat ui add file_tree --registry topcoat-tree\ncargo add topcoat-timeline\ntopcoat ui add project_timeline --registry topcoat-timeline\ncargo add topcoat-command\ntopcoat ui add command_palette --registry topcoat-command"</code></pre></div>
+        <p>"Install Layout, Upload and Diff from crates.io."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-layout\ntopcoat ui add split_layout --registry topcoat-layout\ncargo add topcoat-upload\ntopcoat ui add file_upload --registry topcoat-upload\ncargo add topcoat-diff\ntopcoat ui add code_diff --registry topcoat-diff"</code></pre></div>
+        <p>"Install Sheet, Map and Notify from crates.io."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-sheet\ntopcoat ui add spreadsheet --registry topcoat-sheet\ncargo add topcoat-map\ntopcoat ui add marker_map --registry topcoat-map\ncargo add topcoat-notify\ntopcoat ui add notification_center --registry topcoat-notify"</code></pre></div>
         <p>"Start with a working application from the " <a href="/templates">"Rust Blocks template gallery"</a>"."</p>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>
@@ -213,4 +292,11 @@ async fn logo(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "image/svg+xml")
         .body(Body::from(include_str!("../static/mark.svg")))?)
+}
+
+#[route(GET "./example-tabs.js")]
+async fn example_tabs(cx: &Cx) -> Result<Response> {
+    Ok(Response::builder()
+        .header("Content-Type", "text/javascript")
+        .body(Body::from(include_str!("../static/example-tabs.js")))?)
 }

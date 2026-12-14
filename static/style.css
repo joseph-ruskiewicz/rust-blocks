@@ -84,8 +84,8 @@ h2,strong{font-weight:650}
   .dataset .h-60{height:190px}
 }
 .repos,.choices,.caption{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.repos{justify-content:center;margin:-26px auto 42px;color:var(--sub);font-size:14px}
-.repos span{font-weight:650;color:var(--ink)}
+
+
 .repos a:hover,.caption a:hover,summary:hover{color:var(--accent)}
 #examples{padding-top:60px}
 .choices{gap:8px;margin-bottom:18px}
@@ -100,7 +100,7 @@ h2,strong{font-weight:650}
 #ranked>div:last-child,#season>div:last-child{margin:22px auto;width:min(94%,820px)}
 #forecast [role=log]{height:auto}
 @media(max-width:600px){
-  .repos{gap:10px;font-size:12px;margin:-14px auto 32px}
+
   .choices{display:grid;grid-template-columns:1fr 1fr}
   .choices button{padding:9px 3px;justify-content:center;font-size:13px}
   .caption{gap:8px;padding:14px}
@@ -113,7 +113,7 @@ h2,strong{font-weight:650}
 }
 .actions{flex-wrap:wrap;max-width:876px;margin:auto}
 .actions a{justify-content:center;flex:0 0 calc((100% - 36px)/4);padding-inline:8px}
-.repos{max-width:890px;padding-inline:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px 14px;justify-items:center}
+
 .choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .choices button{justify-content:center;padding-inline:4px}
 #tree-example iframe{height:790px}
@@ -121,7 +121,7 @@ h2,strong{font-weight:650}
 @media(max-width:600px){.choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .example iframe{display:block;width:100%;height:680px;border:0}
 #editor-example iframe{height:750px}
-@media(max-width:900px){.actions a{padding-inline:6px;font-size:13px}.repos{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}}
+@media(max-width:900px){.actions a{padding-inline:6px;font-size:13px}}
 #grid{margin-top:48px;scroll-margin-top:24px}
 .metrics{padding:26px 5%}
 .metrics h3{font-size:22px;font-weight:630;letter-spacing:-.035em}
@@ -150,15 +150,32 @@ h2,strong{font-weight:650}
 @media(max-width:720px){
   .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:390px;margin:auto}
   .actions a{justify-content:center}
-  .repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;padding-inline:12px;gap:8px;justify-items:center}
 
-  .repos span{grid-column:1/-1}
+
+
 }
 
 @media(max-width:480px){#flow-example iframe{height:700px}}
 
 #diff-example iframe{height:820px}
 #upload-example iframe{height:590px}
-@media(max-width:900px){.repos span{grid-column:1/-1}.repos{grid-template-columns:repeat(2,1fr);max-width:430px}}
+
 @media(max-width:800px){.choices{grid-template-columns:repeat(3,minmax(0,1fr))}#layout-example iframe{height:915px}#upload-example iframe{height:780px}}
-@media(max-width:540px){nav a[href="#start"]{display:none}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.choices button:last-child{grid-column:1/-1}.actions a{padding-inline:4px}}
+@media(max-width:540px){nav a[href="#start"]{display:none}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.actions a{padding-inline:4px}}
+
+.sources{margin:-20px auto 36px;text-align:center;font-size:14px}
+.sources .repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 24px;margin:16px auto;max-width:920px;text-align:left}
+.repos div{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--sub);font-size:13px}
+.repos span{margin-right:auto;font-weight:600;color:var(--ink)}
+#sheet-example iframe{height:730px}
+#map-example iframe{height:540px}
+#notify-example iframe{height:560px}
+@media(min-width:901px){.choices{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:800px){#notify-example iframe{height:820px}#map-example iframe{height:630px}.sources{margin-top:0}}
+@media(min-width:901px){
+  .actions{max-width:1000px;gap:10px}
+  .actions a{flex-basis:calc((100% - 40px)/5);font-size:14px}
+}
+@media(max-width:600px){.actions a:last-child{grid-column:1/-1}}
+.caption p{margin-right:auto}
+@media(max-width:480px){.tools{flex-wrap:wrap;min-height:54px;height:auto;padding-block:10px}.tools i{display:none}.caption p{width:100%}}
