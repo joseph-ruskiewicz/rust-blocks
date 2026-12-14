@@ -30,7 +30,7 @@ toggle at /graph/docs/bar_chart. After those pass, run
 `vercel deploy --prebuilt --prod` with the same output.
 
 Grid serves its documentation, scripts, CSS and CSV downloads under /grid.
-The Build Output API routes in `vercel/config.json` send /prompt and /prompt/actions to the Prompt function. The two WebSocket chat demos redirect to Fly.io. Graph pages, generated
+The Build Output API routes in `vercel/config.json` send /prompt and /prompt/actions to the Prompt function. The chat demos at `/prompt/full/chat-app` and `/prompt/full/live` use the Prompt function for WebSocket rendering and actions. Reloads and disconnects reset each session. Graph pages, generated
 font CSS and Topcoat runtime requests go to the Graph function. The homepage and
 hashed assets are static. Use `--assemble-only` to repackage existing builds
-when only the routes have changed. Fly.io handles legacy URLs separately.
+when only the routes have changed.
