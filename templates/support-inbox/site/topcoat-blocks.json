@@ -1,0 +1,12 @@
+{
+  "requested": [
+    "split_layout"
+  ],
+  "hashes": {
+    "split_layout.rs": "cdf1e26b5bbde920bed1ad9b30742ec4e114ffb6d50f755fda943cc356b29f39",
+    "topcoat_layout/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
+    "topcoat_layout/layout.css": "1c87f737ee49c70f62392ac90b9ec47e9967604a002396d3c7a01f4015258973",
+    "topcoat_layout/layout.js": "27deb4a419681f2cb7c4a866c1887c8ac1689eb5d7b5e6747ad3e06424ffacde",
+    "topcoat_layout/mod.rs": "824fdd22e71145855eac55b8b0e331cc4e06650e87f2445a3cc216951ec2f1d7"
+  }
+}

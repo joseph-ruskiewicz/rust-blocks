@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_sparkline::*;
+use super::topcoat_sparkline::*;
 #[component]
 pub async fn spark_line(cx: &Cx, data: Series) -> Result<impl View> {
     Ok(view! {

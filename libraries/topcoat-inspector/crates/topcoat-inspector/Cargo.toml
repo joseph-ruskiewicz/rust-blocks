@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-inspector"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/inspector"
+documentation = "https://rustblocks.dev/inspector#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Browse nested JSON, search values and copy JSON Pointer paths"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

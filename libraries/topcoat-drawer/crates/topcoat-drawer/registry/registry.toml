@@ -1,0 +1,4 @@
+version = 1
+
+[components.side_drawer]
+source = "components/side_drawer.rs"

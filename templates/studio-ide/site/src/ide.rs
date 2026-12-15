@@ -15,27 +15,27 @@ use topcoat::{
     tailwind,
     view::{Child, View, view},
 };
-use topcoat_code::Document;
-use topcoat_command::{Command, Palette};
-use topcoat_diff::Diff;
-use topcoat_dock::{Tab, Workspace};
-use topcoat_files::{Entry, Explorer};
-use topcoat_notify::Center;
-use topcoat_terminal::Terminal;
-use topcoat_tree::{Node, Tree};
+use crate::components::topcoat_code::Document;
+use crate::components::topcoat_command::{Command, Palette};
+use crate::components::topcoat_diff::Diff;
+use crate::components::topcoat_dock::{Tab, Workspace};
+use crate::components::topcoat_files::{Entry, Explorer};
+use crate::components::topcoat_notify::Center;
+use crate::components::topcoat_terminal::Terminal;
+use crate::components::topcoat_tree::{Node, Tree};
 
 #[route(GET "./studio.js")]
 async fn script(cx: &Cx) -> Result<Response> {
     let js = [
         include_str!("bootstrap.js"),
-        topcoat_dock::JS,
-        topcoat_terminal::JS,
-        topcoat_code::JS,
-        topcoat_files::JS,
-        topcoat_tree::JS,
-        topcoat_diff::JS,
-        topcoat_command::JS,
-        topcoat_notify::JS,
+        crate::components::topcoat_dock::JS,
+        crate::components::topcoat_terminal::JS,
+        crate::components::topcoat_code::JS,
+        crate::components::topcoat_files::JS,
+        crate::components::topcoat_tree::JS,
+        crate::components::topcoat_diff::JS,
+        crate::components::topcoat_command::JS,
+        crate::components::topcoat_notify::JS,
         include_str!("studio.js"),
     ]
     .join("\n;\n");
@@ -47,14 +47,14 @@ async fn script(cx: &Cx) -> Result<Response> {
 #[route(GET "./studio.css")]
 async fn css(cx: &Cx) -> Result<Response> {
     let css = [
-        topcoat_dock::CSS,
-        topcoat_terminal::CSS,
-        topcoat_code::CSS,
-        topcoat_files::CSS,
-        topcoat_tree::CSS,
-        topcoat_diff::CSS,
-        topcoat_command::CSS,
-        topcoat_notify::CSS,
+        crate::components::topcoat_dock::CSS,
+        crate::components::topcoat_terminal::CSS,
+        crate::components::topcoat_code::CSS,
+        crate::components::topcoat_files::CSS,
+        crate::components::topcoat_tree::CSS,
+        crate::components::topcoat_diff::CSS,
+        crate::components::topcoat_command::CSS,
+        crate::components::topcoat_notify::CSS,
         include_str!("studio.css"),
     ]
     .join("\n");

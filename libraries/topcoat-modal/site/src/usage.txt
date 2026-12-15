@@ -1,0 +1,4 @@
+use crate::components::topcoat_modal::*;
+let data = Modal::new("Review changes","Publish this draft?","The demo only records your selection.","Publish").unwrap();
+// Inside view!
+confirm_modal(data: data)

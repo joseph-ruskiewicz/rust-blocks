@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{Child, View, component, view},
 };
-use topcoat_tree::{Node, Tree};
+use super::topcoat_tree::{Node, Tree};
 pub type Renderer = for<'a> fn(&'a Cx, &'a Node) -> Child<'a>;
 #[component]
 pub async fn file_tree(

@@ -24,11 +24,8 @@ The browser processes files in memory. Save your changes before opening another 
 
 The eight editable components are in `site/src/components`. The review route combines their styles, loads the viewer, image, signature, file browser, diff and notification scripts, and uses local handlers in `review.js` for the upload and Markdown controls. Keep `pdf.rs` mounted at `/pdf` for the reader, worker and writer modules. The sample PDF and PNG are in `site/src`.
 
-The demo uses individual crates. For a new app using the combined registry, run
+In another Topcoat UI app, install these components with the Topcoat Blocks CLI.
 
 ```sh
-cargo add rust-blocks --features pdf,image,signature,files,upload,editor,diff,notify
-topcoat ui add pdf_viewer image_editor signature_pad file_browser file_upload markdown_editor code_diff notification_center --registry rust-blocks
+topcoat-blocks add pdf_viewer image_editor signature_pad file_browser file_upload markdown_editor code_diff notification_center
 ```
-
-Use `rust_blocks::pdf`, `rust_blocks::image` and the matching feature modules in place of direct crate imports.

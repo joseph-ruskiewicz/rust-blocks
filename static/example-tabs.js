@@ -139,6 +139,21 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     select(0);
   }
   const pairings = {
+    sidebar: ["tabs", "breadcrumbs", "layout"],
+    tabs: ["sidebar", "breadcrumbs", "layout"],
+    breadcrumbs: ["sidebar", "tabs", "layout"],
+    agent: ["artifacts", "reasoning", "prompt"],
+    artifacts: ["agent", "reasoning", "prompt"],
+    reasoning: ["agent", "artifacts", "prompt"],
+    pricing: ["cart", "checkout", "grid"],
+    cart: ["pricing", "checkout", "grid"],
+    checkout: ["pricing", "cart", "grid"],
+    inbox: ["mentions", "reactions", "comments"],
+    mentions: ["inbox", "reactions", "comments"],
+    reactions: ["inbox", "mentions", "comments"],
+    modal: ["drawer", "popover", "forms"],
+    drawer: ["modal", "popover", "forms"],
+    popover: ["modal", "drawer", "forms"],
     markdown: ["slides", "canvas", "editor"],
     slides: ["markdown", "canvas", "media"],
     canvas: ["markdown", "slides", "whiteboard"],
@@ -190,6 +205,21 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     prompt: ["graph", "upload", "command"],
   };
   const summaries = {
+    sidebar: "Navigate workspace sections with a collapsible sidebar",
+    tabs: "Switch accessible panels with arrow keys and Home or End",
+    breadcrumbs: "Collapse long breadcrumb trails and navigate to ancestors",
+    agent: "Track task progress with pause, resume and cancellation controls",
+    artifacts: "Inspect, compare and download versioned text artifacts",
+    reasoning: "Show a reviewable decision summary with evidence and assumptions",
+    pricing: "Compare monthly and annual plan prices with a billing toggle",
+    cart: "Adjust quantities, remove items and calculate a subtotal",
+    checkout: "Review delivery options and preview an order total without processing payments",
+    inbox: "Search messages, filter unread conversations and archive threads",
+    mentions: "Complete handles inside a message with keyboard suggestions",
+    reactions: "Toggle named reactions and update counts for one viewer",
+    modal: "Confirm or cancel an action in a native modal dialog",
+    drawer: "Open a side panel for contextual details and actions",
+    popover: "Reveal contextual actions in a dismissible nonmodal popup",
     markdown: "Render Markdown with a generated outline and downloadable source",
     slides: "Present slides with keyboard controls, speaker notes and fullscreen mode",
     canvas: "Draw freehand paths and shapes with undo, redo and PNG export",
@@ -248,7 +278,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     const related = document.createElement("div");
     related.className = "rb-related";
     related.innerHTML =
-      '<a href="/#home">More from Rust Blocks ↗</a><div></div>';
+      '<a href="/docs?library=' + name + '">Browse docs ↗</a> · <a href="/#home">More from Rust Blocks ↗</a><div></div>';
     for (const app of pairings[name]) {
       const link = document.createElement("a");
       link.href = "/" + app;
@@ -316,48 +346,6 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     } else {
       main.prepend(back);
       main.append(related);
-    }
-  }
-  function installation(main, name) {
-    const install = main.querySelector("#install");
-    if (!install) return;
-    const heading = install.matches("h2")
-      ? install
-      : install.querySelector("h2");
-    const block = Array.from(
-      install.parentElement.querySelectorAll("pre"),
-    ).find((el) => el.textContent.includes("cargo add topcoat-" + name));
-    if (!heading || !block) return;
-    const crate = "topcoat-" + name;
-    const git = block.textContent.includes(" --git ");
-    heading.textContent = git
-      ? "Install from GitHub"
-      : "Install from crates.io";
-    const details = document.createElement("details");
-    details.className = "rb-local";
-    const summary = document.createElement("summary");
-    summary.textContent = "Install from a local checkout";
-    const instructions = document.createElement("p");
-    instructions.textContent =
-      "Clone " +
-      crate +
-      " beside your app. Run these commands in your app directory.";
-    const pre = document.createElement("pre");
-    const source = document.createElement("code");
-    source.textContent = block.textContent
-      .trim()
-      .replace(
-        /cargo add topcoat-[^\n]+/,
-        "cargo add --path ../" + crate + "/crates/" + crate,
-      );
-    pre.append(source);
-    details.append(summary, instructions, pre);
-    block.after(details);
-    if (!git) {
-      const link = document.createElement("a");
-      link.href = "https://crates.io/crates/" + crate;
-      link.textContent = crate + " on crates.io ↗";
-      block.after(link);
     }
   }
   const downloads = document.querySelectorAll('a[href*="/skills/topcoat-"][href$=".zip"]');
@@ -445,7 +433,6 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
   if (name) {
     if (document.body.classList.contains("embed")) return;
     const main = document.querySelector("main");
-    installation(main, name);
     const nodes = [...main.children];
     promote(main, name);
     const end = nodes.findIndex((el) => el.matches("article,.docs,.guide"));
@@ -454,9 +441,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     mount(
       "topcoat-" + name,
       nodes.slice(start, end),
-      "https://github.com/joseph-ruskiewicz/topcoat-" +
-        name +
-        "/blob/main/site/src/" +
+      "https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-" + name + "/site/src/" +
         name +
         ".rs",
       name,
@@ -473,8 +458,8 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     );
     if (!link) continue;
     const local = link.pathname.startsWith("/code/");
-    const slug = box.id.endsWith("-example")
-      ? link.pathname.split("/")[2]
+    const slug = box.id.endsWith("-example") && !local
+      ? "topcoat-" + box.id.slice(0, -"-example".length)
       : box.id;
     const preview = [...box.children].filter((el) => el !== head);
     mount(slug, preview, local ? null : link.href, box.id, [

@@ -85,12 +85,16 @@ publish("calendar-example", "Date ranges", [
 ])
 
 # Public demo routes. Include only files that implement the example.
-libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity markdown slides canvas databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding"
+libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity sidebar tabs breadcrumbs agent artifacts reasoning pricing cart checkout inbox mentions reactions modal drawer popover markdown slides canvas databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding"
 for name in libraries.split():
-    root = Path("../topcoat-" + name) / "site/src"
+    local = Path("libraries") / ("topcoat-" + name)
+    root = local / "site/src"
     paths = [name + ".rs", "demo.js", "project.js"]
     files = [(path, read(root / path)) for path in paths if (root / path).is_file()]
     assert files and files[0][0] == name + ".rs"
+    if local.is_dir():
+        for directory in [root/"components", local/"crates"/local.name/"src"]:
+            files.extend((str(path.relative_to(local)),read(path)) for path in sorted(directory.glob("*")) if path.is_file())
     if name == "calendar":
         files.append(("Date range form", section(read("src/examples.rs"),
                      '                <form method="get" action="/calendar">', '            </div>')))
@@ -103,7 +107,7 @@ for slug, name in (("forecast", "block_chart_answer"), ("ranked", "block_ranked_
     ])
 
 # Full-page versions of the public Prompt examples run outside the docs shell.
-prompt = Path("../topcoat-prompt/site/src")
+prompt = Path("libraries/topcoat-prompt/site/src")
 for slug, module in re.findall(r'slug: "([a-z-]+)",\s*example: example!\(\s*(\w+),',
                                read(prompt / "catalog.rs")):
     publish("prompt-" + slug, slug.replace("-", " ").title(), [

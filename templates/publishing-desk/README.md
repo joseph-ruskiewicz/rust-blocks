@@ -17,11 +17,8 @@ Open http://127.0.0.1:4000/publisher. Edit site/src/publisher.rs for the layout 
 
 The outline maps to slides by heading index. Update both the article and deck in publisher.rs when adapting the template. Attached drawings are snapshots stored in memory. Speaker notes are included in the page source. Keep sensitive material out of public decks.
 
-The template uses three standalone crates. To add the same components to a new Topcoat project using the combined registry, run
+In another Topcoat UI app, install these components with the Topcoat Blocks CLI.
 
 ```sh
-cargo add rust-blocks --features markdown,slides,canvas
-topcoat ui add markdown_reader slide_deck drawing_canvas --registry rust-blocks
+topcoat-blocks add markdown_reader slide_deck drawing_canvas
 ```
-
-Use the corresponding rust_blocks modules in place of standalone crate imports.

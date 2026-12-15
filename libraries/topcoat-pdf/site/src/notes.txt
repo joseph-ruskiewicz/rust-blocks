@@ -1,0 +1,1 @@
+Serve PDFJS, WORKER and WRITER as JavaScript modules at /pdf/reader.mjs, /pdf/worker.mjs and /pdf/writer.mjs. Search works on embedded text. Select a tool and click the page. Export a separate copy with flattened annotations. For plain, unencrypted PDFs up to 25 MiB.

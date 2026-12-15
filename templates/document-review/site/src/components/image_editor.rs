@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_image::*;
+use super::topcoat_image::*;
 #[component]
 pub async fn image_editor(cx: &Cx, data: Picture) -> Result<impl View> {
     Ok(view! {

@@ -1,0 +1,37 @@
+---
+name: topcoat-checkout
+description: Review delivery options and preview an order total without processing payments in Rust applications using topcoat-checkout and Topcoat.
+---
+
+# topcoat-checkout
+
+Provide the subtotal in US cents and delivery choices. No financial or personal information is collected. Send the selection to your application for server validation before starting a real checkout.
+
+## Add the component
+
+In a Topcoat UI app with Tailwind, run the Topcoat Blocks CLI from the app directory.
+
+```sh
+topcoat-blocks add checkout_review
+```
+
+The CLI copies editable Rust into `src/components/`. Preserve local changes when refreshing components. Serve `crate::components::topcoat_checkout::CSS` as a stylesheet and `crate::components::topcoat_checkout::JS` as a deferred script. Load both once per page.
+
+## Page example
+
+Use this inside a Topcoat handler with `cx` and the `view!` macro in scope. Handle errors from user input before rendering.
+
+```rust
+use crate::components::checkout_review::checkout_review;
+use crate::components::topcoat_checkout::*;
+let data = Order{subtotal:3100,shipping:vec![("Pickup".into(),0),("Standard".into(),500),("Express".into(),1200)]};
+view! {
+    checkout_review(data: data)
+}
+```
+
+## Check the integration
+
+Check delivery totals, review, edit and confirmation. No purchase should occur.
+
+[Documentation and demo](https://rustblocks.dev/checkout) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-checkout)

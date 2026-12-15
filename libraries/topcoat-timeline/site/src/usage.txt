@@ -1,0 +1,11 @@
+use crate::components::topcoat_timeline::{Date, Month, Schedule, Task};
+
+let start = Date::from_calendar_date(2027, Month::April, 5).unwrap();
+let schedule = Schedule::new(vec![
+    Task::new(1, "Design", start, 3).progress(80),
+    Task::new(2, "Build", start, 5).after(1)
+]).unwrap();
+
+// Inside view!
+project_timeline(title: String::from("Plan"),
+    schedule: schedule)

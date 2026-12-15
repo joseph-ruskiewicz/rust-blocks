@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_query::*;
+use super::topcoat_query::*;
 #[component]
 pub async fn query_builder(cx: &Cx, data: Table) -> Result<impl View> {
     Ok(view! {

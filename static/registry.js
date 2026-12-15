@@ -2,14 +2,29 @@ const registry = {
   "activity": [
     "activity_feed"
   ],
+  "agent": [
+    "agent_run"
+  ],
+  "artifacts": [
+    "artifact_viewer"
+  ],
   "auth": [
     "auth_panel"
+  ],
+  "breadcrumbs": [
+    "breadcrumb_trail"
   ],
   "calendar": [
     "date_range_picker"
   ],
   "canvas": [
     "drawing_canvas"
+  ],
+  "cart": [
+    "shopping_cart"
+  ],
+  "checkout": [
+    "checkout_review"
   ],
   "code": [
     "code_editor"
@@ -34,6 +49,9 @@ const registry = {
   ],
   "dock": [
     "dock_workspace"
+  ],
+  "drawer": [
+    "side_drawer"
   ],
   "editor": [
     "markdown_editor"
@@ -75,6 +93,9 @@ const registry = {
   "image": [
     "image_editor"
   ],
+  "inbox": [
+    "message_inbox"
+  ],
   "inspector": [
     "json_inspector"
   ],
@@ -93,8 +114,14 @@ const registry = {
   "media": [
     "media_gallery"
   ],
+  "mentions": [
+    "mention_input"
+  ],
   "metrics": [
     "metric_strip"
+  ],
+  "modal": [
+    "confirm_modal"
   ],
   "notify": [
     "notification_center"
@@ -108,8 +135,14 @@ const registry = {
   "pivot": [
     "pivot_table"
   ],
+  "popover": [
+    "action_popover"
+  ],
   "presence": [
     "presence_bar"
+  ],
+  "pricing": [
+    "plan_picker"
   ],
   "prompt": [
     "attachment",
@@ -144,6 +177,12 @@ const registry = {
   "query": [
     "query_builder"
   ],
+  "reactions": [
+    "reaction_bar"
+  ],
+  "reasoning": [
+    "decision_log"
+  ],
   "report": [
     "print_report"
   ],
@@ -156,6 +195,9 @@ const registry = {
   "sheet": [
     "spreadsheet"
   ],
+  "sidebar": [
+    "side_nav"
+  ],
   "signature": [
     "signature_pad"
   ],
@@ -164,6 +206,9 @@ const registry = {
   ],
   "sparkline": [
     "spark_line"
+  ],
+  "tabs": [
+    "tab_group"
   ],
   "terminal": [
     "terminal_console"

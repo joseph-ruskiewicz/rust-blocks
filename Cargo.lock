@@ -1666,9 +1666,7 @@ dependencies = [
 
 [[package]]
 name = "topcoat-graph"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ada9cd20ec1cd32ce7bcc3f9513d7d25c1caf5a7b47e7936c796d2e638dd9f3f"
+version = "0.1.2"
 
 [[package]]
 name = "topcoat-grid"
@@ -1745,9 +1743,7 @@ dependencies = [
 
 [[package]]
 name = "topcoat-prompt"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bb1cb687142820109a1819b8e6ca9e4b3e5bde285fd798b2ff8e1a25fdd26f26"
+version = "0.3.1"
 
 [[package]]
 name = "topcoat-router"

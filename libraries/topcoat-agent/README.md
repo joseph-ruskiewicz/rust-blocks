@@ -1,0 +1,49 @@
+# Topcoat Agent
+
+Track task progress with pause, resume and cancellation controls.
+
+[Live demo and documentation](https://rustblocks.dev/agent)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add agent_run
+```
+
+Import `crate::components::agent_run::agent_run`. Serve `crate::components::topcoat_agent::CSS` as a stylesheet and `crate::components::topcoat_agent::JS` as a deferred script. See the [demo routes](site/src/agent.rs).
+
+```rust
+use crate::components::topcoat_agent::*;
+let data = AgentRun::new(&["Read project notes","Group action items","Draft a weekly update"]);
+// Inside view!
+agent_run(data: data)
+```
+
+Pass ordered task labels to AgentRun::new. Handle agentchange notifications in your application. This component simulates progress and never runs tools or contacts a model.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39644 cargo run --locked
+```
+
+Open http://127.0.0.1:39644/agent. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-agent/registry/components. From site run `topcoat ui add agent_run --registry topcoat-agent --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the libraries workspace. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex agent`. Use `claude` or `gemini` for those clients.
+
+[Agent skill](skills/topcoat-agent/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-agent.zip)

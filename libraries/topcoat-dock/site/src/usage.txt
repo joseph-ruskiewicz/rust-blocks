@@ -1,0 +1,17 @@
+use crate::components::topcoat_dock::{Tab, Workspace};
+use crate::components::dock_workspace::Renderer;
+
+use topcoat::{context::Cx, view::{Child, view}};
+
+fn content<'a>(cx: &'a Cx, tab: &'a Tab) -> Child<'a> {
+    Child::new(view! { <p>(&tab.title)</p> })
+}
+
+let layout = Workspace::new(
+    vec![Tab::new("files","Files")],
+    vec![Tab::new("notes","Notes")], 40
+).unwrap();
+
+// Inside view! with a Renderer named content
+dock_workspace(title: String::from("Studio"), workspace: layout,
+    render_panel: content as Renderer)

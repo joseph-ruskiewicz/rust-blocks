@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_gauge::*;
+use super::topcoat_gauge::*;
 #[component]
 pub async fn radial_gauge(cx: &Cx, data: Gauge) -> Result<impl View> {
     Ok(view! {

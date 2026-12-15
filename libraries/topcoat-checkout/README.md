@@ -1,0 +1,49 @@
+# Topcoat Checkout
+
+Review delivery options and preview an order total without processing payments.
+
+[Live demo and documentation](https://rustblocks.dev/checkout)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add checkout_review
+```
+
+Import `crate::components::checkout_review::checkout_review`. Serve `crate::components::topcoat_checkout::CSS` as a stylesheet and `crate::components::topcoat_checkout::JS` as a deferred script. See the [demo routes](site/src/checkout.rs).
+
+```rust
+use crate::components::topcoat_checkout::*;
+let data = Order{subtotal:3100,shipping:vec![("Pickup".into(),0),("Standard".into(),500),("Express".into(),1200)]};
+// Inside view!
+checkout_review(data: data)
+```
+
+Provide the subtotal in US cents and delivery choices. No financial or personal information is collected. Send the selection to your application for server validation before starting a real checkout.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39649 cargo run --locked
+```
+
+Open http://127.0.0.1:39649/checkout. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-checkout/registry/components. From site run `topcoat ui add checkout_review --registry topcoat-checkout --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the libraries workspace. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex checkout`. Use `claude` or `gemini` for those clients.
+
+[Agent skill](skills/topcoat-checkout/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-checkout.zip)

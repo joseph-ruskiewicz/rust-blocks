@@ -1,0 +1,1 @@
+Marker::new takes a label, detail, latitude and longitude in degrees. Drag or use the arrow keys to pan. Click a group to zoom or choose any location in the list. Listen for mapselect on the section for detail.index and detail.label. The map uses bundled Natural Earth 1:110m land outlines and an equirectangular projection. No tile service or API key is required.

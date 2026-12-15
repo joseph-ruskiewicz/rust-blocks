@@ -1,0 +1,4 @@
+use crate::components::topcoat_report::Report;
+let report = Report::new("Sales", "June 2026").line("Online", "$42,300");
+// Inside view!
+print_report(data: report)

@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_markdown::*;
+use super::topcoat_markdown::*;
 #[component]
 pub async fn markdown_reader(cx: &Cx, data: Article) -> Result<impl View> {
     Ok(view! {

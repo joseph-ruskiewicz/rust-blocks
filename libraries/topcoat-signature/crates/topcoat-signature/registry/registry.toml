@@ -1,0 +1,4 @@
+version = 1
+
+[components.signature_pad]
+source = "components/signature_pad.rs"

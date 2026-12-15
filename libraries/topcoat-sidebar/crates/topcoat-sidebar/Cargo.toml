@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-sidebar"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/sidebar"
+documentation = "https://rustblocks.dev/sidebar#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Navigate workspace sections with a collapsible sidebar"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

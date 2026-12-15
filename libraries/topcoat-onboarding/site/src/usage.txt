@@ -1,0 +1,4 @@
+use crate::components::topcoat_onboarding::Checklist;
+let checklist=Checklist::new(&["Create a profile","Invite a teammate"]);
+// Inside view!
+onboarding_checklist(data: checklist)

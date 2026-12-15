@@ -1,0 +1,4 @@
+version = 1
+
+[components.dock_workspace]
+source = "components/dock_workspace.rs"

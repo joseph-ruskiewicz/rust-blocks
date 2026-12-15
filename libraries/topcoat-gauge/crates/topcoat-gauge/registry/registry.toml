@@ -1,0 +1,4 @@
+version = 1
+
+[components.radial_gauge]
+source = "components/radial_gauge.rs"

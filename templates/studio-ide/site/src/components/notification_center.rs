@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_notify::Center;
+use super::topcoat_notify::Center;
 #[component]
 pub async fn notification_center(cx: &Cx, center: Center) -> Result<impl View> {
     Ok(view! {

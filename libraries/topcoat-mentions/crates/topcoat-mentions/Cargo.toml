@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-mentions"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/mentions"
+documentation = "https://rustblocks.dev/mentions#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Complete handles inside a message with keyboard suggestions"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

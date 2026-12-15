@@ -1,0 +1,1 @@
+Pass trusted media URLs in formats supported by the browser. Image descriptions become alt text. Video accepts a WebVTT captions URL. Use the arrow keys to browse from the gallery controls. Listen for mediachange to track selection.

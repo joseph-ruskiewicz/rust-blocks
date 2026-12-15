@@ -2,15 +2,15 @@
 
 ## Command line
 
-Install with `cargo install rust-blocks-cli --locked`. Run `rust-blocks list` to browse the catalog or [build a command](https://rustblocks.dev/rust-blocks). The [CLI guide](crates/rust-blocks-cli) covers project setup, editable components, offline templates and agent skills.
+Install with `cargo install topcoat-blocks-cli --locked` or build from this checkout with `cargo install --path crates/topcoat-blocks --locked`. Run `topcoat-blocks list` to browse the catalog or [build a command](https://rustblocks.dev/rust-blocks). The [CLI guide](crates/topcoat-blocks) covers project setup, editable components, offline templates and agent skills.
 
-Before releasing a CLI update, regenerate the component registry, run `python3 package-templates.py`, `python3 package-skills.py` and `python3 scripts/bundle-cli.py` in order. Test with `cargo test --manifest-path crates/rust-blocks-cli/Cargo.toml --locked`.
+Before releasing a CLI update, regenerate the component registry, run `python3 package-templates.py`, `python3 package-skills.py` and `python3 scripts/bundle-cli.py` in order. Test with `cargo test --manifest-path crates/topcoat-blocks/Cargo.toml --locked`. Run `sh tests/standalone.sh` to compile a clean Topcoat project with two components, all 99, and finally none.
 
-## Umbrella crate
+## Component sources
 
-[Choose features](https://rustblocks.dev/rust-blocks) or run `cargo add rust-blocks --features all`. The [published library](crates/rust-blocks) lives in its own Cargo project. The root package builds the website and stays private.
+The `topcoat-blocks-cli` package installs the `topcoat-blocks` command. Run `topcoat-blocks add data_grid bar_chart` in a Topcoat UI app. The CLI copies source and supporting files to `src/components`. It records installed files in `topcoat-blocks.json`. Commit both.
 
-Run `python3 scripts/sync-registry.py` after updating the sibling libraries. This refreshes the feature list, combined component sources and installer catalog. Review generated changes before publishing. Run `sh tests/registry.sh` for local checks and `sh tests/registry.sh published` for the public package.
+The local packages in `libraries/` support the demos and tests. Run `python3 scripts/sync-registry.py` after editing those sources. The private `crates/rust-blocks` registry supports the catalog generator and compatibility checks for legacy projects.
 
 ## Brand studio
 
@@ -50,13 +50,13 @@ curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex all
 
 [Review the script](https://rustblocks.dev/install.sh) before running it. Pass `--list` to list names. Put `--global` before the client to install for your user account. The installer verifies SHA-256 checksums and stops if an existing skill differs. Back up customizations before using `--force`. [ZIP fallback](https://rustblocks.dev/skills/all.zip).
 
-With all 50 sibling repositories checked out, run `python3 package-skills.py` to regenerate `dist/skills/`. The Vercel build runs this step during assembly.
+Run `python3 package-skills.py` to regenerate `dist/skills/`. The Vercel build runs this step during assembly.
 
 A Topcoat app combining topcoat-prompt conversation, message and prompt input components with topcoat-graph charts and a topcoat-grid table. The rows in src/data.rs are simulated. Local keyword matching in static/demo.js switches between the chart views rendered in Rust. No model or user data storage is involved.
 
 Use Rust 1.99 or later and install the CLI with `cargo install topcoat-cli --version 0.12.1 --locked`.
 
-Clone [topcoat-grid](https://github.com/joseph-ruskiewicz/topcoat-grid) next to this repository before building. Cargo reads the library from `../topcoat-grid/crates/topcoat-grid`.
+All component libraries and sites live under `libraries/`.
 
 The Daily metrics example renders both months of chart data with Grid. The static site handles search, month filtering, sorting, column visibility, paging and CSV export in `static/demo.js`. Exports include all matching days and only visible columns.
 
@@ -64,11 +64,31 @@ Run `topcoat asset bundle && cargo run` to serve the app locally. For static hos
 
 Try “Show signups as bars”, “API errors as a line” or “Downloads as an area chart”.
 
-The inline gallery in src/examples.rs includes a weather chat, answer picker, season dashboard and ranked bars. The Rust Blocks answer picker switches between pre-rendered responses in static/demo.js. The other examples come from the topcoat-prompt and topcoat-graph repositories.
+The inline gallery in src/examples.rs includes a weather chat, answer picker, season dashboard and ranked bars. The Rust Blocks answer picker switches between pre-rendered responses in static/demo.js. The other examples come from the local Prompt and Graph sites.
 
-## Deploy Rust Blocks and the 50 documentation sites
+## Docs, playground and themes
 
-Clone Sheet, Map, Notify, Dock, Filters, Tour, Terminal, Code, Files, Pivot, Metrics, Report, Gantt, Whiteboard, Media, PDF, Image, Signature, Comments, Presence, Activity, Markdown, Slides, Canvas, Databuilder, Query, Inspector, Heatmap, Gauge, Sparkline, Select, Datepicker, Color, Auth, Settings, Onboarding, Layout, Diff, Timeline and the eleven sibling repositories named in the apps list in `build-vercel.sh` beside this checkout. Each repository is under `joseph-ruskiewicz/topcoat-<app>` on GitHub. Install Zig 0.14.1,
+The [component sources](libraries) include all 65 libraries and their sites. Run a single site from `libraries/topcoat-grid/site` with `topcoat asset bundle && cargo run --locked`. The 54 static examples and 11 server-backed apps keep their existing public routes.
+
+For a local static preview, run these commands from the repository root after syncing the registry. The server-backed example apps need their own backends. The docs, static demos and playground work with the preview server alone.
+
+```sh
+sh export.sh
+sh export-demos.sh
+python3 package-skills.py
+python3 scripts/build-docs.py
+python3 scripts/preview-docs.py
+```
+
+Visit [Docs](http://127.0.0.1:39765/docs), [Playground](http://127.0.0.1:39765/playground) or [Themes](http://127.0.0.1:39765/themes). Select a library with a URL such as `/playground?library=tabs`. The playground renders the exported HTML, CSS and JavaScript in a sandbox. Open the Rust source link to see how Topcoat generated the example. Compile Rust in a local project. The PDF worker and server-backed examples run in their own demos.
+
+The theme builder shares the current palette across examples in the same tab. Export CSS or JSON. Load CSS after the library stylesheet and add the `rb-theme` class to a container around the main element. Use the exported variables for custom drawing and charts.
+
+After export, run `sh tests/docs.sh` with Chromium and playwright-core available. Set PLAYWRIGHT_PATH and CHROMIUM if needed. The test starts a temporary web server on port 39765. Set PORT to use a different one.
+
+## Deploy Rust Blocks and the 65 documentation sites
+
+The build uses this checkout alone. Install Zig 0.14.1,
 the Topcoat CLI, and the Rust Linux target with `rustup target add x86_64-unknown-linux-musl`.
 Link the Vercel CLI to the rust-blocks project. Build locally from this directory.
 
@@ -99,15 +119,10 @@ The sales dashboard at /dashboard combines eight libraries in `templates/sales-d
 
 Studio IDE at /ide runs in memory and simulates terminal commands. Its source lives in `templates/studio-ide`.
 
-The static export uses Python 3 and Git to build downloadable workspaces at /templates.
-Run `python3 package-templates.py` after creating dist/ to regenerate the ZIPs from the pinned
-public commits in the Layout, Calendar and Tree sibling repositories. Those commits must
-be present locally. Test each extracted project with `cd site && topcoat asset bundle && cargo build --locked`
-before updating the pins. The raw local Topcoat development server serves the component gallery.
-Use the static export or Vercel for the template downloads.
+Run `python3 package-templates.py` to build the 12 downloadable workspaces from `templates/`. The packager includes the local helper modules, assets and licenses listed in each project's `site/topcoat-blocks.json`. Test extracted projects with `cd site && topcoat asset bundle && cargo build --locked`. Use the static export or Vercel for template downloads.
 
 ## Example source and library navigation
 
 The homepage and library pages use Preview and Code tabs. The Code tab loads the source on demand and keeps the preview in place. Graph and Prompt use Topcoat tabs in their documentation. The full-page Prompt demos and the other library sites load `static/example-tabs.js` when hosted on Rust Blocks. The script also links related libraries. Embedded demos leave navigation to their parent.
 
-Run `sh export.sh` with the sibling checkouts present. The export builds source pages in `dist/code` from the demo files listed in `export-examples.py`. Only include files intended for public display. After deployment run `node tests/examples.cjs https://rustblocks.dev` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for custom paths.
+Run `sh export.sh` from this checkout. The export builds source pages in `dist/code` from the demo files listed in `export-examples.py`. Only include files intended for public display. After deployment run `node tests/examples.cjs https://rustblocks.dev` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for custom paths.

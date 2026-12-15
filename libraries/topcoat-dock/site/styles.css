@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@source "./src/**/*.rs";
+body {
+  --tone: #2253a0;
+  background: #f7f8f6;
+  color: #1b252a;
+  margin: 0;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+main,
+nav {
+  width: 94%;
+  max-width: 1220px;
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #dde1df;
+}
+nav,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 550;
+}
+nav {
+  height: 68px;
+}
+.brand {
+  font-size: 20px;
+  letter-spacing: -0.8px;
+  gap: 10px;
+  margin-right: auto;
+  font-weight: 680;
+}
+.brand span {
+  display: grid;
+  place-items: center;
+  background: var(--tone);
+  color: white;
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+}
+nav a:hover,
+.guide a {
+  color: var(--tone);
+  text-decoration: underline;
+}
+main {
+  padding: 38px 0 60px;
+}
+.embed main {
+  padding: 0;
+  width: 100%;
+}
+.guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(415px, 100%), 1fr));
+  gap: 34px;
+  margin: 52px auto;
+}
+.guide section {
+  min-width: 0;
+}
+.guide h2 {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+}
+.guide p {
+  margin: 14px 0;
+  color: #46545c;
+}
+.guide pre {
+  background: #1c262c;
+  color: #f3f9f7;
+  padding: 18px;
+  border-radius: 10px;
+  overflow: auto;
+  font:
+    13px/1.65 ui-monospace,
+    monospace;
+}
+@media (max-width: 600px) {
+  main {
+    padding-top: 20px;
+  }
+  nav {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .brand span {
+    width: 25px;
+    height: 25px;
+  }
+}
+.work {
+  padding: clamp(17px, 3vw, 40px);
+  color: #213454;
+}
+.work small {
+  font: 600 12px monospace;
+  letter-spacing: 0.12em;
+  color: #2253a0;
+}
+.work h2 {
+  font-size: clamp(21px, 2.6vw, 34px);
+  font-weight: 660;
+  letter-spacing: -0.04em;
+  margin: 8px 0 14px;
+}
+.work p {
+  max-width: 42ch;
+  color: #596880;
+  margin-bottom: 18px;
+}
+.work textarea {
+  border: 1px solid #ccd4e0;
+  background: #fafbfd;
+  border-radius: 9px;
+  padding: 16px;
+  width: 100%;
+  min-height: 170px;
+  resize: vertical;
+  font: inherit;
+}
+.progress {
+  border-radius: 8px;
+  background: #e4ebf5;
+  height: 9px;
+  margin: 24px 0 8px;
+}
+.progress span {
+  display: block;
+  width: 75%;
+  height: 100%;
+  background: #306ac3;
+  border-radius: 8px;
+}
+.work label {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0;
+}

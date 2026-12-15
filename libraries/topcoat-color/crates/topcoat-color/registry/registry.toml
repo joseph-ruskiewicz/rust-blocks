@@ -1,0 +1,4 @@
+version = 1
+
+[components.color_picker]
+source = "components/color_picker.rs"

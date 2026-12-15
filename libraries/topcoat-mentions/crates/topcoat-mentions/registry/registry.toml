@@ -1,0 +1,4 @@
+version = 1
+
+[components.mention_input]
+source = "components/mention_input.rs"

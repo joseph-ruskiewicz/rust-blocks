@@ -1,0 +1,4 @@
+version = 1
+
+[components.confirm_modal]
+source = "components/confirm_modal.rs"

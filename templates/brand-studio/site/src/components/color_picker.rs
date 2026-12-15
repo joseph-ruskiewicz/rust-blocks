@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_color::*;
+use super::topcoat_color::*;
 #[component]
 pub async fn color_picker(cx: &Cx, data: Palette) -> Result<impl View> {
     Ok(view! {

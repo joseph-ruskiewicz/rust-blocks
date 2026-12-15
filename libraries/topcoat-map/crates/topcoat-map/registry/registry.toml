@@ -1,0 +1,4 @@
+version = 1
+
+[components.marker_map]
+source = "components/marker_map.rs"

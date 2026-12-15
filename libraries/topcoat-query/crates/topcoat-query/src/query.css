@@ -1,0 +1,80 @@
+.rbquery {
+  color: #162f34;
+  font: 15px/1.45 system-ui;
+  font-variant-numeric: tabular-nums;
+  background: white;
+  border: 1px solid #d6e1dd;
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+}
+.rbquery [hidden] {
+  display: none !important;
+}
+.rbquery .tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  background: #eaf3f1;
+}
+.rbquery .tools strong {
+  margin-right: auto;
+}
+.rbquery button,
+.rbquery select {
+  font: inherit;
+  background: white;
+  padding: 6px 11px;
+  border: 1px solid #b3c8c5;
+  border-radius: 6px;
+  color: #123e40;
+  cursor: pointer;
+}
+.rbquery button:hover {
+  background: #dcf5ee;
+}
+.rbquery button.primary {
+  background: #07574f;
+  color: white;
+}
+.rbquery table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.rbquery :is(th, td) {
+  text-align: right;
+  padding: 10px;
+  border-bottom: 1px solid #dde8e4;
+}
+.rbquery tr > :first-child {
+  text-align: left;
+}
+.rbquery th {
+  font-weight: 600;
+}
+.rbquery .scroll {
+  overflow: auto;
+}
+.rbquery input {
+  font: inherit;
+  border: 1px solid #b3c8c5;
+  border-radius: 7px;
+  padding: 7px;
+  background: white;
+  max-width: 100%;
+}
+.rbquery select {
+  max-width: 100%;
+}
+.rbquery output {
+  padding: 14px;
+  display: block;
+}
+.rbquery .scroll {
+  max-height: 355px;
+}
+.rbquery td {
+  border-top: 1px solid #e0eae6;
+}

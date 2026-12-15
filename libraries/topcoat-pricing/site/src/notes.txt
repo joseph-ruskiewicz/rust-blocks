@@ -1,0 +1,1 @@
+Store prices in integer US cents. Use the planchange event for a selection and validate every price again on your server.

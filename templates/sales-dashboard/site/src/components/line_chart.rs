@@ -4,7 +4,7 @@ use topcoat::{
     runtime::signal,
     view::{Attributes, StaticClass, View, class, component, element_id, view},
 };
-use topcoat_graph::{Curve, Orientation, XyOptions, fmt::num, xy_layout};
+use super::topcoat_graph::{Curve, Orientation, XyOptions, fmt::num, xy_layout};
 
 use super::{
     chart::{ChartSeries, chart, chart_hit_bands, chart_table, series_color},

@@ -1,0 +1,4 @@
+version = 1
+
+[components.file_upload]
+source = "components/file_upload.rs"

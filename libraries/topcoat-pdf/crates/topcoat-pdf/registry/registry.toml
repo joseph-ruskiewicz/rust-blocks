@@ -1,0 +1,4 @@
+version = 1
+
+[components.pdf_viewer]
+source = "components/pdf_viewer.rs"

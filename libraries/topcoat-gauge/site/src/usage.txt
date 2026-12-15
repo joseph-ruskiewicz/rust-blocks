@@ -1,0 +1,4 @@
+use crate::components::topcoat_gauge::Gauge;
+let gauge=Gauge::new(0.,100.,68.,80.).unwrap();
+// Inside view!
+radial_gauge(data: gauge)

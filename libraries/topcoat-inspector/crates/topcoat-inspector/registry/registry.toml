@@ -1,0 +1,4 @@
+version = 1
+
+[components.json_inspector]
+source = "components/json_inspector.rs"

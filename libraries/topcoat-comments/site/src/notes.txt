@@ -1,0 +1,1 @@
+Use one thread per anchor. Set data-author on the section to a display name. Listen for commentchange and replay its detail via commentapply on another instance. Send commentselect with a new anchor string to switch discussions. Authorize and persist changes on your server.

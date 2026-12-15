@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_onboarding::*;
+use super::topcoat_onboarding::*;
 #[component]
 pub async fn onboarding_checklist(cx: &Cx, data: Checklist) -> Result<impl View> {
     Ok(view! {

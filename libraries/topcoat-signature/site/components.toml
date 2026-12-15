@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-signature.components.signature_pad]
+hash = "sha256:2d6bdc06b0d35214579703923872f77647b26fc4db256679bfab8ee3191eecec"
+file = "src/components/signature_pad.rs"

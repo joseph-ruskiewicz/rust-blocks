@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_inspector::*;
+use super::topcoat_inspector::*;
 #[component]
 pub async fn json_inspector(cx: &Cx, data: Document) -> Result<impl View> {
     Ok(view! {

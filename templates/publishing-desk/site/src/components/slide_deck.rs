@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_slides::*;
+use super::topcoat_slides::*;
 #[component]
 pub async fn slide_deck(cx: &Cx, data: Deck) -> Result<impl View> {
     Ok(view! {

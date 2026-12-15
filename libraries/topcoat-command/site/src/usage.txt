@@ -1,0 +1,10 @@
+use crate::components::topcoat_command::{Command, Palette};
+
+let palette = Palette::new(vec![
+    Command::new("new", "New task", "Tasks")
+        .shortcut('n').keywords("create add")
+]).unwrap();
+
+// Inside view!
+command_palette(label: String::from("Commands"),
+    palette: palette, expanded: true)

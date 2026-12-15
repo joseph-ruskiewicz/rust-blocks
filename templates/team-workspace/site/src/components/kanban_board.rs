@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_kanban::Board;
+use super::topcoat_kanban::Board;
 #[component]
 pub async fn kanban_board(cx: &Cx, title: String, board: Board) -> Result<impl View> {
     Ok(view! {

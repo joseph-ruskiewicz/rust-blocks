@@ -1,0 +1,1 @@
+Provide a subject, message body and unread flag. All state is local until your application handles inboxchange. Render only messages the current user may read.

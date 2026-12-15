@@ -3,3 +3,8 @@ pub mod comment_thread;
 pub mod kanban_board;
 pub mod notification_center;
 pub mod presence_bar;
+pub mod topcoat_activity;
+pub mod topcoat_comments;
+pub mod topcoat_kanban;
+pub mod topcoat_notify;
+pub mod topcoat_presence;

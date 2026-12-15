@@ -1,0 +1,48 @@
+# Topcoat Comments
+
+Anchor discussions to tasks with replies, mentions, reactions and resolution.
+
+[Live demo and documentation](https://rustblocks.dev/comments)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add comment_thread
+```
+
+Import `crate::components::comment_thread::comment_thread`. Serve `crate::components::topcoat_comments::CSS` as a stylesheet and `crate::components::topcoat_comments::JS` as a deferred script. See the [demo routes](site/src/comments.rs).
+
+```rust
+use crate::components::topcoat_comments::Thread;
+let mut thread = Thread::new("Cover illustration");
+thread.post(None, "Maya", "@Alex Review the crop?");
+// Inside view!
+comment_thread(data: thread)
+```
+
+Use one thread per anchor. Set data-author on the section to a display name. Listen for commentchange and replay its detail via commentapply on another instance. Send commentselect with a new anchor string to switch discussions. Authorize and persist changes on your server.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39531 cargo run --locked
+```
+
+Open http://127.0.0.1:39531/comments. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-comments/registry/components. From site run `topcoat ui add comment_thread --registry topcoat-comments --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+[Agent skill](skills/topcoat-comments/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-comments.zip)

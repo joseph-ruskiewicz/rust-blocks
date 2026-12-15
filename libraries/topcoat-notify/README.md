@@ -1,0 +1,50 @@
+# Topcoat Notify
+
+Toasts, progress updates and a notification center.
+
+[Live demo and documentation](https://rustblocks.dev/notify)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add notification_center
+```
+
+Import `crate::components::notification_center::notification_center`. Serve `crate::components::topcoat_notify::CSS` as a stylesheet and `crate::components::topcoat_notify::JS` as a deferred script. See the [demo routes](site/src/notify.rs).
+
+```rust
+use crate::components::topcoat_notify::{Center, Kind, Notice};
+
+let mut inbox = Center::default();
+inbox.push(Notice::new(
+    "report", "Report ready", "Open downloads.", Kind::Success
+)).unwrap();
+
+// Inside view!
+notification_center(center: inbox)
+```
+
+Send a CustomEvent named notify to .tn with detail containing id, title, message, kind (info, success, warning or error) and optional progress (0–100). Reuse the id to update a notice. Click a notice to toggle read status. The latest 50 notices stay in memory for this page. Listen for noticechange to save read and dismiss actions.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39473 cargo run --locked
+```
+
+Open http://127.0.0.1:39473/notify. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-notify/registry/components. From site run `topcoat ui add notification_center --registry topcoat-notify --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.

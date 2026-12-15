@@ -1,0 +1,4 @@
+use crate::components::topcoat_color::{Palette,Rgb};
+let palette=Palette{ink:Rgb(26,65,139),paper:Rgb(201,246,231)};
+// Inside view!
+color_picker(data: palette)

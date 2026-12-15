@@ -1,0 +1,4 @@
+version = 1
+
+[components.date_range_picker]
+source = "components/date_range_picker.rs"

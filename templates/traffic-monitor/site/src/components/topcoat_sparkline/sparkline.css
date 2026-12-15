@@ -1,0 +1,73 @@
+.rbsparkline {
+  color: #162f34;
+  font: 15px/1.45 system-ui;
+  font-variant-numeric: tabular-nums;
+  background: white;
+  border: 1px solid #d6e1dd;
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+}
+.rbsparkline [hidden] {
+  display: none !important;
+}
+.rbsparkline .tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  background: #eaf3f1;
+}
+.rbsparkline .tools strong {
+  margin-right: auto;
+}
+.rbsparkline button,
+.rbsparkline select {
+  font: inherit;
+  background: white;
+  padding: 6px 11px;
+  border: 1px solid #b3c8c5;
+  border-radius: 6px;
+  color: #123e40;
+  cursor: pointer;
+}
+.rbsparkline button:hover {
+  background: #dcf5ee;
+}
+.rbsparkline button.primary {
+  background: #07574f;
+  color: white;
+}
+.rbsparkline table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.rbsparkline :is(th, td) {
+  text-align: right;
+  padding: 10px;
+  border-bottom: 1px solid #dde8e4;
+}
+.rbsparkline tr > :first-child {
+  text-align: left;
+}
+.rbsparkline th {
+  font-weight: 600;
+}
+.rbsparkline .scroll {
+  overflow: auto;
+}
+.rbsparkline .chart {
+  height: 145px;
+  margin: 24px;
+  cursor: crosshair;
+}
+.rbsparkline canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.rbsparkline .limits {
+  padding: 0 22px 16px;
+  font-size: 14px;
+}

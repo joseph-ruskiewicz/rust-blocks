@@ -1,0 +1,184 @@
+.tsh {
+  --ink: #173831;
+  --line: #dae4df;
+  --green: #086951;
+  color: var(--ink);
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+}
+.tsh * {
+  box-sizing: border-box;
+}
+.tsh-head,
+.tsh-head > div,
+.tsh-bottom,
+.tsh-formula {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.tsh-head {
+  justify-content: space-between;
+  margin-bottom: 18px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.tsh h1 {
+  font-size: 32px;
+  letter-spacing: -0.05em;
+  margin: 0;
+  font-weight: 650;
+}
+.tsh button {
+  font: 550 14px system-ui;
+  cursor: pointer;
+  background: white;
+  color: inherit;
+  border: 1px solid #d3ded8;
+  border-radius: 8px;
+  padding: 9px 13px;
+}
+.tsh button:hover:enabled {
+  border-color: var(--green);
+}
+.tsh button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.tsh [data-do="export"] {
+  background: var(--green);
+  color: white;
+}
+.tsh-box {
+  border: 1px solid #cddbd4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+}
+.tsh-formula {
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.tsh-formula output {
+  min-width: 56px;
+  text-align: center;
+  border-right: 1px solid var(--line);
+  font-weight: 650;
+}
+.tsh i {
+  font:
+    italic 20px Georgia,
+    serif;
+  color: #62776e;
+  padding: 0 8px;
+}
+.tsh-formula input {
+  flex: 1;
+  min-width: 0;
+  font:
+    15px ui-monospace,
+    monospace;
+  padding: 7px;
+  background: white;
+  border: none;
+  outline-color: var(--green);
+}
+.tsh-scroll {
+  max-height: 490px;
+  overflow: auto;
+}
+.tsh table {
+  border-spacing: 0;
+  border-collapse: separate;
+  width: 100%;
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+  color: inherit;
+  table-layout: fixed;
+}
+.tsh td,
+.tsh th {
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 12px;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 37px;
+  user-select: none;
+}
+.tsh th {
+  background: #f3f6f4;
+  color: #576b63;
+  font-size: 12px;
+  font-weight: 500;
+  position: sticky;
+  z-index: 1;
+  text-align: center;
+}
+.tsh tr th:first-child {
+  left: 0;
+  width: 48px;
+}
+.tsh thead th {
+  top: 0;
+  z-index: 2;
+  height: 31px;
+  padding: 4px;
+}
+.tsh thead th:first-child {
+  z-index: 3;
+}
+.tsh td {
+  cursor: cell;
+  font-variant-numeric: tabular-nums;
+}
+.tsh tbody tr:first-child td {
+  font-weight: 640;
+  background: #e5f1eb;
+}
+.tsh .numeric {
+  text-align: right;
+}
+.tsh .computed {
+  color: #05624a;
+  background: #f4faf6;
+}
+.tsh td.chosen {
+  background: #dfefe9;
+}
+.tsh td.active {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+.tsh-bottom {
+  padding: 10px 14px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+.tsh-bottom button {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.tsh [role="status"] {
+  margin-left: auto;
+  color: #4a6259;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .tsh-head > div {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tsh button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .tsh-formula input {
+    font-size: 16px;
+  }
+}

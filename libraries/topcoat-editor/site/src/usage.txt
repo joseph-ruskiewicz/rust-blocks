@@ -1,0 +1,9 @@
+use crate::components::topcoat_editor::render;
+let html = render("# First draft");
+
+// Inside view!
+markdown_editor(
+    label: String::from("Notes"),
+    source: String::from("# First draft"),
+    endpoint: String::from("/preview")
+)

@@ -8,15 +8,15 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-fn demo_markdown() -> topcoat_markdown::Article {
-    use topcoat_markdown::*;
+fn demo_markdown() -> crate::components::topcoat_markdown::Article {
+    use crate::components::topcoat_markdown::*;
     Article::new(
         "# Field notes\n\nA short guide to **coastal light**.\n\n## Morning\n\n- Watch the water\n- Check the tide\n\n## Evening\n\n> Bring a tripod and a warm jacket.\n\n[Read more](https://rustblocks.dev)",
     )
 }
 
-fn demo_slides() -> topcoat_slides::Deck {
-    use topcoat_slides::*;
+fn demo_slides() -> crate::components::topcoat_slides::Deck {
+    use crate::components::topcoat_slides::*;
     let mut d = Deck::default();
     d.add(
         "At the water’s edge",
@@ -36,8 +36,8 @@ fn demo_slides() -> topcoat_slides::Deck {
     d
 }
 
-fn demo_canvas() -> topcoat_canvas::Surface {
-    use topcoat_canvas::*;
+fn demo_canvas() -> crate::components::topcoat_canvas::Surface {
+    use crate::components::topcoat_canvas::*;
     Surface::new(1200, 480).unwrap()
 }
 
@@ -47,9 +47,9 @@ async fn publisher_js(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/javascript")
         .body(Body::from(
             [
-                topcoat_markdown::JS,
-                topcoat_slides::JS,
-                topcoat_canvas::JS,
+                crate::components::topcoat_markdown::JS,
+                crate::components::topcoat_slides::JS,
+                crate::components::topcoat_canvas::JS,
                 include_str!("publisher.js"),
             ]
             .join("\n;\n"),
@@ -61,9 +61,9 @@ async fn publisher_css(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/css")
         .body(Body::from(
             [
-                topcoat_markdown::CSS,
-                topcoat_slides::CSS,
-                topcoat_canvas::CSS,
+                crate::components::topcoat_markdown::CSS,
+                crate::components::topcoat_slides::CSS,
+                crate::components::topcoat_canvas::CSS,
                 include_str!("publisher.css"),
             ]
             .join("\n"),

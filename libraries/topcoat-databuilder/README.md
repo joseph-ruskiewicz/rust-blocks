@@ -1,0 +1,50 @@
+# Topcoat Databuilder
+
+Generate repeatable datasets with typed columns and JSON export.
+
+[Live demo and documentation](https://rustblocks.dev/databuilder)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add data_builder
+```
+
+Import `crate::components::data_builder::data_builder`. Serve `crate::components::topcoat_databuilder::CSS` as a stylesheet and `crate::components::topcoat_databuilder::JS` as a deferred script. See the [demo routes](site/src/databuilder.rs).
+
+```rust
+use crate::components::topcoat_databuilder::{Dataset,FieldType};
+let mut data=Dataset::default();
+data.add("Visits",FieldType::Number);
+// Inside view!
+data_builder(data: data)
+```
+
+Use text, number and boolean columns with unique names. The seed determines the sample values. Listen for datasetready with an array of objects. The demo limits output to 500 rows and 12 columns.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39550 cargo run --locked
+```
+
+Open http://127.0.0.1:39550/databuilder. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-databuilder/registry/components. From site run `topcoat ui add data_builder --registry topcoat-databuilder --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex databuilder`. Use `claude` or `gemini` for those clients.
+
+[Agent skill](skills/topcoat-databuilder/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-databuilder.zip)

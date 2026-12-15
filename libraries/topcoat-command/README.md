@@ -1,0 +1,51 @@
+# Topcoat Command
+
+Searchable command palettes with keyboard shortcuts.
+
+[Live demo and documentation](https://rustblocks.dev/command)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add command_palette
+```
+
+Import `crate::components::command_palette::command_palette`. Serve `crate::components::topcoat_command::CSS` as a stylesheet and `crate::components::topcoat_command::JS` as a deferred script. See the [demo routes](site/src/command.rs).
+
+```rust
+use crate::components::topcoat_command::{Command, Palette};
+
+let palette = Palette::new(vec![
+    Command::new("new", "New task", "Tasks")
+        .shortcut('n').keywords("create add")
+]).unwrap();
+
+// Inside view!
+command_palette(label: String::from("Commands"),
+    palette: palette, expanded: true)
+```
+
+Ctrl or Command + K opens the palette. Arrow keys change the active result, Enter runs it and Escape closes the list. Alt + Shift + a registered letter runs its command directly. Listen for the bubbling commandselect event and handle event.detail.id in your app. Palette::search ranks labels, groups and keywords. Duplicate IDs and shortcuts are rejected.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39443 cargo run --locked
+```
+
+Open http://127.0.0.1:39443/command. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-command/registry/components. From site run `topcoat ui add command_palette --registry topcoat-command --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.

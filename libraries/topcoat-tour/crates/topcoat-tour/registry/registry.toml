@@ -1,0 +1,4 @@
+version = 1
+
+[components.guided_tour]
+source = "components/guided_tour.rs"

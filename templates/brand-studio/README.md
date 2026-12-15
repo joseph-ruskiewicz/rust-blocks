@@ -17,11 +17,8 @@ Open http://127.0.0.1:4000/studio. Edit site/src/studio.rs for the layout and in
 
 Select a font and edit ink and paper to see the preview. Contrast covers solid endpoints. Scheduling takes a snapshot of the current theme and applies it in this open tab at the selected local time. A date range restores the preceding theme at the end. Closing or refreshing clears pending work. Exported themes contain the palette, gradient and typography, not the timer.
 
-The template uses three standalone crates. To add the same components to a new Topcoat project using the combined registry, run
+In another Topcoat UI app, install these components with the Topcoat Blocks CLI.
 
 ```sh
-cargo add rust-blocks --features select,datepicker,color
-topcoat ui add search_select date_picker color_picker --registry rust-blocks
+topcoat-blocks add search_select date_picker color_picker
 ```
-
-Use the corresponding rust_blocks modules in place of standalone crate imports.

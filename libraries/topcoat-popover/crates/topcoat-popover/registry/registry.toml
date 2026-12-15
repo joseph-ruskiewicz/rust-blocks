@@ -1,0 +1,4 @@
+version = 1
+
+[components.action_popover]
+source = "components/action_popover.rs"

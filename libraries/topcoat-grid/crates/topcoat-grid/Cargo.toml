@@ -1,0 +1,17 @@
+[package]
+publish = false
+name = "topcoat-grid"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "Sortable, searchable, paginated tables for Topcoat"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+keywords = ["topcoat", "grid", "table", "pagination", "ui"]
+categories = ["web-programming"]
+homepage = "https://rustblocks.dev/grid"
+documentation = "https://rustblocks.dev/grid#api"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

@@ -1,0 +1,13 @@
+let columns: [Column<Team>; 2] = [
+    Column::new("team", "Team", |t| t.0.into(),
+        |a, b| a.0.cmp(b.0)),
+    Column::new("seats", "Seats", |t| t.2.to_string(),
+        |a, b| a.2.cmp(&b.2)),
+];
+
+let params = parse_query_params::<HashMap<String, String>>(cx)
+    .unwrap_or_default();
+let grid = Grid::from_query(TEAMS, &columns, &params, 5,
+    Some(|team| team.0.into()));
+
+view! { data_grid(label: String::from("Teams"), grid: grid) }

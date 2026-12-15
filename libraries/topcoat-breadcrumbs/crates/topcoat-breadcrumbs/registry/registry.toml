@@ -1,0 +1,4 @@
+version = 1
+
+[components.breadcrumb_trail]
+source = "components/breadcrumb_trail.rs"

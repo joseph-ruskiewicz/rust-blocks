@@ -1,0 +1,4 @@
+use crate::components::topcoat_whiteboard::Board;
+let board = Board::default().note(40, 30, "First sketch");
+// Inside view!
+drawing_board(data: board)

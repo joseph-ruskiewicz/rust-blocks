@@ -1,0 +1,6 @@
+use crate::components::topcoat_terminal::Terminal;
+let mut term = Terminal::new(500);
+term.push("\x1b[32mReady\x1b[0m");
+
+// Inside view!
+terminal_console(title: String::from("Console"), terminal: term)

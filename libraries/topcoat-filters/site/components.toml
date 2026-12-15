@@ -1,0 +1,7 @@
+# Topcoat UI install state. Managed by `topcoat ui`.
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-filters.components.filter_builder]
+hash = "sha256:c8dcd02fb257ece50ef50018ed8ac105d2078ae336c8708772cf96b9a1751400"
+file = "src/components/filter_builder.rs"

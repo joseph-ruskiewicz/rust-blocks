@@ -10,10 +10,10 @@ selected() {
     case " $wanted " in "  "|*" $1 "*) return 0 ;; *) return 1 ;; esac
 }
 wanted="$*"
-for app in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity markdown slides canvas databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding timeline; do
+for app in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity sidebar tabs breadcrumbs agent artifacts reasoning pricing cart checkout inbox mentions reactions modal drawer popover markdown slides canvas databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding timeline; do
     selected "$app" || continue
     (
-        cd "../topcoat-$app/site"
+        cd "libraries/topcoat-$app/site"
         topcoat asset bundle
         cargo build --locked
         bin="$CARGO_TARGET_DIR/debug"

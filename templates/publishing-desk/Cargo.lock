@@ -952,11 +952,9 @@ dependencies = [
 name = "publisher-demo"
 version = "0.1.0"
 dependencies = [
+ "pulldown-cmark",
  "tokio",
  "topcoat",
- "topcoat-canvas",
- "topcoat-markdown",
- "topcoat-slides",
 ]
 
 [[package]]
@@ -1589,12 +1587,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-canvas"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1155492c161fa90a221896e89a370f45751fb3b4f3e1bd982d6bb298ee02bde6"
-
-[[package]]
 name = "topcoat-cookie"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1645,15 +1637,6 @@ dependencies = [
  "quote",
  "syn 3.0.10",
  "topcoat-core-grammar",
-]
-
-[[package]]
-name = "topcoat-editor"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc6fff243277e4564f4ba46e5cdf1cceac053a4fc560d3ac940ffa04b63b4903"
-dependencies = [
- "pulldown-cmark",
 ]
 
 [[package]]
@@ -1746,15 +1729,6 @@ dependencies = [
  "icu_locale_core",
  "topcoat-core",
  "topcoat-view",
-]
-
-[[package]]
-name = "topcoat-markdown"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8deb45d0283e765e044bb867785eceddcc3b305e98f866f04b2c9e2e211254e"
-dependencies = [
- "topcoat-editor",
 ]
 
 [[package]]
@@ -1891,12 +1865,6 @@ dependencies = [
  "topcoat-core",
  "web-time",
 ]
-
-[[package]]
-name = "topcoat-slides"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fcb9d3030f1a8a0504b69e4c785ac15b2ba7f39b37a9a1d7130f8b6cb47e16a9"
 
 [[package]]
 name = "topcoat-tailwind"

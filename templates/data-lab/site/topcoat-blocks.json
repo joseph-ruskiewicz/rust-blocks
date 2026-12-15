@@ -1,0 +1,24 @@
+{
+  "requested": [
+    "data_builder",
+    "json_inspector",
+    "query_builder"
+  ],
+  "hashes": {
+    "data_builder.rs": "275e4143e936ac0a9800a99eee95401935adce10a723760e572b4b6ef7020997",
+    "json_inspector.rs": "3ae79a24dc0cb904b6de408fdbe1fec58b3b5fa1685de0a721f44a9578fc7c4c",
+    "query_builder.rs": "1669fd9b76a3c35d5bfb3ca44c7a742adcf6b568b4388bd55c206143f89ece1e",
+    "topcoat_databuilder/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
+    "topcoat_databuilder/databuilder.css": "65b161098dbebd86522f66330e7669e13e11fdd4f0efe7d024f2dff17363a355",
+    "topcoat_databuilder/databuilder.js": "22265349bfb39b572b6822fc8d99ed59ec621061eb52b5ae119c3a9f84cccf97",
+    "topcoat_databuilder/mod.rs": "fe854ea23bda9e5b3332b48b018ca923aca1d2a6614886e2b729daa2399b6235",
+    "topcoat_inspector/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
+    "topcoat_inspector/inspector.css": "915055b93512b3d60434f2c9d1453c1ad40b094f52afea059245637df1d1bcb8",
+    "topcoat_inspector/inspector.js": "0ee66b7ac6a213ffe289d8a2cd295b54cefd7c8ec3b068a6c016c37d51829171",
+    "topcoat_inspector/mod.rs": "f6fd83a68750fc1facc68059786d633358d25b9df33dceb852f8614d5223a864",
+    "topcoat_query/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
+    "topcoat_query/mod.rs": "2c4511caf9c3773763d1c18191f0cc7603bb3fc65f0927e8a18570e80951897d",
+    "topcoat_query/query.css": "5dec3638d81e44ab267c73d59ee69a4381a389dfc2efca3d113386e5909d1eae",
+    "topcoat_query/query.js": "12f8ab4aee52fb8ebc516e93054708a9a3af19cc5e3c8d35113e862729b94c5d"
+  }
+}

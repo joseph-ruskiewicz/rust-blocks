@@ -1,0 +1,1 @@
+The queue sends one raw POST per file to a same-origin endpoint. A 2xx response marks it complete. Listen for uploadchange to read detail.files. Check the body limit and Policy::check on the server. Signature checks do not guarantee file safety. Add authentication, storage and full format validation for your application.

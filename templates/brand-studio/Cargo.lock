@@ -1280,9 +1280,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-color",
- "topcoat-datepicker",
- "topcoat-select",
 ]
 
 [[package]]
@@ -1571,12 +1568,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-color"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c2565e9c81c860baf11bca79047871a294ada014e9653e5b342ccfb25710d77"
-
-[[package]]
 name = "topcoat-cookie"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1628,12 +1619,6 @@ dependencies = [
  "syn 3.0.10",
  "topcoat-core-grammar",
 ]
-
-[[package]]
-name = "topcoat-datepicker"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "621d9bfff715772b1557c132aa69cf68bed38eefa2b32183f838a2d6ce9cf39c"
 
 [[package]]
 name = "topcoat-font"
@@ -1845,12 +1830,6 @@ dependencies = [
  "syn 3.0.10",
  "topcoat-runtime-grammar",
 ]
-
-[[package]]
-name = "topcoat-select"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41ab729e1688a9dcefe2accdf030567520f4e1a321a2f8af068c5d4a7f1b2a0e"
 
 [[package]]
 name = "topcoat-session"

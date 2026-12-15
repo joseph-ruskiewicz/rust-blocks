@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{Child, View, component, view},
 };
-use topcoat_grid::Grid;
+use super::topcoat_grid::Grid;
 
 pub type Renderer = for<'a> fn(&'a Cx, &'static str, &'a str) -> Child<'a>;
 

@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/topcoat-select", "site"]
+resolver = "3"

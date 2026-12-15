@@ -1,0 +1,4 @@
+version = 1
+
+[components.code_diff]
+source = "components/code_diff.rs"

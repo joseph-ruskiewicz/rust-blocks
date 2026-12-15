@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_metrics::*;
+use super::topcoat_metrics::*;
 #[component]
 pub async fn metric_strip(cx: &Cx, data: Metrics) -> Result<impl View> {
     Ok(view! {

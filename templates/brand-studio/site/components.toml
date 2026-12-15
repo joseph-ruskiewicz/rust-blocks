@@ -1,14 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-select.components.search_select]
-hash = "sha256:ea28d6a01debed77d1e49835d9b6a2215d75821c21ee9f3e310dc654c26e2fae"
-file = "src/components/search_select.rs"
-
-[registries.topcoat-datepicker.components.date_picker]
-hash = "sha256:2c93f696a2e0ba2d03226a0b8dfcf3beb44dce07bfd1879b01c41c04b111a481"
-file = "src/components/date_picker.rs"
-
-[registries.topcoat-color.components.color_picker]
-hash = "sha256:f569dadd4e1611860339a586a417c3b2422b54009a6b734d0cb0f92223c78322"
-file = "src/components/color_picker.rs"

@@ -1,0 +1,1 @@
+Draw with a mouse, pen or finger. Switch to Type to enter a name. The exported mark is a visual signature. It does not verify identity or cryptographically sign a file. The signatureexport event carries a transparent PNG data URL.

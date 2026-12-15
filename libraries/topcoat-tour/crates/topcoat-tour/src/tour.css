@@ -1,0 +1,87 @@
+.ttour {
+  --accent: #914321;
+}
+.ttour button {
+  font: 600 14px system-ui;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 9px;
+  background: #f4efe9;
+  color: #492a20;
+  cursor: pointer;
+}
+.ttour button:hover {
+  filter: brightness(0.94);
+}
+.ttour button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ttour .ttour-start,
+.ttour-buttons button:last-child {
+  color: white;
+  background: var(--accent);
+}
+.ttour dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+.ttour dialog::backdrop {
+  background: transparent;
+}
+.ttour-focus {
+  position: absolute;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 3px #ffbe79,
+    0 0 0 200vmax #191612a8;
+  pointer-events: none;
+}
+.ttour-card {
+  position: absolute;
+  box-sizing: border-box;
+  background: white;
+  color: #34221c;
+  padding: 22px;
+  width: min(340px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  border-radius: 16px;
+  box-shadow: 0 12px 42px #150a0640;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ttour-card small {
+  font: 600 12px monospace;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+.ttour-card h2 {
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.25;
+  margin: 10px 0;
+}
+.ttour-card p {
+  font: 15px/1.55 system-ui;
+  color: #685951;
+}
+.ttour-buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.ttour-buttons button:first-child {
+  margin-right: auto;
+  background: none;
+}

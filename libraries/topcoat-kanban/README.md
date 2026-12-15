@@ -1,0 +1,56 @@
+# Topcoat Kanban
+
+Project boards with card ordering and work limits.
+
+[Live demo and documentation](https://rustblocks.dev/kanban)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add kanban_board
+```
+
+Import `crate::components::kanban_board::kanban_board`. Load `crate::components::topcoat_kanban::CSS` as a stylesheet and `crate::components::topcoat_kanban::JS` as a deferred script. See the [example routes](site/src/kanban.rs).
+
+```rust
+use crate::components::topcoat_kanban::{Board, Column, Card};
+
+let mut board = Board::new(vec![
+    Column::new("Ready", vec![
+        Card::new(1, "Review copy", "Docs", "Alex")
+    ]),
+    Column::new("Doing", vec![]).limit(2)
+]).unwrap();
+board.move_card(1, 1, 0).unwrap();
+
+// Inside view!
+kanban_board(title: String::from("Launch"), board: board)
+```
+
+Listen for boardchange on the board. event.detail.columns contains ordered cards with string IDs. For server-side moves, call move_card(id, column, index) with zero-based destination indices. Failed moves leave the original board intact. Reloading resets this demo.
+
+
+## Development
+
+Edit the registry source in crates/topcoat-kanban/registry/components. In site, sync the demo using `topcoat ui add kanban_board --registry topcoat-kanban --overwrite`.
+
+Run `cargo test --workspace --locked`. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium. Set PLAYWRIGHT_PATH and CHROMIUM if the module or executable lives outside its standard location.
+
+MIT licensed.
+
+
+## Run the demo
+
+Use the Topcoat 0.12 CLI and a current stable Rust compiler.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39432 cargo run --locked
+```
+
+Open http://127.0.0.1:39432/kanban. Add ?embed=1 for the demo without navigation or docs.
+
+Use drag and drop or Alt plus the arrow keys to move a focused card. Open a card to edit the title, label, owner or column. The dialog also works on touchscreens. The board enforces work limits when adding or moving cards.

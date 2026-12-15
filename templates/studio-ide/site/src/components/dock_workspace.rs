@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{Child, View, component, view},
 };
-use topcoat_dock::{Tab, Workspace};
+use super::topcoat_dock::{Tab, Workspace};
 pub type Renderer = for<'a> fn(&'a Cx, &'a Tab) -> Child<'a>;
 #[component]
 pub async fn dock_workspace(

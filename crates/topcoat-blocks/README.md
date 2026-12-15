@@ -1,0 +1,41 @@
+# Topcoat Blocks
+
+Install editable Rust components into a Topcoat UI project. The CLI includes the component sources, Rust helpers, assets, licenses, templates and agent skills. You don't need to add a Rust Blocks crate to your application.
+
+## Start a project
+
+Install the `topcoat-blocks-cli` package for the `topcoat-blocks` command. Use Topcoat to create and run your app.
+
+```sh
+cargo install topcoat-cli --locked
+cargo install topcoat-blocks-cli --locked
+topcoat new my-app --minimal --ui --interaction topcoat --tailwind --icons iconify
+cd my-app
+topcoat-blocks list
+topcoat-blocks add data-grid bar-chart
+topcoat dev
+```
+
+The installer expects `components.toml`, `src/components.rs` and `src/components/`. It copies each selected component, resolves shared modules, and calls `topcoat ui add` for missing built-in components. It uses Cargo to enable required features and add third-party dependencies such as `time` when needed. Cargo and Topcoat may need network access. Review the changes to your project if either command fails.
+
+For example, import `crate::components::data_grid::data_grid` and `crate::components::topcoat_grid::{Column, Grid}`. The helper module contains the grid logic and `GRID_JS`. Follow the [Grid guide](https://rustblocks.dev/grid) to wire up the asset route. Each [component guide](https://rustblocks.dev/docs) covers its own CSS, scripts and handlers.
+
+## Choose and maintain components
+
+Use hyphens or underscores in component names. A component name wins over a matching library name. For instance, `markdown` installs the Prompt message renderer and `markdown_reader` installs the standalone reader. Use `topcoat-graph` for the entire chart library or `all` for the complete catalog.
+
+```sh
+topcoat-blocks add line_chart
+topcoat-blocks update bar_chart
+topcoat-blocks remove line_chart
+```
+
+Commit `topcoat-blocks.json` alongside your code. It tracks requests and file hashes. Install a newer CLI to get newer component sources, then run `topcoat-blocks update all` to refresh installed components. Update and remove stop before replacing edited files. Save your edits separately and restore the original files before updating, then merge your changes back.
+
+Removal keeps shared helpers needed by remaining components. It leaves Cargo dependencies, Topcoat built-ins and your own imports or routes in place. Review those after removal.
+
+## Templates and skills
+
+`topcoat-blocks template dashboard` creates a dashboard directory. Use `topcoat-blocks template data-lab my-lab` to choose another destination. Follow the generated README to run the app. Some templates customize installed components, such as the dashboard grid. The update command protects those edits too. The destination must be new.
+
+Run `topcoat-blocks skills install codex grid graph` from your project directory. Choose `codex`, `claude` or `gemini` for the corresponding skills folder. Omit library names to install the full collection. Existing customized files are preserved.

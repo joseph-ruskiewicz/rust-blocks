@@ -1070,16 +1070,9 @@ dependencies = [
 name = "review-demo"
 version = "0.1.0"
 dependencies = [
+ "pulldown-cmark",
  "tokio",
  "topcoat",
- "topcoat-diff",
- "topcoat-editor",
- "topcoat-files",
- "topcoat-image",
- "topcoat-notify",
- "topcoat-pdf",
- "topcoat-signature",
- "topcoat-upload",
 ]
 
 [[package]]
@@ -1647,27 +1640,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-diff"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9ca835f86b3b958af5cea41f075a0ecba10c97553fe15c057a6c1bfad3f2200e"
-
-[[package]]
-name = "topcoat-editor"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc6fff243277e4564f4ba46e5cdf1cceac053a4fc560d3ac940ffa04b63b4903"
-dependencies = [
- "pulldown-cmark",
-]
-
-[[package]]
-name = "topcoat-files"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6d3d3037c92bcd007dc0c632e87ae503cb44445e775fbf8332a8c5c8fc685163"
-
-[[package]]
 name = "topcoat-font"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1747,12 +1719,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-image"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "82d6e11db48634ef21dc142c9a5ee35b9d4526902aa6d5b028894bd713ee7055"
-
-[[package]]
 name = "topcoat-l10n"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1778,18 +1744,6 @@ dependencies = [
  "topcoat-view",
  "topcoat-view-macro",
 ]
-
-[[package]]
-name = "topcoat-notify"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68a35454e2fbaf664e852d36c04b842955fdca4aa0e0b430cc1b63f4aad6b2cd"
-
-[[package]]
-name = "topcoat-pdf"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69d41088627aec3d4b67a4350604d64e064c195172217ba4847026e8eb388434"
 
 [[package]]
 name = "topcoat-router"
@@ -1913,12 +1867,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-signature"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4cc237283d1b336ea80b100cb3786340f60929908b03107b5316dcbd6462df72"
-
-[[package]]
 name = "topcoat-tailwind"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1935,12 +1883,6 @@ name = "topcoat-ui-registry"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f13f2a60f5c80732511b9c30bcc3d40317d0d6d7801835b4668f259c0a8922b7"
-
-[[package]]
-name = "topcoat-upload"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "16e5b8d6691507125fdc03968acd0395afb69985eae56185a41852b296a7ee49"
 
 [[package]]
 name = "topcoat-view"

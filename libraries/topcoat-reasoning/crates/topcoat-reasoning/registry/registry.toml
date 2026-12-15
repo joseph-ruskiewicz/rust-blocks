@@ -1,0 +1,4 @@
+version = 1
+
+[components.decision_log]
+source = "components/decision_log.rs"

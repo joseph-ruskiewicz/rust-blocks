@@ -1,0 +1,7 @@
+# Topcoat UI install state. Managed by `topcoat ui`.
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-dock.components.dock_workspace]
+hash = "sha256:1445b073d70a976924beb61d679c5b667a70856a93517a6088646b025d3634d7"
+file = "src/components/dock_workspace.rs"

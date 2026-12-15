@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-flow"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/flow"
+documentation = "https://rustblocks.dev/flow#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Node diagrams and editable workflow canvases for Topcoat"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

@@ -1,0 +1,4 @@
+version = 1
+
+[components.slide_deck]
+source = "components/slide_deck.rs"

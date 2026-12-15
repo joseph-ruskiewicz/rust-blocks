@@ -1,0 +1,7 @@
+# Topcoat UI install state. Managed by `topcoat ui`.
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-kanban.components.kanban_board]
+hash = "sha256:6ca0279282c17399c1230440b4935cea4176a65b7e13db866af70be4b942f1f0"
+file = "src/components/kanban_board.rs"

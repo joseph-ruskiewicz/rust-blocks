@@ -1,0 +1,4 @@
+version = 1
+
+[components.data_builder]
+source = "components/data_builder.rs"

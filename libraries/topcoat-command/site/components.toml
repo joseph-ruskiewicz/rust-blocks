@@ -1,0 +1,7 @@
+# Topcoat UI install state. Managed by `topcoat ui`.
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-command.components.command_palette]
+hash = "sha256:cddd964f3a1cbf35ee8d5e74c458dcd24bdd2a5f6dc36ad0a1b660b9ea6a5d28"
+file = "src/components/command_palette.rs"

@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-canvas.components.drawing_canvas]
+hash = "sha256:1b136ff98c5d9508e339ec83ffcf5ca34a2028ff7ab20870a44cebaebce12e8d"
+file = "src/components/drawing_canvas.rs"

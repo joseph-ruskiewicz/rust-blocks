@@ -1,0 +1,18 @@
+[package]
+publish = false
+name = "topcoat-markdown"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/markdown"
+documentation = "https://rustblocks.dev/markdown#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Render Markdown with a generated outline and downloadable source"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"
+
+[dependencies]
+topcoat-editor = { path = "../../../topcoat-editor/crates/topcoat-editor" }

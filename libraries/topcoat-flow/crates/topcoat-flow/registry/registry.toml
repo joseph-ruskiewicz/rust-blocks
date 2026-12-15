@@ -1,0 +1,4 @@
+version = 1
+
+[components.flow_canvas]
+source = "components/flow_canvas.rs"

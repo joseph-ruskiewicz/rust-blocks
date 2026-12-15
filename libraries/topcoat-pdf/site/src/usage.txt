@@ -1,0 +1,4 @@
+use crate::components::topcoat_pdf::Document;
+let doc = Document::new("Proposal", "/pdf/brief.pdf");
+// Inside view!
+pdf_viewer(data: doc)

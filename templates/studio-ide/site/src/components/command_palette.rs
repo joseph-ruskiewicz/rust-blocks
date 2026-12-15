@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_command::Palette;
+use super::topcoat_command::Palette;
 #[component]
 pub async fn command_palette(
     cx: &Cx,

@@ -3,14 +3,29 @@ version = 1
 [components.activity_feed]
 source = "components/activity_feed.rs"
 
+[components.agent_run]
+source = "components/agent_run.rs"
+
+[components.artifact_viewer]
+source = "components/artifact_viewer.rs"
+
 [components.auth_panel]
 source = "components/auth_panel.rs"
+
+[components.breadcrumb_trail]
+source = "components/breadcrumb_trail.rs"
 
 [components.date_range_picker]
 source = "components/date_range_picker.rs"
 
 [components.drawing_canvas]
 source = "components/drawing_canvas.rs"
+
+[components.shopping_cart]
+source = "components/shopping_cart.rs"
+
+[components.checkout_review]
+source = "components/checkout_review.rs"
 
 [components.code_editor]
 source = "components/code_editor.rs"
@@ -35,6 +50,9 @@ source = "components/code_diff.rs"
 
 [components.dock_workspace]
 source = "components/dock_workspace.rs"
+
+[components.side_drawer]
+source = "components/side_drawer.rs"
 
 [components.markdown_editor]
 source = "components/markdown_editor.rs"
@@ -96,6 +114,9 @@ source = "components/heat_map.rs"
 [components.image_editor]
 source = "components/image_editor.rs"
 
+[components.message_inbox]
+source = "components/message_inbox.rs"
+
 [components.json_inspector]
 source = "components/json_inspector.rs"
 
@@ -114,8 +135,14 @@ source = "components/markdown_reader.rs"
 [components.media_gallery]
 source = "components/media_gallery.rs"
 
+[components.mention_input]
+source = "components/mention_input.rs"
+
 [components.metric_strip]
 source = "components/metric_strip.rs"
+
+[components.confirm_modal]
+source = "components/confirm_modal.rs"
 
 [components.notification_center]
 source = "components/notification_center.rs"
@@ -129,8 +156,14 @@ source = "components/pdf_viewer.rs"
 [components.pivot_table]
 source = "components/pivot_table.rs"
 
+[components.action_popover]
+source = "components/action_popover.rs"
+
 [components.presence_bar]
 source = "components/presence_bar.rs"
+
+[components.plan_picker]
+source = "components/plan_picker.rs"
 
 [components.attachment]
 source = "components/attachment.rs"
@@ -254,6 +287,12 @@ source = "components/tool_approval.rs"
 [components.query_builder]
 source = "components/query_builder.rs"
 
+[components.reaction_bar]
+source = "components/reaction_bar.rs"
+
+[components.decision_log]
+source = "components/decision_log.rs"
+
 [components.print_report]
 source = "components/print_report.rs"
 
@@ -266,6 +305,9 @@ source = "components/settings_panel.rs"
 [components.spreadsheet]
 source = "components/spreadsheet.rs"
 
+[components.side_nav]
+source = "components/side_nav.rs"
+
 [components.signature_pad]
 source = "components/signature_pad.rs"
 
@@ -274,6 +316,9 @@ source = "components/slide_deck.rs"
 
 [components.spark_line]
 source = "components/spark_line.rs"
+
+[components.tab_group]
+source = "components/tab_group.rs"
 
 [components.terminal_console]
 source = "components/terminal_console.rs"

@@ -1,0 +1,49 @@
+# Topcoat Onboarding
+
+Track setup steps, prerequisites and completion progress.
+
+[Live demo and documentation](https://rustblocks.dev/onboarding)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add onboarding_checklist
+```
+
+Import `crate::components::onboarding_checklist::onboarding_checklist`. Serve `crate::components::topcoat_onboarding::CSS` as a stylesheet and `crate::components::topcoat_onboarding::JS` as a deferred script. See the [demo routes](site/src/onboarding.rs).
+
+```rust
+use crate::components::topcoat_onboarding::Checklist;
+let checklist=Checklist::new(&["Create a profile","Invite a teammate"]);
+// Inside view!
+onboarding_checklist(data: checklist)
+```
+
+Steps unlock in order. Set the completed prefix with complete. Listen for onboardingchange with the number done and the next step. Save progress outside the component when needed.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39546 cargo run --locked
+```
+
+Open http://127.0.0.1:39546/onboarding. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-onboarding/registry/components. From site run `topcoat ui add onboarding_checklist --registry topcoat-onboarding --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex onboarding`. Use `claude` or `gemini` for those clients.
+
+[Agent skill](skills/topcoat-onboarding/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-onboarding.zip)

@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-agent"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/agent"
+documentation = "https://rustblocks.dev/agent#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Track task progress with pause, resume and cancellation controls"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

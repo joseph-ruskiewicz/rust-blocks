@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-upload"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/upload"
+documentation = "https://rustblocks.dev/upload#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Drag and drop uploads with previews and progress"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

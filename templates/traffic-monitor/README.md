@@ -17,11 +17,8 @@ Open http://127.0.0.1:4000/monitor. Edit site/src/monitor.rs for the layout and 
 
 The sample uses fixed counts and a capacity of 100. The heatmap controls both the gauge and the sparkline. Change the threshold to explore warning states. The gauge slider never overwrites the underlying data.
 
-The template uses three standalone crates. To add the same components to a new Topcoat project using the combined registry, run
+In another Topcoat UI app, install these components with the Topcoat Blocks CLI.
 
 ```sh
-cargo add rust-blocks --features heatmap,gauge,sparkline
-topcoat ui add heat_map radial_gauge spark_line --registry rust-blocks
+topcoat-blocks add heat_map radial_gauge spark_line
 ```
-
-Use the corresponding rust_blocks modules in place of standalone crate imports.

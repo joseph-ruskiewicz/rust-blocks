@@ -1,0 +1,1 @@
+Press Ctrl+F or Cmd+F to search. Matches are literal and case sensitive. The editor uses lightweight token highlighting for Rust and JavaScript up to 200,000 characters, with a plain text fallback. Listen for codechange to read detail.text. Dispatch codeopen to .tce with detail containing name and text to load a file. Save changes in your app before switching.

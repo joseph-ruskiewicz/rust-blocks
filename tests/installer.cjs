@@ -11,8 +11,8 @@ const assert = require("node:assert/strict");
     p.on("pageerror", (e) => errors.push(e.message));
     const $ = (s) => p.locator(s);
     await p.goto(process.argv[2] || "https://rustblocks.dev/rust-blocks");
-    assert.equal(await $("#features input").count(), 50);
-    assert.match(await $("#commands").innerText(), /--features gantt,media/);
+    assert.equal(await $("#features input").count(), 65);
+    assert.equal(await $("#commands").innerText(), "topcoat-blocks add gantt_chart media_gallery");
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
     await $("#clear").click();
     assert(await $("#copy-cmd").isDisabled());
@@ -24,7 +24,7 @@ const assert = require("node:assert/strict");
     await $("#search").fill("");
     await $("#all").click();
     await $("#format").selectOption("cli");
-    assert.equal(await $("#commands").innerText(), "rust-blocks add calendar flow gantt grid kanban timeline");
+    assert.equal(await $("#commands").innerText(), "topcoat-blocks add date_range_picker flow_canvas gantt_chart data_grid kanban_board project_timeline");
     for (const client of ["codex","gemini","claude"]) {
       await $("#format").selectOption(client);
       assert.equal(await $("#commands").innerText(), "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- "+client+" calendar flow gantt grid kanban timeline");
@@ -58,12 +58,12 @@ const assert = require("node:assert/strict");
     for (const component of ["activity_feed", "comment_thread", "presence_bar"])
       assert((await $("#modules").innerText()).includes(component));
     await $("#all").click();
-    assert.equal(await $("#features :checked").count(), 50);
+    assert.equal(await $("#features :checked").count(), 65);
     assert.match(await $("#commands").innerText(), /--features all\n/);
     assert.equal(
       (await $("#modules code").allTextContents()).flatMap((x) => x.split(", "))
         .length,
-      84,
+      99,
     );
     await $("#copy-cmd").click();
     assert.equal(

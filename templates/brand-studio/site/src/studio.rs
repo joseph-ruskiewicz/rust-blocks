@@ -8,8 +8,8 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-fn demo_select() -> topcoat_select::Choices {
-    use topcoat_select::*;
+fn demo_select() -> crate::components::topcoat_select::Choices {
+    use crate::components::topcoat_select::*;
     let mut c = Choices::new(false);
     for (g, l) in [
         ("Sans serif", "Arial"),
@@ -24,15 +24,15 @@ fn demo_select() -> topcoat_select::Choices {
     c
 }
 
-fn demo_datepicker() -> topcoat_datepicker::Picker {
-    use topcoat_datepicker::*;
+fn demo_datepicker() -> crate::components::topcoat_datepicker::Picker {
+    use crate::components::topcoat_datepicker::*;
     let mut p = Picker::new("Publication date");
     p.block("2027-01-01");
     p
 }
 
-fn demo_color() -> topcoat_color::Palette {
-    use topcoat_color::*;
+fn demo_color() -> crate::components::topcoat_color::Palette {
+    use crate::components::topcoat_color::*;
     Palette {
         ink: Rgb(26, 65, 139),
         paper: Rgb(201, 246, 231),
@@ -45,9 +45,9 @@ async fn studio_js(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/javascript")
         .body(Body::from(
             [
-                topcoat_select::JS,
-                topcoat_datepicker::JS,
-                topcoat_color::JS,
+                crate::components::topcoat_select::JS,
+                crate::components::topcoat_datepicker::JS,
+                crate::components::topcoat_color::JS,
                 include_str!("studio.js"),
             ]
             .join("\n;\n"),
@@ -59,9 +59,9 @@ async fn studio_css(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/css")
         .body(Body::from(
             [
-                topcoat_select::CSS,
-                topcoat_datepicker::CSS,
-                topcoat_color::CSS,
+                crate::components::topcoat_select::CSS,
+                crate::components::topcoat_datepicker::CSS,
+                crate::components::topcoat_color::CSS,
                 include_str!("studio.css"),
             ]
             .join("\n"),

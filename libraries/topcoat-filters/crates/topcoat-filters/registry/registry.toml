@@ -1,0 +1,4 @@
+version = 1
+
+[components.filter_builder]
+source = "components/filter_builder.rs"

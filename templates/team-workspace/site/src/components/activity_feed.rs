@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_activity::*;
+use super::topcoat_activity::*;
 #[component]
 pub async fn activity_feed(cx: &Cx, data: Feed) -> Result<impl View> {
     Ok(view! {

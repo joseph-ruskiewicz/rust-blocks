@@ -1,0 +1,74 @@
+.rbreactions {
+  color: #162f34;
+  font: 15px/1.45 system-ui;
+  font-variant-numeric: tabular-nums;
+  background: white;
+  border: 1px solid #d6e1dd;
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+}
+.rbreactions [hidden] {
+  display: none !important;
+}
+.rbreactions .tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  background: #eaf3f1;
+}
+.rbreactions .tools strong {
+  margin-right: auto;
+}
+.rbreactions button,
+.rbreactions select {
+  font: inherit;
+  background: white;
+  padding: 6px 11px;
+  border: 1px solid #b3c8c5;
+  border-radius: 6px;
+  color: #123e40;
+  cursor: pointer;
+}
+.rbreactions button:hover {
+  background: #dcf5ee;
+}
+.rbreactions button.primary {
+  background: #07574f;
+  color: white;
+}
+.rbreactions table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.rbreactions :is(th, td) {
+  text-align: right;
+  padding: 10px;
+  border-bottom: 1px solid #dde8e4;
+}
+.rbreactions tr > :first-child {
+  text-align: left;
+}
+.rbreactions th {
+  font-weight: 600;
+}
+.rbreactions .scroll {
+  overflow: auto;
+}
+.rbreactions button {
+  border-radius: 20px;
+  padding: 8px 16px;
+}
+.rbreactions [aria-pressed="true"] {
+  background: #08584d;
+  color: white;
+}
+.rbreactions output {
+  display: block;
+  margin: 14px;
+}
+.rbreactions b {
+  margin-left: 6px;
+}

@@ -1,0 +1,1 @@
+Pass labels and panel descriptions to Sidebar::new. Listen for sectionchange on the root to connect selection to a router.

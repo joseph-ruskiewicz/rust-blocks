@@ -1,0 +1,18 @@
+[package]
+publish = false
+name = "topcoat-calendar"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/calendar"
+documentation = "https://rustblocks.dev/calendar#usage"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Date ranges, presets and comparison periods for Topcoat"
+readme = "../../README.md"
+
+[dependencies]
+time = { version = "0.3.55", default-features = false }
+
+[package.metadata.topcoat-ui]
+registry = "registry"

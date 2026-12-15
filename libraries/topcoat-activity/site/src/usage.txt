@@ -1,0 +1,5 @@
+use crate::components::topcoat_activity::{Feed,Action};
+let mut feed=Feed::default();
+feed.record("1","Maya",Action::Created,"Cover illustration",1797240000000);
+// Inside view!
+activity_feed(data: feed)

@@ -1,0 +1,1 @@
+Listen for terminalcommand on .tcsh to receive detail.command. Dispatch terminalwrite with a string in detail to stream text, or terminalclear to reset the transcript. Up and Down recall commands. Ctrl+L clears output. Supports 16 ANSI colors, bold and line replacement. The demo simulates commands in the browser and has no shell access.

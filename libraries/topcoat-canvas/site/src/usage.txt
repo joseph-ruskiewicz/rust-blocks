@@ -1,0 +1,4 @@
+use crate::components::topcoat_canvas::Surface;
+let surface=Surface::new(1200,480).unwrap();
+// Inside view!
+drawing_canvas(data: surface)

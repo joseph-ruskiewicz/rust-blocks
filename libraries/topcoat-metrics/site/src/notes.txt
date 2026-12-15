@@ -1,0 +1,1 @@
+Choose a period to compare its total with the preceding period. Each target applies to one interval. A zero baseline has no percentage change.

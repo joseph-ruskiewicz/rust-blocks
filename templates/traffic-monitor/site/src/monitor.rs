@@ -8,8 +8,8 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-fn demo_heatmap() -> topcoat_heatmap::Matrix {
-    use topcoat_heatmap::*;
+fn demo_heatmap() -> crate::components::topcoat_heatmap::Matrix {
+    use crate::components::topcoat_heatmap::*;
     Matrix::new(
         &["Morning", "Noon", "Afternoon", "Evening"],
         &["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
@@ -23,13 +23,13 @@ fn demo_heatmap() -> topcoat_heatmap::Matrix {
     .unwrap()
 }
 
-fn demo_gauge() -> topcoat_gauge::Gauge {
-    use topcoat_gauge::*;
+fn demo_gauge() -> crate::components::topcoat_gauge::Gauge {
+    use crate::components::topcoat_gauge::*;
     Gauge::new(0., 100., 68., 80.).unwrap()
 }
 
-fn demo_sparkline() -> topcoat_sparkline::Series {
-    use topcoat_sparkline::*;
+fn demo_sparkline() -> crate::components::topcoat_sparkline::Series {
+    use crate::components::topcoat_sparkline::*;
     Series::new(
         "Daily visitors",
         vec![
@@ -45,9 +45,9 @@ async fn monitor_js(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/javascript")
         .body(Body::from(
             [
-                topcoat_heatmap::JS,
-                topcoat_gauge::JS,
-                topcoat_sparkline::JS,
+                crate::components::topcoat_heatmap::JS,
+                crate::components::topcoat_gauge::JS,
+                crate::components::topcoat_sparkline::JS,
                 include_str!("monitor.js"),
             ]
             .join("\n;\n"),
@@ -59,9 +59,9 @@ async fn monitor_css(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/css")
         .body(Body::from(
             [
-                topcoat_heatmap::CSS,
-                topcoat_gauge::CSS,
-                topcoat_sparkline::CSS,
+                crate::components::topcoat_heatmap::CSS,
+                crate::components::topcoat_gauge::CSS,
+                crate::components::topcoat_sparkline::CSS,
                 include_str!("monitor.css"),
             ]
             .join("\n"),

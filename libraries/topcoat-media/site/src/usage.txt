@@ -1,0 +1,7 @@
+use crate::components::topcoat_media::{Gallery, Item, Kind};
+let gallery = Gallery::new(vec![
+    Item::new(Kind::Image, "Dunes", "/dunes.png", "Sun over dunes"),
+    Item::new(Kind::Video, "Drift", "/drift.webm", "Moving dunes").captions("/drift.vtt"),
+]);
+// Inside view!
+media_gallery(data: gallery)

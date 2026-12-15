@@ -11,8 +11,8 @@ use topcoat::{
     tailwind,
     view::{View, attributes, view},
 };
-use topcoat_calendar::Picker;
-use topcoat_grid::{Column, Grid};
+use crate::components::topcoat_calendar::Picker;
+use crate::components::topcoat_grid::{Column, Grid};
 
 struct Sample {
     date: Date,
@@ -264,22 +264,22 @@ use crate::components::{
     print_report::print_report, spreadsheet::spreadsheet,
 };
 use topcoat::router::{Body, response::Response, route};
-use topcoat_filters::{Filter, Op};
-use topcoat_metrics::{Metric, Metrics};
-use topcoat_pivot::{Pivot, Record};
-use topcoat_report::Report;
-use topcoat_sheet::Sheet;
+use crate::components::topcoat_filters::{Filter, Op};
+use crate::components::topcoat_metrics::{Metric, Metrics};
+use crate::components::topcoat_pivot::{Pivot, Record};
+use crate::components::topcoat_report::Report;
+use crate::components::topcoat_sheet::Sheet;
 #[route(GET "./widgets.css")]
 async fn css(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "text/css")
         .body(Body::from(
             [
-                topcoat_pivot::CSS,
-                topcoat_metrics::CSS,
-                topcoat_report::CSS,
-                topcoat_sheet::CSS,
-                topcoat_filters::CSS,
+                crate::components::topcoat_pivot::CSS,
+                crate::components::topcoat_metrics::CSS,
+                crate::components::topcoat_report::CSS,
+                crate::components::topcoat_sheet::CSS,
+                crate::components::topcoat_filters::CSS,
             ]
             .join("\n"),
         ))?)
@@ -290,11 +290,11 @@ async fn js(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/javascript")
         .body(Body::from(
             [
-                topcoat_pivot::JS,
-                topcoat_metrics::JS,
-                topcoat_report::JS,
-                topcoat_sheet::JS,
-                topcoat_filters::JS,
+                crate::components::topcoat_pivot::JS,
+                crate::components::topcoat_metrics::JS,
+                crate::components::topcoat_report::JS,
+                crate::components::topcoat_sheet::JS,
+                crate::components::topcoat_filters::JS,
             ]
             .join("\n;\n"),
         ))?)

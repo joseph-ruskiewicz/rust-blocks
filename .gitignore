@@ -1,4 +1,4 @@
 .vercel
 /target/
 /dist/
-/crates/rust-blocks-cli/target/
+/crates/*/target/

@@ -1,0 +1,1 @@
+Diff::new returns a line comparison with one-based old and new line numbers. It normalizes CRLF endings and compares up to 1,500 lines per side, counting the empty line after a final newline. Rust computes the initial comparison. Browser edits emit diffchange with detail.before and detail.after. The viewer includes lightweight syntax coloring for Rust.

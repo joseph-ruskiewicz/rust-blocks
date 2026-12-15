@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_comments::*;
+use super::topcoat_comments::*;
 #[component]
 pub async fn comment_thread(cx: &Cx, data: Thread) -> Result<impl View> {
     Ok(view! {

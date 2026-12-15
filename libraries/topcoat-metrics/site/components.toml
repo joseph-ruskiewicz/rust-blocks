@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-metrics.components.metric_strip]
+hash = "sha256:0beda29e933c3899de255d943b988e0fbadb02cb6348602f31424890ca6c884a"
+file = "src/components/metric_strip.rs"

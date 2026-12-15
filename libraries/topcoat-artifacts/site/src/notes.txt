@@ -1,0 +1,1 @@
+Use Artifacts::new with version names and plain text. Render untrusted text as text only. The comparison shows changes against the previous version.

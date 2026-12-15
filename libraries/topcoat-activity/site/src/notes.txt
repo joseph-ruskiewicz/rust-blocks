@@ -1,0 +1,1 @@
+Send activityadd with an id, actor, action, target and time in Unix milliseconds. Actions are Commented, Moved, Resolved, Reopened, Reacted or Created. Events group by local day. This view is not a tamper-proof audit log. Keep authoritative events on the server.

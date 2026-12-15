@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-checkout.components.checkout_review]
+hash = "sha256:e1e496cf2afec26071cbe2fc9ccc86a9009d2212263846d2469e0ef09ba8cbca"
+file = "src/components/checkout_review.rs"

@@ -1,0 +1,4 @@
+use crate::components::topcoat_metrics::{Metrics, Metric};
+let kpis = Metrics(vec![Metric::new("Orders", vec![61, 73, 89, 92], 90)]);
+// Inside view!
+metric_strip(data: kpis)

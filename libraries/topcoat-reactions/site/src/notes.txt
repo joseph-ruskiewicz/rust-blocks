@@ -1,0 +1,1 @@
+Pass counts that include the current viewer. Persist reactionchange events by index with an authenticated user ID in your app.

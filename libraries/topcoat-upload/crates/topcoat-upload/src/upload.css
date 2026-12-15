@@ -1,0 +1,182 @@
+.tup {
+  max-width: 1010px;
+  margin: auto;
+  color: #193934;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+.tup * {
+  box-sizing: border-box;
+}
+.tup h1,
+.tup h2,
+.tup p,
+.tup ol {
+  margin: 0;
+}
+.tup h1 {
+  font-size: clamp(25px, 3vw, 34px);
+  letter-spacing: -0.045em;
+  font-weight: 650;
+}
+.tup h2 {
+  font-size: 19px;
+  font-weight: 620;
+  letter-spacing: -0.5px;
+}
+.tup button {
+  border: none;
+  cursor: pointer;
+  background: none;
+  color: #116554;
+  font: 600 14px system-ui;
+  border-radius: 8px;
+  padding: 11px 15px;
+}
+.tup button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.tup [data-send],
+.tup [data-choose] {
+  background: #126352;
+  color: white;
+}
+.tup button:hover:enabled {
+  box-shadow: 0 0 0 3px #17836c26;
+}
+.tup-head,
+.tup li,
+.tup-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tup-head {
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.tup-box {
+  border: 1px solid #d3dfdb;
+  border-radius: 18px;
+  background: white;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  gap: 28px;
+  min-height: 400px;
+}
+.tup-drop {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 15px;
+  border-radius: 12px;
+  background: #f2faf7;
+  border: 1.5px dashed #7cafa2;
+  color: #146b57;
+  text-align: center;
+  padding: 32px 18px;
+}
+.tup-drop.over {
+  background: #d5f3e9;
+  outline: 2px solid #176754;
+}
+.tup-drop h2 {
+  font-size: 25px;
+  letter-spacing: -1px;
+  color: #123f34;
+}
+.tup p {
+  color: #536866;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.tup-queue {
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.tup ol {
+  padding: 0;
+  list-style: none;
+}
+.tup ol:empty {
+  display: none;
+}
+.tup li {
+  padding: 10px 0;
+  border-top: 1px solid #e2eae7;
+}
+.tup li div {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+.tup strong {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tup li button {
+  font-size: 13px;
+  padding: 5px;
+}
+.tup small {
+  color: #526662;
+}
+.tup li:is([data-state="Failed"], [data-state="Rejected"]) small {
+  color: #a32d21;
+}
+.tup progress {
+  height: 6px;
+  width: 100%;
+  accent-color: #04775d;
+}
+.tup-thumbnail {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 9px;
+  font:
+    600 13px ui-monospace,
+    monospace;
+  background: #e8efec;
+  overflow: hidden;
+}
+.tup img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tup-actions {
+  margin-top: auto;
+  border-top: 1px solid #e2eae7;
+  padding-top: 14px;
+}
+@media (max-width: 710px) {
+  .tup-box {
+    display: block;
+    padding: 10px;
+  }
+  .tup-drop {
+    padding: 20px 12px;
+  }
+  .tup-head {
+    gap: 0;
+  }
+  .tup-head button {
+    padding: 7px;
+  }
+  .tup-queue {
+    padding-top: 20px;
+  }
+}

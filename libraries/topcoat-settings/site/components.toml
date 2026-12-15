@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-settings.components.settings_panel]
+hash = "sha256:5cff651912db1daf2948a765a5a2c18c7a2de5525854af2e87d6f25d1da9c853"
+file = "src/components/settings_panel.rs"

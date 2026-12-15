@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     router::{Body, response::Response, route},
 };
-use topcoat_pdf::*;
+use crate::components::topcoat_pdf::*;
 #[route(GET "./reader.mjs")]
 async fn reader(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()

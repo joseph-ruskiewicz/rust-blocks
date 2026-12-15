@@ -1,0 +1,4 @@
+version = 1
+
+[components.comment_thread]
+source = "components/comment_thread.rs"

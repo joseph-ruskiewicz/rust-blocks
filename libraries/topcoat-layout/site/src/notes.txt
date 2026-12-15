@@ -1,0 +1,1 @@
+Supply a renderer taking &Cx and &Panel and returning Child. Positive weights set the initial proportions. Use vertical: true for stacked panels. Drag a divider or focus it and press an arrow key. The layoutchange event exposes the current order, weights and collapsed state in detail.panels. Keep at least one panel open.

@@ -1,0 +1,1 @@
+Use zero-based days and earlier task indices for finish-to-start dependencies. Zero duration marks a milestone. Drag a bar or use the arrow keys. A delayed task pushes successors forward. Moving it back preserves their slack. Listen for ganttchange to save the updated rows.

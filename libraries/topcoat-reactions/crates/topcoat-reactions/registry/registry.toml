@@ -1,0 +1,4 @@
+version = 1
+
+[components.reaction_bar]
+source = "components/reaction_bar.rs"

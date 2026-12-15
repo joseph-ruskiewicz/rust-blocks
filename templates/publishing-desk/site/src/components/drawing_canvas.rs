@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_canvas::*;
+use super::topcoat_canvas::*;
 #[component]
 pub async fn drawing_canvas(cx: &Cx, data: Surface) -> Result<impl View> {
     Ok(view! {

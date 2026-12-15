@@ -1,0 +1,9 @@
+use crate::components::topcoat_files::{Entry, Explorer};
+
+let files = Explorer::new(vec![
+    Entry::folder("src"),
+    Entry::file("src/main.rs", "fn main() {}"),
+]).unwrap();
+
+// Inside view!
+file_browser(title: String::from("Files"), explorer: files)

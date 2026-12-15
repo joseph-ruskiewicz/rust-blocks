@@ -1,0 +1,4 @@
+version = 1
+
+[components.project_timeline]
+source = "components/project_timeline.rs"

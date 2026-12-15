@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_settings::*;
+use super::topcoat_settings::*;
 #[component]
 pub async fn settings_panel(cx: &Cx, data: Preferences) -> Result<impl View> {
     Ok(view! {

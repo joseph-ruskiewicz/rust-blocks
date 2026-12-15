@@ -1,0 +1,4 @@
+use crate::components::topcoat_settings::Preferences;
+let preferences=Preferences::new("Beacon Studio");
+// Inside view!
+settings_panel(data: preferences)

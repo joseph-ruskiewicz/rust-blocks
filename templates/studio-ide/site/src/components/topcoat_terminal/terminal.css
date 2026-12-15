@@ -1,0 +1,55 @@
+.tcsh {
+  background: #121b20;
+  color: #dfebe6;
+  border: 1px solid #26353b;
+  border-radius: 14px;
+  overflow: hidden;
+  font:
+    14px/1.65 ui-monospace,
+    monospace;
+}
+.tcsh-top,
+.tcsh form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+}
+.tcsh-top {
+  background: #1d292f;
+  justify-content: space-between;
+  font: 14px system-ui;
+}
+.tcsh-top button {
+  font: inherit;
+  background: none;
+  color: #ccded8;
+  border: 0;
+  cursor: pointer;
+}
+.tcsh-log {
+  padding: 20px;
+  height: 310px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tcsh-log > div {
+  min-height: 1.65em;
+}
+.tcsh form {
+  border-top: 1px solid #344249;
+  color: #84e3ae;
+}
+.tcsh input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  background: none;
+  color: white;
+  border: none;
+  outline: none;
+}
+.tcsh form:focus-within {
+  box-shadow: inset 3px 0 #84e3ae;
+}

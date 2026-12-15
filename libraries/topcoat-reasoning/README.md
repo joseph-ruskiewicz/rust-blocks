@@ -1,0 +1,49 @@
+# Topcoat Reasoning
+
+Show a reviewable decision summary with evidence and assumptions.
+
+[Live demo and documentation](https://rustblocks.dev/reasoning)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add decision_log
+```
+
+Import `crate::components::decision_log::decision_log`. Serve `crate::components::topcoat_reasoning::CSS` as a stylesheet and `crate::components::topcoat_reasoning::JS` as a deferred script. See the [demo routes](site/src/reasoning.rs).
+
+```rust
+use crate::components::topcoat_reasoning::*;
+let data = DecisionLog::new(&[("Decision","Add a second morning class."),("Evidence","Booking report shows 96% occupancy."),("Assumption","The instructor is available on Fridays.")]);
+// Inside view!
+decision_log(data: data)
+```
+
+Supply authored explanations and evidence references intended for readers. Use public summaries only. Do not collect private model reasoning or hidden prompts.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39646 cargo run --locked
+```
+
+Open http://127.0.0.1:39646/reasoning. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-reasoning/registry/components. From site run `topcoat ui add decision_log --registry topcoat-reasoning --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the libraries workspace. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex reasoning`. Use `claude` or `gemini` for those clients.
+
+[Agent skill](skills/topcoat-reasoning/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-reasoning.zip)

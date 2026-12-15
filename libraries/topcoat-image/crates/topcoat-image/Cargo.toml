@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-image"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/image"
+documentation = "https://rustblocks.dev/image#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Crop, rotate, resize and filter images locally"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

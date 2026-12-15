@@ -1,0 +1,122 @@
+.rbmarkdown {
+  color: #162f34;
+  font: 15px/1.45 system-ui;
+  font-variant-numeric: tabular-nums;
+  background: white;
+  border: 1px solid #d6e1dd;
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+}
+.rbmarkdown [hidden] {
+  display: none !important;
+}
+.rbmarkdown .tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  background: #eaf3f1;
+}
+.rbmarkdown .tools strong {
+  margin-right: auto;
+}
+.rbmarkdown button,
+.rbmarkdown select {
+  font: inherit;
+  background: white;
+  padding: 6px 11px;
+  border: 1px solid #b3c8c5;
+  border-radius: 6px;
+  color: #123e40;
+  cursor: pointer;
+}
+.rbmarkdown button:hover {
+  background: #dcf5ee;
+}
+.rbmarkdown button.primary {
+  background: #07574f;
+  color: white;
+}
+.rbmarkdown table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.rbmarkdown :is(th, td) {
+  text-align: right;
+  padding: 10px;
+  border-bottom: 1px solid #dde8e4;
+}
+.rbmarkdown tr > :first-child {
+  text-align: left;
+}
+.rbmarkdown th {
+  font-weight: 600;
+}
+.rbmarkdown .scroll {
+  overflow: auto;
+}
+.rbmarkdown .reading {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+.rbmarkdown nav {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  max-width: 100%;
+  background: none;
+  gap: 3px;
+  padding: 0;
+}
+.rbmarkdown nav button {
+  text-align: left;
+  border: none;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.rbmarkdown button[aria-current="true"] {
+  background: #e2f2ee;
+}
+.rbmarkdown article {
+  min-width: min(100%, 230px);
+  flex: 1;
+  overflow: auto;
+  max-height: 430px;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.rbmarkdown article :is(h1, h2, h3) {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  margin: 12px 0;
+  font-size: 22px;
+}
+.rbmarkdown article h1 {
+  font-size: 30px;
+  margin-top: 0;
+}
+.rbmarkdown article blockquote {
+  border-left: 3px solid teal;
+  padding-left: 16px;
+  margin: 16px 0;
+}
+.rbmarkdown article ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+.rbmarkdown article a {
+  text-decoration: underline;
+  color: #146e69;
+}
+.rbmarkdown .original {
+  overflow: auto;
+  max-height: 450px;
+  padding: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

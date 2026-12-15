@@ -1,0 +1,34 @@
+{
+  "requested": [
+    "chart",
+    "chart_axis",
+    "chart_legend",
+    "chart_tooltip",
+    "data_grid",
+    "date_range_picker",
+    "line_chart"
+  ],
+  "hashes": {
+    "chart.rs": "c8677b031d8709f4b43b6679094873d220ebba9405dd03cff1445278ebe11493",
+    "chart_axis.rs": "eefcc80d17a6ada7fa78701523475f7c1462b886ada2371571910711cf8dc1b3",
+    "chart_legend.rs": "821ed11cd9dfb58a050334a93e29c8e01f1765c3572a0f4779983adb45bcffd0",
+    "chart_tooltip.rs": "ad802f45de97de121a34a9845179ce56558dd7da7673a320baf6d1579560c67c",
+    "data_grid.rs": "d45dd5ddd02412909ce08e310e5be93c1d736634e951b78db690fa6e42d8a6a9",
+    "date_range_picker.rs": "f56856d36efad49f22ae4308bbfe31adf6f82a8c30035e982bf8e73538d5bd60",
+    "line_chart.rs": "203f54ffd4efb321c1da406a123c81201e13e6b9830d635b554119b41e25d9d4",
+    "topcoat_calendar/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
+    "topcoat_calendar/mod.rs": "64baa5ae8e894d8b9495682de3ef06099be77abafbff478747f27f397617795d",
+    "topcoat_graph/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
+    "topcoat_graph/fmt.rs": "de7660804f54be112fb8b91ad06444f093ae6fe1c4675e05676d1b88036dd6fc",
+    "topcoat_graph/layout.rs": "221f4491aed542d10510b8dcfe35f4862be06dff73cdf93eff9908176dcc7da7",
+    "topcoat_graph/mod.rs": "dccdad5195137bf36620ee462b5735453ccf7eb3335ca6d67f648e02f2104cc6",
+    "topcoat_graph/path.rs": "5234c1d6f5fe52dd1cfdd8587fea359925af718e5678416a5748446d0f4df534",
+    "topcoat_graph/pie.rs": "16d30ae7d6133a1432b311880b8f3040e3d170eec40ca0e5e87de750180195c6",
+    "topcoat_graph/scale.rs": "527bcdc03c30a94d0f78b80240342d48c1105c3e6a445f97d4c24f77518790c0",
+    "topcoat_graph/stack.rs": "136c943de2565d6537f327f846fdc36fabd6ea54a4df55d6272a5059928e8ef5",
+    "topcoat_graph/ticks.rs": "df4c9bc45b51027a450f22eba4527565801ee913a32cd536c019c1ec91ee9566",
+    "topcoat_grid/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
+    "topcoat_grid/grid.js": "74eea50f03393eb950d4e320dc7e6b51a56e0d752705c2aa0fe921a72e7b00b6",
+    "topcoat_grid/mod.rs": "f7a42f9659f6a00ba04eefd37d4b242d9c632aba93366b39ee7a47b442346d7f"
+  }
+}

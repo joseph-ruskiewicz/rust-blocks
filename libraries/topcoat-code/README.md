@@ -1,0 +1,47 @@
+# Topcoat Code
+
+Syntax highlighting, line numbers and find and replace for source files.
+
+[Live demo and documentation](https://rustblocks.dev/code)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add code_editor
+```
+
+Import `crate::components::code_editor::code_editor`. Serve `crate::components::topcoat_code::CSS` as a stylesheet and `crate::components::topcoat_code::JS` as a deferred script. See the [demo routes](site/src/code.rs).
+
+```rust
+use crate::components::topcoat_code::Document;
+
+let doc = Document::new("main.rs", "fn main() {}");
+
+// Inside view!
+code_editor(document: doc)
+```
+
+Press Ctrl+F or Cmd+F to search. Matches are literal and case sensitive. The editor uses lightweight token highlighting for Rust and JavaScript up to 200,000 characters, with a plain text fallback. Listen for codechange to read detail.text. Dispatch codeopen to .tce with detail containing name and text to load a file. Save changes in your app before switching.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39492 cargo run --locked
+```
+
+Open http://127.0.0.1:39492/code. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-code/registry/components. From site run `topcoat ui add code_editor --registry topcoat-code --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.

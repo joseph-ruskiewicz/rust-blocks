@@ -1,0 +1,7 @@
+use crate::components::topcoat_diff::Diff;
+
+let diff = Diff::new("let n = 2;", "let n = 3;").unwrap();
+
+// Inside view!
+code_diff(title: String::from("main.rs"),
+    diff: diff, editable: true)

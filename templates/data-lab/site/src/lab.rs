@@ -8,8 +8,8 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-fn demo_databuilder() -> topcoat_databuilder::Dataset {
-    use topcoat_databuilder::*;
+fn demo_databuilder() -> crate::components::topcoat_databuilder::Dataset {
+    use crate::components::topcoat_databuilder::*;
     let mut d = Dataset::default();
     d.add("Team", FieldType::Text);
     d.add("Visits", FieldType::Number);
@@ -17,8 +17,8 @@ fn demo_databuilder() -> topcoat_databuilder::Dataset {
     d
 }
 
-fn demo_query() -> topcoat_query::Table {
-    use topcoat_query::*;
+fn demo_query() -> crate::components::topcoat_query::Table {
+    use crate::components::topcoat_query::*;
     let mut t = Table::new(&["Team", "Visits", "Region"]);
     for row in [
         ["Harbor", "510", "East"],
@@ -31,8 +31,8 @@ fn demo_query() -> topcoat_query::Table {
     t
 }
 
-fn demo_inspector() -> topcoat_inspector::Document {
-    use topcoat_inspector::*;
+fn demo_inspector() -> crate::components::topcoat_inspector::Document {
+    use crate::components::topcoat_inspector::*;
     Document::new(
         r#"{
   "team": "Harbor",
@@ -51,9 +51,9 @@ async fn lab_js(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/javascript")
         .body(Body::from(
             [
-                topcoat_databuilder::JS,
-                topcoat_query::JS,
-                topcoat_inspector::JS,
+                crate::components::topcoat_databuilder::JS,
+                crate::components::topcoat_query::JS,
+                crate::components::topcoat_inspector::JS,
                 include_str!("lab.js"),
             ]
             .join("\n;\n"),
@@ -65,9 +65,9 @@ async fn lab_css(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/css")
         .body(Body::from(
             [
-                topcoat_databuilder::CSS,
-                topcoat_query::CSS,
-                topcoat_inspector::CSS,
+                crate::components::topcoat_databuilder::CSS,
+                crate::components::topcoat_query::CSS,
+                crate::components::topcoat_inspector::CSS,
                 include_str!("lab.css"),
             ]
             .join("\n"),

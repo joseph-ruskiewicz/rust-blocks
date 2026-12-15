@@ -1,0 +1,6 @@
+use crate::components::topcoat_code::Document;
+
+let doc = Document::new("main.rs", "fn main() {}");
+
+// Inside view!
+code_editor(document: doc)

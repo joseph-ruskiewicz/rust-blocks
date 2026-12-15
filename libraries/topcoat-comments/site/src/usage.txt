@@ -1,0 +1,5 @@
+use crate::components::topcoat_comments::Thread;
+let mut thread = Thread::new("Cover illustration");
+thread.post(None, "Maya", "@Alex Review the crop?");
+// Inside view!
+comment_thread(data: thread)

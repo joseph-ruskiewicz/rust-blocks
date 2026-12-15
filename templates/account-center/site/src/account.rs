@@ -8,18 +8,18 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-fn demo_auth() -> topcoat_auth::Providers {
-    use topcoat_auth::*;
+fn demo_auth() -> crate::components::topcoat_auth::Providers {
+    use crate::components::topcoat_auth::*;
     Providers::new(&["Company SSO", "GitHub", "Google"]).demo()
 }
 
-fn demo_settings() -> topcoat_settings::Preferences {
-    use topcoat_settings::*;
+fn demo_settings() -> crate::components::topcoat_settings::Preferences {
+    use crate::components::topcoat_settings::*;
     Preferences::new("Beacon Studio")
 }
 
-fn demo_onboarding() -> topcoat_onboarding::Checklist {
-    use topcoat_onboarding::*;
+fn demo_onboarding() -> crate::components::topcoat_onboarding::Checklist {
+    use crate::components::topcoat_onboarding::*;
     let mut c = Checklist::new(&[
         "Choose a team name",
         "Pick your theme",
@@ -36,9 +36,9 @@ async fn account_js(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/javascript")
         .body(Body::from(
             [
-                topcoat_auth::JS,
-                topcoat_settings::JS,
-                topcoat_onboarding::JS,
+                crate::components::topcoat_auth::JS,
+                crate::components::topcoat_settings::JS,
+                crate::components::topcoat_onboarding::JS,
                 include_str!("account.js"),
             ]
             .join("\n;\n"),
@@ -50,9 +50,9 @@ async fn account_css(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/css")
         .body(Body::from(
             [
-                topcoat_auth::CSS,
-                topcoat_settings::CSS,
-                topcoat_onboarding::CSS,
+                crate::components::topcoat_auth::CSS,
+                crate::components::topcoat_settings::CSS,
+                crate::components::topcoat_onboarding::CSS,
                 include_str!("account.css"),
             ]
             .join("\n"),

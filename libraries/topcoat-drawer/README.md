@@ -1,0 +1,49 @@
+# Topcoat Drawer
+
+Open a side panel for contextual details and actions.
+
+[Live demo and documentation](https://rustblocks.dev/drawer)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add side_drawer
+```
+
+Import `crate::components::side_drawer::side_drawer`. Serve `crate::components::topcoat_drawer::CSS` as a stylesheet and `crate::components::topcoat_drawer::JS` as a deferred script. See the [demo routes](site/src/drawer.rs).
+
+```rust
+use crate::components::topcoat_drawer::*;
+let data = Drawer::new("View shipment","Shipment 1842","In transit. Your parcel is due on Friday.","Acknowledge").unwrap();
+// Inside view!
+side_drawer(data: data)
+```
+
+Build a Drawer with a trigger, heading, body and action. Handle drawerchange events with the result. Keep the native dialog focus behavior.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39654 cargo run --locked
+```
+
+Open http://127.0.0.1:39654/drawer. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-drawer/registry/components. From site run `topcoat ui add side_drawer --registry topcoat-drawer --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the libraries workspace. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex drawer`. Use `claude` or `gemini` for those clients.
+
+[Agent skill](skills/topcoat-drawer/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-drawer.zip)

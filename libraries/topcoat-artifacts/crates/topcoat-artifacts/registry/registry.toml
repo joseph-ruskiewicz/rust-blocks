@@ -1,0 +1,4 @@
+version = 1
+
+[components.artifact_viewer]
+source = "components/artifact_viewer.rs"

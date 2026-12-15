@@ -17,11 +17,8 @@ Open http://127.0.0.1:4000/lab. Edit site/src/lab.rs for the layout and initial 
 
 The builder produces typed rows locally. Query filters them without executing SQL. Export filtered JSON downloads just the visible subset, while Save JSON downloads every generated record. The inspector does not modify the input dataset.
 
-The template uses three standalone crates. To add the same components to a new Topcoat project using the combined registry, run
+In another Topcoat UI app, install these components with the Topcoat Blocks CLI.
 
 ```sh
-cargo add rust-blocks --features databuilder,query,inspector
-topcoat ui add data_builder query_builder json_inspector --registry rust-blocks
+topcoat-blocks add data_builder query_builder json_inspector
 ```
-
-Use the corresponding rust_blocks modules in place of standalone crate imports.

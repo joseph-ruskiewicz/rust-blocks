@@ -1,0 +1,134 @@
+.rbpresence {
+  color: #162f34;
+  font: 15px/1.45 system-ui;
+  font-variant-numeric: tabular-nums;
+  background: white;
+  border: 1px solid #d6e1dd;
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+}
+.rbpresence [hidden] {
+  display: none !important;
+}
+.rbpresence .tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  background: #eaf3f1;
+}
+.rbpresence .tools strong {
+  margin-right: auto;
+}
+.rbpresence button,
+.rbpresence select {
+  font: inherit;
+  background: white;
+  padding: 6px 11px;
+  border: 1px solid #b3c8c5;
+  border-radius: 6px;
+  color: #123e40;
+  cursor: pointer;
+}
+.rbpresence button:hover {
+  background: #dcf5ee;
+}
+.rbpresence button.primary {
+  background: #07574f;
+  color: white;
+}
+.rbpresence table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.rbpresence :is(th, td) {
+  text-align: right;
+  padding: 10px;
+  border-bottom: 1px solid #dde8e4;
+}
+.rbpresence tr > :first-child {
+  text-align: left;
+}
+.rbpresence th {
+  font-weight: 600;
+}
+.rbpresence .scroll {
+  overflow: auto;
+}
+.rbpresence input {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #aec9c3;
+  border-radius: 6px;
+  padding: 6px 9px;
+  width: 145px;
+}
+.rbpresence .roster,
+.rbpresence .practice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  gap: 12px;
+}
+.rbpresence .faces {
+  display: flex;
+  flex-wrap: wrap;
+  padding-left: 6px;
+}
+.rbpresence .faces span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  border: 2px solid white;
+  margin-left: -6px;
+  font: bold 12px system-ui;
+  color: white;
+}
+.rbpresence .editing {
+  color: #16705d;
+  overflow-wrap: anywhere;
+}
+.rbpresence .surface {
+  height: 280px;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+  background:
+    radial-gradient(#c1d2d2 1px, transparent 1px) 0 0/16px 16px,
+    #f5f8fa;
+}
+.rbpresence .surface > div:first-child {
+  background: white;
+  padding: 20px;
+  border: 1px solid #d6e1dd;
+  border-radius: 8px;
+}
+.rbpresence .surface a {
+  color: #07574f;
+  text-decoration: underline;
+}
+.rb-peer {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+  padding: 4px 8px;
+  font: 600 12px system-ui;
+  color: white;
+  border-radius: 0 8px 8px 8px;
+  max-width: 125px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.rb-peer[hidden] {
+  display: none !important;
+}

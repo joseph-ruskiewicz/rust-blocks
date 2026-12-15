@@ -1,0 +1,4 @@
+use crate::components::topcoat_heatmap::Matrix;
+let matrix=Matrix::new(&["Morning"],&["Mon","Tue"],vec![vec![10,21]]).unwrap();
+// Inside view!
+heat_map(data: matrix)

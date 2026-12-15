@@ -1,0 +1,4 @@
+version = 1
+
+[components.shopping_cart]
+source = "components/shopping_cart.rs"

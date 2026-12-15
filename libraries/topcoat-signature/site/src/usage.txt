@@ -1,0 +1,4 @@
+use crate::components::topcoat_signature::Signature;
+let pad = Signature::new("Sign here");
+// Inside view!
+signature_pad(data: pad)

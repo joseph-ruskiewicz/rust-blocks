@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-whiteboard"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/whiteboard"
+documentation = "https://rustblocks.dev/whiteboard#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Sketch, annotate and arrange notes on a zoomable canvas"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

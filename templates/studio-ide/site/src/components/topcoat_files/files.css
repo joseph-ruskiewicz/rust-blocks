@@ -1,0 +1,132 @@
+.tfm {
+  color: #393229;
+  --line: #e3dfd8;
+}
+.tfm-top,
+.tfm-bottom,
+.tfm-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tfm h1 {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  margin-right: auto;
+}
+.tfm button,
+.tfm select {
+  border: 1px solid var(--line);
+  padding: 7px 13px;
+  border-radius: 8px;
+  font: 500 14px system-ui;
+  background: white;
+  color: inherit;
+  cursor: pointer;
+  min-width: 0;
+  max-width: 100%;
+}
+.tfm .tfm-path {
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+  margin-top: 18px;
+  padding: 9px;
+  background: white;
+}
+.tfm-path button {
+  border: none;
+  color: #875324;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.tfm-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  background: white;
+  border-inline: 1px solid var(--line);
+}
+.tfm-list,
+.tfm-preview {
+  padding: 18px;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  height: 340px;
+}
+.tfm-list > div {
+  padding: 4px;
+}
+.tfm-list button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  border: none;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 11px;
+}
+.tfm-list button:first-child:before {
+  content: "";
+  width: 15px;
+  height: 19px;
+  border: 1px solid #8897a6;
+  border-radius: 3px;
+  background: #ecf3fa;
+  flex-shrink: 0;
+}
+.tfm-list [data-folder="true"] button:first-child:before {
+  width: 21px;
+  height: 15px;
+  background: #e7b45b;
+  border-color: #dca649;
+  box-shadow: -2px -5px 0 -2px #cf9236;
+}
+.tfm button:hover,
+.tfm button[aria-pressed="true"],
+.tfm .over {
+  background: #fff1d8;
+}
+.tfm-preview {
+  background: #faf8f4;
+  border-left: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.tfm-preview pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 14px/1.65 monospace;
+  margin-top: 16px;
+}
+.tfm-bottom {
+  border: 1px solid var(--line);
+  border-radius: 0 0 12px 12px;
+  background: white;
+  padding: 12px 18px;
+  flex-wrap: wrap;
+}
+.tfm-bottom output {
+  margin-right: auto;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.tfm-bottom button {
+  color: white;
+  background: #805220;
+}
+.tfm-bottom button:hover {
+  background: #613b11;
+}
+.tfm :disabled {
+  opacity: 0.55;
+}
+@media (max-width: 680px) {
+  .tfm-content {
+    display: block;
+  }
+  .tfm-list,
+  .tfm-preview {
+    height: 230px;
+    padding: 10px;
+  }
+}

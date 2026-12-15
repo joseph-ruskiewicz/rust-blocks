@@ -1,0 +1,1 @@
+Each Step targets an element ID without the # prefix. The tour skips missing or hidden targets and restores focus to the launcher after closing. Navigate with Back, Next or the arrow keys. Escape ends the tour. Listen for tourchange on the component to receive detail.target, detail.index and detail.state (step, skipped or finished).

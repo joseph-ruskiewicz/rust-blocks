@@ -1,0 +1,7 @@
+# Topcoat UI install state. Managed by `topcoat ui`.
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-upload.components.file_upload]
+hash = "sha256:9d39d8f9e9b6ca15c7555a1c0baea836ab5f119e989d5a781855960e8a2b26b3"
+file = "src/components/file_upload.rs"

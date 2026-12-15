@@ -1,0 +1,4 @@
+version = 1
+
+[components.markdown_reader]
+source = "components/markdown_reader.rs"

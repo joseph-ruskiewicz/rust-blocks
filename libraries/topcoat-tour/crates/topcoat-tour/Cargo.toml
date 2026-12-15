@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-tour"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/tour"
+documentation = "https://rustblocks.dev/tour#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Accessible page tours with spotlighted targets and step navigation"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

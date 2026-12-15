@@ -1,0 +1,4 @@
+use crate::components::topcoat_mentions::*;
+let data = Directory::new(&["alex","alina","casey","morgan","sam"]);
+// Inside view!
+mention_input(data: data)

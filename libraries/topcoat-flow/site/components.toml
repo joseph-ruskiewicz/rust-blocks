@@ -1,0 +1,13 @@
+# Topcoat UI install state. Managed by `topcoat ui`.
+version = 1
+components_dir = "src/components"
+
+[theme]
+name = "neutral"
+registry = "topcoat"
+hash = "sha256:5e370e648fef95d78c8b048d99be7f7d79fd82132f8c9cc1ce854d3b73024137"
+file = "styles.css"
+
+[registries.topcoat-flow.components.flow_canvas]
+hash = "sha256:ed9358a412eee7efd66febc8a40a67b09dc7cccfb38eb0cd3bf6c932d9b134b8"
+file = "src/components/flow_canvas.rs"

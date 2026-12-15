@@ -1,0 +1,7 @@
+use crate::components::topcoat_gantt::{Schedule, Task};
+let plan = Schedule::new(vec![
+    Task::new("Design", 0, 3, 50, &[]),
+    Task::new("Launch", 3, 0, 0, &[0]),
+]).unwrap();
+// Inside view!
+gantt_chart(data: plan)

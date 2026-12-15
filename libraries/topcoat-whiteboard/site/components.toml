@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-whiteboard.components.drawing_board]
+hash = "sha256:7dee571b0fc4a8511afd8eb826fb44ad36c4cf4ffc564be9350ef1f93ceb46a0"
+file = "src/components/drawing_board.rs"

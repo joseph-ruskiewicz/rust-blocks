@@ -1,0 +1,4 @@
+version = 1
+
+[components.presence_bar]
+source = "components/presence_bar.rs"

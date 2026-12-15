@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-slides"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/slides"
+documentation = "https://rustblocks.dev/slides#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Present slides with keyboard controls, speaker notes and fullscreen mode"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

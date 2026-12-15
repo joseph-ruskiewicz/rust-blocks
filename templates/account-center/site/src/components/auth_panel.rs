@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_auth::*;
+use super::topcoat_auth::*;
 #[component]
 pub async fn auth_panel(cx: &Cx, data: Providers) -> Result<impl View> {
     Ok(view! {

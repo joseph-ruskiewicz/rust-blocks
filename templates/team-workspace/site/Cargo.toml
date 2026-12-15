@@ -8,11 +8,6 @@ publish = false
 topcoat = { version = "0.12.1", features = ["tailwind","ui"] }
 tokio = { version = "1", features = ["rt-multi-thread","macros"] }
 serde_json = "1"
-topcoat-comments = "0.1.0"
-topcoat-presence = "0.1.0"
-topcoat-activity = "0.1.0"
-topcoat-kanban = "0.1.1"
-topcoat-notify = "0.1.0"
 
 [build-dependencies]
 topcoat = { version = "0.12.1", default-features = false, features = ["tailwind"] }

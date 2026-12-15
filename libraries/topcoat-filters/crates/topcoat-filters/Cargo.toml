@@ -1,0 +1,19 @@
+[package]
+publish = false
+name = "topcoat-filters"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/filters"
+documentation = "https://rustblocks.dev/filters#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Nested AND and OR conditions for filtering records"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

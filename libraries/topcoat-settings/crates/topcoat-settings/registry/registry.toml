@@ -1,0 +1,4 @@
+version = 1
+
+[components.settings_panel]
+source = "components/settings_panel.rs"

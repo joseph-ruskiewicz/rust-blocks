@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-select.components.search_select]
+hash = "sha256:ea28d6a01debed77d1e49835d9b6a2215d75821c21ee9f3e310dc654c26e2fae"
+file = "src/components/search_select.rs"

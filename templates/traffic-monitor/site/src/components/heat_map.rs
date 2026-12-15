@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_heatmap::*;
+use super::topcoat_heatmap::*;
 #[component]
 pub async fn heat_map(cx: &Cx, data: Matrix) -> Result<impl View> {
     Ok(view! {

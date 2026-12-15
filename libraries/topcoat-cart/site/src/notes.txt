@@ -1,0 +1,1 @@
+Use US cents and quantities from zero through 99. Treat cartchange as a UI signal only. Recheck availability and totals on your server.

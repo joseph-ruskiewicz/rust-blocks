@@ -1,0 +1,53 @@
+# Topcoat Editor
+
+Markdown editing with a Rust preview.
+
+[Live demo and documentation](https://rustblocks.dev/editor)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add markdown_editor
+```
+
+Import `crate::components::markdown_editor::markdown_editor`. Load `crate::components::topcoat_editor::CSS` as a stylesheet and `crate::components::topcoat_editor::JS` as a deferred script. See the [example routes](site/src/editor.rs).
+
+```rust
+use crate::components::topcoat_editor::render;
+let html = render("# First draft");
+
+// Inside view!
+markdown_editor(
+    label: String::from("Notes"),
+    source: String::from("# First draft"),
+    endpoint: String::from("/preview")
+)
+```
+
+POST plain Markdown to a trusted endpoint that returns render(source) as UTF-8 text. Raw HTML appears as text and images show their alt text. Use Ctrl or Command with B, I or K. Listen for editorchange to read event.detail.source.
+
+
+## Development
+
+Edit the registry source in crates/topcoat-editor/registry/components. In site, sync the demo using `topcoat ui add markdown_editor --registry topcoat-editor --overwrite`.
+
+Run `cargo test --workspace --locked`. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium. Set PLAYWRIGHT_PATH and CHROMIUM if the module or executable lives outside its standard location.
+
+MIT licensed.
+
+
+## Run the demo
+
+Use the Topcoat 0.12 CLI and a current stable Rust compiler.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39433 cargo run --locked
+```
+
+Open http://127.0.0.1:39433/editor. Add ?embed=1 for the demo without navigation or docs.
+
+The demo sends the draft to /editor/preview for rendering after a pause in typing. It does not store it. The demo limits drafts to 128 KiB. Use a trusted same-origin preview endpoint. Its response is inserted as HTML. Download the Markdown before closing the tab.

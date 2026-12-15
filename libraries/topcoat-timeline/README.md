@@ -1,0 +1,52 @@
+# Topcoat Timeline
+
+Interactive Gantt charts with task dependencies.
+
+[Live demo and documentation](https://rustblocks.dev/timeline)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add project_timeline
+```
+
+Import `crate::components::project_timeline::project_timeline`. Serve `crate::components::topcoat_timeline::CSS` as a stylesheet and `crate::components::topcoat_timeline::JS` as a deferred script. See the [demo routes](site/src/timeline.rs).
+
+```rust
+use crate::components::topcoat_timeline::{Date, Month, Schedule, Task};
+
+let start = Date::from_calendar_date(2027, Month::April, 5).unwrap();
+let schedule = Schedule::new(vec![
+    Task::new(1, "Design", start, 3).progress(80),
+    Task::new(2, "Build", start, 5).after(1)
+]).unwrap();
+
+// Inside view!
+project_timeline(title: String::from("Plan"),
+    schedule: schedule)
+```
+
+Task durations include weekends. Dependencies use the day after a predecessor finishes. Moving work earlier preserves slack. Schedule::reschedule updates dependent dates and rejects invalid changes. Listen for timelinechange to read event.detail.tasks with ISO dates. Reset restores the sample schedule.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39442 cargo run --locked
+```
+
+Open http://127.0.0.1:39442/timeline. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-timeline/registry/components. From site run `topcoat ui add project_timeline --registry topcoat-timeline --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.

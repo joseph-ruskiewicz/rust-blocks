@@ -1,0 +1,8 @@
+use crate::components::topcoat_upload::{Format, Policy};
+
+let policy = Policy::new(2 * 1024 * 1024, 5,
+    vec![Format::Png, Format::Jpeg]).unwrap();
+
+// Inside view!
+file_upload(title: String::from("Images"),
+    policy: policy, endpoint: String::from("/receive"))

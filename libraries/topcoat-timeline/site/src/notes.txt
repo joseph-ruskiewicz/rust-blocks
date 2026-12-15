@@ -1,0 +1,1 @@
+Task durations include weekends. Dependencies use the day after a predecessor finishes. Moving work earlier preserves slack. Schedule::reschedule updates dependent dates and rejects invalid changes. Listen for timelinechange to read event.detail.tasks with ISO dates. Reset restores the sample schedule.

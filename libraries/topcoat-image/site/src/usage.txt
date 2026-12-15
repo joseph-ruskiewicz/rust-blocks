@@ -1,0 +1,4 @@
+use crate::components::topcoat_image::Picture;
+let photo = Picture::new("Last light", "/image/dunes.png");
+// Inside view!
+image_editor(data: photo)

@@ -1,0 +1,4 @@
+version = 1
+
+[components.media_gallery]
+source = "components/media_gallery.rs"

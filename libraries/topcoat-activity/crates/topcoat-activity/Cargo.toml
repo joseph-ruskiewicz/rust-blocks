@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-activity"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/activity"
+documentation = "https://rustblocks.dev/activity#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Group, filter and export a project activity history"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

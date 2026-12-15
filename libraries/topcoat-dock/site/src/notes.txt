@@ -1,0 +1,1 @@
+Drag a tab onto another tab to insert it before that tab, or drop anywhere in a group to append it. Use Move to other group on touch screens. Arrow keys select tabs or resize the focused divider. Reset layout preserves panel contents. Listen for dockchange to read detail.groups, detail.active and detail.split. Supply a Renderer that returns a Topcoat Child for each Tab.

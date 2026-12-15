@@ -1,0 +1,51 @@
+# Topcoat Sheet
+
+Editable spreadsheets with formulas and CSV import and export.
+
+[Live demo and documentation](https://rustblocks.dev/sheet)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add spreadsheet
+```
+
+Import `crate::components::spreadsheet::spreadsheet`. Serve `crate::components::topcoat_sheet::CSS` as a stylesheet and `crate::components::topcoat_sheet::JS` as a deferred script. See the [demo routes](site/src/sheet.rs).
+
+```rust
+use crate::components::topcoat_sheet::Sheet;
+
+let mut sheet = Sheet::new(vec![
+    vec!["Units".into(), "Price".into(), "Total".into()],
+    vec!["3".into(), "25".into(), String::new()],
+]).unwrap();
+sheet.set("C2", "=A2*B2").unwrap();
+
+// Inside view!
+spreadsheet(title: String::from("Order"), sheet: sheet)
+```
+
+The Rust model stores raw values in A1 through Z500. The browser evaluates arithmetic, parentheses and SUM, AVERAGE, MIN, MAX and COUNT over ranges. Double-click or press F2 to edit. Copy and paste use tab-separated values. CSV exports contain calculated values. Listen for sheetchange to read event.detail.rows. Reloading clears edits.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39471 cargo run --locked
+```
+
+Open http://127.0.0.1:39471/sheet. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-sheet/registry/components. From site run `topcoat ui add spreadsheet --registry topcoat-sheet --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.

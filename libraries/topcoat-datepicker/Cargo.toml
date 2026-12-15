@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/topcoat-datepicker", "site"]
+resolver = "3"

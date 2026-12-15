@@ -1,0 +1,4 @@
+version = 1
+
+[components.terminal_console]
+source = "components/terminal_console.rs"

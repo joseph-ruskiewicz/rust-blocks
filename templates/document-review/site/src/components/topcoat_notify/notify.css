@@ -1,0 +1,138 @@
+.tn {
+  background: white;
+  border: 1px solid #dce2df;
+  border-radius: 18px;
+  color: #1c292e;
+  box-shadow: 0 10px 32px #11273108;
+  overflow: hidden;
+  --accent: #365a51;
+}
+.tn [hidden] {
+  display: none;
+}
+.tn button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 6px;
+}
+.tn button:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.tn button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.tn-head,
+.tn-tabs,
+.tn-items > div,
+.tn-toasts > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 22px;
+  font-size: 14px;
+}
+.tn-head {
+  justify-content: space-between;
+  padding-bottom: 0;
+  color: var(--accent);
+}
+.tn h2 {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+}
+.tn h2 span {
+  vertical-align: middle;
+  background: #eff4f0;
+  border-radius: 20px;
+  padding: 3px 8px;
+  font-size: 14px;
+}
+.tn-tabs button {
+  padding: 6px 16px;
+  border-radius: 20px;
+}
+.tn-tabs button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+.tn-items {
+  max-height: 390px;
+  overflow: auto;
+}
+.tn-items > div {
+  border-top: 1px solid #e6eae8;
+}
+.tn-items > div[data-read="true"] {
+  opacity: 0.63;
+}
+.tn-items > div[data-read="true"]::before {
+  background: #a6afab;
+  box-shadow: none;
+}
+.tn [data-kind] {
+  --dot: #3777ce;
+}
+.tn [data-kind="success"] {
+  --dot: #139065;
+}
+.tn [data-kind="warning"] {
+  --dot: #db850e;
+}
+.tn [data-kind="error"] {
+  --dot: #d83d56;
+}
+.tn [data-kind]::before {
+  content: "";
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--dot) 12%, transparent);
+}
+.tn [data-kind] > :first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.tn [data-kind] > :last-child {
+  font-size: 20px;
+  color: #62706b;
+}
+.tn strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 640;
+}
+.tn [data-kind] span,
+.tn p {
+  color: #57645f;
+}
+.tn p {
+  padding: 28px;
+}
+.tn progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.tn-toasts {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  width: min(370px, 90vw);
+  z-index: 100;
+}
+.tn-toasts > div {
+  background: white;
+  box-shadow: 0 8px 36px #17322729;
+  margin-top: 8px;
+  border-radius: 12px;
+  border: 1px solid #dde5e1;
+}

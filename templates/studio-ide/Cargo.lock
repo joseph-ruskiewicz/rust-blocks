@@ -750,14 +750,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-code",
- "topcoat-command",
- "topcoat-diff",
- "topcoat-dock",
- "topcoat-files",
- "topcoat-notify",
- "topcoat-terminal",
- "topcoat-tree",
 ]
 
 [[package]]
@@ -1576,18 +1568,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-code"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fec3c54d14fd97b6ef331211f068fcbba181804e0bfd74b3261c52401e57f8a4"
-
-[[package]]
-name = "topcoat-command"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3fec5773493fc24060ce249050604b02292034bf6ec8cf2fcd2441b458994c6d"
-
-[[package]]
 name = "topcoat-cookie"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1639,24 +1619,6 @@ dependencies = [
  "syn 3.0.10",
  "topcoat-core-grammar",
 ]
-
-[[package]]
-name = "topcoat-diff"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9ca835f86b3b958af5cea41f075a0ecba10c97553fe15c057a6c1bfad3f2200e"
-
-[[package]]
-name = "topcoat-dock"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1bb56d53039a8f69ea71a49b194f68191bf087e6cfee9d74d3e017c2551193f6"
-
-[[package]]
-name = "topcoat-files"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6d3d3037c92bcd007dc0c632e87ae503cb44445e775fbf8332a8c5c8fc685163"
 
 [[package]]
 name = "topcoat-font"
@@ -1763,12 +1725,6 @@ dependencies = [
  "topcoat-view",
  "topcoat-view-macro",
 ]
-
-[[package]]
-name = "topcoat-notify"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68a35454e2fbaf664e852d36c04b842955fdca4aa0e0b430cc1b63f4aad6b2cd"
 
 [[package]]
 name = "topcoat-router"
@@ -1902,18 +1858,6 @@ dependencies = [
  "topcoat-core",
  "ureq",
 ]
-
-[[package]]
-name = "topcoat-terminal"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b90335e9e003d2bfb12ab235bc91f9e06773ab239d19c682be59840d0022de25"
-
-[[package]]
-name = "topcoat-tree"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "822ed4e4d7a84a0b92ee73033feb79f59170f87f850c202e56faed9da2946607"
 
 [[package]]
 name = "topcoat-ui-registry"

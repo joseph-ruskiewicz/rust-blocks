@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_diff::Diff;
+use super::topcoat_diff::Diff;
 #[component]
 pub async fn code_diff(
     cx: &Cx,

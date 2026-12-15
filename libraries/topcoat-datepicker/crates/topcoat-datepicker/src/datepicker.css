@@ -1,0 +1,94 @@
+.rbdatepicker {
+  color: #162f34;
+  font: 15px/1.45 system-ui;
+  font-variant-numeric: tabular-nums;
+  background: white;
+  border: 1px solid #d6e1dd;
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+}
+.rbdatepicker [hidden] {
+  display: none !important;
+}
+.rbdatepicker .tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  background: #eaf3f1;
+}
+.rbdatepicker .tools strong {
+  margin-right: auto;
+}
+.rbdatepicker button,
+.rbdatepicker select {
+  font: inherit;
+  background: white;
+  padding: 6px 11px;
+  border: 1px solid #b3c8c5;
+  border-radius: 6px;
+  color: #123e40;
+  cursor: pointer;
+}
+.rbdatepicker button:hover {
+  background: #dcf5ee;
+}
+.rbdatepicker button.primary {
+  background: #07574f;
+  color: white;
+}
+.rbdatepicker table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.rbdatepicker :is(th, td) {
+  text-align: right;
+  padding: 10px;
+  border-bottom: 1px solid #dde8e4;
+}
+.rbdatepicker tr > :first-child {
+  text-align: left;
+}
+.rbdatepicker th {
+  font-weight: 600;
+}
+.rbdatepicker .scroll {
+  overflow: auto;
+}
+.rbdatepicker .fields,
+.rbdatepicker .presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px;
+}
+.rbdatepicker label {
+  flex: 1;
+  min-width: 145px;
+}
+.rbdatepicker input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  color: #123e40;
+  padding: 10px;
+  border: 1px solid #b3c8c5;
+  border-radius: 8px;
+  background: white;
+}
+.rbdatepicker output,
+.rbdatepicker p {
+  display: block;
+  padding: 0 18px 16px;
+  margin: 0;
+}
+.rbdatepicker output {
+  font-weight: 650;
+  font-size: 18px;
+}
+.rbdatepicker p {
+  color: #815037;
+}

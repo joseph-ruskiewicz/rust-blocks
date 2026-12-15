@@ -1,0 +1,7 @@
+# Topcoat UI install state. Managed by `topcoat ui`.
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-notify.components.notification_center]
+hash = "sha256:f39ebcd276a43d6ece433b4cf48c74cb6d8dd0a8b7d345d3de044ac06ab51cff"
+file = "src/components/notification_center.rs"

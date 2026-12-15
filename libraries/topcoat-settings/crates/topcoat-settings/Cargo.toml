@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-settings"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/settings"
+documentation = "https://rustblocks.dev/settings#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Edit grouped preferences and review unsaved changes"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

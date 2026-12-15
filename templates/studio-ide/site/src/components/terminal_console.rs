@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_terminal::Terminal;
+use super::topcoat_terminal::Terminal;
 #[component]
 pub async fn terminal_console(cx: &Cx, title: String, terminal: Terminal) -> Result<impl View> {
     Ok(view! {

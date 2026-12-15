@@ -1,0 +1,1 @@
+Use .optional(), .repeat(max) and .when(key, value) to configure fields. POST a JSON map of keys to string arrays to the endpoint. Call Form::validate and return a JSON map of field errors or {} on success. Only save the validated values.

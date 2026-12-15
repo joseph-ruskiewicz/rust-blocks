@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_signature::*;
+use super::topcoat_signature::*;
 #[component]
 pub async fn signature_pad(cx: &Cx, data: Signature) -> Result<impl View> {
     Ok(view! {

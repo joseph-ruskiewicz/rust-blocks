@@ -1,0 +1,4 @@
+use crate::components::topcoat_tabs::*;
+let data = Tabs::new(&[("Summary","Launch the fall collection"),("Tasks","Finish product photography"),("Notes","Review samples on Tuesday")],0).unwrap();
+// Inside view!
+tab_group(data: data)

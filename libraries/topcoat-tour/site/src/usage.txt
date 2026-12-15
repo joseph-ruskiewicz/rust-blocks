@@ -1,0 +1,9 @@
+use crate::components::topcoat_tour::{Step, Tour};
+
+let steps = Tour::new(vec![
+    Step::new("draft", "Your draft", "Edit this text."),
+]).unwrap();
+
+// Inside view!
+<textarea id="draft"></textarea>
+guided_tour(label: String::from("Start tour"), tour: steps)

@@ -1,0 +1,4 @@
+use crate::components::topcoat_auth::Providers;
+let providers=Providers::new(&["Company SSO","GitHub"]);
+// Inside view!
+auth_panel(data: providers)

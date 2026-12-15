@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-sparkline.components.spark_line]
+hash = "sha256:52cd2ab8bfb8dbff9b2226c22e18183d73c73ebe14cd4b3bfda08d185d250832"
+file = "src/components/spark_line.rs"

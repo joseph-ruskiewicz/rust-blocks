@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_pivot::*;
+use super::topcoat_pivot::*;
 #[component]
 pub async fn pivot_table(cx: &Cx, data: Pivot) -> Result<impl View> {
     Ok(view! {

@@ -1,0 +1,1 @@
+Open a second tab to see a peer in the same browser. Set data-remote on the section before initialization for a custom transport. Forward presencechange details to peers and dispatch presenceapply on receipt. Positions are fractions of the surface. Peers expire after 12 seconds. Display names are not authenticated.

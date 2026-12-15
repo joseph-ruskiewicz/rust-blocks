@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+members = ["crates/topcoat-graph", "site"]
+
+[workspace.package]
+version = "0.1.2"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+homepage = "https://rustblocks.dev/graph"
+rust-version = "1.88"

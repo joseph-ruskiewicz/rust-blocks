@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-reasoning.components.decision_log]
+hash = "sha256:43709cde7e87078f14bb7ca2ff56929730a1cbc1ad9822cdc3510805d1539fd1"
+file = "src/components/decision_log.rs"

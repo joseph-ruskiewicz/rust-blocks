@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-comments.components.comment_thread]
+hash = "sha256:6361ed2b4ab720b218fb6f11e5d43bd9e323fe30d8ad4daa5a743021b90114e7"
+file = "src/components/comment_thread.rs"

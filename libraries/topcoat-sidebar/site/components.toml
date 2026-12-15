@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-sidebar.components.side_nav]
+hash = "sha256:e70a753c18b8712f48ea790843b6b89a56b8f3e79d2f7d3338cd537550b03c78"
+file = "src/components/side_nav.rs"

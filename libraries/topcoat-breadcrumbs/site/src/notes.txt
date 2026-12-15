@@ -1,0 +1,1 @@
+Use Trail::new for ordered labels. The current position emits trailchange. Map the index to application routes inside your own handler.

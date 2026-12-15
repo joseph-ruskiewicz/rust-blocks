@@ -1,0 +1,4 @@
+version = 1
+
+[components.file_tree]
+source = "components/file_tree.rs"

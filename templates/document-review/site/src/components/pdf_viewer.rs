@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_pdf::*;
+use super::topcoat_pdf::*;
 #[component]
 pub async fn pdf_viewer(cx: &Cx, data: Document) -> Result<impl View> {
     Ok(view! {

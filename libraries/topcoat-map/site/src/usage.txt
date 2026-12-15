@@ -1,0 +1,8 @@
+use crate::components::topcoat_map::Marker;
+
+let points = vec![
+    Marker::new("Tokyo", "Studio", 35.68, 139.69).unwrap(),
+];
+
+// Inside view!
+marker_map(title: String::from("Offices"), markers: points)

@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-agent.components.agent_run]
+hash = "sha256:21f67912f5bb7c0e0ae05defbfcbb44ff62bdf36dd59caf531f190bc31d885e3"
+file = "src/components/agent_run.rs"

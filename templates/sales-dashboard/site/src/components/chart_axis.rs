@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_graph::{Band, Orientation, Tick};
+use super::topcoat_graph::{Band, Orientation, Tick};
 
 use super::chart::percent;
 

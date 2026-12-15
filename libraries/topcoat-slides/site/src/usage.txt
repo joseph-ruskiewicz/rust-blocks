@@ -1,0 +1,5 @@
+use crate::components::topcoat_slides::Deck;
+let mut deck=Deck::default();
+deck.add("Field notes","A coastal guide","Introduce the team.");
+// Inside view!
+slide_deck(data: deck)

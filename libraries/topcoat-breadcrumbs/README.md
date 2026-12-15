@@ -1,0 +1,49 @@
+# Topcoat Breadcrumbs
+
+Collapse long breadcrumb trails and navigate to ancestors.
+
+[Live demo and documentation](https://rustblocks.dev/breadcrumbs)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add breadcrumb_trail
+```
+
+Import `crate::components::breadcrumb_trail::breadcrumb_trail`. Serve `crate::components::topcoat_breadcrumbs::CSS` as a stylesheet and `crate::components::topcoat_breadcrumbs::JS` as a deferred script. See the [demo routes](site/src/breadcrumbs.rs).
+
+```rust
+use crate::components::topcoat_breadcrumbs::*;
+let data = Trail::new(&["Home","Studio","Design","Brand","Logos"]).unwrap();
+// Inside view!
+breadcrumb_trail(data: data)
+```
+
+Use Trail::new for ordered labels. The current position emits trailchange. Map the index to application routes inside your own handler.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39643 cargo run --locked
+```
+
+Open http://127.0.0.1:39643/breadcrumbs. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-breadcrumbs/registry/components. From site run `topcoat ui add breadcrumb_trail --registry topcoat-breadcrumbs --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the libraries workspace. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex breadcrumbs`. Use `claude` or `gemini` for those clients.
+
+[Agent skill](skills/topcoat-breadcrumbs/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-breadcrumbs.zip)

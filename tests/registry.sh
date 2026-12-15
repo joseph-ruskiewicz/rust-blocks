@@ -12,7 +12,7 @@ echo 'topcoat = { version = "0.12.1", features = ["ui", "tailwind", "icon-iconif
 mode=${1:-local}
 case "$mode" in
 local) echo "rust-blocks = { path = \"$pkg\", features = [\"all\"] }" >> Cargo.toml ;;
-published) cargo add rust-blocks@0.1.6 --features gantt,media ;;
+published) cargo add rust-blocks@0.1.7 --features gantt,media ;;
 *) echo "Choose local or published" >&2; exit 2 ;;
 esac
 printf '\n[build-dependencies]\ntopcoat = { version = "0.12.1", default-features = false, features = ["icon-iconify","tailwind"] }\n' >>Cargo.toml
@@ -21,9 +21,9 @@ cp "$root/build.rs" build.rs
 printf '#[allow(dead_code)]\nmod components;\nfn main(){let _ = rust_blocks::gantt::Schedule::new(vec![]);}\n' >src/main.rs
 topcoat ui add gantt_chart media_gallery --registry rust-blocks
 cargo check --quiet
-if [ "$mode" = published ];then cargo add rust-blocks@0.1.6 --features all;fi
+if [ "$mode" = published ];then cargo add rust-blocks@0.1.7 --features all;fi
 names=$(sed -n 's/^\[components\.\([a-z_]*\)\]$/\1/p' "$pkg/registry/registry.toml")
 topcoat ui add $names --registry rust-blocks --overwrite
 cargo check --quiet
-test "$(grep -c '^\[registries.rust-blocks.components.' components.toml)" = 84
+test "$(grep -c '^\[registries.rust-blocks.components.' components.toml)" = 99
 echo "Registry OK"

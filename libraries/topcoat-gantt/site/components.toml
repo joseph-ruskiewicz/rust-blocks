@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-gantt.components.gantt_chart]
+hash = "sha256:bdcfe50e273e03b079d2f891a51da4f7a416879e960b6934e4821ce607525239"
+file = "src/components/gantt_chart.rs"

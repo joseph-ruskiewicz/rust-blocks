@@ -8,9 +8,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-auth",
- "topcoat-onboarding",
- "topcoat-settings",
 ]
 
 [[package]]
@@ -1571,12 +1568,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-auth"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "00656f7db02b4cf876392a59ec2197582e2ef6354db19455d1caeef674712403"
-
-[[package]]
 name = "topcoat-cookie"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1736,12 +1727,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-onboarding"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77bcba011d40d2a83c78068cc40136945bab12735f4f326b242e8eac7e32be83"
-
-[[package]]
 name = "topcoat-router"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1861,12 +1846,6 @@ dependencies = [
  "topcoat-core",
  "web-time",
 ]
-
-[[package]]
-name = "topcoat-settings"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f73559cc8fe8344b8fbe56be6f909d5a56cd692058af44b8b508f463fde2b22b"
 
 [[package]]
 name = "topcoat-tailwind"

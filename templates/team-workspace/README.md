@@ -27,11 +27,10 @@ The relay limits rooms to 12 participants and 200 changes. The process drops idl
 
 The five editable components live under `site/src/components`. The template uses the Kanban markup and CSS with custom handlers for shared card creation and moves. Task IDs anchor comment threads. `init.js` chooses the board as the cursor surface before initializing Presence. `workspace.js` connects comment events to Activity and Notify. `relay.rs` serves POST /relay/sync. Serve over HTTPS or localhost for random IDs and clipboard access.
 
-This example uses the individual crates. For an app using the combined registry, run
+In another Topcoat UI app, install these components with the Topcoat Blocks CLI.
 
 ```sh
-cargo add rust-blocks --features comments,presence,activity,kanban,notify
-topcoat ui add comment_thread presence_bar activity_feed kanban_board notification_center --registry rust-blocks
+topcoat-blocks add comment_thread presence_bar activity_feed kanban_board notification_center
 ```
 
-Replace standalone imports such as `topcoat_comments::Thread` with `rust_blocks::comments::Thread`. Run `cargo test --locked` to check relay validation, deduplication and room isolation.
+Run `cargo test --locked` to check relay validation, deduplication and room isolation.

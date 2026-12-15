@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-query.components.query_builder]
+hash = "sha256:af7ff1323e1d27fce328524de81654c81e11aa9067c8d02e806a28b74e1a0de1"
+file = "src/components/query_builder.rs"

@@ -1,0 +1,1 @@
+POST plain Markdown to a trusted endpoint that returns render(source) as UTF-8 text. Raw HTML appears as text and images show their alt text. Use Ctrl or Command with B, I or K. Listen for editorchange to read event.detail.source.

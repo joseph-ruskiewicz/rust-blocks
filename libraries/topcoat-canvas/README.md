@@ -1,0 +1,49 @@
+# Topcoat Canvas
+
+Draw freehand paths and shapes with undo, redo and PNG export.
+
+[Live demo and documentation](https://rustblocks.dev/canvas)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add drawing_canvas
+```
+
+Import `crate::components::drawing_canvas::drawing_canvas`. Serve `crate::components::topcoat_canvas::CSS` as a stylesheet and `crate::components::topcoat_canvas::JS` as a deferred script. See the [demo routes](site/src/canvas.rs).
+
+```rust
+use crate::components::topcoat_canvas::Surface;
+let surface=Surface::new(1200,480).unwrap();
+// Inside view!
+drawing_canvas(data: surface)
+```
+
+Surface dimensions are in pixels, up to 4096 per side. Pointer positions scale to the backing canvas. Listen for canvaschange with the stroke count. Use canvasexport for the PNG data URL. Drawings remain in memory.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39555 cargo run --locked
+```
+
+Open http://127.0.0.1:39555/canvas. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-canvas/registry/components. From site run `topcoat ui add drawing_canvas --registry topcoat-canvas --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex canvas`. Use `claude` or `gemini` for those clients.
+
+[Agent skill](skills/topcoat-canvas/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-canvas.zip)

@@ -1,0 +1,1 @@
+Swap the axes by dragging a field or pressing Swap axes. Select a value to inspect the records behind it. Amounts use whole units.

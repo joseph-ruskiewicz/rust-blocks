@@ -811,9 +811,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-databuilder",
- "topcoat-inspector",
- "topcoat-query",
 ]
 
 [[package]]
@@ -1624,12 +1621,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-databuilder"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "375095b1bc7104907fedd1bc728c53c8bf95bbeeac863ce6ffeeda831d6c7910"
-
-[[package]]
 name = "topcoat-font"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1709,12 +1700,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-inspector"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b82b60940c6cb1eb0dfc51a3dc5df012d6ab28b802362dfa4c7564f8a674ef53"
-
-[[package]]
 name = "topcoat-l10n"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1740,12 +1725,6 @@ dependencies = [
  "topcoat-view",
  "topcoat-view-macro",
 ]
-
-[[package]]
-name = "topcoat-query"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "906b8c118349996ab9003ad253ba36843bc1d5a2f446361030c8b36fb436b597"
 
 [[package]]
 name = "topcoat-router"

@@ -17,10 +17,10 @@ async fn workspace_js(cx: &Cx) -> Result<Response> {
         .body(Body::from(
             [
                 include_str!("init.js"),
-                topcoat_comments::JS,
-                topcoat_presence::JS,
-                topcoat_activity::JS,
-                topcoat_notify::JS,
+                crate::components::topcoat_comments::JS,
+                crate::components::topcoat_presence::JS,
+                crate::components::topcoat_activity::JS,
+                crate::components::topcoat_notify::JS,
                 include_str!("workspace.js"),
             ]
             .join("\n;\n"),
@@ -32,17 +32,17 @@ async fn workspace_css(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/css")
         .body(Body::from(
             [
-                topcoat_comments::CSS,
-                topcoat_presence::CSS,
-                topcoat_activity::CSS,
-                topcoat_kanban::CSS,
-                topcoat_notify::CSS,
+                crate::components::topcoat_comments::CSS,
+                crate::components::topcoat_presence::CSS,
+                crate::components::topcoat_activity::CSS,
+                crate::components::topcoat_kanban::CSS,
+                crate::components::topcoat_notify::CSS,
                 include_str!("workspace.css"),
             ]
             .join("\n"),
         ))?)
 }
-use topcoat_kanban::{Board, Card, Column};
+use crate::components::topcoat_kanban::{Board, Card, Column};
 #[page]
 async fn home(cx: &Cx) -> Result<impl View> {
     let board = Board::new(vec![
@@ -69,7 +69,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         ),
     ])
     .unwrap();
-    let mut thread = topcoat_comments::Thread::new("21");
+    let mut thread = crate::components::topcoat_comments::Thread::new("21");
     thread.post(
         None,
         "Maya",
@@ -80,18 +80,18 @@ async fn home(cx: &Cx) -> Result<impl View> {
         "Alex",
         "Yes. I’ll send the new proof this afternoon.",
     );
-    let mut feed = topcoat_activity::Feed::default();
+    let mut feed = crate::components::topcoat_activity::Feed::default();
     feed.record(
         "proof",
         "Alex",
-        topcoat_activity::Action::Moved,
+        crate::components::topcoat_activity::Action::Moved,
         "Proof the masthead to Done",
         1797240000000,
     );
     feed.record(
         "photo",
         "Maya",
-        topcoat_activity::Action::Commented,
+        crate::components::topcoat_activity::Action::Commented,
         "Choose the cover photograph",
         1797250000000,
     );
@@ -119,7 +119,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <main id="workspace">
                     <div class="desk">
                         <div class="people">
-                            presence_bar(data: topcoat_presence::Room::new("Team", ""))
+                            presence_bar(data: crate::components::topcoat_presence::Room::new("Team", ""))
                             <button id="invite">"Share room"</button>
                         </div>
                         <div class="sharing">
@@ -173,7 +173,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 </section>
                                 <section id="notices" hidden=(true)>
                                     notification_center(
-                                        center: topcoat_notify::Center::default()
+                                        center: crate::components::topcoat_notify::Center::default()
                                     )
                                 </section>
                             </aside>

@@ -234,3 +234,6 @@ h2,strong{font-weight:650}
 .actions a[href="/publishing-desk"]{border-color:var(--accent)}
 #markdown-example iframe,#slides-example iframe,#canvas-example iframe{height:720px}
 @media(max-width:750px){#markdown-example iframe,#slides-example iframe,#canvas-example iframe{height:950px}}
+@media(max-width:690px){nav{height:auto;min-height:62px;flex-wrap:wrap;padding:12px 0}nav a[href="#examples"],nav a[href="#start"]{display:none}}@media(max-width:420px){nav a[href="/templates"]{display:none}}
+
+#sidebar-example iframe,#tabs-example iframe,#breadcrumbs-example iframe,#agent-example iframe,#artifacts-example iframe,#reasoning-example iframe,#pricing-example iframe,#cart-example iframe,#checkout-example iframe,#inbox-example iframe,#mentions-example iframe,#reactions-example iframe,#modal-example iframe,#drawer-example iframe,#popover-example iframe{height:560px}

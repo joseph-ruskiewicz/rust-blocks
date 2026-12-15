@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-signature"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/signature"
+documentation = "https://rustblocks.dev/signature#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Draw or type a signature and export SVG or PNG"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

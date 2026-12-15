@@ -7,9 +7,6 @@ publish = false
 [dependencies]
 topcoat = { version = "0.12.1", features = ["tailwind","ui"] }
 tokio = { version = "1", features = ["rt-multi-thread","macros"] }
-topcoat-heatmap = "0.1.0"
-topcoat-gauge = "0.1.0"
-topcoat-sparkline = "0.1.0"
 
 [build-dependencies]
 topcoat = { version = "0.12.1", default-features = false, features = ["tailwind"] }

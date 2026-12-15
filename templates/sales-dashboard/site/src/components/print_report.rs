@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_report::*;
+use super::topcoat_report::*;
 #[component]
 pub async fn print_report(cx: &Cx, data: Report) -> Result<impl View> {
     Ok(view! {

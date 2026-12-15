@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_presence::*;
+use super::topcoat_presence::*;
 #[component]
 pub async fn presence_bar(cx: &Cx, data: Room) -> Result<impl View> {
     Ok(view! {

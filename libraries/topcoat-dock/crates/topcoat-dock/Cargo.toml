@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-dock"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/dock"
+documentation = "https://rustblocks.dev/dock#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Resizable workspaces with draggable tabs and custom panels"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

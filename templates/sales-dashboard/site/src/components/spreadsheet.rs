@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_sheet::Sheet;
+use super::topcoat_sheet::Sheet;
 #[component]
 pub async fn spreadsheet(cx: &Cx, title: String, sheet: Sheet) -> Result<impl View> {
     Ok(view! {

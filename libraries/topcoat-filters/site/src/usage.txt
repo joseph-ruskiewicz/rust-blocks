@@ -1,0 +1,11 @@
+use crate::components::topcoat_filters::{Filter, Op};
+
+let query = Filter::all(vec![
+    Filter::rule(1, Op::Above, "10"),
+]);
+let rows = vec![vec!["Studio".into(), "24".into()]];
+
+// Inside view!
+filter_builder(title: String::from("Teams"),
+    columns: vec!["Name".into(), "Seats".into()],
+    rows: rows, query: query)

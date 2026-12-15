@@ -1,0 +1,7 @@
+# Topcoat UI install state. Managed by `topcoat ui`.
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-map.components.marker_map]
+hash = "sha256:397892cde5c22074274a3f0688aa78c99a118b1f2ab319b8318cdc631822b38a"
+file = "src/components/marker_map.rs"

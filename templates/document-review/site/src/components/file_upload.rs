@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_upload::Policy;
+use super::topcoat_upload::Policy;
 #[component]
 pub async fn file_upload(
     cx: &Cx,

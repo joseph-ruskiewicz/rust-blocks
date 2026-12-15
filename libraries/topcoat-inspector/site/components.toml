@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-inspector.components.json_inspector]
+hash = "sha256:5c7269d5e2fb2f2316cc18cdd7d37ead3e9d3ba6e8056a7d122e52141fe0c63d"
+file = "src/components/json_inspector.rs"

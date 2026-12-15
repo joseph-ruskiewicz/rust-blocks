@@ -1,0 +1,10 @@
+use crate::components::topcoat_layout::{Layout, Panel};
+
+let layout = Layout::new(vec![
+    Panel::new("files", "Files", 30),
+    Panel::new("draft", "Draft", 70)
+]).unwrap();
+
+// Inside view!
+split_layout(label: String::from("Workspace"),
+    layout: layout, render_panel: content as Renderer)

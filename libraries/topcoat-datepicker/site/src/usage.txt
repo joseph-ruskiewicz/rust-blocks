@@ -1,0 +1,5 @@
+use crate::components::topcoat_datepicker::Picker;
+let mut picker=Picker::new("Publication date");
+picker.block("2027-01-01");
+// Inside view!
+date_picker(data: picker)

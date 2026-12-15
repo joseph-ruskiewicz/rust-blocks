@@ -1,0 +1,1 @@
+Listen for boardchange on the board. event.detail.columns contains ordered cards with string IDs. For server-side moves, call move_card(id, column, index) with zero-based destination indices. Failed moves leave the original board intact. Reloading resets this demo.

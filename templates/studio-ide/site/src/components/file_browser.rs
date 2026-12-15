@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_files::Explorer;
+use super::topcoat_files::Explorer;
 #[component]
 pub async fn file_browser(cx: &Cx, title: String, explorer: Explorer) -> Result<impl View> {
     Ok(view! {

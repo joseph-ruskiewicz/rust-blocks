@@ -1,0 +1,222 @@
+.ttl {
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+  color: #252824;
+  --label: 208px;
+  --line: #e1e4de;
+}
+.ttl * {
+  box-sizing: border-box;
+}
+.ttl-head,
+.ttl-head > div,
+.ttl-axis,
+.ttl-row,
+.ttl-dates,
+.ttl form div {
+  display: flex;
+  align-items: center;
+}
+.ttl-head {
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ttl h1 {
+  font-size: 32px;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+.ttl-summary,
+.ttl [role="status"] {
+  color: #555e55;
+  margin: 14px 0;
+  font-size: 14px;
+}
+.ttl button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 550 14px system-ui;
+  padding: 9px 15px;
+  border-radius: 7px;
+}
+.ttl-head > div {
+  background: #eceee9;
+  border-radius: 9px;
+  padding: 4px;
+}
+.ttl button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 3px #28351f20;
+}
+.ttl-scroll {
+  overflow: auto;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.ttl-grid {
+  width: calc(var(--label) + var(--span));
+  position: relative;
+}
+.ttl-axis {
+  height: 48px;
+  background: #f1f2ed;
+  font-size: 13px;
+}
+.ttl-axis b,
+.ttl .ttl-name {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  width: var(--label);
+  flex: none;
+  padding-left: 18px;
+  height: 100%;
+  border-radius: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+  background: white;
+}
+.ttl-axis b {
+  background: #f1f2ed;
+}
+.ttl-dates {
+  height: 100%;
+  overflow: hidden;
+  flex: 1;
+  color: #4d564b;
+}
+.ttl-dates span {
+  width: var(--tick);
+  flex: none;
+  text-align: center;
+  white-space: nowrap;
+}
+.ttl-dates .weekend {
+  color: #ae531d;
+}
+.ttl-row {
+  height: 62px;
+  border-top: 1px solid var(--line);
+}
+.ttl-name strong {
+  font-weight: 600;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ttl-name small {
+  font-size: 12px;
+  color: #62695f;
+  font-weight: 450;
+}
+.ttl .ttl-name:hover {
+  background: #f5f7f3;
+}
+.ttl-track {
+  width: var(--span);
+  height: 100%;
+  position: relative;
+  background: linear-gradient(to right, #e7ebe3 1px, transparent 1px) 0 0 /
+    var(--tick) 100%;
+}
+.ttl .ttl-bar {
+  --fill: #b45b18;
+  position: absolute;
+  top: 13px;
+  height: 35px;
+  padding: 0;
+  touch-action: none;
+  cursor: grab;
+  overflow: hidden;
+  background: linear-gradient(
+    to right,
+    var(--fill) var(--done),
+    color-mix(in srgb, var(--fill) 25%, white) var(--done)
+  );
+  z-index: 2;
+  color: white;
+}
+.ttl .ttl-bar:active {
+  cursor: grabbing;
+}
+.ttl-bar[data-state="complete"] {
+  --fill: #187260;
+}
+.ttl-bar[data-state="planned"] {
+  --fill: #4166b1;
+  color: #243e70;
+}
+.ttl-bar[data-state="started"] span {
+  background: #8d4310;
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.ttl-lines {
+  position: absolute;
+  top: 48px;
+  left: var(--label);
+  width: var(--span);
+  height: calc(100% - 48px);
+  stroke: #818f83;
+  stroke-width: 1.6;
+  fill: none;
+  pointer-events: none;
+  z-index: 1;
+}
+.ttl dialog {
+  margin: auto;
+  width: min(94%, 380px);
+  background: white;
+  border: 0;
+  border-radius: 14px;
+  padding: 24px;
+}
+.ttl dialog::backdrop {
+  background: #1c2a2266;
+}
+.ttl dialog h2 {
+  font-size: 22px;
+  font-weight: 640;
+}
+.ttl dialog p {
+  margin-bottom: 18px;
+  color: #536152;
+}
+.ttl input {
+  display: block;
+  font: 16px system-ui;
+  padding: 9px;
+  border-radius: 7px;
+  border: 1px solid #bdc7be;
+  width: 100%;
+  margin: 5px 0 14px;
+}
+.ttl form div {
+  justify-content: end;
+}
+.ttl button[type="submit"] {
+  background: #23594d;
+  color: white;
+}
+@media (max-width: 640px) {
+  .ttl {
+    --label: 132px;
+  }
+  .ttl .ttl-name {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .ttl h1 {
+    font-size: 26px;
+  }
+}

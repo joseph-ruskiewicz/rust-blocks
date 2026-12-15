@@ -1,0 +1,9 @@
+use crate::components::topcoat_notify::{Center, Kind, Notice};
+
+let mut inbox = Center::default();
+inbox.push(Notice::new(
+    "report", "Report ready", "Open downloads.", Kind::Success
+)).unwrap();
+
+// Inside view!
+notification_center(center: inbox)

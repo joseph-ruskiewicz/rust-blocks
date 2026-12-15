@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_calendar::{Picker, Preset, month_cells};
+use super::topcoat_calendar::{Picker, Preset, month_cells};
 
 /// Two-month range picker. Pass the query map to Picker::from_query on each GET.
 #[component]

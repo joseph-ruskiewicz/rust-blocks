@@ -1,0 +1,5 @@
+use crate::components::topcoat_query::Table;
+let mut table=Table::new(&["Team","Visits"]);
+table.push(&["Oak","630"]);
+// Inside view!
+query_builder(data: table)

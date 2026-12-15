@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-inbox.components.message_inbox]
+hash = "sha256:50eb3e71e7271f31705e509c12813f3714515f63867329c92fdaf4280925e547"
+file = "src/components/message_inbox.rs"

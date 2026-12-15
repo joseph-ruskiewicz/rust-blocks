@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-report"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/report"
+documentation = "https://rustblocks.dev/report#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Build paginated reports with page headers, footers and print layouts"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

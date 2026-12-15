@@ -5,11 +5,9 @@ edition = "2024"
 publish = false
 
 [dependencies]
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 topcoat = { version = "0.12.1", features = ["tailwind","ui"] }
 tokio = { version = "1", features = ["rt-multi-thread","macros"] }
-topcoat-markdown = "0.1.0"
-topcoat-slides = "0.1.0"
-topcoat-canvas = "0.1.0"
 
 [build-dependencies]
 topcoat = { version = "0.12.1", default-features = false, features = ["tailwind"] }

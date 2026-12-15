@@ -1,0 +1,49 @@
+# Topcoat Cart
+
+Adjust quantities, remove items and calculate a subtotal.
+
+[Live demo and documentation](https://rustblocks.dev/cart)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add shopping_cart
+```
+
+Import `crate::components::shopping_cart::shopping_cart`. Serve `crate::components::topcoat_cart::CSS` as a stylesheet and `crate::components::topcoat_cart::JS` as a deferred script. See the [demo routes](site/src/cart.rs).
+
+```rust
+use crate::components::topcoat_cart::*;
+let data = Cart{items:vec![("Canvas tote".into(),1800,1),("Pencil set".into(),650,2)]};
+// Inside view!
+shopping_cart(data: data)
+```
+
+Use US cents and quantities from zero through 99. Treat cartchange as a UI signal only. Recheck availability and totals on your server.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39648 cargo run --locked
+```
+
+Open http://127.0.0.1:39648/cart. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-cart/registry/components. From site run `topcoat ui add shopping_cart --registry topcoat-cart --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the libraries workspace. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex cart`. Use `claude` or `gemini` for those clients.
+
+[Agent skill](skills/topcoat-cart/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-cart.zip)

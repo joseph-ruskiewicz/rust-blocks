@@ -1,0 +1,48 @@
+# Topcoat Diff
+
+Side-by-side and unified code comparisons.
+
+[Live demo and documentation](https://rustblocks.dev/diff)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add code_diff
+```
+
+Import `crate::components::code_diff::code_diff`. Serve `crate::components::topcoat_diff::CSS` as a stylesheet and `crate::components::topcoat_diff::JS` as a deferred script. See the [demo routes](site/src/diff.rs).
+
+```rust
+use crate::components::topcoat_diff::Diff;
+
+let diff = Diff::new("let n = 2;", "let n = 3;").unwrap();
+
+// Inside view!
+code_diff(title: String::from("main.rs"),
+    diff: diff, editable: true)
+```
+
+Diff::new returns a line comparison with one-based old and new line numbers. It normalizes CRLF endings and compares up to 1,500 lines per side, counting the empty line after a final newline. Rust computes the initial comparison. Browser edits emit diffchange with detail.before and detail.after. The viewer includes lightweight syntax coloring for Rust.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39453 cargo run --locked
+```
+
+Open http://127.0.0.1:39453/diff. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-diff/registry/components. From site run `topcoat ui add code_diff --registry topcoat-diff --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.

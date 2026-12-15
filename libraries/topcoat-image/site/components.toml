@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-image.components.image_editor]
+hash = "sha256:fb9c6386b441dbdacdab82c9397e0ffee069509daa1d37a24cf13deece265c4f"
+file = "src/components/image_editor.rs"

@@ -1,0 +1,47 @@
+# Topcoat PDF
+
+Read, search and annotate PDFs in your browser.
+
+[Live demo and documentation](https://rustblocks.dev/pdf)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add pdf_viewer
+```
+
+Import `crate::components::pdf_viewer::pdf_viewer`. Serve `crate::components::topcoat_pdf::CSS` as a stylesheet and `crate::components::topcoat_pdf::JS` as a deferred script. See the [demo routes](site/src/pdf.rs).
+
+```rust
+use crate::components::topcoat_pdf::Document;
+let doc = Document::new("Proposal", "/pdf/brief.pdf");
+// Inside view!
+pdf_viewer(data: doc)
+```
+
+Serve PDFJS, WORKER and WRITER as JavaScript modules at /pdf/reader.mjs, /pdf/worker.mjs and /pdf/writer.mjs. Search works on embedded text. Select a tool and click the page. Export a separate copy with flattened annotations. For plain, unencrypted PDFs up to 25 MiB.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39521 cargo run --locked
+```
+
+Open http://127.0.0.1:39521/pdf. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-pdf/registry/components. From site run `topcoat ui add pdf_viewer --registry topcoat-pdf --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+[Agent skill](skills/topcoat-pdf/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-pdf.zip)

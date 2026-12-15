@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_code::Document;
+use super::topcoat_code::Document;
 #[component]
 pub async fn code_editor(cx: &Cx, document: Document) -> Result<impl View> {
     Ok(view! {

@@ -862,9 +862,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-gauge",
- "topcoat-heatmap",
- "topcoat-sparkline",
 ]
 
 [[package]]
@@ -1665,18 +1662,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-gauge"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "90fe725aceb555cb9c0512e1c3f9c4dfa1979fb0833f3774f6d0855abe911f6d"
-
-[[package]]
-name = "topcoat-heatmap"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "40ea5a0d92b12305345196a611d9d8adb0edfc09fb7ef6ccb956254ffb7fb5a5"
-
-[[package]]
 name = "topcoat-icon"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1861,12 +1846,6 @@ dependencies = [
  "topcoat-core",
  "web-time",
 ]
-
-[[package]]
-name = "topcoat-sparkline"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "43bfdf896548e5103ea9ce71ca3895757918151ca0dc1cbcb9e3f38196c3de5c"
 
 [[package]]
 name = "topcoat-tailwind"

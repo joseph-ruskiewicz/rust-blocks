@@ -1,0 +1,7 @@
+# Topcoat UI install state. Managed by `topcoat ui`.
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-editor.components.markdown_editor]
+hash = "sha256:f206c4c8f8660430be2cf1d525629a6890aa74219a7dd7e2819245c86551191d"
+file = "src/components/markdown_editor.rs"

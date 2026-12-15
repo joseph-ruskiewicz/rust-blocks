@@ -1,0 +1,1 @@
+Ctrl or Command + K opens the palette. Arrow keys change the active result, Enter runs it and Escape closes the list. Alt + Shift + a registered letter runs its command directly. Listen for the bubbling commandselect event and handle event.detail.id in your app. Palette::search ranks labels, groups and keywords. Duplicate IDs and shortcuts are rejected.

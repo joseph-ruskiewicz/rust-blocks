@@ -1,0 +1,9 @@
+use crate::components::topcoat_forms::{Form, Step, Field, Kind};
+
+let form = Form::new(vec![Step::new("Contact", vec![
+    Field::new("email", "Email", Kind::Email)
+])]).unwrap();
+
+// Inside view!
+form_wizard(title: String::from("Sign up"), form: form,
+    endpoint: String::from("/validate"))

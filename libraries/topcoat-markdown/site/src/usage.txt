@@ -1,0 +1,4 @@
+use crate::components::topcoat_markdown::Article;
+let article=Article::new("# Field notes\n\nA **short** guide.");
+// Inside view!
+markdown_reader(data: article)

@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_databuilder::*;
+use super::topcoat_databuilder::*;
 #[component]
 pub async fn data_builder(cx: &Cx, data: Dataset) -> Result<impl View> {
     Ok(view! {

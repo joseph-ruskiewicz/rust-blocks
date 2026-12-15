@@ -1,0 +1,49 @@
+# Topcoat Popover
+
+Reveal contextual actions in a dismissible nonmodal popup.
+
+[Live demo and documentation](https://rustblocks.dev/popover)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add action_popover
+```
+
+Import `crate::components::action_popover::action_popover`. Serve `crate::components::topcoat_popover::CSS` as a stylesheet and `crate::components::topcoat_popover::JS` as a deferred script. See the [demo routes](site/src/popover.rs).
+
+```rust
+use crate::components::topcoat_popover::*;
+let data = Popover::new("Show details","Team plan","12 of 15 seats are assigned.","View seats").unwrap();
+// Inside view!
+action_popover(data: data)
+```
+
+Build a Popover with a trigger, heading, body and action. Handle popoverchange events with the result. Use a browser with the Popover API.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39655 cargo run --locked
+```
+
+Open http://127.0.0.1:39655/popover. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-popover/registry/components. From site run `topcoat ui add action_popover --registry topcoat-popover --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the libraries workspace. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex popover`. Use `claude` or `gemini` for those clients.
+
+[Agent skill](skills/topcoat-popover/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-popover.zip)

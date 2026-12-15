@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_filters::Filter;
+use super::topcoat_filters::Filter;
 #[component]
 pub async fn filter_builder(
     cx: &Cx,

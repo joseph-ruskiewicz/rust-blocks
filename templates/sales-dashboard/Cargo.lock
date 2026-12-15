@@ -322,17 +322,11 @@ dependencies = [
 name = "dashboard-demo"
 version = "0.1.0"
 dependencies = [
+ "serde",
+ "serde_json",
  "time",
  "tokio",
  "topcoat",
- "topcoat-calendar",
- "topcoat-filters",
- "topcoat-graph",
- "topcoat-grid",
- "topcoat-metrics",
- "topcoat-pivot",
- "topcoat-report",
- "topcoat-sheet",
  "vercel_runtime",
 ]
 
@@ -1697,15 +1691,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-calendar"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5d0bbb38902fd3157a5446c14be3f520f1ea35a58c2b8d447a0cc9a2107a2728"
-dependencies = [
- "time",
-]
-
-[[package]]
 name = "topcoat-cookie"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1759,16 +1744,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-filters"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5255b4e688cdd4d040f43791822514548d802ffce90a776cd795549213c0d4fe"
-dependencies = [
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "topcoat-font"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1808,18 +1783,6 @@ dependencies = [
  "syn 3.0.10",
  "topcoat-font-grammar",
 ]
-
-[[package]]
-name = "topcoat-graph"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "febf8e59ec7b16fb8051fb613b7b143b67b37125c94fa694e0a0809b16197aef"
-
-[[package]]
-name = "topcoat-grid"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c24b8439f0669cbf9f45cd8a31f06ea713a04504cb3b826296a2c6034ba1d614"
 
 [[package]]
 name = "topcoat-icon"
@@ -1885,24 +1848,6 @@ dependencies = [
  "topcoat-view",
  "topcoat-view-macro",
 ]
-
-[[package]]
-name = "topcoat-metrics"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d4350c4b71fac531efd7880c60d2f99aa71e5d3b33f22a1327775667589df7ae"
-
-[[package]]
-name = "topcoat-pivot"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7560181c8c8a58baa8283d71afefaa580ad8efe2ea9723ffaaf1d93364f01c4f"
-
-[[package]]
-name = "topcoat-report"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "71531659d4b5b5a05377d190e225e78b87aa781b0d0da5130e6c2e5d303bb1c6"
 
 [[package]]
 name = "topcoat-router"
@@ -2024,12 +1969,6 @@ dependencies = [
  "topcoat-core",
  "web-time",
 ]
-
-[[package]]
-name = "topcoat-sheet"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d15bd8a4fc58d9874668ebd1f4a968f3da05aee615a775ce90fc967afd8ce3c4"
 
 [[package]]
 name = "topcoat-tailwind"

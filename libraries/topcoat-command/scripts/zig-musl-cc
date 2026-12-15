@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# cc-rs passes the Rust target triple to Clang. Zig omits the vendor.
+set -eu
+args=()
+for arg in "$@"; do
+    if [[ "$arg" != --target=x86_64-unknown-linux-musl ]]; then
+        args+=("$arg")
+    fi
+done
+exec zig cc -target x86_64-linux-musl "${args[@]}"

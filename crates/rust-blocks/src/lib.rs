@@ -10,9 +10,21 @@ pub use pulldown_cmark;
 #[cfg(feature = "activity")]
 pub use topcoat_activity as activity;
 
+/// [topcoat-agent](https://rustblocks.dev/agent)
+#[cfg(feature = "agent")]
+pub use topcoat_agent as agent;
+
+/// [topcoat-artifacts](https://rustblocks.dev/artifacts)
+#[cfg(feature = "artifacts")]
+pub use topcoat_artifacts as artifacts;
+
 /// [topcoat-auth](https://rustblocks.dev/auth)
 #[cfg(feature = "auth")]
 pub use topcoat_auth as auth;
+
+/// [topcoat-breadcrumbs](https://rustblocks.dev/breadcrumbs)
+#[cfg(feature = "breadcrumbs")]
+pub use topcoat_breadcrumbs as breadcrumbs;
 
 /// [topcoat-calendar](https://rustblocks.dev/calendar)
 #[cfg(feature = "calendar")]
@@ -21,6 +33,14 @@ pub use topcoat_calendar as calendar;
 /// [topcoat-canvas](https://rustblocks.dev/canvas)
 #[cfg(feature = "canvas")]
 pub use topcoat_canvas as canvas;
+
+/// [topcoat-cart](https://rustblocks.dev/cart)
+#[cfg(feature = "cart")]
+pub use topcoat_cart as cart;
+
+/// [topcoat-checkout](https://rustblocks.dev/checkout)
+#[cfg(feature = "checkout")]
+pub use topcoat_checkout as checkout;
 
 /// [topcoat-code](https://rustblocks.dev/code)
 #[cfg(feature = "code")]
@@ -53,6 +73,10 @@ pub use topcoat_diff as diff;
 /// [topcoat-dock](https://rustblocks.dev/dock)
 #[cfg(feature = "dock")]
 pub use topcoat_dock as dock;
+
+/// [topcoat-drawer](https://rustblocks.dev/drawer)
+#[cfg(feature = "drawer")]
+pub use topcoat_drawer as drawer;
 
 /// [topcoat-editor](https://rustblocks.dev/editor)
 #[cfg(feature = "editor")]
@@ -98,6 +122,10 @@ pub use topcoat_heatmap as heatmap;
 #[cfg(feature = "image")]
 pub use topcoat_image as image;
 
+/// [topcoat-inbox](https://rustblocks.dev/inbox)
+#[cfg(feature = "inbox")]
+pub use topcoat_inbox as inbox;
+
 /// [topcoat-inspector](https://rustblocks.dev/inspector)
 #[cfg(feature = "inspector")]
 pub use topcoat_inspector as inspector;
@@ -122,9 +150,17 @@ pub use topcoat_markdown as markdown;
 #[cfg(feature = "media")]
 pub use topcoat_media as media;
 
+/// [topcoat-mentions](https://rustblocks.dev/mentions)
+#[cfg(feature = "mentions")]
+pub use topcoat_mentions as mentions;
+
 /// [topcoat-metrics](https://rustblocks.dev/metrics)
 #[cfg(feature = "metrics")]
 pub use topcoat_metrics as metrics;
+
+/// [topcoat-modal](https://rustblocks.dev/modal)
+#[cfg(feature = "modal")]
+pub use topcoat_modal as modal;
 
 /// [topcoat-notify](https://rustblocks.dev/notify)
 #[cfg(feature = "notify")]
@@ -142,9 +178,17 @@ pub use topcoat_pdf as pdf;
 #[cfg(feature = "pivot")]
 pub use topcoat_pivot as pivot;
 
+/// [topcoat-popover](https://rustblocks.dev/popover)
+#[cfg(feature = "popover")]
+pub use topcoat_popover as popover;
+
 /// [topcoat-presence](https://rustblocks.dev/presence)
 #[cfg(feature = "presence")]
 pub use topcoat_presence as presence;
+
+/// [topcoat-pricing](https://rustblocks.dev/pricing)
+#[cfg(feature = "pricing")]
+pub use topcoat_pricing as pricing;
 
 /// [topcoat-prompt](https://rustblocks.dev/prompt)
 #[cfg(feature = "prompt")]
@@ -153,6 +197,14 @@ pub use topcoat_prompt as prompt;
 /// [topcoat-query](https://rustblocks.dev/query)
 #[cfg(feature = "query")]
 pub use topcoat_query as query;
+
+/// [topcoat-reactions](https://rustblocks.dev/reactions)
+#[cfg(feature = "reactions")]
+pub use topcoat_reactions as reactions;
+
+/// [topcoat-reasoning](https://rustblocks.dev/reasoning)
+#[cfg(feature = "reasoning")]
+pub use topcoat_reasoning as reasoning;
 
 /// [topcoat-report](https://rustblocks.dev/report)
 #[cfg(feature = "report")]
@@ -170,6 +222,10 @@ pub use topcoat_settings as settings;
 #[cfg(feature = "sheet")]
 pub use topcoat_sheet as sheet;
 
+/// [topcoat-sidebar](https://rustblocks.dev/sidebar)
+#[cfg(feature = "sidebar")]
+pub use topcoat_sidebar as sidebar;
+
 /// [topcoat-signature](https://rustblocks.dev/signature)
 #[cfg(feature = "signature")]
 pub use topcoat_signature as signature;
@@ -181,6 +237,10 @@ pub use topcoat_slides as slides;
 /// [topcoat-sparkline](https://rustblocks.dev/sparkline)
 #[cfg(feature = "sparkline")]
 pub use topcoat_sparkline as sparkline;
+
+/// [topcoat-tabs](https://rustblocks.dev/tabs)
+#[cfg(feature = "tabs")]
+pub use topcoat_tabs as tabs;
 
 /// [topcoat-terminal](https://rustblocks.dev/terminal)
 #[cfg(feature = "terminal")]

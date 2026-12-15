@@ -7,14 +7,6 @@ publish = false
 [dependencies]
 topcoat = { version = "0.12.1", features = ["tailwind","ui"] }
 tokio = { version = "1", features = ["rt-multi-thread","macros"] }
-topcoat-dock = "0.1.0"
-topcoat-terminal = "0.1.0"
-topcoat-code = "0.1.0"
-topcoat-files = "0.1.0"
-topcoat-tree = "0.1.1"
-topcoat-diff = "0.1.1"
-topcoat-command = "0.1.1"
-topcoat-notify = "0.1.0"
 
 [build-dependencies]
 topcoat = { version = "0.12.1", default-features = false, features = ["tailwind"] }

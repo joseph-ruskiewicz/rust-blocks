@@ -1,0 +1,4 @@
+use crate::components::topcoat_pivot::{Pivot, Record};
+let sales = Pivot::new("Region", "Channel", vec![Record::new("West", "Online", 120)]);
+// Inside view!
+pivot_table(data: sales)

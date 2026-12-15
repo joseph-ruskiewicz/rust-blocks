@@ -1,0 +1,1 @@
+Send a CustomEvent named notify to .tn with detail containing id, title, message, kind (info, success, warning or error) and optional progress (0–100). Reuse the id to update a notice. Click a notice to toggle read status. The latest 50 notices stay in memory for this page. Listen for noticechange to save read and dismiss actions.

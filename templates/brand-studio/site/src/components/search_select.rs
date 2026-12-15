@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_select::*;
+use super::topcoat_select::*;
 #[component]
 pub async fn search_select(cx: &Cx, data: Choices) -> Result<impl View> {
     Ok(view! {

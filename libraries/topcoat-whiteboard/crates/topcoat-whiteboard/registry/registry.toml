@@ -1,0 +1,4 @@
+version = 1
+
+[components.drawing_board]
+source = "components/drawing_board.rs"

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Docs · Rust Blocks</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/book.css" />
+    <script defer src="/registry.js"></script>
+    <script defer src="/book.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand"
+        ><img src="/mark.svg" alt="" width="29" /> Rust Blocks</a
+      >
+      <nav>
+        <a href="/docs">Docs</a><a href="/playground">Playground</a
+        ><a href="/themes">Themes</a><a href="/templates">Templates</a>
+      </nav>
+    </header>
+    <main>
+      <aside>
+        <label for="search">Library index</label
+        ><input
+          type="search"
+          placeholder="Search components"
+          id="search"
+        /><small id="matches" role="status"></small>
+        <div id="catalog"></div>
+      </aside>
+      <article>
+        <div id="head">
+          <div>
+            <small id="breadcrumb"></small>
+            <h1 id="title">Loading library…</h1>
+          </div>
+          <a class="action" id="open">Live demo ↗</a>
+        </div>
+        <p id="description"></p>
+        <section id="guide" hidden>
+          <div class="links">
+            <a id="play">Open playground</a><a id="source">Rust source ↗</a
+            ><a id="crate">GitHub ↗</a
+            ><a href="/rust-blocks">Install builder ↗</a>
+          </div>
+          <h2>Install</h2>
+          <div class="row">
+            <select id="method" aria-label="Installation method">
+              <option>Legacy individual crate</option>
+              <option>Legacy umbrella crate</option>
+              <option selected>Topcoat Blocks CLI</option>
+              <option>Codex skill</option>
+              <option>Claude Code skill</option>
+              <option>Gemini CLI skill</option></select
+            ><button id="copy">Copy commands</button>
+          </div>
+          <pre id="commands"></pre>
+          <h2>Components</h2>
+          <p>Choose a component to update the installation commands.</p>
+          <div id="modules"></div>
+          <h2>Usage</h2>
+          <p id="usage"></p>
+          <pre id="snippet"></pre>
+          <a id="skill">Read the full skill ↗</a>
+        </section>
+        <section id="studio" hidden>
+          <div id="palette">
+            <label
+              >Preset
+              <select id="preset">
+                <option>Lagoon</option>
+                <option>Ember</option>
+                <option>Midnight</option>
+                <option>Orchard</option>
+              </select></label
+            ><label>Accent <input type="color" id="accent" /></label
+            ><label>Surface <input type="color" id="surface" /></label
+            ><label
+              >Radius
+              <input
+                id="radius"
+                type="range"
+                min="0"
+                max="28"
+                value="12" /></label
+            ><output id="contrast"></output><button id="save">Export CSS</button
+            ><button id="json">JSON</button>
+          </div>
+          <div class="row tools">
+            <div id="tabs">
+              <button data-tab="html">HTML</button
+              ><button data-tab="css">CSS</button
+              ><button data-tab="js">JS</button><a id="rust">Rust ↗</a>
+            </div>
+            <div class="row">
+              <button id="reset">Reset</button
+              ><button id="download">Save HTML</button
+              ><button class="action" id="run">Run</button>
+            </div>
+          </div>
+          <div id="panes">
+            <textarea
+              spellcheck="false"
+              id="editor"
+              aria-label="Example code"
+            ></textarea
+            ><iframe
+              id="preview"
+              title="Isolated example preview"
+              sandbox="allow-scripts"
+              referrerpolicy="no-referrer"
+            ></iframe>
+          </div>
+          <div class="row foot">
+            <label
+              ><input type="checkbox" checked id="auto" /> Live preview</label
+            ><output id="status" role="status"></output>
+          </div>
+          <p>
+            HTML, CSS and JavaScript run in a sandbox. Network requests and
+            storage are restricted. Open Rust to read the original source and
+            compile it locally. Save changes before leaving this page.
+          </p>
+          <details>
+            <summary>Use the theme in a project</summary>
+            <p>
+              Load the exported stylesheet after your component CSS. It defines
+              shared color and radius variables and styles common controls
+              inside a wrapper with class <code>rb-theme</code>. Charts and
+              custom graphics can use <code>var(--rb-accent)</code> directly.
+            </p>
+            <pre id="tokens"></pre>
+          </details>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>

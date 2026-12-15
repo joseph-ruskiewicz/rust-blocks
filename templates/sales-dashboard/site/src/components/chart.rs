@@ -4,7 +4,7 @@ use topcoat::{
     runtime::Signal,
     view::{Attributes, Child, StaticClass, View, class, component, view},
 };
-use topcoat_graph::{
+use super::topcoat_graph::{
     Orientation,
     fmt::{num, value},
 };

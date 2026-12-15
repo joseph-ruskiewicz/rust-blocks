@@ -1,0 +1,4 @@
+version = 1
+
+[components.activity_feed]
+source = "components/activity_feed.rs"

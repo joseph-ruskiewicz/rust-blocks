@@ -1,0 +1,5 @@
+use crate::components::topcoat_databuilder::{Dataset,FieldType};
+let mut data=Dataset::default();
+data.add("Visits",FieldType::Number);
+// Inside view!
+data_builder(data: data)

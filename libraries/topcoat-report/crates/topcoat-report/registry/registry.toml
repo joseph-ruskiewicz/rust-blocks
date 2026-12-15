@@ -1,0 +1,4 @@
+version = 1
+
+[components.print_report]
+source = "components/print_report.rs"

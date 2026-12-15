@@ -8,12 +8,13 @@ if [ "${1:-}" != --assemble-only ]; then
     sh export.sh
     sh export-demos.sh
     for app in $apps; do
-        "../topcoat-$app/scripts/build-vercel.sh"
+        "libraries/topcoat-$app/scripts/build-vercel.sh"
     done
 fi
 test -s dist/index.html
 python3 package-skills.py
-for demo in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity markdown slides canvas databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding timeline; do
+python3 scripts/build-docs.py
+for demo in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity sidebar tabs breadcrumbs agent artifacts reasoning pricing cart checkout inbox mentions reactions modal drawer popover markdown slides canvas databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding timeline; do
     test -s "dist/$demo.html"
     test -s "dist/$demo-embed.html"
     test -s "dist/$demo/$demo.js"
@@ -48,7 +49,7 @@ for app in $apps dashboard; do
         graph|prompt) executable=site ;;
         *) executable="$app-demo" ;;
     esac
-    bin="../topcoat-$app/target/x86_64-unknown-linux-musl/release"
+    bin="libraries/topcoat-$app/target/x86_64-unknown-linux-musl/release"
     if [ "$app" = dashboard ]; then bin="templates/sales-dashboard/target/x86_64-unknown-linux-musl/release"; fi
     test -x "$bin/$executable"
     test -s "$bin/assets/manifest.toml"

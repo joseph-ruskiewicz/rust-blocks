@@ -1,0 +1,4 @@
+use crate::components::topcoat_sparkline::Series;
+let series=Series::new("Visitors",vec![3.,7.,4.,9.]).unwrap();
+// Inside view!
+spark_line(data: series)

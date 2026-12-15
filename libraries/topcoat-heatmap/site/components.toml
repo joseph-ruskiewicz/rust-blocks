@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-heatmap.components.heat_map]
+hash = "sha256:55e6319e43ef4a49d9c0944ad0dc5652d66b026f421906a3e5c5dd51c4dce1db"
+file = "src/components/heat_map.rs"

@@ -1518,12 +1518,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-activity"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "632833362b97f2fdc1c70c315f9f181e71e75b0284282e63f6cea26c5fc4e688"
-
-[[package]]
 name = "topcoat-asset"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1564,12 +1558,6 @@ dependencies = [
  "syn 3.0.10",
  "topcoat-asset-grammar",
 ]
-
-[[package]]
-name = "topcoat-comments"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0b1d8ece10cf8f566bea6a95b149e05123796261d1d98601efb19daccd9a14e"
 
 [[package]]
 name = "topcoat-cookie"
@@ -1704,12 +1692,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-kanban"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d8667510f0d3424ea68d64fd8d9506b7a4168c991c13076d069ba0a40a192a3d"
-
-[[package]]
 name = "topcoat-l10n"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1735,18 +1717,6 @@ dependencies = [
  "topcoat-view",
  "topcoat-view-macro",
 ]
-
-[[package]]
-name = "topcoat-notify"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68a35454e2fbaf664e852d36c04b842955fdca4aa0e0b430cc1b63f4aad6b2cd"
-
-[[package]]
-name = "topcoat-presence"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2520f620340ecfa7420dde8b0bf79d34ba9707321110a306d4a51c70e95fb4dd"
 
 [[package]]
 name = "topcoat-router"
@@ -2278,11 +2248,6 @@ dependencies = [
  "serde_json",
  "tokio",
  "topcoat",
- "topcoat-activity",
- "topcoat-comments",
- "topcoat-kanban",
- "topcoat-notify",
- "topcoat-presence",
 ]
 
 [[package]]

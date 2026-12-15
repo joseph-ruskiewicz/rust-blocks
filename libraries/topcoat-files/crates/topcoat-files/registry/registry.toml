@@ -1,0 +1,4 @@
+version = 1
+
+[components.file_browser]
+source = "components/file_browser.rs"

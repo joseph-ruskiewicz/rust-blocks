@@ -1,0 +1,7 @@
+# Topcoat UI install state. Managed by `topcoat ui`.
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-sheet.components.spreadsheet]
+hash = "sha256:b051d31732d399a53f48181a3a4f82d56e8f12a0d95e5cdfe7b07506df1400ec"
+file = "src/components/spreadsheet.rs"

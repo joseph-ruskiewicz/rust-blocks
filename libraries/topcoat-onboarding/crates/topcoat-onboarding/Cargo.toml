@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-onboarding"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/onboarding"
+documentation = "https://rustblocks.dev/onboarding#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Track setup steps, prerequisites and completion progress"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

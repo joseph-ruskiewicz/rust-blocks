@@ -1,0 +1,12 @@
+use crate::components::topcoat_kanban::{Board, Column, Card};
+
+let mut board = Board::new(vec![
+    Column::new("Ready", vec![
+        Card::new(1, "Review copy", "Docs", "Alex")
+    ]),
+    Column::new("Doing", vec![]).limit(2)
+]).unwrap();
+board.move_card(1, 1, 0).unwrap();
+
+// Inside view!
+kanban_board(title: String::from("Launch"), board: board)

@@ -1,0 +1,1 @@
+Drag on the preview to crop. Output width preserves the crop aspect ratio. Filters and rotation apply to the cropped image. Use a same-origin source or choose a local image. Listen for imageexport to receive a PNG data URL.

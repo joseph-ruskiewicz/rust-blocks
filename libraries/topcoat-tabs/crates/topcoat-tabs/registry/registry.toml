@@ -1,0 +1,4 @@
+version = 1
+
+[components.tab_group]
+source = "components/tab_group.rs"

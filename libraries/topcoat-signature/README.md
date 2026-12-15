@@ -1,0 +1,47 @@
+# Topcoat Signature
+
+Draw or type a signature and export SVG or PNG.
+
+[Live demo and documentation](https://rustblocks.dev/signature)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add signature_pad
+```
+
+Import `crate::components::signature_pad::signature_pad`. Serve `crate::components::topcoat_signature::CSS` as a stylesheet and `crate::components::topcoat_signature::JS` as a deferred script. See the [demo routes](site/src/signature.rs).
+
+```rust
+use crate::components::topcoat_signature::Signature;
+let pad = Signature::new("Sign here");
+// Inside view!
+signature_pad(data: pad)
+```
+
+Draw with a mouse, pen or finger. Switch to Type to enter a name. The exported mark is a visual signature. It does not verify identity or cryptographically sign a file. The signatureexport event carries a transparent PNG data URL.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39523 cargo run --locked
+```
+
+Open http://127.0.0.1:39523/signature. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-signature/registry/components. From site run `topcoat ui add signature_pad --registry topcoat-signature --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+[Agent skill](skills/topcoat-signature/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-signature.zip)

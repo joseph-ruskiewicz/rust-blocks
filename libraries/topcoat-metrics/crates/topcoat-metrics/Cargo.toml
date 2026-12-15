@@ -1,0 +1,15 @@
+[package]
+publish = false
+name = "topcoat-metrics"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+homepage = "https://rustblocks.dev/metrics"
+documentation = "https://rustblocks.dev/metrics#api"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Compare KPI trends, targets and changes across reporting periods"
+readme = "../../README.md"
+
+[package.metadata.topcoat-ui]
+registry = "registry"

@@ -31,12 +31,12 @@ async fn review_js(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/javascript")
         .body(Body::from(
             [
-                topcoat_pdf::JS,
-                topcoat_image::JS,
-                topcoat_signature::JS,
-                topcoat_files::JS,
-                topcoat_diff::JS,
-                topcoat_notify::JS,
+                crate::components::topcoat_pdf::JS,
+                crate::components::topcoat_image::JS,
+                crate::components::topcoat_signature::JS,
+                crate::components::topcoat_files::JS,
+                crate::components::topcoat_diff::JS,
+                crate::components::topcoat_notify::JS,
                 include_str!("review.js"),
             ]
             .join("\n;\n"),
@@ -48,21 +48,21 @@ async fn review_css(cx: &Cx) -> Result<Response> {
         .header("Content-Type", "text/css")
         .body(Body::from(
             [
-                topcoat_pdf::CSS,
-                topcoat_image::CSS,
-                topcoat_signature::CSS,
-                topcoat_files::CSS,
-                topcoat_upload::CSS,
-                topcoat_editor::CSS,
-                topcoat_diff::CSS,
-                topcoat_notify::CSS,
+                crate::components::topcoat_pdf::CSS,
+                crate::components::topcoat_image::CSS,
+                crate::components::topcoat_signature::CSS,
+                crate::components::topcoat_files::CSS,
+                crate::components::topcoat_upload::CSS,
+                crate::components::topcoat_editor::CSS,
+                crate::components::topcoat_diff::CSS,
+                crate::components::topcoat_notify::CSS,
                 include_str!("review.css"),
             ]
             .join("\n"),
         ))?)
 }
-use topcoat_files::{Entry, Explorer};
-use topcoat_upload::{Format, Policy};
+use crate::components::topcoat_files::{Entry, Explorer};
+use crate::components::topcoat_upload::{Format, Policy};
 #[page]
 async fn home(cx: &Cx) -> Result<impl View> {
     let explorer = Explorer::new(vec![
@@ -104,7 +104,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                     <div class="desk">
                         <div class="viewer">
                             pdf_viewer(
-                                data: topcoat_pdf::Document::new(
+                                data: crate::components::topcoat_pdf::Document::new(
                                     "Gallery proposal",
                                     "/review/brief.pdf",
                                 )
@@ -130,7 +130,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                             </nav>
                             <div id="sign">
                                 signature_pad(
-                                    data: topcoat_signature::Signature::new("Sign here")
+                                    data: crate::components::topcoat_signature::Signature::new("Sign here")
                                 )
                                 <button class="place" id="place-sign" disabled=(true)>
                                     "Place signature"
@@ -138,7 +138,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                             </div>
                             <div id="photo" hidden=(true)>
                                 image_editor(
-                                    data: topcoat_image::Picture::new(
+                                    data: crate::components::topcoat_image::Picture::new(
                                         "Dunes",
                                         "/review/dunes.png",
                                     )
@@ -159,7 +159,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 <div id="changes" hidden=(true)>
                                     code_diff(
                                         title: String::from("Review notes"),
-                                        diff: topcoat_diff::Diff::new(draft, draft).unwrap(),
+                                        diff: crate::components::topcoat_diff::Diff::new(draft, draft).unwrap(),
                                         editable: true
                                     )
                                 </div>
@@ -180,7 +180,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                             </div>
                             <div id="activity" hidden=(true)>
                                 notification_center(
-                                    center: topcoat_notify::Center::default()
+                                    center: crate::components::topcoat_notify::Center::default()
                                 )
                             </div>
                             <p id="tip" role="status">

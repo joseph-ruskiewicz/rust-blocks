@@ -1,0 +1,49 @@
+# Topcoat Inbox
+
+Search messages, filter unread conversations and archive threads.
+
+[Live demo and documentation](https://rustblocks.dev/inbox)
+
+## Install
+
+In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+
+```sh
+topcoat-blocks add message_inbox
+```
+
+Import `crate::components::message_inbox::message_inbox`. Serve `crate::components::topcoat_inbox::CSS` as a stylesheet and `crate::components::topcoat_inbox::JS` as a deferred script. See the [demo routes](site/src/inbox.rs).
+
+```rust
+use crate::components::topcoat_inbox::*;
+let data = Inbox{messages:vec![("Design review".into(),"Can we move the review to Thursday?".into(),true),("Weekly report".into(),"Traffic is up 8% this week.".into(),false),("Artwork".into(),"Your prints are ready.".into(),true)]};
+// Inside view!
+message_inbox(data: data)
+```
+
+Provide a subject, message body and unread flag. All state is local until your application handles inboxchange. Render only messages the current user may read.
+
+
+## Run the demo
+
+Use Rust stable and the Topcoat 0.12 CLI.
+
+```sh
+cd site
+topcoat asset bundle
+HOST=127.0.0.1 PORT=39650 cargo run --locked
+```
+
+Open http://127.0.0.1:39650/inbox. Add ?embed=1 to hide navigation and docs.
+
+## Development
+
+Edit the registry component in crates/topcoat-inbox/registry/components. From site run `topcoat ui add message_inbox --registry topcoat-inbox --overwrite` to update the demo copy.
+
+Run `cargo test --workspace --locked` from the libraries workspace. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+
+MIT licensed.
+
+Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex inbox`. Use `claude` or `gemini` for those clients.
+
+[Agent skill](skills/topcoat-inbox/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-inbox.zip)

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Install rust-blocks · Rust Blocks</title>
+    <title>Install Topcoat Blocks · Rust Blocks</title>
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="/style.css" />
     <style>
@@ -205,19 +205,18 @@
         <a class="brand" href="/"
           ><img src="/mark.svg" alt="" width="33" />Rust Blocks</a
         ><a href="/#examples">Examples</a
-        ><a href="https://crates.io/crates/rust-blocks">crates.io</a
+        ><a href="/docs">Docs</a
         ><a
-          href="https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/crates/rust-blocks"
+          href="https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/crates/topcoat-blocks"
           >GitHub</a
         >
       </nav>
     </header>
     <main>
-      <h1>Install rust-blocks</h1>
+      <h1>Install Topcoat Blocks</h1>
       <p>
-        Pick the libraries you need or enable all 50 with one Cargo feature.
-        Start in a Topcoat app with UI and Tailwind set up. The individual
-        <a href="/#start">topcoat-* crates</a> still work on their own.
+        Install the <a href="#cli">Topcoat Blocks CLI</a> once. Pick libraries below or
+        <a href="/docs">choose an individual component</a>. The CLI copies editable source into your Topcoat UI app.
       </p>
       <div class="builder">
         <div>
@@ -235,8 +234,8 @@
         </div>
         <aside>
           <select id="format" aria-label="Command format">
-            <option value="cargo">Cargo and Topcoat</option>
-            <option value="cli">Rust Blocks CLI</option>
+            <option value="cargo">Legacy Cargo registry</option>
+            <option value="cli" selected>Topcoat Blocks CLI</option>
             <option value="codex">Codex skills</option>
             <option value="claude">Claude Code skills</option>
             <option value="gemini">Gemini CLI skills</option>
@@ -246,12 +245,10 @@
               <output id="count" aria-live="polite">2 selected</output
               ><button id="copy-cmd">Copy commands</button>
             </div>
-            <pre><code id="commands">cargo add rust-blocks --features gantt,media
-topcoat ui add gantt_chart media_gallery --registry rust-blocks</code></pre>
+            <pre><code id="commands">topcoat-blocks add gantt_chart media_gallery</code></pre>
           </div>
           <p id="hint">
-            Cargo enables the libraries. The second command copies editable Rust
-            components into your app.
+            The CLI copies editable Rust components into your app.
           </p>
           <h2>Component names</h2>
           <div id="modules"></div>
@@ -261,19 +258,19 @@ topcoat ui add gantt_chart media_gallery --registry rust-blocks</code></pre>
         <h2 id="cli">Start a project with the CLI</h2>
         <p>Install both tools once. Run the remaining commands in a directory where you want to create a project.</p>
         <pre><code>cargo install topcoat-cli --version 0.12.1 --locked
-cargo install rust-blocks-cli --locked
-rust-blocks init my-app
+cargo install topcoat-blocks-cli --locked
+topcoat new my-app --minimal --ui --interaction topcoat --tailwind --icons iconify
 cd my-app
-rust-blocks add grid calendar forms
-rust-blocks skills install codex grid calendar forms
+topcoat-blocks add data_grid date_range_picker form_wizard
+topcoat-blocks skills install codex grid calendar forms
 topcoat dev</code></pre>
-        <p>Run <code>rust-blocks list</code> to browse the catalog. Use <code>rust-blocks template dashboard</code> in a new location for a working example. Templates and skills work offline. <a href="https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/crates/rust-blocks-cli">Read the CLI guide</a>.</p>
+        <p>Run <code>topcoat-blocks list</code> to browse the catalog. Use <code>topcoat-blocks template dashboard</code> in a new location for a working example. Templates and skills work offline. <a href="https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/crates/topcoat-blocks">Read the CLI guide</a>.</p>
         <h2>Use the Rust API</h2>
         <p>
-          Import the crate with an underscore. For example, enable Gantt and
+          After installing <code>gantt_chart</code>, use its local helper module to
           create a plan with a milestone that follows the design task.
         </p>
-        <pre><code>use rust_blocks::gantt::{Schedule, Task};
+        <pre><code>use crate::components::topcoat_gantt::{Schedule, Task};
 
 let plan = Schedule::new(vec![
     Task::new("Design", 0, 3, 50, &amp;[]),
@@ -282,17 +279,14 @@ let plan = Schedule::new(vec![
         <p>
           Import <code>crate::components::gantt_chart::gantt_chart</code> and
           render <code>gantt_chart(data: plan)</code> in a Topcoat view. Serve
-          <code>rust_blocks::gantt::CSS</code> and
-          <code>rust_blocks::gantt::JS</code> as a stylesheet and deferred
+          <code>crate::components::topcoat_gantt::CSS</code> and
+          <code>crate::components::topcoat_gantt::JS</code> as a stylesheet and deferred
           script. See the <a href="/gantt">Gantt example</a> for the routes.
         </p>
         <p>
-          No libraries are enabled by default. The <code>all</code> feature
-          enables all 50 dependencies. You decide which of the 84 component
-          files to copy. Each library guide covers its assets and any server
-          routes. When using this registry, replace imports like
-          <code>topcoat_grid::Grid</code> with
-          <code>rust_blocks::grid::Grid</code>.
+          Commit <code>topcoat-blocks.json</code> alongside your app. The CLI checks
+          installed files for local edits before replacing or removing them. See each
+          component guide for required styles, scripts and server routes.
         </p>
         <p>
           Prompt uses <code>prompt_file_upload</code> for its attachment drop
@@ -320,9 +314,13 @@ let plan = Schedule::new(vec![
         $("features").append(label);
       }
       const groups = {
+        "Navigation": "sidebar tabs breadcrumbs",
+        "AI interfaces": "agent artifacts reasoning",
+        "Commerce": "pricing cart checkout",
+        "Overlays": "modal drawer popover",
         "Charts and data": "databuilder filters gauge graph grid heatmap inspector map metrics pivot query report sheet sparkline",
         "Planning": "calendar flow gantt kanban timeline",
-        "Collaboration": "activity comments notify presence prompt whiteboard",
+        "Collaboration": "inbox mentions reactions activity comments notify presence prompt whiteboard",
         "Content and media": "canvas editor files image markdown media pdf signature slides upload",
         "Developer tools": "code diff terminal",
         "App controls": "auth color command datepicker dock forms layout onboarding select settings tour tree",
@@ -365,8 +363,8 @@ let plan = Schedule::new(vec![
         const format = $("format").value;
         const args = all ? "all" : selected.join(" ");
         if (format === "cli") {
-          $("hint").textContent = "Run in a Topcoat UI app with the Rust Blocks CLI installed. This copies every component in the selected libraries.";
-          if (selected.length) $("commands").textContent = "rust-blocks add " + args;
+          $("hint").textContent = "Run in a Topcoat UI app with the Topcoat Blocks CLI installed. This copies the selected components and their dependencies.";
+          if (selected.length) $("commands").textContent = "topcoat-blocks add " + (all ? "all" : selected.flatMap(k => registry[k]).join(" "));
         } else if (format !== "cargo") {
           $("hint").textContent = "Run in your project directory. Selecting all libraries includes the rust-blocks guide.";
           if (selected.length) $("commands").textContent = "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " + format + " " + args;

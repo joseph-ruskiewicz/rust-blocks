@@ -1,0 +1,6 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-artifacts.components.artifact_viewer]
+hash = "sha256:2b31e16c6b4255c6bdb39bd0ea839d81ee7b0a3f97289b3733dbd785b2651c6a"
+file = "src/components/artifact_viewer.rs"
