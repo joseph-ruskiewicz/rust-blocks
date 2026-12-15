@@ -58,6 +58,27 @@
         text-decoration: underline;
         text-underline-offset: 3px;
       }
+      .filters {
+        display:flex;
+        flex-wrap:wrap;
+        gap:8px;
+        margin-bottom:14px;
+      }
+      .filters :is(input,select), #format {
+        min-width:0;
+        max-width:100%;
+        padding:10px;
+        font:inherit;
+        font-size:15px;
+        color:var(--ink);
+        background:var(--paper);
+        border:1px solid var(--line);
+        border-radius:8px;
+      }
+      .filters input {flex:2 1 190px}
+      .filters select {flex:1 1 140px}
+      #format {width:100%;margin-bottom:12px}
+      #features label[hidden] {display:none}
       #features {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -205,9 +226,21 @@
             <button id="all">Select all</button
             ><button id="clear">Clear</button>
           </div>
+          <div class="filters">
+            <input type="search" id="search" aria-label="Search libraries and components" placeholder="Find a library or component" />
+            <select id="category" aria-label="Library category"><option value="">All categories</option></select>
+          </div>
           <div id="features" role="group" aria-label="Cargo features"></div>
+          <p id="empty" hidden>No matches. Try a different name or category.</p>
         </div>
         <aside>
+          <select id="format" aria-label="Command format">
+            <option value="cargo">Cargo and Topcoat</option>
+            <option value="cli">Rust Blocks CLI</option>
+            <option value="codex">Codex skills</option>
+            <option value="claude">Claude Code skills</option>
+            <option value="gemini">Gemini CLI skills</option>
+          </select>
           <div class="shell">
             <div class="controls">
               <output id="count" aria-live="polite">2 selected</output
@@ -225,6 +258,16 @@ topcoat ui add gantt_chart media_gallery --registry rust-blocks</code></pre>
         </aside>
       </div>
       <div class="notes">
+        <h2 id="cli">Start a project with the CLI</h2>
+        <p>Install both tools once. Run the remaining commands in a directory where you want to create a project.</p>
+        <pre><code>cargo install topcoat-cli --version 0.12.1 --locked
+cargo install rust-blocks-cli --locked
+rust-blocks init my-app
+cd my-app
+rust-blocks add grid calendar forms
+rust-blocks skills install codex grid calendar forms
+topcoat dev</code></pre>
+        <p>Run <code>rust-blocks list</code> to browse the catalog. Use <code>rust-blocks template dashboard</code> in a new location for a working example. Templates and skills work offline. <a href="https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/crates/rust-blocks-cli">Read the CLI guide</a>.</p>
         <h2>Use the Rust API</h2>
         <p>
           Import the crate with an underscore. For example, enable Gantt and
@@ -276,6 +319,29 @@ let plan = Schedule::new(vec![
         label.append(input, key);
         $("features").append(label);
       }
+      const groups = {
+        "Charts and data": "databuilder filters gauge graph grid heatmap inspector map metrics pivot query report sheet sparkline",
+        "Planning": "calendar flow gantt kanban timeline",
+        "Collaboration": "activity comments notify presence prompt whiteboard",
+        "Content and media": "canvas editor files image markdown media pdf signature slides upload",
+        "Developer tools": "code diff terminal",
+        "App controls": "auth color command datepicker dock forms layout onboarding select settings tour tree",
+      };
+      for (const key of Object.keys(groups)) $("category").add(new Option(key,key));
+      function filter() {
+        const group = groups[$("category").value]?.split(" ");
+        const query = $("search").value.toLowerCase().trim().replace(/^topcoat-/,"").replace(/[ -]+/g,"_");
+        for (const field of fields) {
+          const match = [field.value,...registry[field.value]].some(name => name.includes(query));
+          field.parentElement.hidden = !match || !!(group && !group.includes(field.value));
+        }
+        const visible = fields.filter(field => !field.parentElement.hidden).length;
+        $("empty").hidden = visible !== 0;
+        $("all").disabled = !visible;
+        $("all").textContent = visible === fields.length ? "Select all" : "Select matches";
+      }
+      $("search").oninput = $("category").onchange = filter;
+      $("format").onchange = update;
       function update() {
         const selected = fields.filter((e) => e.checked).map((e) => e.value),
           all = selected.length === fields.length;
@@ -296,6 +362,15 @@ let plan = Schedule::new(vec![
             " --registry rust-blocks";
         $("hint").textContent =
           "Cargo enables the libraries. The second command copies one starter component per library and its dependencies. Choose other components from the list below.";
+        const format = $("format").value;
+        const args = all ? "all" : selected.join(" ");
+        if (format === "cli") {
+          $("hint").textContent = "Run in a Topcoat UI app with the Rust Blocks CLI installed. This copies every component in the selected libraries.";
+          if (selected.length) $("commands").textContent = "rust-blocks add " + args;
+        } else if (format !== "cargo") {
+          $("hint").textContent = "Run in your project directory. Selecting all libraries includes the rust-blocks guide.";
+          if (selected.length) $("commands").textContent = "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " + format + " " + args;
+        }
         $("modules").replaceChildren();
         for (const name of selected) {
           const row = document.createElement("div"),
@@ -311,7 +386,9 @@ let plan = Schedule::new(vec![
       $("features").onchange = update;
       for (const id of ["all", "clear"])
         $(id).onclick = () => {
-          fields.forEach((e) => (e.checked = id === "all"));
+          fields.forEach((e) => {
+            if (id === "clear" || !e.parentElement.hidden) e.checked = id === "all";
+          });
           update();
         };
       $("copy-cmd").onclick = async () => {

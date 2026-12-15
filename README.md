@@ -1,5 +1,11 @@
 # Rust Blocks
 
+## Command line
+
+Install with `cargo install rust-blocks-cli --locked`. Run `rust-blocks list` to browse the catalog or [build a command](https://rustblocks.dev/rust-blocks). The [CLI guide](crates/rust-blocks-cli) covers project setup, editable components, offline templates and agent skills.
+
+Before releasing a CLI update, regenerate the component registry, run `python3 package-templates.py`, `python3 package-skills.py` and `python3 scripts/bundle-cli.py` in order. Test with `cargo test --manifest-path crates/rust-blocks-cli/Cargo.toml --locked`.
+
 ## Umbrella crate
 
 [Choose features](https://rustblocks.dev/rust-blocks) or run `cargo add rust-blocks --features all`. The [published library](crates/rust-blocks) lives in its own Cargo project. The root package builds the website and stays private.

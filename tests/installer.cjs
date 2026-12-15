@@ -16,6 +16,22 @@ const assert = require("node:assert/strict");
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
     await $("#clear").click();
     assert(await $("#copy-cmd").isDisabled());
+    await $("#search").fill("data grid");
+    assert.equal(await $("#features label:visible").count(), 1);
+    await $("#all").click();
+    await $("#category").selectOption("Planning");
+    assert(await $("#empty").isVisible());
+    await $("#search").fill("");
+    await $("#all").click();
+    await $("#format").selectOption("cli");
+    assert.equal(await $("#commands").innerText(), "rust-blocks add calendar flow gantt grid kanban timeline");
+    for (const client of ["codex","gemini","claude"]) {
+      await $("#format").selectOption(client);
+      assert.equal(await $("#commands").innerText(), "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- "+client+" calendar flow gantt grid kanban timeline");
+    }
+    await $("#category").selectOption("");
+    await $("#format").selectOption("cargo");
+    await $("#clear").click();
     for (const key of ["upload", "prompt", "graph"])
       await $('[value="' + key + '"]').check();
     assert.match(
