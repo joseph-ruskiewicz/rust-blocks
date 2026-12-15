@@ -97,7 +97,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <main id="home">
         <section class="hero">
             <h1>"UI components for Rust"</h1>
-            <p>"Build Topcoat apps with 29 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install each component as editable Rust source."</p>
+            <p>"Build Topcoat apps with 29 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/rust-blocks">"choose features in rust-blocks"</a>"."</p>
             <div class="actions">
                 <a href="/prompt">icon(data:iconify_icon!("lucide:message-square")) "topcoat-prompt"</a>
                 <a href="/graph">icon(data:iconify_icon!("lucide:chart-column")) "topcoat-graph"</a>
@@ -326,6 +326,10 @@ async fn home(cx: &Cx) -> Result<impl View> {
         examples::gallery()
         <section id="start">
         <h2>"Get started"</h2>
+        <p>"Use " <a href="/rust-blocks">"rust-blocks"</a> " with selected features or enable all 29 libraries. " <a href="/rust-blocks">"Build your install command"</a>"."</p>
+        <div class="terminal"><pre><code>"cargo add rust-blocks --features gantt,media\ntopcoat ui add gantt_chart media_gallery --registry rust-blocks"</code></pre></div>
+        <p>"Enable every library with one feature. Copy the components you need with the Topcoat CLI."</p>
+        <div class="terminal"><pre><code>"cargo add rust-blocks --features all"</code></pre></div>
         <details class="skills">
             <summary>"Install agent skills"</summary>
             <p>"Get Rust examples and setup instructions for all 29 libraries, plus a guide to using them together."</p>

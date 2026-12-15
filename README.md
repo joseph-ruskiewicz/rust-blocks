@@ -1,5 +1,13 @@
 # Rust Blocks
 
+## Umbrella crate
+
+[Choose features](https://rustblocks.dev/rust-blocks) or run `cargo add rust-blocks --features all`. The [published library](crates/rust-blocks) lives in its own Cargo project. The root package builds the website and stays private.
+
+Run `python3 scripts/sync-registry.py` after updating the sibling libraries. This refreshes the feature list, combined component sources and installer catalog. Review generated changes before publishing. Run `sh tests/registry.sh` for local checks and `sh tests/registry.sh published` for the public package.
+
+## Website
+
 [Download all 30 agent skills](https://rustblocks.dev/skills/all.zip) and extract the folders into `.agents/skills/` in your project. Each library’s installation guide also links its own ZIP. The [Rust Blocks skill](skills/rust-blocks/SKILL.md) covers combining libraries.
 
 With all 29 sibling repositories checked out, run `python3 package-skills.py` to regenerate `dist/skills/`. The Vercel build runs this step during assembly.

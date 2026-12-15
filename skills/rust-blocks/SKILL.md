@@ -7,6 +7,12 @@ description: Combine multiple Rust Blocks libraries in a Topcoat app, including 
 
 Choose the libraries the feature needs. For a single component, use the corresponding topcoat-* skill if available. The [catalog](https://rustblocks.dev/) links each library’s demo and installation guide.
 
+## Install a set of components
+
+Check the existing Cargo manifest and installed components first. For a new project use the [feature picker](https://rustblocks.dev/rust-blocks). For example, run `cargo add rust-blocks --features gantt,media` then `topcoat ui add gantt_chart media_gallery --registry rust-blocks`. Use `--features all` for the full library set. No features are enabled by default.
+
+Use `rust_blocks::gantt::Schedule` in umbrella apps and `topcoat_gantt::Schedule` with the standalone dependency. Preserve the registry already in use when updating components. In the combined registry, choose `prompt_file_upload` for Prompt or `file_upload` for Upload.
+
 ## Choose the owner of each state change
 
 - For reports, apply calendar dates and filters to authorized rows before deriving graph series and grid rows. Preserve date parameters across grid submissions. Use metrics for period comparisons, pivot for subtotals, sheet for editable formulas and report for print layouts.

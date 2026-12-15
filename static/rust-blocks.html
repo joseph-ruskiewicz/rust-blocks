@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Install rust-blocks · Rust Blocks</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      main:before {
+        display: none;
+      }
+      main {
+        width: min(1120px, 92%);
+        margin: 54px auto 88px;
+      }
+      h1 {
+        font-size: clamp(42px, 5vw, 68px);
+        margin: 12px 0 16px;
+      }
+      h2 {
+        letter-spacing: -0.035em;
+        font-size: 24px;
+      }
+      p {
+        max-width: 68ch;
+        color: var(--sub);
+        margin-top: 12px;
+      }
+      main { overflow-wrap: anywhere; }
+      .controls { flex-wrap: wrap; }
+      .notes pre { max-width: 100%; }
+      p a {
+        display: inline;
+        text-decoration: underline;
+        color: var(--ink);
+      }
+      .builder {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 42px;
+        margin: 44px 0;
+        align-items: start;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 18px;
+      }
+      .controls h2 {
+        margin-right: auto;
+      }
+      .controls button,
+      #copy-cmd {
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #features {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+      #features label {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      #features label:has(:checked) {
+        border-color: #fa5a19;
+        background: #fff6ef;
+      }
+      #features input {
+        width: 15px;
+        height: 15px;
+        margin: 0;
+        accent-color: #202024;
+      }
+      aside {
+        position: sticky;
+        top: 24px;
+        min-width: 0;
+      }
+      .shell {
+        background: #202125;
+        color: #fbfbfc;
+        border-radius: 13px;
+        padding: 20px;
+      }
+      .shell .controls {
+        color: #f8b18a;
+      }
+      .shell output {
+        margin-right: auto;
+      }
+      .shell pre {
+        line-height: 1.75;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font:
+          14px/1.8 ui-monospace,
+          monospace;
+        margin: 0;
+      }
+      aside h2 {
+        margin-top: 24px;
+      }
+      #modules {
+        max-height: 265px;
+        overflow: auto;
+        font-size: 14px;
+      }
+      #modules div {
+        padding: 9px 0;
+        display: grid;
+        grid-template-columns: 105px minmax(0, 1fr);
+        gap: 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      #modules a {
+        text-decoration: underline;
+      }
+      #modules code {
+        overflow-wrap: anywhere;
+      }
+      .notes {
+        border-top: 1px solid var(--line);
+        padding-top: 26px;
+      }
+      .notes pre {
+        background: var(--soft);
+        border-radius: 10px;
+        padding: 16px;
+        line-height: 1.6;
+      }
+      @media (max-width: 950px) {
+        #features {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .builder {
+          gap: 22px;
+        }
+      }
+      @media (max-width: 760px) {
+        .builder {
+          grid-template-columns: minmax(0, 1fr);
+          margin: 26px 0;
+        }
+        aside {
+          position: static;
+        }
+        main {
+          margin-top: 28px;
+        }
+        nav {
+          gap: 16px;
+        }
+        nav a:last-child {
+          display: none;
+        }
+        .controls {
+          gap: 12px;
+        }
+        #features label {
+          font-size: 13px;
+        }
+        h2 {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="/"
+          ><img src="/mark.svg" alt="" width="33" />Rust Blocks</a
+        ><a href="/#examples">Examples</a
+        ><a href="https://crates.io/crates/rust-blocks">crates.io</a
+        ><a
+          href="https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/crates/rust-blocks"
+          >GitHub</a
+        >
+      </nav>
+    </header>
+    <main>
+      <h1>Install rust-blocks</h1>
+      <p>
+        Pick the libraries you need or enable all 29 with one Cargo feature.
+        Start in a Topcoat app with UI and Tailwind set up. The individual
+        <a href="/#start">topcoat-* crates</a> still work on their own.
+      </p>
+      <div class="builder">
+        <div>
+          <div class="controls">
+            <h2>Libraries</h2>
+            <button id="all">Select all</button
+            ><button id="clear">Clear</button>
+          </div>
+          <div id="features" role="group" aria-label="Cargo features"></div>
+        </div>
+        <aside>
+          <div class="shell">
+            <div class="controls">
+              <output id="count" aria-live="polite">2 selected</output
+              ><button id="copy-cmd">Copy commands</button>
+            </div>
+            <pre><code id="commands">cargo add rust-blocks --features gantt,media
+topcoat ui add gantt_chart media_gallery --registry rust-blocks</code></pre>
+          </div>
+          <p id="hint">
+            Cargo enables the libraries. The second command copies editable Rust
+            components into your app.
+          </p>
+          <h2>Component names</h2>
+          <div id="modules"></div>
+        </aside>
+      </div>
+      <div class="notes">
+        <h2>Use the Rust API</h2>
+        <p>
+          Import the crate with an underscore. For example, enable Gantt and
+          create a plan with a milestone that follows the design task.
+        </p>
+        <pre><code>use rust_blocks::gantt::{Schedule, Task};
+
+let plan = Schedule::new(vec![
+    Task::new("Design", 0, 3, 50, &amp;[]),
+    Task::new("Launch", 0, 0, 0, &amp;[0]),
+]).unwrap();</code></pre>
+        <p>
+          Import <code>crate::components::gantt_chart::gantt_chart</code> and
+          render <code>gantt_chart(data: plan)</code> in a Topcoat view. Serve
+          <code>rust_blocks::gantt::CSS</code> and
+          <code>rust_blocks::gantt::JS</code> as a stylesheet and deferred
+          script. See the <a href="/gantt">Gantt example</a> for the routes.
+        </p>
+        <p>
+          No libraries are enabled by default. The <code>all</code> feature
+          enables all 29 dependencies. You decide which of the 63 component
+          files to copy. Each library guide covers its assets and any server
+          routes. When using this registry, replace imports like
+          <code>topcoat_grid::Grid</code> with
+          <code>rust_blocks::grid::Grid</code>.
+        </p>
+        <p>
+          Prompt uses <code>prompt_file_upload</code> for its attachment drop
+          zone. Upload uses <code>file_upload</code>. For Prompt views with
+          icons, enable Topcoat’s <code>icon-iconify</code> feature and
+          <a
+            href="https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/build.rs"
+            >stage Lucide in build.rs</a
+          >.
+        </p>
+      </div>
+    </main>
+    <script src="/registry.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        fields = [];
+      for (const key of Object.keys(registry)) {
+        const label = document.createElement("label"),
+          input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = key;
+        input.checked = ["gantt", "media"].includes(key);
+        fields.push(input);
+        label.append(input, key);
+        $("features").append(label);
+      }
+      function update() {
+        const selected = fields.filter((e) => e.checked).map((e) => e.value),
+          all = selected.length === fields.length;
+        const names = selected.map(
+          (k) =>
+            ({ graph: "line_chart", prompt: "message" })[k] || registry[k][0],
+        );
+        $("count").textContent = selected.length + " selected";
+        $("copy-cmd").disabled = !selected.length;
+        $("copy-cmd").textContent = "Copy commands";
+        $("commands").textContent = !selected.length
+          ? "Select a library to generate commands."
+          : "cargo add rust-blocks --features " +
+            (all ? "all" : selected.join(",")) +
+            "\n" +
+            "topcoat ui add " +
+            names.join(" ") +
+            " --registry rust-blocks";
+        $("hint").textContent =
+          "Cargo enables the libraries. The second command copies one starter component per library and its dependencies. Choose other components from the list below.";
+        $("modules").replaceChildren();
+        for (const name of selected) {
+          const row = document.createElement("div"),
+            link = document.createElement("a"),
+            code = document.createElement("code");
+          link.href = "/" + name;
+          link.textContent = name;
+          code.textContent = registry[name].join(", ");
+          row.append(link, code);
+          $("modules").append(row);
+        }
+      }
+      $("features").onchange = update;
+      for (const id of ["all", "clear"])
+        $(id).onclick = () => {
+          fields.forEach((e) => (e.checked = id === "all"));
+          update();
+        };
+      $("copy-cmd").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText($("commands").textContent);
+          $("copy-cmd").textContent = "Copied";
+        } catch {
+          const r = document.createRange();
+          r.selectNodeContents($("commands"));
+          const s = getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+          $("copy-cmd").textContent = "Text selected";
+        }
+      };
+      update();
+    </script>
+  </body>
+</html>

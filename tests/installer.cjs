@@ -1,0 +1,53 @@
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core");
+const assert = require("node:assert/strict");
+(async () => {
+  const b = await chromium.launch({ executablePath: process.env.CHROMIUM });
+  try {
+    const p = await b.newPage({
+      viewport: { width: 1280, height: 950 },
+      permissions: ["clipboard-write", "clipboard-read"],
+    });
+    const errors = [];
+    p.on("pageerror", (e) => errors.push(e.message));
+    const $ = (s) => p.locator(s);
+    await p.goto(process.argv[2] || "https://rustblocks.dev/rust-blocks");
+    assert.equal(await $("#features input").count(), 29);
+    assert.match(await $("#commands").innerText(), /--features gantt,media/);
+    if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
+    await $("#clear").click();
+    assert(await $("#copy-cmd").isDisabled());
+    for (const key of ["upload", "prompt", "graph"])
+      await $('[value="' + key + '"]').check();
+    assert.match(
+      await $("#commands").innerText(),
+      /--features graph,prompt,upload/,
+    );
+    assert.match(await $("#modules").innerText(), /prompt_file_upload/);
+    await $("#all").click();
+    assert.equal(await $("#features :checked").count(), 29);
+    assert.match(await $("#commands").innerText(), /--features all\n/);
+    assert.equal(
+      (await $("#modules code").allTextContents()).flatMap((x) => x.split(", "))
+        .length,
+      63,
+    );
+    await $("#copy-cmd").click();
+    assert.equal(
+      await p.evaluate(() => navigator.clipboard.readText()),
+      await $("#commands").innerText(),
+    );
+    for (const width of [1024, 780, 390, 320]) {
+      await p.setViewportSize({ width, height: 820 });
+      assert(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        width,
+      );
+    }
+    assert.deepEqual(errors, []);
+    console.log("Feature picker passed");
+  } finally {
+    await b.close();
+  }
+})();

@@ -206,3 +206,4 @@ h2,strong{font-weight:650}
 #whiteboard-example iframe{height:650px}
 #media-example iframe{height:740px}
 @media(max-width:750px){#gantt-example iframe,#whiteboard-example iframe{height:830px}#media-example iframe{height:715px}}
+.hero .bundle-link{display:inline;color:var(--ink);text-decoration:underline;text-underline-offset:3px}

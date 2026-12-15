@@ -2,6 +2,7 @@
   "version": 3,
   "routes": [
     { "src": "^/$", "dest": "/index.html" },
+    { "src": "^/rust-blocks/?$", "dest": "/rust-blocks.html" },
     { "src": "^/templates/?$", "dest": "/templates.html" },
     { "src": "^/layout/?$", "has": [{ "type": "query", "key": "embed", "value": "1" }], "dest": "/layout-embed.html" },
     { "src": "^/layout/?$", "dest": "/layout.html" },

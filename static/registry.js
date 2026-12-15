@@ -1,0 +1,123 @@
+const registry = {
+  "calendar": [
+    "date_range_picker"
+  ],
+  "code": [
+    "code_editor"
+  ],
+  "command": [
+    "command_palette"
+  ],
+  "diff": [
+    "code_diff"
+  ],
+  "dock": [
+    "dock_workspace"
+  ],
+  "editor": [
+    "markdown_editor"
+  ],
+  "files": [
+    "file_browser"
+  ],
+  "filters": [
+    "filter_builder"
+  ],
+  "flow": [
+    "flow_canvas"
+  ],
+  "forms": [
+    "form_wizard"
+  ],
+  "gantt": [
+    "gantt_chart"
+  ],
+  "graph": [
+    "chart",
+    "chart_axis",
+    "chart_tooltip",
+    "bar_chart",
+    "chart_legend",
+    "line_chart",
+    "area_chart",
+    "pie_chart"
+  ],
+  "grid": [
+    "data_grid"
+  ],
+  "kanban": [
+    "kanban_board"
+  ],
+  "layout": [
+    "split_layout"
+  ],
+  "map": [
+    "marker_map"
+  ],
+  "media": [
+    "media_gallery"
+  ],
+  "metrics": [
+    "metric_strip"
+  ],
+  "notify": [
+    "notification_center"
+  ],
+  "pivot": [
+    "pivot_table"
+  ],
+  "prompt": [
+    "attachment",
+    "branch_picker",
+    "chain_of_thought",
+    "code_block",
+    "conversation",
+    "copy_button",
+    "feedback_bar",
+    "prompt_file_upload",
+    "image",
+    "loader",
+    "markdown",
+    "message",
+    "prompt_input",
+    "reasoning",
+    "sources",
+    "steps",
+    "suggestion",
+    "system_message",
+    "text_shimmer",
+    "thinking_bar",
+    "tool_call",
+    "artifact",
+    "context_meter",
+    "token_usage",
+    "diff",
+    "model_selector",
+    "message_edit",
+    "tool_approval"
+  ],
+  "report": [
+    "print_report"
+  ],
+  "sheet": [
+    "spreadsheet"
+  ],
+  "terminal": [
+    "terminal_console"
+  ],
+  "timeline": [
+    "project_timeline"
+  ],
+  "tour": [
+    "guided_tour"
+  ],
+  "tree": [
+    "file_tree"
+  ],
+  "upload": [
+    "file_upload"
+  ],
+  "whiteboard": [
+    "drawing_board"
+  ]
+};

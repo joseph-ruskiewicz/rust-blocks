@@ -1,0 +1,123 @@
+#![doc = include_str!("../README.md")]
+
+#![forbid(unsafe_code)]
+
+#[cfg(feature = "prompt")]
+#[doc(hidden)]
+pub use pulldown_cmark;
+
+/// [topcoat-calendar](https://rustblocks.dev/calendar)
+#[cfg(feature = "calendar")]
+pub use topcoat_calendar as calendar;
+
+/// [topcoat-code](https://rustblocks.dev/code)
+#[cfg(feature = "code")]
+pub use topcoat_code as code;
+
+/// [topcoat-command](https://rustblocks.dev/command)
+#[cfg(feature = "command")]
+pub use topcoat_command as command;
+
+/// [topcoat-diff](https://rustblocks.dev/diff)
+#[cfg(feature = "diff")]
+pub use topcoat_diff as diff;
+
+/// [topcoat-dock](https://rustblocks.dev/dock)
+#[cfg(feature = "dock")]
+pub use topcoat_dock as dock;
+
+/// [topcoat-editor](https://rustblocks.dev/editor)
+#[cfg(feature = "editor")]
+pub use topcoat_editor as editor;
+
+/// [topcoat-files](https://rustblocks.dev/files)
+#[cfg(feature = "files")]
+pub use topcoat_files as files;
+
+/// [topcoat-filters](https://rustblocks.dev/filters)
+#[cfg(feature = "filters")]
+pub use topcoat_filters as filters;
+
+/// [topcoat-flow](https://rustblocks.dev/flow)
+#[cfg(feature = "flow")]
+pub use topcoat_flow as flow;
+
+/// [topcoat-forms](https://rustblocks.dev/forms)
+#[cfg(feature = "forms")]
+pub use topcoat_forms as forms;
+
+/// [topcoat-gantt](https://rustblocks.dev/gantt)
+#[cfg(feature = "gantt")]
+pub use topcoat_gantt as gantt;
+
+/// [topcoat-graph](https://rustblocks.dev/graph)
+#[cfg(feature = "graph")]
+pub use topcoat_graph as graph;
+
+/// [topcoat-grid](https://rustblocks.dev/grid)
+#[cfg(feature = "grid")]
+pub use topcoat_grid as grid;
+
+/// [topcoat-kanban](https://rustblocks.dev/kanban)
+#[cfg(feature = "kanban")]
+pub use topcoat_kanban as kanban;
+
+/// [topcoat-layout](https://rustblocks.dev/layout)
+#[cfg(feature = "layout")]
+pub use topcoat_layout as layout;
+
+/// [topcoat-map](https://rustblocks.dev/map)
+#[cfg(feature = "map")]
+pub use topcoat_map as map;
+
+/// [topcoat-media](https://rustblocks.dev/media)
+#[cfg(feature = "media")]
+pub use topcoat_media as media;
+
+/// [topcoat-metrics](https://rustblocks.dev/metrics)
+#[cfg(feature = "metrics")]
+pub use topcoat_metrics as metrics;
+
+/// [topcoat-notify](https://rustblocks.dev/notify)
+#[cfg(feature = "notify")]
+pub use topcoat_notify as notify;
+
+/// [topcoat-pivot](https://rustblocks.dev/pivot)
+#[cfg(feature = "pivot")]
+pub use topcoat_pivot as pivot;
+
+/// [topcoat-prompt](https://rustblocks.dev/prompt)
+#[cfg(feature = "prompt")]
+pub use topcoat_prompt as prompt;
+
+/// [topcoat-report](https://rustblocks.dev/report)
+#[cfg(feature = "report")]
+pub use topcoat_report as report;
+
+/// [topcoat-sheet](https://rustblocks.dev/sheet)
+#[cfg(feature = "sheet")]
+pub use topcoat_sheet as sheet;
+
+/// [topcoat-terminal](https://rustblocks.dev/terminal)
+#[cfg(feature = "terminal")]
+pub use topcoat_terminal as terminal;
+
+/// [topcoat-timeline](https://rustblocks.dev/timeline)
+#[cfg(feature = "timeline")]
+pub use topcoat_timeline as timeline;
+
+/// [topcoat-tour](https://rustblocks.dev/tour)
+#[cfg(feature = "tour")]
+pub use topcoat_tour as tour;
+
+/// [topcoat-tree](https://rustblocks.dev/tree)
+#[cfg(feature = "tree")]
+pub use topcoat_tree as tree;
+
+/// [topcoat-upload](https://rustblocks.dev/upload)
+#[cfg(feature = "upload")]
+pub use topcoat_upload as upload;
+
+/// [topcoat-whiteboard](https://rustblocks.dev/whiteboard)
+#[cfg(feature = "whiteboard")]
+pub use topcoat_whiteboard as whiteboard;

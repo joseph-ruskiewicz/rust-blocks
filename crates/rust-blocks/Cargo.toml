@@ -1,0 +1,111 @@
+[package]
+name = "rust-blocks"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Optional Topcoat libraries and an editable component registry for Rust applications"
+license = "MIT"
+repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+homepage = "https://rustblocks.dev"
+documentation = "https://rustblocks.dev/rust-blocks"
+keywords = ["topcoat", "components", "ui", "charts", "dashboard"]
+categories = ["web-programming"]
+include = ["src/**", "registry/**", "README.md", "LICENSE", "LICENSE-PROMPT"]
+
+[package.metadata.topcoat-ui]
+registry = "registry"
+
+[features]
+default = []
+all = [
+    "calendar",
+    "code",
+    "command",
+    "diff",
+    "dock",
+    "editor",
+    "files",
+    "filters",
+    "flow",
+    "forms",
+    "gantt",
+    "graph",
+    "grid",
+    "kanban",
+    "layout",
+    "map",
+    "media",
+    "metrics",
+    "notify",
+    "pivot",
+    "prompt",
+    "report",
+    "sheet",
+    "terminal",
+    "timeline",
+    "tour",
+    "tree",
+    "upload",
+    "whiteboard",
+]
+calendar = ["dep:topcoat-calendar"]
+code = ["dep:topcoat-code"]
+command = ["dep:topcoat-command"]
+diff = ["dep:topcoat-diff"]
+dock = ["dep:topcoat-dock"]
+editor = ["dep:topcoat-editor"]
+files = ["dep:topcoat-files"]
+filters = ["dep:topcoat-filters"]
+flow = ["dep:topcoat-flow"]
+forms = ["dep:topcoat-forms"]
+gantt = ["dep:topcoat-gantt"]
+graph = ["dep:topcoat-graph"]
+grid = ["dep:topcoat-grid"]
+kanban = ["dep:topcoat-kanban"]
+layout = ["dep:topcoat-layout"]
+map = ["dep:topcoat-map"]
+media = ["dep:topcoat-media"]
+metrics = ["dep:topcoat-metrics"]
+notify = ["dep:topcoat-notify"]
+pivot = ["dep:topcoat-pivot"]
+prompt = ["dep:topcoat-prompt", "dep:pulldown-cmark"]
+report = ["dep:topcoat-report"]
+sheet = ["dep:topcoat-sheet"]
+terminal = ["dep:topcoat-terminal"]
+timeline = ["dep:topcoat-timeline"]
+tour = ["dep:topcoat-tour"]
+tree = ["dep:topcoat-tree"]
+upload = ["dep:topcoat-upload"]
+whiteboard = ["dep:topcoat-whiteboard"]
+
+[dependencies]
+pulldown-cmark = { version = "0.13", optional = true, default-features = false, features = ["html"] }
+topcoat-calendar = { version = "0.1.1", optional = true }
+topcoat-code = { version = "0.1.0", optional = true }
+topcoat-command = { version = "0.1.1", optional = true }
+topcoat-diff = { version = "0.1.1", optional = true }
+topcoat-dock = { version = "0.1.0", optional = true }
+topcoat-editor = { version = "0.1.1", optional = true }
+topcoat-files = { version = "0.1.0", optional = true }
+topcoat-filters = { version = "0.1.0", optional = true }
+topcoat-flow = { version = "0.1.1", optional = true }
+topcoat-forms = { version = "0.1.1", optional = true }
+topcoat-gantt = { version = "0.1.0", optional = true }
+topcoat-graph = { version = "0.1.2", optional = true }
+topcoat-grid = { version = "0.1.0", optional = true }
+topcoat-kanban = { version = "0.1.1", optional = true }
+topcoat-layout = { version = "0.1.1", optional = true }
+topcoat-map = { version = "0.1.0", optional = true }
+topcoat-media = { version = "0.1.0", optional = true }
+topcoat-metrics = { version = "0.1.0", optional = true }
+topcoat-notify = { version = "0.1.0", optional = true }
+topcoat-pivot = { version = "0.1.0", optional = true }
+topcoat-prompt = { version = "0.3.1", optional = true }
+topcoat-report = { version = "0.1.0", optional = true }
+topcoat-sheet = { version = "0.1.0", optional = true }
+topcoat-terminal = { version = "0.1.0", optional = true }
+topcoat-timeline = { version = "0.1.1", optional = true }
+topcoat-tour = { version = "0.1.0", optional = true }
+topcoat-tree = { version = "0.1.1", optional = true }
+topcoat-upload = { version = "0.1.1", optional = true }
+topcoat-whiteboard = { version = "0.1.0", optional = true }
