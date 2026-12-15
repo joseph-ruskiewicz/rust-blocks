@@ -1,0 +1,14 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-heatmap.components.heat_map]
+hash = "sha256:55e6319e43ef4a49d9c0944ad0dc5652d66b026f421906a3e5c5dd51c4dce1db"
+file = "src/components/heat_map.rs"
+
+[registries.topcoat-gauge.components.radial_gauge]
+hash = "sha256:d0654468c52537e4166a1d2b9f24a0551f8426c0c6b9fdb2781b7f2e6ae227b9"
+file = "src/components/radial_gauge.rs"
+
+[registries.topcoat-sparkline.components.spark_line]
+hash = "sha256:52cd2ab8bfb8dbff9b2226c22e18183d73c73ebe14cd4b3bfda08d185d250832"
+file = "src/components/spark_line.rs"

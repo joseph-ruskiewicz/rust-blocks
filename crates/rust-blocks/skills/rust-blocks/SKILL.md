@@ -97,3 +97,13 @@ Enable auth, settings, onboarding and install `topcoat ui add auth_panel setting
 - auth. This is presentation only. It collects no passwords and grants no access. Handle authrequest to start your provider flow and authlogout to end the server session. Dispatch authstate with a display name only after your backend confirms a session. Preview mode simulates a local account.
 - settings. Listen for settingssave with name, theme and digest. settingsreset restores the current saved draft. The demo keeps preferences in memory. Store only validated values in your application.
 - onboarding. Steps unlock in order. Set the completed prefix with complete. Listen for onboardingchange with the number done and the next step. Save progress outside the component when needed.
+
+## Traffic monitor
+
+[Open the template](https://rustblocks.dev/traffic-monitor). Select a traffic reading to see capacity and the weekly trend for that time of day.
+
+Enable heatmap, gauge, sparkline and install `topcoat ui add heat_map radial_gauge spark_line --registry rust-blocks`.
+
+- heatmap. Construct a rectangular matrix with row and column labels. Cells are keyboard buttons. Listen for heatselect with row, column and value. Values can be negative or constant.
+- gauge. Use a finite minimum and maximum. Set a target within the range. Dispatch gaugeupdate with a number to change the reading. gaugechange reports the reading and whether it reached the threshold.
+- sparkline. Use finite readings in time order. Listen for sparkpoint on hover or keyboard navigation. Replace the series with a sparkdata event carrying an array of numbers.

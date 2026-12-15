@@ -1,6 +1,6 @@
 [package]
 name = "rust-blocks"
-version = "0.1.3"
+version = "0.1.4"
 edition = "2024"
 rust-version = "1.88"
 description = "Optional Topcoat libraries and an editable component registry for Rust applications"
@@ -34,8 +34,10 @@ all = [
     "flow",
     "forms",
     "gantt",
+    "gauge",
     "graph",
     "grid",
+    "heatmap",
     "image",
     "kanban",
     "layout",
@@ -53,6 +55,7 @@ all = [
     "settings",
     "sheet",
     "signature",
+    "sparkline",
     "terminal",
     "timeline",
     "tour",
@@ -76,8 +79,10 @@ filters = ["dep:topcoat-filters"]
 flow = ["dep:topcoat-flow"]
 forms = ["dep:topcoat-forms"]
 gantt = ["dep:topcoat-gantt"]
+gauge = ["dep:topcoat-gauge"]
 graph = ["dep:topcoat-graph"]
 grid = ["dep:topcoat-grid"]
+heatmap = ["dep:topcoat-heatmap"]
 image = ["dep:topcoat-image"]
 kanban = ["dep:topcoat-kanban"]
 layout = ["dep:topcoat-layout"]
@@ -95,6 +100,7 @@ select = ["dep:topcoat-select"]
 settings = ["dep:topcoat-settings"]
 sheet = ["dep:topcoat-sheet"]
 signature = ["dep:topcoat-signature"]
+sparkline = ["dep:topcoat-sparkline"]
 terminal = ["dep:topcoat-terminal"]
 timeline = ["dep:topcoat-timeline"]
 tour = ["dep:topcoat-tour"]
@@ -120,8 +126,10 @@ topcoat-filters = { version = "0.1.0", optional = true }
 topcoat-flow = { version = "0.1.1", optional = true }
 topcoat-forms = { version = "0.1.1", optional = true }
 topcoat-gantt = { version = "0.1.0", optional = true }
+topcoat-gauge = { version = "0.1.0", optional = true }
 topcoat-graph = { version = "0.1.2", optional = true }
 topcoat-grid = { version = "0.1.0", optional = true }
+topcoat-heatmap = { version = "0.1.0", optional = true }
 topcoat-image = { version = "0.1.0", optional = true }
 topcoat-kanban = { version = "0.1.1", optional = true }
 topcoat-layout = { version = "0.1.1", optional = true }
@@ -139,6 +147,7 @@ topcoat-select = { version = "0.1.0", optional = true }
 topcoat-settings = { version = "0.1.0", optional = true }
 topcoat-sheet = { version = "0.1.0", optional = true }
 topcoat-signature = { version = "0.1.0", optional = true }
+topcoat-sparkline = { version = "0.1.0", optional = true }
 topcoat-terminal = { version = "0.1.0", optional = true }
 topcoat-timeline = { version = "0.1.1", optional = true }
 topcoat-tour = { version = "0.1.0", optional = true }

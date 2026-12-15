@@ -76,7 +76,7 @@ dependencies = [
 
 [[package]]
 name = "rust-blocks"
-version = "0.1.3"
+version = "0.1.4"
 dependencies = [
  "pulldown-cmark",
  "topcoat-activity",
@@ -95,8 +95,10 @@ dependencies = [
  "topcoat-flow",
  "topcoat-forms",
  "topcoat-gantt",
+ "topcoat-gauge",
  "topcoat-graph",
  "topcoat-grid",
+ "topcoat-heatmap",
  "topcoat-image",
  "topcoat-kanban",
  "topcoat-layout",
@@ -114,6 +116,7 @@ dependencies = [
  "topcoat-settings",
  "topcoat-sheet",
  "topcoat-signature",
+ "topcoat-sparkline",
  "topcoat-terminal",
  "topcoat-timeline",
  "topcoat-tour",
@@ -316,6 +319,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "050562aaccde0faea5028e0edbbb3de1a22cd99fb13730ed8a7b2cd0a48d838e"
 
 [[package]]
+name = "topcoat-gauge"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "90fe725aceb555cb9c0512e1c3f9c4dfa1979fb0833f3774f6d0855abe911f6d"
+
+[[package]]
 name = "topcoat-graph"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -326,6 +335,12 @@ name = "topcoat-grid"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c24b8439f0669cbf9f45cd8a31f06ea713a04504cb3b826296a2c6034ba1d614"
+
+[[package]]
+name = "topcoat-heatmap"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "40ea5a0d92b12305345196a611d9d8adb0edfc09fb7ef6ccb956254ffb7fb5a5"
 
 [[package]]
 name = "topcoat-image"
@@ -428,6 +443,12 @@ name = "topcoat-signature"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4cc237283d1b336ea80b100cb3786340f60929908b03107b5316dcbd6462df72"
+
+[[package]]
+name = "topcoat-sparkline"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "43bfdf896548e5103ea9ce71ca3895757918151ca0dc1cbcb9e3f38196c3de5c"
 
 [[package]]
 name = "topcoat-terminal"

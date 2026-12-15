@@ -70,6 +70,10 @@ pub use topcoat_forms as forms;
 #[cfg(feature = "gantt")]
 pub use topcoat_gantt as gantt;
 
+/// [topcoat-gauge](https://rustblocks.dev/gauge)
+#[cfg(feature = "gauge")]
+pub use topcoat_gauge as gauge;
+
 /// [topcoat-graph](https://rustblocks.dev/graph)
 #[cfg(feature = "graph")]
 pub use topcoat_graph as graph;
@@ -77,6 +81,10 @@ pub use topcoat_graph as graph;
 /// [topcoat-grid](https://rustblocks.dev/grid)
 #[cfg(feature = "grid")]
 pub use topcoat_grid as grid;
+
+/// [topcoat-heatmap](https://rustblocks.dev/heatmap)
+#[cfg(feature = "heatmap")]
+pub use topcoat_heatmap as heatmap;
 
 /// [topcoat-image](https://rustblocks.dev/image)
 #[cfg(feature = "image")]
@@ -145,6 +153,10 @@ pub use topcoat_sheet as sheet;
 /// [topcoat-signature](https://rustblocks.dev/signature)
 #[cfg(feature = "signature")]
 pub use topcoat_signature as signature;
+
+/// [topcoat-sparkline](https://rustblocks.dev/sparkline)
+#[cfg(feature = "sparkline")]
+pub use topcoat_sparkline as sparkline;
 
 /// [topcoat-terminal](https://rustblocks.dev/terminal)
 #[cfg(feature = "terminal")]

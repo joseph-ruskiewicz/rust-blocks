@@ -47,6 +47,9 @@ const registry = {
   "gantt": [
     "gantt_chart"
   ],
+  "gauge": [
+    "radial_gauge"
+  ],
   "graph": [
     "chart",
     "chart_axis",
@@ -59,6 +62,9 @@ const registry = {
   ],
   "grid": [
     "data_grid"
+  ],
+  "heatmap": [
+    "heat_map"
   ],
   "image": [
     "image_editor"
@@ -137,6 +143,9 @@ const registry = {
   ],
   "signature": [
     "signature_pad"
+  ],
+  "sparkline": [
+    "spark_line"
   ],
   "terminal": [
     "terminal_console"

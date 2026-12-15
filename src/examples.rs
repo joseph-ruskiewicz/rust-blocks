@@ -51,6 +51,9 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="comments-example">"Comments"</button>
                 <button aria-pressed="false" aria-controls="presence-example">"Presence"</button>
                 <button aria-pressed="false" aria-controls="activity-example">"Activity feed"</button>
+                <button aria-pressed="false" aria-controls="heatmap-example">"Heatmap"</button>
+                <button aria-pressed="false" aria-controls="gauge-example">"Gauge"</button>
+                <button aria-pressed="false" aria-controls="sparkline-example">"Sparkline"</button>
                 <button aria-pressed="false" aria-controls="select-example">"Select"</button>
                 <button aria-pressed="false" aria-controls="datepicker-example">"Datepicker"</button>
                 <button aria-pressed="false" aria-controls="color-example">"Color picker"</button>
@@ -217,6 +220,30 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-activity/blob/main/site/src/activity.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/activity?embed=1" loading="lazy" title="Topcoat Activity demo"></iframe>
+            </div>
+            <div class="example" id="heatmap-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Explore values in a labeled heatmap with a shared color scale."</p>
+                    <a href="/heatmap">"Heatmap docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-heatmap/blob/main/site/src/heatmap.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/heatmap?embed=1" loading="lazy" title="Topcoat Heatmap demo"></iframe>
+            </div>
+            <div class="example" id="gauge-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Compare a live reading against a target and warning threshold."</p>
+                    <a href="/gauge">"Gauge docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-gauge/blob/main/site/src/gauge.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/gauge?embed=1" loading="lazy" title="Topcoat Gauge demo"></iframe>
+            </div>
+            <div class="example" id="sparkline-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Draw compact line and area charts with accessible point values."</p>
+                    <a href="/sparkline">"Sparkline docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-sparkline/blob/main/site/src/sparkline.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/sparkline?embed=1" loading="lazy" title="Topcoat Sparkline demo"></iframe>
             </div>
             <div class="example" id="select-example" hidden=(true)>
                 <div class="caption">

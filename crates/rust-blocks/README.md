@@ -1,6 +1,6 @@
 # Rust Blocks
 
-Choose from 41 Topcoat libraries using one Cargo dependency. Each library is also available as its own `topcoat-*` crate. The default feature set is empty.
+Choose from 44 Topcoat libraries using one Cargo dependency. Each library is also available as its own `topcoat-*` crate. The default feature set is empty.
 
 ## Install selected libraries
 
@@ -55,7 +55,7 @@ cargo add rust-blocks --features all
 topcoat ui add gantt_chart drawing_board media_gallery --registry rust-blocks
 ```
 
-The `all` feature enables every library. The Topcoat CLI copies only the components you request and their dependencies into `src/components`. The registry lists all 75 components regardless of enabled features. Enable the matching Cargo feature before using a component. Prompt and Editor include source-only views.
+The `all` feature enables every library. The Topcoat CLI copies only the components you request and their dependencies into `src/components`. The registry lists all 78 components regardless of enabled features. Enable the matching Cargo feature before using a component. Prompt and Editor include source-only views.
 
 Prompt views that use icons require Topcoat’s `icon-iconify` feature in dependencies and build-dependencies. Stage Lucide icons in `build.rs` as shown in the [example build script](https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/build.rs). Prompt’s Markdown renderer gets its parser through the `prompt` feature.
 
@@ -63,7 +63,7 @@ The Upload component is `file_upload`. Prompt’s attachment drop zone is `promp
 
 ## Features
 
-Use any combination of `activity`, `auth`, `calendar`, `code`, `color`, `command`, `comments`, `datepicker`, `diff`, `dock`, `editor`, `files`, `filters`, `flow`, `forms`, `gantt`, `graph`, `grid`, `image`, `kanban`, `layout`, `map`, `media`, `metrics`, `notify`, `onboarding`, `pdf`, `pivot`, `presence`, `prompt`, `report`, `select`, `settings`, `sheet`, `signature`, `terminal`, `timeline`, `tour`, `tree`, `upload` and `whiteboard`.
+Use any combination of `activity`, `auth`, `calendar`, `code`, `color`, `command`, `comments`, `datepicker`, `diff`, `dock`, `editor`, `files`, `filters`, `flow`, `forms`, `gantt`, `gauge`, `graph`, `grid`, `heatmap`, `image`, `kanban`, `layout`, `map`, `media`, `metrics`, `notify`, `onboarding`, `pdf`, `pivot`, `presence`, `prompt`, `report`, `select`, `settings`, `sheet`, `signature`, `sparkline`, `terminal`, `timeline`, `tour`, `tree`, `upload` and `whiteboard`.
 
 ## Existing projects
 

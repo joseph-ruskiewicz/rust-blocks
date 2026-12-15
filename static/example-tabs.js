@@ -139,6 +139,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     select(0);
   }
   const pairings = {
+    heatmap: ["gauge", "sparkline", "graph"],
+    gauge: ["heatmap", "sparkline", "metrics"],
+    sparkline: ["heatmap", "gauge", "graph"],
     auth: ["settings", "onboarding", "forms"],
     settings: ["auth", "onboarding", "forms"],
     onboarding: ["auth", "settings", "tour"],
@@ -181,6 +184,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     prompt: ["graph", "upload", "command"],
   };
   const summaries = {
+    heatmap: "Explore values in a labeled heatmap with a shared color scale",
+    gauge: "Compare a live reading against a target and warning threshold",
+    sparkline: "Draw compact line and area charts with accessible point values",
     auth: "Build a sign-in and account menu around your identity provider",
     settings: "Edit grouped preferences and review unsaved changes",
     onboarding: "Track setup steps, prerequisites and completion progress",
@@ -252,6 +258,12 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
       const link = document.createElement("a");
       link.href = "/account-center";
       link.textContent = "Try the Account center template ↗";
+      main.querySelector("#api").append(link);
+    }
+    if (["heatmap", "gauge", "sparkline"].includes(name)) {
+      const link = document.createElement("a");
+      link.href = "/traffic-monitor";
+      link.textContent = "Try the Traffic monitor template ↗";
       main.querySelector("#api").append(link);
     }
     if (["comments", "presence", "activity"].includes(name)) {

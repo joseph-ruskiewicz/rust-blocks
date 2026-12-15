@@ -97,7 +97,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <main id="home">
         <section class="hero">
             <h1>"UI components for Rust"</h1>
-            <p>"Build Topcoat apps with 41 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/rust-blocks">"choose features in rust-blocks"</a>"."</p>
+            <p>"Build Topcoat apps with 44 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/rust-blocks">"choose features in rust-blocks"</a>"."</p>
             <div class="actions">
                 <a href="/prompt">icon(data:iconify_icon!("lucide:message-square")) "topcoat-prompt"</a>
                 <a href="/graph">icon(data:iconify_icon!("lucide:chart-column")) "topcoat-graph"</a>
@@ -140,8 +140,12 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <a href="/auth">icon(data:iconify_icon!("lucide:log-in")) "topcoat-auth"</a>
                 <a href="/settings">icon(data:iconify_icon!("lucide:settings")) "topcoat-settings"</a>
                 <a href="/onboarding">icon(data:iconify_icon!("lucide:list-checks")) "topcoat-onboarding"</a>
+                <a href="/heatmap">icon(data:iconify_icon!("lucide:grid-3x3")) "topcoat-heatmap"</a>
+                <a href="/gauge">icon(data:iconify_icon!("lucide:gauge")) "topcoat-gauge"</a>
+                <a href="/sparkline">icon(data:iconify_icon!("lucide:chart-line")) "topcoat-sparkline"</a>
                 <a href="/brand-studio">icon(data:iconify_icon!("lucide:panels-top-left")) "Brand studio"</a>
                 <a href="/account-center">icon(data:iconify_icon!("lucide:panels-top-left")) "Account center"</a>
+                <a href="/traffic-monitor">icon(data:iconify_icon!("lucide:panels-top-left")) "Traffic monitor"</a>
                 <a href="/workspace">icon(data:iconify_icon!("lucide:panels-top-left")) "Team workspace"</a>
                 <a href="/review">icon(data:iconify_icon!("lucide:file-check")) "Document review"</a>
                 <a href="/ide">icon(data:iconify_icon!("lucide:app-window")) "Studio IDE"</a>
@@ -356,6 +360,21 @@ async fn home(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-onboarding" aria-label="topcoat-onboarding on GitHub">"GitHub ↗"</a>
                     <a href="https://crates.io/crates/topcoat-onboarding" aria-label="topcoat-onboarding on crates.io">"crates.io ↗"</a>
                 </div>
+                <div>
+                    <span>"topcoat-heatmap"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-heatmap" aria-label="topcoat-heatmap on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-heatmap" aria-label="topcoat-heatmap on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-gauge"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-gauge" aria-label="topcoat-gauge on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-gauge" aria-label="topcoat-gauge on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-sparkline"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-sparkline" aria-label="topcoat-sparkline on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-sparkline" aria-label="topcoat-sparkline on crates.io">"crates.io ↗"</a>
+                </div>
             </div>
         </details>
         <section class="demo" id="prompt">
@@ -402,17 +421,17 @@ async fn home(cx: &Cx) -> Result<impl View> {
         examples::gallery()
         <section id="start">
         <h2>"Get started"</h2>
-        <p>"Use " <a href="/rust-blocks">"rust-blocks"</a> " with selected features or enable all 41 libraries. " <a href="/rust-blocks">"Build your install command"</a>"."</p>
+        <p>"Use " <a href="/rust-blocks">"rust-blocks"</a> " with selected features or enable all 44 libraries. " <a href="/rust-blocks">"Build your install command"</a>"."</p>
         <div class="terminal"><pre><code>"cargo add rust-blocks --features gantt,media\ntopcoat ui add gantt_chart media_gallery --registry rust-blocks"</code></pre></div>
         <p>"Enable every library with one feature. Copy the components you need with the Topcoat CLI."</p>
         <div class="terminal"><pre><code>"cargo add rust-blocks --features all"</code></pre></div>
         <details class="skills">
             <summary>"Install agent skills"</summary>
-            <p>"Get Rust examples and setup instructions for all 41 libraries, plus a guide to using them together."</p>
+            <p>"Get Rust examples and setup instructions for all 44 libraries, plus a guide to using them together."</p>
             <p>"Run from your project directory. Replace all with one or more library names, such as grid pdf."</p>
             <div class="skill-command" data-skill="all"><code>"curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex all"</code></div>
             <a href="/install.sh">"Inspect installer"</a>
-            <a href="https://rustblocks.dev/skills/all.zip">"Download all 42 skills (ZIP)"</a>
+            <a href="https://rustblocks.dev/skills/all.zip">"Download all 45 skills (ZIP)"</a>
         </details>
         <p>"In a Topcoat app with Tailwind, a theme and Lucide icons, install Prompt and Graph."</p>
         <div class="terminal"><button id="copy">"Copy"</button><pre><code>"cargo add topcoat-prompt topcoat-graph\ntopcoat ui add conversation message prompt_input tool_call branch_picker copy_button --registry topcoat-prompt\ntopcoat ui add area_chart bar_chart line_chart pie_chart --registry topcoat-graph\ntopcoat ui add card"</code></pre></div>
@@ -442,6 +461,8 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <div class="terminal"><pre><code>"cargo add topcoat-select\ntopcoat ui add search_select --registry topcoat-select\ncargo add topcoat-datepicker\ntopcoat ui add date_picker --registry topcoat-datepicker\ncargo add topcoat-color\ntopcoat ui add color_picker --registry topcoat-color"</code></pre></div>
         <p>"Try Auth, Settings and Onboarding in " <a href="/account-center">"Account center"</a>"."</p>
         <div class="terminal"><pre><code>"cargo add topcoat-auth\ntopcoat ui add auth_panel --registry topcoat-auth\ncargo add topcoat-settings\ntopcoat ui add settings_panel --registry topcoat-settings\ncargo add topcoat-onboarding\ntopcoat ui add onboarding_checklist --registry topcoat-onboarding"</code></pre></div>
+        <p>"Try Heatmap, Gauge and Sparkline in " <a href="/traffic-monitor">"Traffic monitor"</a>"."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-heatmap\ntopcoat ui add heat_map --registry topcoat-heatmap\ncargo add topcoat-gauge\ntopcoat ui add radial_gauge --registry topcoat-gauge\ncargo add topcoat-sparkline\ntopcoat ui add spark_line --registry topcoat-sparkline"</code></pre></div>
         <p>"Start with a working application from the " <a href="/templates">"Rust Blocks template gallery"</a>"."</p>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>
