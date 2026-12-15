@@ -85,6 +85,16 @@
         flex-direction: column;
         align-items: flex-start;
       }
+      .featured {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        gap: 36px;
+        align-items: center;
+        padding-bottom: 16px;
+      }
+      .featured .preview img { aspect-ratio: auto; }
+      .featured small { display: block; margin-top: 0; }
       .preview {
         display: block;
         padding: 20px;
@@ -93,10 +103,10 @@
         overflow: hidden;
         width: 100%;
       }
-      article:nth-child(2) .preview {
+      article:nth-child(3) .preview {
         background: #dfefe7;
       }
-      article:nth-child(3) .preview {
+      article:nth-child(4) .preview {
         background: #f9e8da;
       }
       .preview img {
@@ -168,6 +178,7 @@
         padding-bottom: 28px;
       }
       @media (max-width: 900px) {
+        .featured,
         .gallery,
         aside {
           grid-template-columns: minmax(0, 1fr);
@@ -207,6 +218,19 @@
         </p>
       </div>
       <section class="gallery" aria-label="Starter applications">
+        <article class="featured">
+          <a class="preview" href="/ide"><img src="/studio-ide.jpg" alt="Studio IDE with a file browser, Rust editor and terminal" /></a>
+          <div>
+            <small>Dock · Code · Files · Terminal</small>
+            <h2>Studio IDE</h2>
+            <p>Edit Rust files, review changes and download your work. Try the simulated terminal to navigate the sample project. Files stay in memory until you reload.</p>
+            <div class="links">
+              <a href="/studio-ide.zip" download aria-label="Download Studio IDE ZIP">Download ZIP</a>
+              <a href="/ide">Live demo ↗</a>
+              <a href="/code/studio-ide.html" target="_blank" rel="noopener">View code ↗</a>
+            </div>
+          </div>
+        </article>
         <article>
           <a class="preview" href="/layout"
             ><img

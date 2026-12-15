@@ -1,0 +1,254 @@
+body {
+  background: #101521;
+  color: #ebeffb;
+  margin: 0;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+}
+#studio {
+  width: min(96%, 1440px);
+  margin: auto;
+  padding: 14px 0 24px;
+  --edge: #354057;
+}
+.studio-bar,
+.studio-meta,
+#studio footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.studio-bar {
+  border-bottom: 1px solid var(--edge);
+  padding: 0 0 14px;
+}
+.studio-bar a,
+#studio footer a {
+  font-size: 13px;
+  color: #9ccacf;
+}
+.studio-bar a:hover,
+#studio footer a:hover {
+  text-decoration: underline;
+}
+.studio-bar strong {
+  font-size: 19px;
+  margin-right: auto;
+  letter-spacing: -0.04em;
+}
+.studio-bar > button {
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid #43516c;
+  cursor: pointer;
+  font-size: 14px;
+}
+#save {
+  background: #92e4c7;
+  color: #102a27;
+  font-weight: 650;
+}
+#studio .tcp {
+  width: min(300px, 100%);
+  position: relative;
+}
+#studio .tcp-panel {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: white;
+  box-shadow: 0 10px 40px #08091877;
+}
+#studio .tcp-launch {
+  background: #1e283a;
+  color: #edf2fd;
+  border: 1px solid var(--edge);
+}
+#studio .tcp-launch kbd {
+  background: transparent;
+  color: #bdc9de;
+  border-color: #45526a;
+}
+.studio-meta {
+  padding: 16px 0;
+  font: 13px monospace;
+  color: #a5afc6;
+}
+#filename {
+  color: #9ae6c8;
+  overflow-wrap: anywhere;
+}
+#studio .tdk {
+  position: relative;
+}
+#studio .tdk-top {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: 8px;
+}
+#studio .tdk-top h1,
+#studio .tfm h1,
+#studio .tdf [data-edit],
+#studio .tdf [data-cancel] {
+  display: none;
+}
+#studio .tdk-top button,
+#studio .tdk-move {
+  background: none;
+  font-size: 12px;
+  color: #bec9e2;
+  border-color: var(--edge);
+}
+#studio .tdk-body {
+  background: #101521;
+  padding: 0;
+  height: clamp(470px, 58vh, 780px);
+}
+#studio .tdk-group,
+#studio .tdk-tabs,
+#studio .tdk-tabs button {
+  background: #1e283a;
+  color: #bbc8de;
+}
+#studio .tdk-tabs {
+  border-bottom: 1px solid var(--edge);
+}
+#studio .tdk-tabs [aria-selected="true"] {
+  background: #171d30;
+  box-shadow: inset 0 3px #92e4c7;
+  color: #fff;
+}
+#studio .tdk-group > [role="tabpanel"] {
+  background: #171d30;
+  color: #ecf0fc;
+}
+#studio .tce {
+  border-radius: 0;
+}
+#studio .tce-stage {
+  height: clamp(235px, calc(58vh - 210px), 560px);
+}
+#studio .tce-head,
+#studio .tce-foot {
+  background: #171d30;
+}
+#studio .tce-head strong {
+  font: 14px monospace;
+}
+#studio .tfm {
+  color: #d4def0;
+  --line: #344058;
+}
+#studio .tfm-top {
+  float: right;
+  margin: 9px;
+}
+#studio .tfm button,
+#studio .tfm select,
+#studio .tfm-path,
+#studio .tfm-bottom,
+#studio .tfm-content {
+  background: #171d30;
+  color: inherit;
+  border: none;
+}
+#studio .tfm button:hover,
+#studio .tfm button[aria-pressed="true"],
+#studio .tfm .over {
+  background: #31405c;
+}
+#studio .tfm-path {
+  margin: 0;
+  padding: 8px;
+}
+#studio .tfm-content {
+  display: block;
+}
+#studio .tfm-list {
+  padding: 4px 8px;
+  height: 245px;
+}
+#studio .tfm-preview {
+  display: none;
+}
+#studio .tfm-bottom {
+  border-top: 1px solid var(--edge);
+  gap: 6px;
+  padding: 10px;
+}
+#studio .tfm-bottom select,
+#studio .tfm-bottom button {
+  background: #2c3750;
+}
+#studio .tfm-list button {
+  padding: 8px 10px;
+}
+#studio .tfm-list button:last-child:not(:first-child) {
+  color: #94dbca;
+  font-size: 12px;
+}
+#studio .ttr,
+#studio .tdf,
+#studio .tn {
+  background: #fff;
+  color: #1b293b;
+  padding: 12px;
+  border-radius: 0;
+}
+#studio .tn-toasts {
+  display: none;
+}
+#studio .tcsh {
+  margin-top: 14px;
+  background: #111923;
+  border: 1px solid var(--edge);
+}
+#studio .tcsh-top {
+  background: #1e283a;
+  padding: 9px 16px;
+}
+#studio .tcsh-log {
+  height: 110px;
+  padding: 10px 16px;
+}
+#studio .tcsh form {
+  padding: 11px 16px;
+}
+#studio footer {
+  margin-top: 14px;
+  color: #adb9cc;
+  font-size: 13px;
+}
+#studio footer span {
+  margin-right: auto;
+}
+@media (max-width: 700px) {
+  .studio-bar {
+    gap: 9px;
+  }
+  #studio .tcp {
+    order: 4;
+    width: 100%;
+  }
+  .studio-meta {
+    padding: 12px 0 48px;
+  }
+  #studio .tdk-body {
+    height: 920px;
+    grid-template-rows: minmax(0, calc(var(--split) - 8px)) 16px minmax(0, 1fr);
+  }
+  #studio .tfm-list {
+    height: 135px;
+  }
+  #studio .tdk-tabs button {
+    font-size: 13px;
+  }
+  #studio .tdk-group > [role="tabpanel"] {
+    overflow: auto;
+  }
+}

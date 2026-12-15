@@ -47,7 +47,7 @@ const base = process.argv[2] || "https://rustblocks.dev";
     );
     await verify(p.locator("#grid"), "grid");
     const selectors = await p.locator(".choices [aria-controls]").all();
-    assert.equal(selectors.length, 21);
+    assert.equal(selectors.length, 24);
     for (const button of selectors) {
       const id = await button.getAttribute("aria-controls");
       await button.click();
@@ -55,8 +55,8 @@ const base = process.argv[2] || "https://rustblocks.dev";
     }
     await p.setViewportSize({ width: 375, height: 840 });
     const standalone = process.env.STATIC_ONLY
-      ? "sheet map notify dock filters tour layout diff"
-      : "sheet map notify dock filters tour layout diff grid calendar flow forms kanban editor tree timeline command upload";
+      ? "sheet map notify dock filters tour terminal code files layout diff"
+      : "sheet map notify dock filters tour terminal code files layout diff grid calendar flow forms kanban editor tree timeline command upload";
     for (const name of standalone.split(" ")) {
       await p.goto(base + "/" + name);
       if (name === "map") await p.locator(".tm-list button").first().click();

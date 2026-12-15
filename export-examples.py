@@ -22,6 +22,8 @@ def publish(slug, title, files):
         <pre tabindex="0"><code>{escape(code.strip())}</code></pre>
         </section>""")
     back = "/" + slug[8:] if slug.startswith("topcoat-") else "/#" + ("examples" if slug in ("versions","calendar-example") else slug)
+    if slug == "studio-ide":
+        back = "/ide"
     if slug.startswith("prompt-"):
         back = "/prompt/showcase" if slug == "prompt-showcase" else "/prompt/full/" + slug[7:]
     out = Path("dist/code")
@@ -72,7 +74,7 @@ publish("calendar-example", "Date ranges", [
 ])
 
 # Public demo routes. Include only files that implement the example.
-libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour"
+libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files"
 for name in libraries.split():
     root = Path("../topcoat-" + name) / "site/src"
     paths = [name + ".rs", "demo.js", "project.js"]
@@ -99,3 +101,9 @@ for slug, module in re.findall(r'slug: "([a-z-]+)",\s*example: example!\(\s*(\w+
 for slug, files in [("live", ["live/view.rs", "live/chat.rs"]),
                     ("showcase", ["showcase.rs", "showcase/player.js", "showcase/style.css"])]:
     publish("prompt-" + slug, "Prompt " + slug.title(), [(f, read(prompt / f)) for f in files])
+
+ide = Path("templates/studio-ide/site/src")
+publish("studio-ide", "Studio IDE", [
+    (file, read(ide / file))
+    for file in ("ide.rs", "bootstrap.js", "studio.js", "studio.css", "main.rs")
+])

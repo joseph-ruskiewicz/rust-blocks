@@ -36,6 +36,9 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="dock-example">"Workspace"</button>
                 <button aria-pressed="false" aria-controls="filters-example">"Query builder"</button>
                 <button aria-pressed="false" aria-controls="tour-example">"Guided tour"</button>
+                <button aria-pressed="false" aria-controls="terminal-example">"Terminal"</button>
+                <button aria-pressed="false" aria-controls="code-example">"Code editor"</button>
+                <button aria-pressed="false" aria-controls="files-example">"File browser"</button>
             </div>
             <div class="example" id="layout-example" hidden=(true)>
                 <div class="caption">
@@ -100,6 +103,30 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-tour/blob/main/site/src/tour.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/tour?embed=1" loading="lazy" title="Topcoat Tour demo"></iframe>
+            </div>
+            <div class="example" id="terminal-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Stream colored output and recall commands with the arrow keys."</p>
+                    <a href="/terminal">"Terminal docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-terminal/blob/main/site/src/terminal.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/terminal?embed=1" loading="lazy" title="Topcoat Terminal demo"></iframe>
+            </div>
+            <div class="example" id="code-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Edit Rust source and try find and replace."</p>
+                    <a href="/code">"Code docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-code/blob/main/site/src/code.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/code?embed=1" loading="lazy" title="Topcoat Code demo"></iframe>
+            </div>
+            <div class="example" id="files-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Browse a virtual project, preview files and drag them between folders."</p>
+                    <a href="/files">"Files docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-files/blob/main/site/src/files.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/files?embed=1" loading="lazy" title="Topcoat Files demo"></iframe>
             </div>
             <div class="example" id="diff-example" hidden=(true)>
                 <div class="caption">

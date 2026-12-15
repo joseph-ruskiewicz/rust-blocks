@@ -1,5 +1,5 @@
 #!/bin/sh
-# Assemble the homepage and eight static demos and twelve documentation functions in one Build Output API v3 deployment.
+# Assemble the homepage and eleven static library demos, the IDE and twelve documentation functions in one Build Output API v3 deployment.
 set -eu
 cd "$(dirname "$0")"
 apps="graph prompt grid calendar flow forms kanban editor tree timeline command upload"
@@ -11,13 +11,18 @@ if [ "${1:-}" != --assemble-only ]; then
     done
 fi
 test -s dist/index.html
-for demo in layout diff sheet map notify dock filters tour; do
+for demo in layout diff sheet map notify dock filters tour terminal code files; do
     test -s "dist/$demo.html"
     test -s "dist/$demo-embed.html"
     test -s "dist/$demo/$demo.js"
     test -s "dist/$demo/$demo.css"
 done
 test -s dist/notify/demo.js
+test -s dist/terminal/demo.js
+test -s dist/ide.html
+test -s dist/ide/studio.js
+test -s dist/ide/studio.css
+test -s dist/studio-ide.zip
 mkdir -p .vercel
 out=$(mktemp -d .vercel/build.XXXXXX)
 mkdir -p "$out/static/_topcoat/assets"

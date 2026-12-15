@@ -97,7 +97,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <main id="home">
         <section class="hero">
             <h1>"UI components for Rust"</h1>
-            <p>"Build Topcoat apps with twenty Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install each component as editable Rust source."</p>
+            <p>"Build Topcoat apps with 23 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install each component as editable Rust source."</p>
             <div class="actions">
                 <a href="/prompt">icon(data:iconify_icon!("lucide:message-square")) "topcoat-prompt"</a>
                 <a href="/graph">icon(data:iconify_icon!("lucide:chart-column")) "topcoat-graph"</a>
@@ -119,6 +119,10 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <a href="/dock">icon(data:iconify_icon!("lucide:panels-top-left")) "topcoat-dock"</a>
                 <a href="/filters">icon(data:iconify_icon!("lucide:list-filter")) "topcoat-filters"</a>
                 <a href="/tour">icon(data:iconify_icon!("lucide:route")) "topcoat-tour"</a>
+                <a href="/terminal">icon(data:iconify_icon!("lucide:terminal")) "topcoat-terminal"</a>
+                <a href="/code">icon(data:iconify_icon!("lucide:code-xml")) "topcoat-code"</a>
+                <a href="/files">icon(data:iconify_icon!("lucide:folder-open")) "topcoat-files"</a>
+                <a href="/ide">icon(data:iconify_icon!("lucide:app-window")) "Studio IDE"</a>
             </div>
         </section>
         <details class="sources">
@@ -224,6 +228,21 @@ async fn home(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-tour" aria-label="topcoat-tour on GitHub">"GitHub ↗"</a>
                     <a href="https://crates.io/crates/topcoat-tour" aria-label="topcoat-tour on crates.io">"crates.io ↗"</a>
                 </div>
+                <div>
+                    <span>"topcoat-terminal"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-terminal" aria-label="topcoat-terminal on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-terminal" aria-label="topcoat-terminal on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-code"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-code" aria-label="topcoat-code on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-code" aria-label="topcoat-code on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-files"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-files" aria-label="topcoat-files on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-files" aria-label="topcoat-files on crates.io">"crates.io ↗"</a>
+                </div>
             </div>
         </details>
         <section class="demo" id="prompt">
@@ -284,6 +303,8 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <div class="terminal"><pre><code>"cargo add topcoat-sheet\ntopcoat ui add spreadsheet --registry topcoat-sheet\ncargo add topcoat-map\ntopcoat ui add marker_map --registry topcoat-map\ncargo add topcoat-notify\ntopcoat ui add notification_center --registry topcoat-notify"</code></pre></div>
         <p>"Install Dock, Filters and Tour from crates.io."</p>
         <div class="terminal"><pre><code>"cargo add topcoat-dock\ntopcoat ui add dock_workspace --registry topcoat-dock\ncargo add topcoat-filters\ntopcoat ui add filter_builder --registry topcoat-filters\ncargo add topcoat-tour\ntopcoat ui add guided_tour --registry topcoat-tour"</code></pre></div>
+        <p>"Install Terminal, Code and Files from crates.io or try the " <a href="/ide">"Studio IDE template"</a>"."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-terminal\ntopcoat ui add terminal_console --registry topcoat-terminal\ncargo add topcoat-code\ntopcoat ui add code_editor --registry topcoat-code\ncargo add topcoat-files\ntopcoat ui add file_browser --registry topcoat-files"</code></pre></div>
         <p>"Start with a working application from the " <a href="/templates">"Rust Blocks template gallery"</a>"."</p>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>

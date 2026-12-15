@@ -14,9 +14,9 @@ Try “Show signups as bars”, “API errors as a line” or “Downloads as an
 
 The inline gallery in src/examples.rs includes a weather chat, answer picker, season dashboard and ranked bars. The Rust Blocks answer picker switches between pre-rendered responses in static/demo.js. The other examples come from the topcoat-prompt and topcoat-graph repositories.
 
-## Deploy Rust Blocks and the twenty documentation sites
+## Deploy Rust Blocks and the 23 documentation sites
 
-Clone Sheet, Map, Notify, Dock, Filters, Tour, Layout, Diff and the twelve sibling repositories named in the apps list in `build-vercel.sh` beside this checkout. Each repository is under `joseph-ruskiewicz/topcoat-<app>` on GitHub. Install Zig 0.14.1,
+Clone Sheet, Map, Notify, Dock, Filters, Tour, Terminal, Code, Files, Layout, Diff and the twelve sibling repositories named in the apps list in `build-vercel.sh` beside this checkout. Each repository is under `joseph-ruskiewicz/topcoat-<app>` on GitHub. Install Zig 0.14.1,
 the Topcoat CLI, and the Rust Linux target with `rustup target add x86_64-unknown-linux-musl`.
 Link the Vercel CLI to the rust-blocks project. Build locally from this directory.
 
@@ -25,11 +25,11 @@ Link the Vercel CLI to the rust-blocks project. Build locally from this director
 vercel deploy --prebuilt
 ```
 
-On the preview, check the homepage, /templates, /sheet, /map, /notify, /dock, /filters, /tour, /layout, /upload, /diff, /tree, /timeline, /command, /forms, /kanban, /editor, /flow, /flow?embed=1, /calendar, /calendar?preset=7d, /grid, /grid?filter_plan=Pro, /grid/teams.csv, /prompt, /prompt/docs/message, /prompt/blocks, /prompt/showcase, /graph, /graph/blocks and the horizontal
+On the preview, check the homepage, /templates, /sheet, /map, /notify, /dock, /filters, /tour, /terminal, /code, /files, /ide, /layout, /upload, /diff, /tree, /timeline, /command, /forms, /kanban, /editor, /flow, /flow?embed=1, /calendar, /calendar?preset=7d, /grid, /grid?filter_plan=Pro, /grid/teams.csv, /prompt, /prompt/docs/message, /prompt/blocks, /prompt/showcase, /graph, /graph/blocks and the horizontal
 toggle at /graph/docs/bar_chart. After those pass, run
 `vercel deploy --prebuilt --prod` with the same output.
 
-The gallery embeds /sheet, /map, /notify, /dock, /filters, /tour, /layout, /upload, /diff, /tree, /timeline, /command, /forms, /kanban and /editor with ?embed=1. Check form validation at /forms/validate and live Markdown rendering at /editor/preview with the browser tests in each package.
+The gallery embeds /sheet, /map, /notify, /dock, /filters, /tour, /terminal, /code, /files, /layout, /upload, /diff, /tree, /timeline, /command, /forms, /kanban and /editor with ?embed=1. Check form validation at /forms/validate and live Markdown rendering at /editor/preview with the browser tests in each package.
 
 Flow serves the workflow editor and docs under /flow. The gallery loads /flow?embed=1 from the same deployment.
 
@@ -37,11 +37,13 @@ Calendar serves the date range picker and traffic report under /calendar. The ho
 Grid serves its documentation, scripts, CSS and CSV downloads under /grid.
 The Build Output API routes in `vercel/config.json` send /prompt and /prompt/actions to the Prompt function. The chat demos at `/prompt/full/chat-app` and `/prompt/full/live` use the Prompt function for WebSocket rendering and actions. Reloads and disconnects reset each session. Graph pages, generated
 font CSS and Topcoat runtime requests go to the Graph function. The homepage and
-hashed assets are static. `sh export-demos.sh` renders Sheet, Map, Notify, Dock, Filters, Tour, Layout and Diff with and without the docs so they use no serverless functions. Upload validates files on the server and discards the contents. Use `--assemble-only` to repackage existing builds
+hashed assets are static. `sh export-demos.sh` renders Sheet, Map, Notify, Dock, Filters, Tour, Terminal, Code, Files, Layout and Diff with and without the docs so they use no serverless functions. Upload validates files on the server and discards the contents. Use `--assemble-only` to repackage existing builds
 when only the routes have changed.
 
 
 ## Starter applications
+
+Studio IDE at /ide runs in memory and simulates terminal commands. Its source lives in `templates/studio-ide`.
 
 The static export uses Python 3 and Git to build downloadable workspaces at /templates.
 Run `python3 package-templates.py` after creating dist/ to regenerate the ZIPs from the pinned

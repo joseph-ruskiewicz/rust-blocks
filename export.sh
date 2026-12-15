@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 topcoat asset bundle
+cargo build --locked
 mkdir -p dist/_topcoat/assets
 cp static/* dist/
 cp target/debug/assets/*.css target/debug/assets/*.js dist/_topcoat/assets/

@@ -170,7 +170,7 @@ h2,strong{font-weight:650}
 #sheet-example iframe{height:730px}
 #map-example iframe{height:540px}
 #notify-example iframe{height:560px}
-@media(min-width:901px){.choices{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(min-width:901px){.choices{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:800px){#notify-example iframe{height:820px}#map-example iframe{height:630px}.sources{margin-top:0}}
 @media(min-width:901px){
   .actions{max-width:1000px;gap:10px}
@@ -184,4 +184,7 @@ h2,strong{font-weight:650}
 #filters-example iframe{height:820px}
 #tour-example iframe{height:610px}
 @media(max-width:700px){#dock-example iframe{height:780px}#tour-example iframe{height:1010px}#filters-example iframe{height:960px}}
-@media(max-width:540px){.choices button:last-child{grid-column:1/-1}}
+
+.actions a[href="/ide"]{border-color:var(--accent)}
+#terminal-example iframe,#code-example iframe,#files-example iframe{height:640px}
+@media(max-width:680px){#files-example iframe,#code-example iframe{height:770px}}

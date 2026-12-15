@@ -136,7 +136,10 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     select(0);
   }
   const pairings = {
-    dock: ["layout", "tree", "editor"],
+    terminal: ["code", "files", "dock"],
+    code: ["diff", "terminal", "files"],
+    files: ["tree", "code", "upload"],
+    dock: ["layout", "terminal", "code"],
     filters: ["grid", "sheet", "calendar"],
     tour: ["forms", "notify", "command"],
     grid: ["sheet", "graph", "filters"],
@@ -148,7 +151,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     forms: ["upload", "calendar", "notify"],
     kanban: ["timeline", "editor", "command"],
     editor: ["diff", "upload", "prompt"],
-    tree: ["layout", "command", "upload"],
+    tree: ["files", "command", "upload"],
     timeline: ["calendar", "kanban", "flow"],
     command: ["layout", "tree", "notify"],
     layout: ["dock", "editor", "command"],
@@ -157,6 +160,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     prompt: ["graph", "upload", "command"],
   };
   const summaries = {
+    terminal: "Stream command output",
+    code: "Edit source files",
+    files: "Browse folders and previews",
     dock: "Move and resize tab groups",
     filters: "Combine nested query rules",
     tour: "Guide a user through a page",
@@ -252,6 +258,17 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     }
   }
   const name = location.pathname.split("/")[1];
+  if (name === "ide") {
+    const main = document.querySelector("#studio");
+    mount(
+      "studio-ide",
+      [...main.children].filter((el) => !el.matches("footer")),
+      null,
+      "Studio IDE",
+      [],
+    );
+    return;
+  }
   if (name === "prompt") {
     const main = document.querySelector("main");
     const slug = location.pathname.split("/").filter(Boolean).pop();

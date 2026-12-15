@@ -66,6 +66,25 @@ See LICENSE for the MIT license.
             out.writestr(ZipInfo(f"{slug}/{path}"), content, compress_type=ZIP_DEFLATED)
 
 
+def package_ide():
+    root = Path("templates/studio-ide")
+    paths = [
+        "README.md", "Cargo.toml", "Cargo.lock", ".gitignore", "LICENSE",
+        "site/Cargo.toml", "site/build.rs", "site/styles.css", "site/components.toml",
+        "site/src/main.rs", "site/src/ide.rs", "site/src/components.rs",
+        "site/src/bootstrap.js", "site/src/studio.js", "site/src/studio.css",
+    ]
+    paths += [f"site/src/components/{name}.rs" for name in (
+        "dock_workspace", "terminal_console", "code_editor", "file_browser",
+        "file_tree", "code_diff", "command_palette", "notification_center",
+    )]
+    with ZipFile("dist/studio-ide.zip", "w") as out:
+        for name in paths:
+            out.writestr(ZipInfo(f"studio-ide/{name}"), (root / name).read_bytes(),
+                         compress_type=ZIP_DEFLATED)
+
+
 if __name__ == "__main__":
     for starter in STARTERS:
         package(*starter)
+    package_ide()
