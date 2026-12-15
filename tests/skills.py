@@ -36,7 +36,7 @@ if __name__ == "__main__":
     assert bundle == Path("dist/skills/all.zip").read_bytes()
     with ZipFile(BytesIO(bundle)) as archive:
         skills = {path: archive.read(path) for path in archive.namelist()}
-    assert len(skills) == 33
+    assert len(skills) == 36
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(check, [path.split("/")[0] for path in skills]))
-    print("Verified the bundle, 33 skill archives and all installation links.")
+    print("Verified the bundle, 36 skill archives and all installation links.")

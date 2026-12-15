@@ -136,6 +136,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     select(0);
   }
   const pairings = {
+    comments: ["presence", "activity", "kanban"],
+    presence: ["comments", "activity", "whiteboard"],
+    activity: ["comments", "presence", "notify"],
     pdf: ["signature", "image", "files"],
     image: ["pdf", "media", "signature"],
     signature: ["pdf", "image", "forms"],
@@ -169,6 +172,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     prompt: ["graph", "upload", "command"],
   };
   const summaries = {
+    comments: "Discuss tasks in threads",
+    presence: "See teammates and live cursors",
+    activity: "Filter a project history",
     pdf: "Read and annotate PDFs",
     image: "Crop and resize images",
     signature: "Draw or type a signature",
@@ -220,6 +226,11 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
         summaries[app] +
         "</span>";
       related.lastChild.append(link);
+    }
+    if (["comments", "presence", "activity"].includes(name)) {
+      const workspace = document.createElement("p");
+      workspace.innerHTML = 'Try live collaboration in the <a href="/workspace">team workspace ↗</a>.';
+      main.querySelector("#api").append(workspace);
     }
     if (["pdf", "image", "signature"].includes(name)) {
       const review = document.createElement("p");
@@ -287,6 +298,11 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     }
   }
   const name = location.pathname.split("/")[1];
+  if (name === "workspace") {
+    const main = document.querySelector("#workspace");
+    mount("team-workspace", [...main.children], null, "Team workspace", []);
+    return;
+  }
   if (name === "review") {
     const main = document.querySelector("#review");
     mount("document-review", [...main.children], null, "Document review", []);

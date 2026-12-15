@@ -1,0 +1,337 @@
+body {
+  margin: 0;
+  background: #f7f8fb;
+  color: #192640;
+  font: 15px/1.5 system-ui;
+}
+.mast {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 3vw;
+  background: #182a4b;
+  color: white;
+}
+.mast strong {
+  font: italic bold 31px Georgia;
+  letter-spacing: -1.4px;
+}
+.mast span {
+  color: #b8cae8;
+  padding-left: 16px;
+  border-left: 1px solid #556887;
+}
+.mast a {
+  color: white;
+  font-size: 14px;
+}
+.mast a:first-of-type {
+  margin-left: auto;
+}
+.mast a:last-child {
+  padding: 8px 14px;
+  background: #ffffff17;
+  border-radius: 7px;
+}
+.mast a:hover {
+  text-decoration: underline;
+}
+#workspace {
+  max-width: 1650px;
+  padding: 20px 3vw;
+  margin: auto;
+}
+#workspace [hidden] {
+  display: none !important;
+}
+#workspace button {
+  cursor: pointer;
+}
+.people,
+.people .rbpresence,
+.sharing,
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.people .rbpresence {
+  flex: 1;
+  border: 0;
+  background: none;
+  justify-content: space-between;
+}
+.people .surface,
+.people .practice,
+.people strong {
+  display: none;
+}
+.people .tools,
+.people .roster {
+  background: transparent;
+  padding: 0;
+}
+.people .roster {
+  order: -1;
+}
+.people input {
+  width: 140px;
+}
+.people button,
+#invite,
+.tkb [data-create],
+.tkb button[type="submit"],
+.desk .rbcomments button.primary {
+  background: #254eaa;
+  color: white;
+  border: 0;
+  padding: 9px 14px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+#invite:hover,
+.desk .rbcomments button.primary:hover,
+.tkb [data-create]:hover {
+  background: #183978;
+}
+.people .tools button {
+  background: white;
+  border: 1px solid #ccd3e4;
+  color: #243656;
+}
+.sharing {
+  font-size: 13px;
+  color: #596681;
+  padding: 13px 0 18px;
+  border-bottom: 1px solid #d8dfed;
+  gap: 6px 14px;
+}
+#state {
+  font-weight: 620;
+  color: #245c54;
+}
+#state:before {
+  content: "";
+  display: inline-block;
+  background: #248364;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+#link {
+  padding: 7px;
+  width: 100%;
+  background: white;
+  color: #234a95;
+  font-size: 14px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(355px, 30%);
+  gap: 24px;
+  padding-top: 24px;
+  align-items: start;
+}
+.layout > * {
+  min-width: 0;
+}
+#board {
+  position: relative;
+}
+.tkb h1 {
+  font-size: 30px;
+  color: #152745;
+}
+.tkb-lanes {
+  grid-auto-columns: minmax(200px, 1fr);
+  padding-top: 18px;
+}
+.tkb-lane {
+  border-radius: 10px;
+  background: #eaf0f7;
+  padding: 13px;
+}
+.tkb-lane:nth-child(2) {
+  background: #e9edfc;
+}
+.tkb-lane:nth-child(3) {
+  background: #e4f0ed;
+}
+.tkb-lane:nth-child(3) h2:before {
+  border-color: #278875;
+  background: #278875;
+}
+.tkb .tkb-card {
+  border-radius: 8px;
+  min-height: 135px;
+}
+.tkb .tkb-card[aria-pressed="true"] {
+  border-color: #3664c4;
+  box-shadow: 0 0 0 1px #3664c4;
+}
+.tkb .tkb-card:hover {
+  border-color: #3664c4;
+}
+.tkb-card strong {
+  min-height: 44px;
+}
+.tkb [data-add]:hover {
+  color: #254eaa;
+}
+#workspace aside {
+  background: white;
+  border: 1px solid #d6deea;
+  border-radius: 12px;
+  overflow: hidden;
+}
+#workspace nav {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #d6deea;
+  padding: 0 16px;
+  gap: 8px;
+}
+#workspace nav button {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5a6986;
+  padding: 14px 3px;
+  border-bottom: 3px solid transparent;
+}
+#workspace nav button[aria-pressed="true"] {
+  color: #254eaa;
+  border-color: #254eaa;
+}
+.task {
+  padding: 16px 18px 8px;
+  justify-content: space-between;
+}
+.task h2 {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.task label {
+  color: #55637c;
+  font-size: 14px;
+}
+.task select {
+  font: inherit;
+  color: #1c407d;
+  background: #edf3ff;
+  padding: 5px;
+  border-radius: 5px;
+}
+.desk aside :is(.rbcomments, .rbactivity, .tn) {
+  border: none;
+  border-radius: 0;
+  color: #1b2b48;
+}
+.desk .rbcomments .tools {
+  padding: 6px 18px;
+  background: white;
+  font-size: 13px;
+  color: #65748c;
+}
+.desk .rbcomments .tools strong:before {
+  content: "Task #";
+}
+.desk .rbcomments .tools button {
+  font-size: 13px;
+}
+.desk .rbcomments button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.desk .rbcomments .posts {
+  font-size: 14px;
+  max-height: 300px;
+}
+.desk .rbactivity .tools {
+  background: #f6f7fb;
+  gap: 7px;
+  font-size: 14px;
+}
+.desk .rbactivity .tools strong {
+  display: none;
+}
+#count {
+  color: #9b374f;
+}
+@media (max-width: 1080px) {
+  .layout {
+    gap: 14px;
+  }
+  .tkb-lane {
+    padding: 8px;
+  }
+  .tkb-lanes {
+    gap: 8px;
+    grid-auto-columns: minmax(174px, 1fr);
+  }
+}
+@media (max-width: 930px) {
+  .layout {
+    grid-template-columns: 100%;
+  }
+  #workspace aside {
+    scroll-margin-top: 10px;
+  }
+  .mast span {
+    display: none;
+  }
+  .people {
+    align-items: end;
+  }
+  .tkb-lane {
+    min-height: 0;
+  }
+  .tkb h1 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 580px) {
+  .mast {
+    gap: 10px;
+  }
+  .mast a {
+    font-size: 12px;
+  }
+  .mast strong {
+    font-size: 23px;
+  }
+  .mast a:last-child {
+    padding: 6px;
+  }
+  .people .rbpresence {
+    flex-basis: 100%;
+  }
+  .people .tools {
+    gap: 6px;
+  }
+  .people input {
+    width: 106px;
+  }
+  #invite {
+    width: 100%;
+  }
+  .tkb .tkb-card {
+    min-height: 0;
+  }
+  .tkb-card strong {
+    min-height: 0;
+  }
+  .tkb-lanes {
+    grid-auto-columns: 78%;
+  }
+  .tkb [data-create] {
+    white-space: nowrap;
+  }
+  .sharing {
+    font-size: 12px;
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: rust-blocks
-description: Combine multiple Rust Blocks libraries in a Topcoat app, including chat dashboards, planning tools, document review and IDE workspaces. Use for cross-component state, asset setup and event wiring.
+description: Combine multiple Rust Blocks libraries in a Topcoat app, including chat dashboards, planning tools, team collaboration, document review and IDE workspaces. Use for cross-component state, asset setup and event wiring.
 ---
 
 # Rust Blocks
@@ -68,3 +68,12 @@ Use the [document review template](https://rustblocks.dev/review) for a working 
 2. Dispatch `pdfopen` or `imageopen` with a local File in `detail`. Wait for `pdfopenend` before placement. Keep the files local unless the app explicitly supports upload.
 3. Dispatch `signaturerequest` on the signature pad. Pass the PNG data URL from `signatureexport` or the edited canvas to `pdfstamp` on the viewer. The next page click places the mark.
 4. Reopen the downloaded copy to verify page and placement. Export review notes separately. Marks are flattened, do not redact content and provide no identity verification.
+
+## Collaborate on a board
+
+Use the [workspace example](https://rustblocks.dev/workspace) to combine comments, presence, activity, kanban and notify. Enable the five matching Cargo features and install `comment_thread presence_bar activity_feed kanban_board notification_center` from the rust-blocks registry.
+
+1. Anchor conversations to stable card IDs. Dispatch `commentselect` on selection. Persist `commentchange` operations by unique ID and replay with `commentapply`.
+2. Use Presence with the default same-browser transport for tabs. For multiple browsers, set data-remote on the presence section before loading JS and forward `presencechange` to other sessions via `presenceapply`. Send editing state without draft text.
+3. Derive `activityadd` and `notify` events from accepted changes. Use authenticated user IDs in production. The sample relay stores temporary events in one process and cannot guarantee persistence.
+4. Verify two independent contexts see new tasks, moves, comments, mentions and cursor positions. Verify separate rooms stay isolated.

@@ -6,6 +6,10 @@
 #[doc(hidden)]
 pub use pulldown_cmark;
 
+/// [topcoat-activity](https://rustblocks.dev/activity)
+#[cfg(feature = "activity")]
+pub use topcoat_activity as activity;
+
 /// [topcoat-calendar](https://rustblocks.dev/calendar)
 #[cfg(feature = "calendar")]
 pub use topcoat_calendar as calendar;
@@ -17,6 +21,10 @@ pub use topcoat_code as code;
 /// [topcoat-command](https://rustblocks.dev/command)
 #[cfg(feature = "command")]
 pub use topcoat_command as command;
+
+/// [topcoat-comments](https://rustblocks.dev/comments)
+#[cfg(feature = "comments")]
+pub use topcoat_comments as comments;
 
 /// [topcoat-diff](https://rustblocks.dev/diff)
 #[cfg(feature = "diff")]
@@ -93,6 +101,10 @@ pub use topcoat_pdf as pdf;
 /// [topcoat-pivot](https://rustblocks.dev/pivot)
 #[cfg(feature = "pivot")]
 pub use topcoat_pivot as pivot;
+
+/// [topcoat-presence](https://rustblocks.dev/presence)
+#[cfg(feature = "presence")]
+pub use topcoat_presence as presence;
 
 /// [topcoat-prompt](https://rustblocks.dev/prompt)
 #[cfg(feature = "prompt")]

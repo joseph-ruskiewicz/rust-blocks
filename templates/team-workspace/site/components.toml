@@ -1,0 +1,22 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-comments.components.comment_thread]
+hash = "sha256:6361ed2b4ab720b218fb6f11e5d43bd9e323fe30d8ad4daa5a743021b90114e7"
+file = "src/components/comment_thread.rs"
+
+[registries.topcoat-presence.components.presence_bar]
+hash = "sha256:0e9218e868c9a3f614718c27b4dc69218dfc08219a5e5da65cbd82714dd092d1"
+file = "src/components/presence_bar.rs"
+
+[registries.topcoat-activity.components.activity_feed]
+hash = "sha256:91b21a46989d77028836a6d7f421dc2cead3304615f01c9bb1e2a624e4c99180"
+file = "src/components/activity_feed.rs"
+
+[registries.topcoat-kanban.components.kanban_board]
+hash = "sha256:6ca0279282c17399c1230440b4935cea4176a65b7e13db866af70be4b942f1f0"
+file = "src/components/kanban_board.rs"
+
+[registries.topcoat-notify.components.notification_center]
+hash = "sha256:f39ebcd276a43d6ece433b4cf48c74cb6d8dd0a8b7d345d3de044ac06ab51cff"
+file = "src/components/notification_center.rs"

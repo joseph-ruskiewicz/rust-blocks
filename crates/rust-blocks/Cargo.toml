@@ -1,6 +1,6 @@
 [package]
 name = "rust-blocks"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.88"
 description = "Optional Topcoat libraries and an editable component registry for Rust applications"
@@ -18,9 +18,11 @@ registry = "registry"
 [features]
 default = []
 all = [
+    "activity",
     "calendar",
     "code",
     "command",
+    "comments",
     "diff",
     "dock",
     "editor",
@@ -40,6 +42,7 @@ all = [
     "notify",
     "pdf",
     "pivot",
+    "presence",
     "prompt",
     "report",
     "sheet",
@@ -51,9 +54,11 @@ all = [
     "upload",
     "whiteboard",
 ]
+activity = ["dep:topcoat-activity"]
 calendar = ["dep:topcoat-calendar"]
 code = ["dep:topcoat-code"]
 command = ["dep:topcoat-command"]
+comments = ["dep:topcoat-comments"]
 diff = ["dep:topcoat-diff"]
 dock = ["dep:topcoat-dock"]
 editor = ["dep:topcoat-editor"]
@@ -73,6 +78,7 @@ metrics = ["dep:topcoat-metrics"]
 notify = ["dep:topcoat-notify"]
 pdf = ["dep:topcoat-pdf"]
 pivot = ["dep:topcoat-pivot"]
+presence = ["dep:topcoat-presence"]
 prompt = ["dep:topcoat-prompt", "dep:pulldown-cmark"]
 report = ["dep:topcoat-report"]
 sheet = ["dep:topcoat-sheet"]
@@ -86,9 +92,11 @@ whiteboard = ["dep:topcoat-whiteboard"]
 
 [dependencies]
 pulldown-cmark = { version = "0.13", optional = true, default-features = false, features = ["html"] }
+topcoat-activity = { version = "0.1.0", optional = true }
 topcoat-calendar = { version = "0.1.1", optional = true }
 topcoat-code = { version = "0.1.0", optional = true }
 topcoat-command = { version = "0.1.1", optional = true }
+topcoat-comments = { version = "0.1.0", optional = true }
 topcoat-diff = { version = "0.1.1", optional = true }
 topcoat-dock = { version = "0.1.0", optional = true }
 topcoat-editor = { version = "0.1.1", optional = true }
@@ -108,6 +116,7 @@ topcoat-metrics = { version = "0.1.0", optional = true }
 topcoat-notify = { version = "0.1.0", optional = true }
 topcoat-pdf = { version = "0.1.0", optional = true }
 topcoat-pivot = { version = "0.1.0", optional = true }
+topcoat-presence = { version = "0.1.0", optional = true }
 topcoat-prompt = { version = "0.3.1", optional = true }
 topcoat-report = { version = "0.1.0", optional = true }
 topcoat-sheet = { version = "0.1.0", optional = true }

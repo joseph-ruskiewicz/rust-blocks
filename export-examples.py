@@ -24,6 +24,8 @@ def publish(slug, title, files):
     back = "/" + slug[8:] if slug.startswith("topcoat-") else "/#" + ("examples" if slug in ("versions","calendar-example") else slug)
     if slug == "sales-dashboard":
         back = "/dashboard"
+    if slug == "team-workspace":
+        back = "/workspace"
     if slug == "document-review":
         back = "/review"
     if slug == "studio-ide":
@@ -78,7 +80,7 @@ publish("calendar-example", "Date ranges", [
 ])
 
 # Public demo routes. Include only files that implement the example.
-libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature"
+libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity"
 for name in libraries.split():
     root = Path("../topcoat-" + name) / "site/src"
     paths = [name + ".rs", "demo.js", "project.js"]
@@ -105,6 +107,12 @@ for slug, module in re.findall(r'slug: "([a-z-]+)",\s*example: example!\(\s*(\w+
 for slug, files in [("live", ["live/view.rs", "live/chat.rs"]),
                     ("showcase", ["showcase.rs", "showcase/player.js", "showcase/style.css"])]:
     publish("prompt-" + slug, "Prompt " + slug.title(), [(f, read(prompt / f)) for f in files])
+
+workspace = Path("templates/team-workspace/site/src")
+publish("team-workspace", "Team workspace", [
+    (file, read(workspace / file))
+    for file in ("workspace.rs", "workspace.js", "relay.rs", "init.js", "workspace.css", "main.rs")
+])
 
 review = Path("templates/document-review/site/src")
 publish("document-review", "Document review", [

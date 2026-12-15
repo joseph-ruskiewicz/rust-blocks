@@ -104,6 +104,25 @@ def package_review():
                          compress_type=ZIP_DEFLATED)
 
 
+def package_workspace():
+    root = Path("templates/team-workspace")
+    paths = [
+        "README.md", "Cargo.toml", "Cargo.lock", ".gitignore", "LICENSE",
+        "site/Cargo.toml", "site/build.rs", "site/styles.css", "site/components.toml",
+        "site/src/main.rs", "site/src/workspace.rs", "site/src/components.rs",
+        "site/src/relay.rs", "site/src/workspace.js", "site/src/workspace.css",
+        "site/src/init.js",
+    ]
+    paths += [f"site/src/components/{name}.rs" for name in (
+        "comment_thread", "presence_bar", "activity_feed",
+        "kanban_board", "notification_center",
+    )]
+    with ZipFile("dist/team-workspace.zip", "w") as out:
+        for name in paths:
+            out.writestr(ZipInfo(f"team-workspace/{name}"), (root / name).read_bytes(),
+                         compress_type=ZIP_DEFLATED)
+
+
 def package_dashboard():
     root = Path("templates/sales-dashboard")
     paths = [
@@ -128,3 +147,4 @@ if __name__ == "__main__":
     package_ide()
     package_dashboard()
     package_review()
+    package_workspace()

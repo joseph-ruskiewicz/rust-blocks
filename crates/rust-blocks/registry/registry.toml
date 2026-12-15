@@ -1,5 +1,8 @@
 version = 1
 
+[components.activity_feed]
+source = "components/activity_feed.rs"
+
 [components.date_range_picker]
 source = "components/date_range_picker.rs"
 
@@ -8,6 +11,9 @@ source = "components/code_editor.rs"
 
 [components.command_palette]
 source = "components/command_palette.rs"
+
+[components.comment_thread]
+source = "components/comment_thread.rs"
 
 [components.code_diff]
 source = "components/code_diff.rs"
@@ -92,6 +98,9 @@ source = "components/pdf_viewer.rs"
 
 [components.pivot_table]
 source = "components/pivot_table.rs"
+
+[components.presence_bar]
+source = "components/presence_bar.rs"
 
 [components.attachment]
 source = "components/attachment.rs"

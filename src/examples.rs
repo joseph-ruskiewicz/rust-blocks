@@ -48,6 +48,9 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="pdf-example">"PDF viewer"</button>
                 <button aria-pressed="false" aria-controls="image-example">"Image editor"</button>
                 <button aria-pressed="false" aria-controls="signature-example">"Signature pad"</button>
+                <button aria-pressed="false" aria-controls="comments-example">"Comments"</button>
+                <button aria-pressed="false" aria-controls="presence-example">"Presence"</button>
+                <button aria-pressed="false" aria-controls="activity-example">"Activity feed"</button>
             </div>
             <div class="example" id="layout-example" hidden=(true)>
                 <div class="caption">
@@ -184,6 +187,30 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-signature/blob/main/site/src/signature.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/signature?embed=1" loading="lazy" title="Topcoat Signature demo"></iframe>
+            </div>
+            <div class="example" id="comments-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Mention someone, reply to a thread and resolve a discussion."</p>
+                    <a href="/comments">"Comments docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-comments/blob/main/site/src/comments.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/comments?embed=1" loading="lazy" title="Topcoat Comments demo"></iframe>
+            </div>
+            <div class="example" id="presence-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Open a second tab to see who is online and follow their cursor."</p>
+                    <a href="/presence">"Presence docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-presence/blob/main/site/src/presence.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/presence?embed=1" loading="lazy" title="Topcoat Presence demo"></iframe>
+            </div>
+            <div class="example" id="activity-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Filter the project history by person or action and download the results."</p>
+                    <a href="/activity">"Activity docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-activity/blob/main/site/src/activity.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/activity?embed=1" loading="lazy" title="Topcoat Activity demo"></iframe>
             </div>
             <div class="example" id="terminal-example" hidden=(true)>
                 <div class="caption">

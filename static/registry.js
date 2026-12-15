@@ -1,4 +1,7 @@
 const registry = {
+  "activity": [
+    "activity_feed"
+  ],
   "calendar": [
     "date_range_picker"
   ],
@@ -7,6 +10,9 @@ const registry = {
   ],
   "command": [
     "command_palette"
+  ],
+  "comments": [
+    "comment_thread"
   ],
   "diff": [
     "code_diff"
@@ -71,6 +77,9 @@ const registry = {
   ],
   "pivot": [
     "pivot_table"
+  ],
+  "presence": [
+    "presence_bar"
   ],
   "prompt": [
     "attachment",
