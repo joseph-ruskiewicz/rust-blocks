@@ -141,7 +141,27 @@ def package_dashboard():
                          compress_type=ZIP_DEFLATED)
 
 
+def package_apps():
+    for line in Path("templates/apps.txt").read_text().splitlines():
+        slug, mod = line.split()
+        root = Path("templates") / slug
+        paths = [
+            "README.md", "Cargo.toml", "Cargo.lock", ".gitignore", "LICENSE",
+            "site/Cargo.toml", "site/build.rs", "site/styles.css", "site/components.toml",
+            "site/src/main.rs", "site/src/components.rs",
+            *(f"site/src/{mod}.{ext}" for ext in ("rs", "css", "js")),
+        ]
+        for row in (root / "site/src/components.rs").read_text().splitlines():
+            if row.startswith("pub mod "):
+                paths.append(f"site/src/components/{row[8:-1]}.rs")
+        with ZipFile(f"dist/{slug}.zip", "w") as out:
+            for name in paths:
+                out.writestr(ZipInfo(f"{slug}/{name}"), (root / name).read_bytes(),
+                             compress_type=ZIP_DEFLATED)
+
+
 if __name__ == "__main__":
+    package_apps()
     for starter in STARTERS:
         package(*starter)
     package_ide()

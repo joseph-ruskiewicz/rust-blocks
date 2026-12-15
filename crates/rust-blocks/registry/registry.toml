@@ -3,17 +3,26 @@ version = 1
 [components.activity_feed]
 source = "components/activity_feed.rs"
 
+[components.auth_panel]
+source = "components/auth_panel.rs"
+
 [components.date_range_picker]
 source = "components/date_range_picker.rs"
 
 [components.code_editor]
 source = "components/code_editor.rs"
 
+[components.color_picker]
+source = "components/color_picker.rs"
+
 [components.command_palette]
 source = "components/command_palette.rs"
 
 [components.comment_thread]
 source = "components/comment_thread.rs"
+
+[components.date_picker]
+source = "components/date_picker.rs"
 
 [components.code_diff]
 source = "components/code_diff.rs"
@@ -92,6 +101,9 @@ source = "components/metric_strip.rs"
 
 [components.notification_center]
 source = "components/notification_center.rs"
+
+[components.onboarding_checklist]
+source = "components/onboarding_checklist.rs"
 
 [components.pdf_viewer]
 source = "components/pdf_viewer.rs"
@@ -223,6 +235,12 @@ source = "components/tool_approval.rs"
 
 [components.print_report]
 source = "components/print_report.rs"
+
+[components.search_select]
+source = "components/search_select.rs"
+
+[components.settings_panel]
+source = "components/settings_panel.rs"
 
 [components.spreadsheet]
 source = "components/spreadsheet.rs"

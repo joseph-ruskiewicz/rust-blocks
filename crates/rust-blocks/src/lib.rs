@@ -10,6 +10,10 @@ pub use pulldown_cmark;
 #[cfg(feature = "activity")]
 pub use topcoat_activity as activity;
 
+/// [topcoat-auth](https://rustblocks.dev/auth)
+#[cfg(feature = "auth")]
+pub use topcoat_auth as auth;
+
 /// [topcoat-calendar](https://rustblocks.dev/calendar)
 #[cfg(feature = "calendar")]
 pub use topcoat_calendar as calendar;
@@ -18,6 +22,10 @@ pub use topcoat_calendar as calendar;
 #[cfg(feature = "code")]
 pub use topcoat_code as code;
 
+/// [topcoat-color](https://rustblocks.dev/color)
+#[cfg(feature = "color")]
+pub use topcoat_color as color;
+
 /// [topcoat-command](https://rustblocks.dev/command)
 #[cfg(feature = "command")]
 pub use topcoat_command as command;
@@ -25,6 +33,10 @@ pub use topcoat_command as command;
 /// [topcoat-comments](https://rustblocks.dev/comments)
 #[cfg(feature = "comments")]
 pub use topcoat_comments as comments;
+
+/// [topcoat-datepicker](https://rustblocks.dev/datepicker)
+#[cfg(feature = "datepicker")]
+pub use topcoat_datepicker as datepicker;
 
 /// [topcoat-diff](https://rustblocks.dev/diff)
 #[cfg(feature = "diff")]
@@ -94,6 +106,10 @@ pub use topcoat_metrics as metrics;
 #[cfg(feature = "notify")]
 pub use topcoat_notify as notify;
 
+/// [topcoat-onboarding](https://rustblocks.dev/onboarding)
+#[cfg(feature = "onboarding")]
+pub use topcoat_onboarding as onboarding;
+
 /// [topcoat-pdf](https://rustblocks.dev/pdf)
 #[cfg(feature = "pdf")]
 pub use topcoat_pdf as pdf;
@@ -113,6 +129,14 @@ pub use topcoat_prompt as prompt;
 /// [topcoat-report](https://rustblocks.dev/report)
 #[cfg(feature = "report")]
 pub use topcoat_report as report;
+
+/// [topcoat-select](https://rustblocks.dev/select)
+#[cfg(feature = "select")]
+pub use topcoat_select as select;
+
+/// [topcoat-settings](https://rustblocks.dev/settings)
+#[cfg(feature = "settings")]
+pub use topcoat_settings as settings;
 
 /// [topcoat-sheet](https://rustblocks.dev/sheet)
 #[cfg(feature = "sheet")]

@@ -14,6 +14,9 @@ def section(source, start, end):
     return dedent(source[begin:source.index(end, begin)]).strip()
 
 
+template_apps = dict(line.split() for line in Path("templates/apps.txt").read_text().splitlines())
+
+
 def publish(slug, title, files):
     panels = []
     for label, code in files:
@@ -24,6 +27,8 @@ def publish(slug, title, files):
     back = "/" + slug[8:] if slug.startswith("topcoat-") else "/#" + ("examples" if slug in ("versions","calendar-example") else slug)
     if slug == "sales-dashboard":
         back = "/dashboard"
+    if slug in template_apps:
+        back = "/" + slug
     if slug == "team-workspace":
         back = "/workspace"
     if slug == "document-review":
@@ -80,7 +85,7 @@ publish("calendar-example", "Date ranges", [
 ])
 
 # Public demo routes. Include only files that implement the example.
-libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity"
+libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity select datepicker color auth settings onboarding"
 for name in libraries.split():
     root = Path("../topcoat-" + name) / "site/src"
     paths = [name + ".rs", "demo.js", "project.js"]
@@ -131,3 +136,10 @@ publish("sales-dashboard", "Sales dashboard", [
     (file, read(dashboard / file))
     for file in ("src/dashboard.rs", "src/main.rs", "styles.css", "Cargo.toml")
 ])
+
+for slug, mod in template_apps.items():
+    directory = Path("templates") / slug / "site/src"
+    publish(slug, slug.replace("-", " ").capitalize(), [
+        (file, read(directory / file))
+        for file in (mod + ".rs", mod + ".js", mod + ".css", "main.rs")
+    ])

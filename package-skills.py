@@ -5,8 +5,11 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
 LIBRARIES = """
-activity calendar code command comments diff dock editor files filters flow forms gantt graph grid image kanban
-layout map media metrics notify pdf pivot presence prompt report sheet signature terminal timeline tour tree upload whiteboard
+activity auth calendar code color command comments datepicker diff dock
+editor files filters flow forms gantt graph grid image kanban
+layout map media metrics notify onboarding pdf pivot presence prompt
+report select settings sheet signature terminal timeline tour tree upload
+whiteboard
 """.split()
 
 

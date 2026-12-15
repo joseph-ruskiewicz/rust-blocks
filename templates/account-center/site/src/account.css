@@ -1,0 +1,154 @@
+body {
+  margin: 0;
+  color: #172e40;
+  background: #f3f6f8;
+  font: 15px/1.5 system-ui;
+}
+.mast {
+  background: #193047;
+  color: white;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 17px 3vw;
+}
+.mast a {
+  font-size: 14px;
+  color: white;
+  text-decoration: none;
+}
+.mast a:hover {
+  text-decoration: underline;
+}
+.mast a:last-child {
+  margin-left: auto;
+}
+.mast strong {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  border-left: 1px solid #647783;
+  padding-left: 18px;
+}
+#demo {
+  max-width: 1500px;
+  padding: 24px 3vw;
+  margin: auto;
+}
+#demo [hidden] {
+  display: none !important;
+}
+.work {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+}
+.work > * {
+  min-width: 0;
+}
+.stack {
+  display: grid;
+  gap: 17px;
+  min-width: 0;
+}
+.stack > * {
+  min-width: 0;
+}
+.work h1 {
+  font-weight: 650;
+  font-size: 27px;
+  letter-spacing: -0.045em;
+}
+.work .bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.work .bar button {
+  padding: 9px 14px;
+  font: 600 14px system-ui;
+  color: white;
+  background: #144c62;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.work .bar button:hover {
+  background: #11314b;
+}
+.work .bar button:disabled {
+  opacity: 0.55;
+}
+.work .hint {
+  color: #46616b;
+  font-size: 14px;
+}
+.work button {
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .work {
+    grid-template-columns: 100%;
+  }
+  .mast strong {
+    order: -1;
+    padding: 0;
+    border: none;
+    width: 100%;
+  }
+  .mast {
+    gap: 8px;
+  }
+  #demo {
+    padding: 14px;
+  }
+}
+.mast {
+  background: #362961;
+}
+.identity {
+  background: #362961;
+  color: white;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  padding: 32px;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.identity.light {
+  background: #ede9ff;
+  color: #362961;
+}
+.identity h2 {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+#initial {
+  background: #ffc896;
+  color: #482c63;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 600 34px Georgia;
+  flex: none;
+}
+#prefs {
+  min-width: 0;
+}
+#prefs:disabled {
+  opacity: 0.65;
+}
+.work .rbauth .account {
+  padding: 18px;
+}
+.work .rbauth h2 {
+  margin: 0 0 10px;
+}
+.work .rbauth .providers button:first-child {
+  background: #443479;
+}

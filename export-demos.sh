@@ -5,7 +5,13 @@ cd "$(dirname "$0")"
 out="$PWD/dist"
 mkdir -p "$out/_topcoat/assets"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target/static-demos}"
-for app in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity timeline; do
+# Pass library names and template slugs for an incremental local export.
+selected() {
+    case " $wanted " in "  "|*" $1 "*) return 0 ;; *) return 1 ;; esac
+}
+wanted="$*"
+for app in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity select datepicker color auth settings onboarding timeline; do
+    selected "$app" || continue
     (
         cd "../topcoat-$app/site"
         topcoat asset bundle
@@ -43,59 +49,87 @@ for app in layout diff sheet map notify dock filters tour terminal code files pi
     )
 done
 
-(
-    cd templates/studio-ide/site
-    topcoat asset bundle
-    cargo build --locked
-    bin="$CARGO_TARGET_DIR/debug"
-    HOST=127.0.0.1 PORT=39284 "$bin/ide-demo" &
-    server=$!
-    trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
-    sleep 1
-    kill -0 "$server"
-    mkdir -p "$out/ide"
-    curl --retry 6 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:39284/ide -o "$CARGO_TARGET_DIR/ide-standalone.html"
-    sed 's|</head>|<script defer src="/example-tabs.js"></script></head>|' "$CARGO_TARGET_DIR/ide-standalone.html" > "$out/ide.html"
-    for asset in studio.css studio.js; do
-        curl -fsS "http://127.0.0.1:39284/ide/$asset" -o "$out/ide/$asset"
-    done
-    cp "$bin"/assets/*.css "$out/_topcoat/assets/"
-)
+if selected studio-ide; then
+    (
+        cd templates/studio-ide/site
+        topcoat asset bundle
+        cargo build --locked
+        bin="$CARGO_TARGET_DIR/debug"
+        HOST=127.0.0.1 PORT=39284 "$bin/ide-demo" &
+        server=$!
+        trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
+        sleep 1
+        kill -0 "$server"
+        mkdir -p "$out/ide"
+        curl --retry 6 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:39284/ide -o "$CARGO_TARGET_DIR/ide-standalone.html"
+        sed 's|</head>|<script defer src="/example-tabs.js"></script></head>|' "$CARGO_TARGET_DIR/ide-standalone.html" > "$out/ide.html"
+        for asset in studio.css studio.js; do
+            curl -fsS "http://127.0.0.1:39284/ide/$asset" -o "$out/ide/$asset"
+        done
+        cp "$bin"/assets/*.css "$out/_topcoat/assets/"
+    )
+fi
 
-(
-    cd templates/document-review/site
-    topcoat asset bundle
-    cargo build --locked
-    bin="$CARGO_TARGET_DIR/debug"
-    HOST=127.0.0.1 PORT=39284 "$bin/review-demo" &
-    server=$!
-    trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
-    sleep 1
-    kill -0 "$server"
-    mkdir -p "$out/review"
-    curl --retry 6 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:39284/review -o "$CARGO_TARGET_DIR/review-standalone.html"
-    sed 's|</head>|<script defer src="/example-tabs.js"></script></head>|' "$CARGO_TARGET_DIR/review-standalone.html" > "$out/review.html"
-    for asset in review.css review.js brief.pdf dunes.png; do
-        curl -fsS "http://127.0.0.1:39284/review/$asset" -o "$out/review/$asset"
-    done
-    cp "$bin"/assets/*.css "$out/_topcoat/assets/"
-)
+if selected document-review; then
+    (
+        cd templates/document-review/site
+        topcoat asset bundle
+        cargo build --locked
+        bin="$CARGO_TARGET_DIR/debug"
+        HOST=127.0.0.1 PORT=39284 "$bin/review-demo" &
+        server=$!
+        trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
+        sleep 1
+        kill -0 "$server"
+        mkdir -p "$out/review"
+        curl --retry 6 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:39284/review -o "$CARGO_TARGET_DIR/review-standalone.html"
+        sed 's|</head>|<script defer src="/example-tabs.js"></script></head>|' "$CARGO_TARGET_DIR/review-standalone.html" > "$out/review.html"
+        for asset in review.css review.js brief.pdf dunes.png; do
+            curl -fsS "http://127.0.0.1:39284/review/$asset" -o "$out/review/$asset"
+        done
+        cp "$bin"/assets/*.css "$out/_topcoat/assets/"
+    )
+fi
 
-(
-    cd templates/team-workspace/site
-    topcoat asset bundle
-    cargo build --locked
-    bin="$CARGO_TARGET_DIR/debug"
-    HOST=127.0.0.1 PORT=39284 "$bin/workspace-demo" &
-    server=$!
-    trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
-    sleep 1
-    kill -0 "$server"
-    mkdir -p "$out/workspace"
-    curl --retry 6 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:39284/workspace -o "$CARGO_TARGET_DIR/workspace-standalone.html"
-    sed 's|</head>|<script defer src="/example-tabs.js"></script></head>|' "$CARGO_TARGET_DIR/workspace-standalone.html" > "$out/workspace.html"
-    for asset in workspace.css workspace.js; do
-        curl -fsS "http://127.0.0.1:39284/workspace/$asset" -o "$out/workspace/$asset"
-    done
-    cp "$bin"/assets/*.css "$out/_topcoat/assets/"
-)
+if selected team-workspace; then
+    (
+        cd templates/team-workspace/site
+        topcoat asset bundle
+        cargo build --locked
+        bin="$CARGO_TARGET_DIR/debug"
+        HOST=127.0.0.1 PORT=39284 "$bin/workspace-demo" &
+        server=$!
+        trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
+        sleep 1
+        kill -0 "$server"
+        mkdir -p "$out/workspace"
+        curl --retry 6 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:39284/workspace -o "$CARGO_TARGET_DIR/workspace-standalone.html"
+        sed 's|</head>|<script defer src="/example-tabs.js"></script></head>|' "$CARGO_TARGET_DIR/workspace-standalone.html" > "$out/workspace.html"
+        for asset in workspace.css workspace.js; do
+            curl -fsS "http://127.0.0.1:39284/workspace/$asset" -o "$out/workspace/$asset"
+        done
+        cp "$bin"/assets/*.css "$out/_topcoat/assets/"
+    )
+fi
+
+while read -r slug mod; do
+    selected "$slug" || continue
+    (
+        cd "templates/$slug"/site
+        topcoat asset bundle
+        cargo build --locked
+        bin="$CARGO_TARGET_DIR/debug"
+        HOST=127.0.0.1 PORT=39284 "$bin/$mod-demo" &
+        server=$!
+        trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
+        sleep 1
+        kill -0 "$server"
+        mkdir -p "$out/$mod"
+        curl --retry 6 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:39284/$mod -o "$CARGO_TARGET_DIR/$mod-standalone.html"
+        sed 's|</head>|<script defer src="/example-tabs.js"></script></head>|' "$CARGO_TARGET_DIR/$mod-standalone.html" > "$out/$mod.html"
+        for asset in "$mod.css" "$mod.js"; do
+            curl -fsS "http://127.0.0.1:39284/$mod/$asset" -o "$out/$mod/$asset"
+        done
+        cp "$bin"/assets/*.css "$out/_topcoat/assets/"
+    )
+done < templates/apps.txt

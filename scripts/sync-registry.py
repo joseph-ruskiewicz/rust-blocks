@@ -1,4 +1,4 @@
-"""Build the combined Topcoat registry from the 35 sibling repositories."""
+"""Build the combined Topcoat registry from the 41 sibling repositories."""
 from pathlib import Path
 import json
 import re
@@ -9,7 +9,7 @@ PACKAGE = ROOT / "crates/rust-blocks"
 REGISTRY = PACKAGE / "registry"
 HEADER = """[package]
 name = "rust-blocks"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2024"
 rust-version = "1.88"
 description = "Optional Topcoat libraries and an editable component registry for Rust applications"

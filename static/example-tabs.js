@@ -139,6 +139,12 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     select(0);
   }
   const pairings = {
+    auth: ["settings", "onboarding", "forms"],
+    settings: ["auth", "onboarding", "forms"],
+    onboarding: ["auth", "settings", "tour"],
+    select: ["datepicker", "color", "forms"],
+    datepicker: ["select", "color", "forms"],
+    color: ["select", "datepicker", "image"],
     comments: ["presence", "activity", "kanban"],
     presence: ["comments", "activity", "whiteboard"],
     activity: ["comments", "presence", "notify"],
@@ -175,6 +181,12 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     prompt: ["graph", "upload", "command"],
   };
   const summaries = {
+    auth: "Build a sign-in and account menu around your identity provider",
+    settings: "Edit grouped preferences and review unsaved changes",
+    onboarding: "Track setup steps, prerequisites and completion progress",
+    select: "Search grouped options and select one or more tags",
+    datepicker: "Pick a single date or range with local times and presets",
+    color: "Convert colors, build gradients and measure text contrast",
     comments: "Discuss tasks in threads",
     presence: "See teammates and live cursors",
     activity: "Filter a project history",
@@ -229,6 +241,18 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
         summaries[app] +
         "</span>";
       related.lastChild.append(link);
+    }
+    if (["select", "datepicker", "color"].includes(name)) {
+      const link = document.createElement("a");
+      link.href = "/brand-studio";
+      link.textContent = "Try the Brand studio template ↗";
+      main.querySelector("#api").append(link);
+    }
+    if (["auth", "settings", "onboarding"].includes(name)) {
+      const link = document.createElement("a");
+      link.href = "/account-center";
+      link.textContent = "Try the Account center template ↗";
+      main.querySelector("#api").append(link);
     }
     if (["comments", "presence", "activity"].includes(name)) {
       const workspace = document.createElement("p");
@@ -339,6 +363,11 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     update();
   }
   const name = location.pathname.split("/")[1];
+  const template = document.querySelector("#demo > .work");
+  if (template) {
+    mount(name, [template], null, document.title.split(" · ")[0], []);
+    return;
+  }
   if (name === "workspace") {
     const main = document.querySelector("#workspace");
     mount("team-workspace", [...main.children], null, "Team workspace", []);

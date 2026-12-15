@@ -51,6 +51,12 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="comments-example">"Comments"</button>
                 <button aria-pressed="false" aria-controls="presence-example">"Presence"</button>
                 <button aria-pressed="false" aria-controls="activity-example">"Activity feed"</button>
+                <button aria-pressed="false" aria-controls="select-example">"Select"</button>
+                <button aria-pressed="false" aria-controls="datepicker-example">"Datepicker"</button>
+                <button aria-pressed="false" aria-controls="color-example">"Color picker"</button>
+                <button aria-pressed="false" aria-controls="auth-example">"Auth"</button>
+                <button aria-pressed="false" aria-controls="settings-example">"Settings"</button>
+                <button aria-pressed="false" aria-controls="onboarding-example">"Onboarding"</button>
             </div>
             <div class="example" id="layout-example" hidden=(true)>
                 <div class="caption">
@@ -211,6 +217,54 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-activity/blob/main/site/src/activity.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/activity?embed=1" loading="lazy" title="Topcoat Activity demo"></iframe>
+            </div>
+            <div class="example" id="select-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Search grouped options and select one or more tags."</p>
+                    <a href="/select">"Select docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-select/blob/main/site/src/select.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/select?embed=1" loading="lazy" title="Topcoat Select demo"></iframe>
+            </div>
+            <div class="example" id="datepicker-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Pick a single date or range with local times and presets."</p>
+                    <a href="/datepicker">"Datepicker docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-datepicker/blob/main/site/src/datepicker.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/datepicker?embed=1" loading="lazy" title="Topcoat Datepicker demo"></iframe>
+            </div>
+            <div class="example" id="color-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Convert colors, build gradients and measure text contrast."</p>
+                    <a href="/color">"Color docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-color/blob/main/site/src/color.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/color?embed=1" loading="lazy" title="Topcoat Color demo"></iframe>
+            </div>
+            <div class="example" id="auth-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Build a sign-in and account menu around your identity provider."</p>
+                    <a href="/auth">"Auth docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-auth/blob/main/site/src/auth.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/auth?embed=1" loading="lazy" title="Topcoat Auth demo"></iframe>
+            </div>
+            <div class="example" id="settings-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Edit grouped preferences and review unsaved changes."</p>
+                    <a href="/settings">"Settings docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-settings/blob/main/site/src/settings.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/settings?embed=1" loading="lazy" title="Topcoat Settings demo"></iframe>
+            </div>
+            <div class="example" id="onboarding-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Track setup steps, prerequisites and completion progress."</p>
+                    <a href="/onboarding">"Onboarding docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-onboarding/blob/main/site/src/onboarding.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/onboarding?embed=1" loading="lazy" title="Topcoat Onboarding demo"></iframe>
             </div>
             <div class="example" id="terminal-example" hidden=(true)>
                 <div class="caption">

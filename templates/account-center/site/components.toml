@@ -1,0 +1,14 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-auth.components.auth_panel]
+hash = "sha256:03aee72dada000c2daa918e9135423f62a1d26a0bda60b6d86878ff8390388eb"
+file = "src/components/auth_panel.rs"
+
+[registries.topcoat-settings.components.settings_panel]
+hash = "sha256:5cff651912db1daf2948a765a5a2c18c7a2de5525854af2e87d6f25d1da9c853"
+file = "src/components/settings_panel.rs"
+
+[registries.topcoat-onboarding.components.onboarding_checklist]
+hash = "sha256:d3f81f165b804442b52248c69a558aae779b64c37b67b0fb6979101ff5dba9de"
+file = "src/components/onboarding_checklist.rs"

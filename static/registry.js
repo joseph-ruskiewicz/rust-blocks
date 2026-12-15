@@ -2,17 +2,26 @@ const registry = {
   "activity": [
     "activity_feed"
   ],
+  "auth": [
+    "auth_panel"
+  ],
   "calendar": [
     "date_range_picker"
   ],
   "code": [
     "code_editor"
   ],
+  "color": [
+    "color_picker"
+  ],
   "command": [
     "command_palette"
   ],
   "comments": [
     "comment_thread"
+  ],
+  "datepicker": [
+    "date_picker"
   ],
   "diff": [
     "code_diff"
@@ -72,6 +81,9 @@ const registry = {
   "notify": [
     "notification_center"
   ],
+  "onboarding": [
+    "onboarding_checklist"
+  ],
   "pdf": [
     "pdf_viewer"
   ],
@@ -113,6 +125,12 @@ const registry = {
   ],
   "report": [
     "print_report"
+  ],
+  "select": [
+    "search_select"
+  ],
+  "settings": [
+    "settings_panel"
   ],
   "sheet": [
     "spreadsheet"

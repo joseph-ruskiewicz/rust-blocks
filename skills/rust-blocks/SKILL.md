@@ -77,3 +77,23 @@ Use the [workspace example](https://rustblocks.dev/workspace) to combine comment
 2. Use Presence with the default same-browser transport for tabs. For multiple browsers, set data-remote on the presence section before loading JS and forward `presencechange` to other sessions via `presenceapply`. Send editing state without draft text.
 3. Derive `activityadd` and `notify` events from accepted changes. Use authenticated user IDs in production. The sample relay stores temporary events in one process and cannot guarantee persistence.
 4. Verify two independent contexts see new tasks, moves, comments, mentions and cursor positions. Verify separate rooms stay isolated.
+
+## Brand studio
+
+[Open the template](https://rustblocks.dev/brand-studio). Pick a typeface and palette, preview a scheduled theme and export CSS or JSON.
+
+Enable select, datepicker, color and install `topcoat ui add search_select date_picker color_picker --registry rust-blocks`.
+
+- select. Set multiple to false for a single selection. Handle selectsearch with the query string and dispatch selectoptions with an array of group and label objects for remote results. selectionchange returns the labels. Labels serve as unique keys.
+- datepicker. Dates use ISO calendar strings and times use local wall time. Use block for blackout dates. A blocked day invalidates the whole range. Listen for datechange with start, end, time and valid. Resolve time zones in your app.
+- color. Listen for colorchange with hex, rgb, hsl, gradient and contrast. Contrast compares the two solid endpoints using the W3C sRGB formula. Gradients require additional checks along the transition.
+
+## Account center
+
+[Open the template](https://rustblocks.dev/account-center). Preview provider sign-in, edit preferences and walk through setup. This demo does not authenticate users.
+
+Enable auth, settings, onboarding and install `topcoat ui add auth_panel settings_panel onboarding_checklist --registry rust-blocks`.
+
+- auth. This is presentation only. It collects no passwords and grants no access. Handle authrequest to start your provider flow and authlogout to end the server session. Dispatch authstate with a display name only after your backend confirms a session. Preview mode simulates a local account.
+- settings. Listen for settingssave with name, theme and digest. settingsreset restores the current saved draft. The demo keeps preferences in memory. Store only validated values in your application.
+- onboarding. Steps unlock in order. Set the completed prefix with complete. Listen for onboardingchange with the number done and the next step. Save progress outside the component when needed.
