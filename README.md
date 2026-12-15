@@ -16,7 +16,13 @@ Run `python3 scripts/sync-registry.py` after updating the sibling libraries. Thi
 
 ## Website
 
-[Download all 36 agent skills](https://rustblocks.dev/skills/all.zip) and extract the folders into `.agents/skills/` in your project. Each library’s installation guide also links its own ZIP. The [Rust Blocks skill](skills/rust-blocks/SKILL.md) covers combining libraries.
+Install agent skills from your project directory. Replace `codex` with `claude` or `gemini` to choose the client. Replace `all` with names like `grid pdf` for a subset.
+
+```sh
+curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex all
+```
+
+[Review the script](https://rustblocks.dev/install.sh) before running it. Pass `--list` to list names. Put `--global` before the client to install for your user account. The installer verifies SHA-256 checksums and stops if an existing skill differs. Back up customizations before using `--force`. [ZIP fallback](https://rustblocks.dev/skills/all.zip).
 
 With all 35 sibling repositories checked out, run `python3 package-skills.py` to regenerate `dist/skills/`. The Vercel build runs this step during assembly.
 

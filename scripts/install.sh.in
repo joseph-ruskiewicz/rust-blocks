@@ -1,0 +1,74 @@
+#!/bin/sh
+# Project-local by default. Run with --help for options.
+set -eu
+
+die() { printf '%s\n' "$*" >&2; exit 1; }
+usage() {
+    echo 'Usage: sh install.sh [--global] [--force] codex|claude|gemini [all|grid pdf ...]'
+    echo '       sh install.sh --list'
+}
+checksum() {
+    if command -v sha256sum >/dev/null; then sha256sum "$1" | awk '{print $1}'
+    else shasum -a 256 "$1" | awk '{print $1}'; fi
+}
+install_skills() {
+    root=.
+    force=no
+    while [ "$#" -gt 0 ]; do
+        case "$1" in
+            --help|-h) usage; return ;;
+            --list) printf '%s\n' "$catalog" | cut -d' ' -f1; return ;;
+            --global) root=${HOME:?HOME is unset} ;;
+            --force) force=yes ;;
+            *) break ;;
+        esac
+        shift
+    done
+    case "${1:-}" in
+        codex) client=.agents ;;
+        claude) client=.claude ;;
+        gemini) client=.gemini ;;
+        *) usage >&2; exit 2 ;;
+    esac
+    shift
+    dest="$root/$client/skills"
+    [ ! -L "$root/$client" ] && [ ! -L "$dest" ] || die "Refusing linked directory: $dest"
+    if [ "$#" -eq 0 ] || { [ "$#" -eq 1 ] && [ "$1" = all ]; }; then
+        set -- $(printf '%s\n' "$catalog" | cut -d' ' -f1)
+    fi
+    tmp=$(mktemp -d "${TMPDIR:-/tmp}/rust-blocks.XXXXXXXX")
+    trap 'rm -rf "$tmp"' EXIT
+    trap 'exit 1' HUP INT TERM
+    for skill in "$@"; do
+        case "$skill" in
+            *[!a-z0-9-]*|'') die "Invalid skill name" ;;
+            rust-blocks|topcoat-*) name=$skill ;;
+            *) name=topcoat-$skill ;;
+        esac
+        hash=$(printf '%s\n' "$catalog" | awk -v key="$name" '$1==key {print $2}')
+        [ -n "$hash" ] || die "Unknown skill: $skill. Use --list."
+        target="$dest/$name/SKILL.md"
+        [ ! -L "$dest/$name" ] && [ ! -L "$target" ] || die "Refusing symlink: $target"
+        if [ -e "$target" ]; then
+            [ -f "$target" ] || die "Not a regular file: $target"
+            if [ "$(checksum "$target")" = "$hash" ]; then continue; fi
+            [ "$force" = yes ] || die "Existing skill differs: $target. Review it before using --force."
+        fi
+        printf '%s %s\n' "$name" "$hash" >> "$tmp/plan"
+    done
+    if [ ! -f "$tmp/plan" ]; then echo 'All selected skills are current.'; return; fi
+    while read -r name hash; do
+        curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 "https://rustblocks.dev/skills/$name/SKILL.md" -o "$tmp/$name"
+        [ "$(checksum "$tmp/$name")" = "$hash" ] || die "Checksum mismatch: $name. Fetch the latest installer."
+    done < "$tmp/plan"
+    for source in "$tmp"/rust-blocks "$tmp"/topcoat-*; do
+        [ -f "$source" ] || continue
+        name=${source##*/}
+        mkdir -p "$dest/$name"
+        mv "$source" "$dest/$name/SKILL.md"
+        echo "Installed $dest/$name"
+    done
+}
+
+catalog='@CATALOG@'
+install_skills "$@"

@@ -1,4 +1,5 @@
 """Package the public agent skills from the same checkouts as build-vercel.sh."""
+from hashlib import sha256
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -29,7 +30,13 @@ def main():
         skills[name] = content
     for name, content in skills.items():
         package(output / f"{name}.zip", {name: content})
+        (output / name).mkdir(exist_ok=True)
+        (output / name / "SKILL.md").write_bytes(content.encode())
     package(output / "all.zip", skills)
+    catalog = "\n".join(f"{name} {sha256(content.encode()).hexdigest()}"
+                        for name, content in skills.items())
+    installer = (ROOT / "scripts/install.sh.in").read_text()
+    (output.parent / "install.sh").write_text(installer.replace("@CATALOG@", catalog))
 
 
 if __name__ == "__main__":

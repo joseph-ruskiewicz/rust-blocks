@@ -371,8 +371,10 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <details class="skills">
             <summary>"Install agent skills"</summary>
             <p>"Get Rust examples and setup instructions for all 35 libraries, plus a guide to using them together."</p>
+            <p>"Run from your project directory. Replace all with one or more library names, such as grid pdf."</p>
+            <div class="skill-command" data-skill="all"><code>"curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex all"</code></div>
+            <a href="/install.sh">"Inspect installer"</a>
             <a href="https://rustblocks.dev/skills/all.zip">"Download all 36 skills (ZIP)"</a>
-            <p>"Extract the folders into "<code>".agents/skills/"</code>" in your project. For one library, use the download in its docs."</p>
         </details>
         <p>"In a Topcoat app with Tailwind, a theme and Lucide icons, install Prompt and Graph."</p>
         <div class="terminal"><button id="copy">"Copy"</button><pre><code>"cargo add topcoat-prompt topcoat-graph\ntopcoat ui add conversation message prompt_input tool_call branch_picker copy_button --registry topcoat-prompt\ntopcoat ui add area_chart bar_chart line_chart pie_chart --registry topcoat-graph\ntopcoat ui add card"</code></pre></div>

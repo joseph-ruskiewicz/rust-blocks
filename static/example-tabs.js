@@ -3,6 +3,9 @@
   const style = document.createElement("style");
   style.textContent = `
 
+.skill-command{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font:500 14px/1.5 system-ui;margin:14px 0}
+.skill-command :is(button,select){background:transparent;color:inherit;font:inherit;border:1px solid #87929880;border-radius:6px;padding:6px;cursor:pointer}
+.skill-command code{display:block;width:100%;padding:12px;border-radius:7px;background:#152332;color:#eef6ff;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 monospace}
 .rb-local{margin:16px 0}.rb-local summary{cursor:pointer;font-weight:600}
 .rb-home,.rb-related{font:500 14px/1.5 system-ui,sans-serif;letter-spacing:normal}
 .rb-home{display:inline-block;color:inherit;text-decoration:none;margin:0 0 20px}
@@ -296,6 +299,44 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
       link.textContent = crate + " on crates.io ↗";
       block.after(link);
     }
+  }
+  const downloads = document.querySelectorAll('a[href*="/skills/topcoat-"][href$=".zip"]');
+  for (const link of downloads) {
+    const match = link.pathname.match(/^\/skills\/topcoat-([a-z]+)\.zip$/);
+    if (!match) continue;
+    const row = document.createElement("div");
+    row.dataset.skill = match[1];
+    link.before(row);
+    link.textContent = "Download skill ZIP";
+    if (row.parentElement.matches("p")) {
+      const text = row.parentElement;
+      text.before(row);
+      text.replaceChildren(link);
+    }
+    const source = document.createElement("a");
+    source.href = "/install.sh";
+    source.textContent = "Inspect installer";
+    link.before(source, " · ");
+  }
+  for (const row of document.querySelectorAll("[data-skill]")) {
+    row.classList.add("skill-command");
+    const selector = document.createElement("select");
+    selector.setAttribute("aria-label", "Skill client");
+    for (const [label, value] of [["Codex","codex"],["Claude Code","claude"],["Gemini CLI","gemini"]])
+      selector.add(new Option(label,value));
+    const code = document.createElement("code"), copy = document.createElement("button");
+    copy.type = "button";
+    const update = () => {
+      code.textContent = "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " + selector.value + " " + row.dataset.skill;
+      copy.textContent = "Copy command";
+    };
+    selector.onchange = update;
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(code.textContent); copy.textContent = "Copied"; }
+      catch { window.getSelection().selectAllChildren(code); copy.textContent = "Select and copy"; }
+    };
+    row.replaceChildren("Install project skill",selector,copy,code);
+    update();
   }
   const name = location.pathname.split("/")[1];
   if (name === "workspace") {
