@@ -170,12 +170,18 @@ h2,strong{font-weight:650}
 #sheet-example iframe{height:730px}
 #map-example iframe{height:540px}
 #notify-example iframe{height:560px}
-@media(min-width:901px){.choices{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:901px){.choices{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(max-width:800px){#notify-example iframe{height:820px}#map-example iframe{height:630px}.sources{margin-top:0}}
 @media(min-width:901px){
   .actions{max-width:1000px;gap:10px}
   .actions a{flex-basis:calc((100% - 40px)/5);font-size:14px}
 }
-@media(max-width:600px){.actions a:last-child{grid-column:1/-1}}
+
 .caption p{margin-right:auto}
 @media(max-width:480px){.tools{flex-wrap:wrap;min-height:54px;height:auto;padding-block:10px}.tools i{display:none}.caption p{width:100%}}
+
+#dock-example iframe{height:550px}
+#filters-example iframe{height:820px}
+#tour-example iframe{height:610px}
+@media(max-width:700px){#dock-example iframe{height:780px}#tour-example iframe{height:1010px}#filters-example iframe{height:960px}}
+@media(max-width:540px){.choices button:last-child{grid-column:1/-1}}

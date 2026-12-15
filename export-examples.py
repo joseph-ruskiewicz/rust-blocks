@@ -72,7 +72,7 @@ publish("calendar-example", "Date ranges", [
 ])
 
 # Public demo routes. Include only files that implement the example.
-libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify"
+libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour"
 for name in libraries.split():
     root = Path("../topcoat-" + name) / "site/src"
     paths = [name + ".rs", "demo.js", "project.js"]

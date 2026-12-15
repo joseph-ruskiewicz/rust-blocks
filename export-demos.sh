@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 out="$PWD/dist"
 mkdir -p "$out/_topcoat/assets"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target/static-demos}"
-for app in layout diff sheet map notify; do
+for app in layout diff sheet map notify dock filters tour; do
     (
         cd "../topcoat-$app/site"
         topcoat asset bundle

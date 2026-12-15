@@ -1,5 +1,5 @@
 #!/bin/sh
-# Assemble the homepage and five static demos and twelve documentation functions in one Build Output API v3 deployment.
+# Assemble the homepage and eight static demos and twelve documentation functions in one Build Output API v3 deployment.
 set -eu
 cd "$(dirname "$0")"
 apps="graph prompt grid calendar flow forms kanban editor tree timeline command upload"
@@ -11,7 +11,7 @@ if [ "${1:-}" != --assemble-only ]; then
     done
 fi
 test -s dist/index.html
-for demo in layout diff sheet map notify; do
+for demo in layout diff sheet map notify dock filters tour; do
     test -s "dist/$demo.html"
     test -s "dist/$demo-embed.html"
     test -s "dist/$demo/$demo.js"

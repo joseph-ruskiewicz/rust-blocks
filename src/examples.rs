@@ -33,6 +33,9 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="sheet-example">"Spreadsheet"</button>
                 <button aria-pressed="false" aria-controls="map-example">"Map"</button>
                 <button aria-pressed="false" aria-controls="notify-example">"Notifications"</button>
+                <button aria-pressed="false" aria-controls="dock-example">"Workspace"</button>
+                <button aria-pressed="false" aria-controls="filters-example">"Query builder"</button>
+                <button aria-pressed="false" aria-controls="tour-example">"Guided tour"</button>
             </div>
             <div class="example" id="layout-example" hidden=(true)>
                 <div class="caption">
@@ -73,6 +76,30 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-notify/blob/main/site/src/notify.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/notify?embed=1" loading="lazy" title="Topcoat Notify demo"></iframe>
+            </div>
+            <div class="example" id="dock-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Move tabs between panels, resize the split and edit the notes."</p>
+                    <a href="/dock">"Dock docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-dock/blob/main/site/src/dock.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/dock?embed=1" loading="lazy" title="Topcoat Dock demo"></iframe>
+            </div>
+            <div class="example" id="filters-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Combine AND and OR rules to build a customer segment."</p>
+                    <a href="/filters">"Filters docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-filters/blob/main/site/src/filters.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/filters?embed=1" loading="lazy" title="Topcoat Filters demo"></iframe>
+            </div>
+            <div class="example" id="tour-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Walk through the publishing desk with a four-step tour."</p>
+                    <a href="/tour">"Tour docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-tour/blob/main/site/src/tour.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/tour?embed=1" loading="lazy" title="Topcoat Tour demo"></iframe>
             </div>
             <div class="example" id="diff-example" hidden=(true)>
                 <div class="caption">

@@ -136,11 +136,14 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     select(0);
   }
   const pairings = {
-    grid: ["sheet", "graph", "calendar"],
+    dock: ["layout", "tree", "editor"],
+    filters: ["grid", "sheet", "calendar"],
+    tour: ["forms", "notify", "command"],
+    grid: ["sheet", "graph", "filters"],
     sheet: ["grid", "graph", "upload"],
     calendar: ["graph", "grid", "timeline"],
     map: ["grid", "sheet", "tree"],
-    notify: ["upload", "forms", "command"],
+    notify: ["upload", "forms", "tour"],
     flow: ["tree", "layout", "command"],
     forms: ["upload", "calendar", "notify"],
     kanban: ["timeline", "editor", "command"],
@@ -148,12 +151,15 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     tree: ["layout", "command", "upload"],
     timeline: ["calendar", "kanban", "flow"],
     command: ["layout", "tree", "notify"],
-    layout: ["tree", "editor", "command"],
+    layout: ["dock", "editor", "command"],
     upload: ["forms", "notify", "sheet"],
     diff: ["editor", "tree", "layout"],
     prompt: ["graph", "upload", "command"],
   };
   const summaries = {
+    dock: "Move and resize tab groups",
+    filters: "Combine nested query rules",
+    tour: "Guide a user through a page",
     grid: "Sort and filter tables",
     sheet: "Edit spreadsheet formulas",
     calendar: "Pick a date range",

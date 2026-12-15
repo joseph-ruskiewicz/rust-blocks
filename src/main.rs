@@ -97,7 +97,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <main id="home">
         <section class="hero">
             <h1>"UI components for Rust"</h1>
-            <p>"Build Topcoat apps with seventeen Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install each component as editable Rust source."</p>
+            <p>"Build Topcoat apps with twenty Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install each component as editable Rust source."</p>
             <div class="actions">
                 <a href="/prompt">icon(data:iconify_icon!("lucide:message-square")) "topcoat-prompt"</a>
                 <a href="/graph">icon(data:iconify_icon!("lucide:chart-column")) "topcoat-graph"</a>
@@ -116,6 +116,9 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <a href="/sheet">icon(data:iconify_icon!("lucide:sheet")) "topcoat-sheet"</a>
                 <a href="/map">icon(data:iconify_icon!("lucide:map-pin")) "topcoat-map"</a>
                 <a href="/notify">icon(data:iconify_icon!("lucide:bell")) "topcoat-notify"</a>
+                <a href="/dock">icon(data:iconify_icon!("lucide:panels-top-left")) "topcoat-dock"</a>
+                <a href="/filters">icon(data:iconify_icon!("lucide:list-filter")) "topcoat-filters"</a>
+                <a href="/tour">icon(data:iconify_icon!("lucide:route")) "topcoat-tour"</a>
             </div>
         </section>
         <details class="sources">
@@ -206,6 +209,18 @@ async fn home(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-notify" aria-label="topcoat-notify on GitHub">"GitHub ↗"</a>
                     <a href="https://crates.io/crates/topcoat-notify" aria-label="topcoat-notify on crates.io">"crates.io ↗"</a>
                 </div>
+                <div>
+                    <span>"topcoat-dock"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-dock" aria-label="topcoat-dock on GitHub">"GitHub ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-filters"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-filters" aria-label="topcoat-filters on GitHub">"GitHub ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-tour"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-tour" aria-label="topcoat-tour on GitHub">"GitHub ↗"</a>
+                </div>
             </div>
         </details>
         <section class="demo" id="prompt">
@@ -264,6 +279,8 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <div class="terminal"><pre><code>"cargo add topcoat-layout\ntopcoat ui add split_layout --registry topcoat-layout\ncargo add topcoat-upload\ntopcoat ui add file_upload --registry topcoat-upload\ncargo add topcoat-diff\ntopcoat ui add code_diff --registry topcoat-diff"</code></pre></div>
         <p>"Install Sheet, Map and Notify from crates.io."</p>
         <div class="terminal"><pre><code>"cargo add topcoat-sheet\ntopcoat ui add spreadsheet --registry topcoat-sheet\ncargo add topcoat-map\ntopcoat ui add marker_map --registry topcoat-map\ncargo add topcoat-notify\ntopcoat ui add notification_center --registry topcoat-notify"</code></pre></div>
+        <p>"Install Dock, Filters and Tour from GitHub."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-dock --git https://github.com/joseph-ruskiewicz/topcoat-dock.git\ntopcoat ui add dock_workspace --registry topcoat-dock\ncargo add topcoat-filters --git https://github.com/joseph-ruskiewicz/topcoat-filters.git\ntopcoat ui add filter_builder --registry topcoat-filters\ncargo add topcoat-tour --git https://github.com/joseph-ruskiewicz/topcoat-tour.git\ntopcoat ui add guided_tour --registry topcoat-tour"</code></pre></div>
         <p>"Start with a working application from the " <a href="/templates">"Rust Blocks template gallery"</a>"."</p>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>
