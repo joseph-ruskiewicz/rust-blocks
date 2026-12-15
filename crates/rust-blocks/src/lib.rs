@@ -58,6 +58,10 @@ pub use topcoat_graph as graph;
 #[cfg(feature = "grid")]
 pub use topcoat_grid as grid;
 
+/// [topcoat-image](https://rustblocks.dev/image)
+#[cfg(feature = "image")]
+pub use topcoat_image as image;
+
 /// [topcoat-kanban](https://rustblocks.dev/kanban)
 #[cfg(feature = "kanban")]
 pub use topcoat_kanban as kanban;
@@ -82,6 +86,10 @@ pub use topcoat_metrics as metrics;
 #[cfg(feature = "notify")]
 pub use topcoat_notify as notify;
 
+/// [topcoat-pdf](https://rustblocks.dev/pdf)
+#[cfg(feature = "pdf")]
+pub use topcoat_pdf as pdf;
+
 /// [topcoat-pivot](https://rustblocks.dev/pivot)
 #[cfg(feature = "pivot")]
 pub use topcoat_pivot as pivot;
@@ -97,6 +105,10 @@ pub use topcoat_report as report;
 /// [topcoat-sheet](https://rustblocks.dev/sheet)
 #[cfg(feature = "sheet")]
 pub use topcoat_sheet as sheet;
+
+/// [topcoat-signature](https://rustblocks.dev/signature)
+#[cfg(feature = "signature")]
+pub use topcoat_signature as signature;
 
 /// [topcoat-terminal](https://rustblocks.dev/terminal)
 #[cfg(feature = "terminal")]

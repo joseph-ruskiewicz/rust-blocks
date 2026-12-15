@@ -136,9 +136,12 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     select(0);
   }
   const pairings = {
+    pdf: ["signature", "image", "files"],
+    image: ["pdf", "media", "signature"],
+    signature: ["pdf", "image", "forms"],
     gantt: ["timeline", "kanban", "calendar"],
     whiteboard: ["flow", "media", "dock"],
-    media: ["upload", "whiteboard", "files"],
+    media: ["image", "whiteboard", "files"],
     pivot: ["metrics", "report", "grid"],
     metrics: ["pivot", "report", "calendar"],
     report: ["pivot", "metrics", "sheet"],
@@ -166,6 +169,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     prompt: ["graph", "upload", "command"],
   };
   const summaries = {
+    pdf: "Read and annotate PDFs",
+    image: "Crop and resize images",
+    signature: "Draw or type a signature",
     gantt: "Schedule dependent tasks",
     whiteboard: "Draw and arrange notes",
     media: "Browse images, audio and video",
@@ -214,6 +220,17 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
         summaries[app] +
         "</span>";
       related.lastChild.append(link);
+    }
+    if (["pdf", "image", "signature"].includes(name)) {
+      const review = document.createElement("p");
+      review.innerHTML = 'Try all three tools in the <a href="/review">document review template ↗</a>.';
+      main.querySelector("#api").append(review);
+      if (name === "pdf") {
+        const licenses = document.createElement("a");
+        licenses.href = "/pdf/licenses.txt";
+        licenses.textContent = "PDF.js and pdf-lib licenses";
+        review.after(licenses);
+      }
     }
     if (name === "prompt") {
       const bar = main.querySelector(".rb-tabs");
@@ -270,6 +287,11 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     }
   }
   const name = location.pathname.split("/")[1];
+  if (name === "review") {
+    const main = document.querySelector("#review");
+    mount("document-review", [...main.children], null, "Document review", []);
+    return;
+  }
   if (name === "dashboard") {
     const main = document.querySelector("#fieldwork");
     mount("sales-dashboard", [...main.children], null, "Sales dashboard", []);

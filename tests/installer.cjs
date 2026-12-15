@@ -11,7 +11,7 @@ const assert = require("node:assert/strict");
     p.on("pageerror", (e) => errors.push(e.message));
     const $ = (s) => p.locator(s);
     await p.goto(process.argv[2] || "https://rustblocks.dev/rust-blocks");
-    assert.equal(await $("#features input").count(), 29);
+    assert.equal(await $("#features input").count(), 32);
     assert.match(await $("#commands").innerText(), /--features gantt,media/);
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
     await $("#clear").click();
@@ -23,13 +23,22 @@ const assert = require("node:assert/strict");
       /--features graph,prompt,upload/,
     );
     assert.match(await $("#modules").innerText(), /prompt_file_upload/);
+    await $("#clear").click();
+    for (const key of ["pdf", "signature", "image"])
+      await $('[value="' + key + '"]').check();
+    assert.match(
+      await $("#commands").innerText(),
+      /--features image,pdf,signature/,
+    );
+    for (const component of ["image_editor", "pdf_viewer", "signature_pad"])
+      assert((await $("#modules").innerText()).includes(component));
     await $("#all").click();
-    assert.equal(await $("#features :checked").count(), 29);
+    assert.equal(await $("#features :checked").count(), 32);
     assert.match(await $("#commands").innerText(), /--features all\n/);
     assert.equal(
       (await $("#modules code").allTextContents()).flatMap((x) => x.split(", "))
         .length,
-      63,
+      66,
     );
     await $("#copy-cmd").click();
     assert.equal(

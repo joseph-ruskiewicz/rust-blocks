@@ -4,8 +4,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
 LIBRARIES = """
-calendar code command diff dock editor files filters flow forms gantt graph grid kanban
-layout map media metrics notify pivot prompt report sheet terminal timeline tour tree upload whiteboard
+calendar code command diff dock editor files filters flow forms gantt graph grid image kanban
+layout map media metrics notify pdf pivot prompt report sheet signature terminal timeline tour tree upload whiteboard
 """.split()
 
 

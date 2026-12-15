@@ -45,6 +45,9 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="gantt-example">"Gantt chart"</button>
                 <button aria-pressed="false" aria-controls="whiteboard-example">"Whiteboard"</button>
                 <button aria-pressed="false" aria-controls="media-example">"Media gallery"</button>
+                <button aria-pressed="false" aria-controls="pdf-example">"PDF viewer"</button>
+                <button aria-pressed="false" aria-controls="image-example">"Image editor"</button>
+                <button aria-pressed="false" aria-controls="signature-example">"Signature pad"</button>
             </div>
             <div class="example" id="layout-example" hidden=(true)>
                 <div class="caption">
@@ -157,6 +160,30 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-media/blob/main/site/src/media.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/media?embed=1" loading="lazy" title="Topcoat Media demo"></iframe>
+            </div>
+            <div class="example" id="pdf-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Search a proposal, mark a page and save a copy."</p>
+                    <a href="/pdf">"PDF docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-pdf/blob/main/site/src/pdf.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/pdf?embed=1" loading="lazy" title="Topcoat PDF demo"></iframe>
+            </div>
+            <div class="example" id="image-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Crop, rotate and resize an image, then save a PNG."</p>
+                    <a href="/image">"Image docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-image/blob/main/site/src/image.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/image?embed=1" loading="lazy" title="Topcoat Image demo"></iframe>
+            </div>
+            <div class="example" id="signature-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Draw or type a signature and download a transparent PNG or SVG."</p>
+                    <a href="/signature">"Signature docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-signature/blob/main/site/src/signature.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/signature?embed=1" loading="lazy" title="Topcoat Signature demo"></iframe>
             </div>
             <div class="example" id="terminal-example" hidden=(true)>
                 <div class="caption">

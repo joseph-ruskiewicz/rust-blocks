@@ -1,0 +1,179 @@
+body {
+  margin: 0;
+  background: #f4f6f5;
+  color: #193b3e;
+  font: 15px/1.5 system-ui;
+}
+.bar {
+  background: #113639;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 18px 3vw;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.bar strong {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  border-left: 1px solid #547379;
+  padding-left: 22px;
+}
+.bar a {
+  color: #c0ebe1;
+  font-size: 14px;
+  text-decoration: none;
+}
+.bar a:hover {
+  text-decoration: underline;
+}
+.bar a:last-child {
+  margin-left: auto;
+}
+#review {
+  max-width: 1600px;
+  margin: auto;
+  padding: 24px 3vw;
+}
+#review [hidden] {
+  display: none !important;
+}
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(440px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.desk > * {
+  min-width: 0;
+}
+#review .sheet {
+  height: clamp(450px, calc(100vh - 335px), 920px);
+}
+#review .controls {
+  background: #fff;
+  gap: 6px;
+  padding: 12px;
+}
+#review .controls :is(button, select) {
+  padding: 6px 8px;
+}
+#review .controls input {
+  flex: 1;
+  min-width: 98px;
+  width: 120px;
+}
+#review nav {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #ccd9d7;
+  margin: 0 0 18px;
+}
+#review nav button {
+  color: #597072;
+  padding: 11px 2px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 550;
+  border-bottom: 3px solid transparent;
+}
+#review nav button[aria-pressed="true"] {
+  color: #096457;
+  border-color: #067362;
+}
+#review .place {
+  display: block;
+  border: none;
+  width: 100%;
+  background: #07574f;
+  color: white;
+  padding: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  margin: 14px 0;
+  cursor: pointer;
+}
+#review .place:disabled {
+  background: #547472;
+  cursor: default;
+}
+#review .place:not(:disabled):hover {
+  background: #013836;
+}
+#review #tip {
+  font-size: 15px;
+  font-weight: 540;
+  margin: 18px 0 10px;
+}
+#review .help {
+  color: #546969;
+  font-size: 14px;
+  margin: 12px 0;
+}
+#review
+  :is(
+    .ted-modes,
+    .ted-panels section,
+    .ted [data-format],
+    .tdf [data-edit],
+    .tup-queue,
+    .tfm-bottom,
+    .tfm-preview
+  ) {
+  display: none;
+}
+#review :is(.ted-panels, .tup-box, .tfm-content) {
+  display: block;
+  min-height: 0;
+}
+#review .ted textarea {
+  height: 200px;
+  min-height: 100px;
+  width: 100%;
+  border: 0;
+}
+#review :is(.ted, .tfm, .tup, .tdf, .tn) h1 {
+  font-size: 20px;
+}
+#review .tup-drop {
+  min-height: 0;
+  padding: 14px;
+}
+#review .tfm-list {
+  min-height: 0;
+  max-height: 200px;
+}
+#review .rbimage .preview {
+  height: 240px;
+}
+#review .rbimage canvas {
+  max-height: 220px;
+}
+@media (max-width: 1020px) {
+  .desk {
+    grid-template-columns: 100%;
+  }
+  #review .sheet {
+    height: 52vh;
+  }
+  .bar {
+    gap: 12px;
+    padding: 14px;
+  }
+  .bar strong {
+    order: -1;
+    width: 100%;
+    border: 0;
+    padding: 0;
+  }
+  #review nav {
+    gap: 10px;
+  }
+  #review nav button {
+    font-size: 14px;
+  }
+  #review {
+    padding: 12px;
+  }
+}

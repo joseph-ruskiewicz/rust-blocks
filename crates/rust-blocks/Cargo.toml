@@ -1,6 +1,6 @@
 [package]
 name = "rust-blocks"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.88"
 description = "Optional Topcoat libraries and an editable component registry for Rust applications"
@@ -10,7 +10,7 @@ homepage = "https://rustblocks.dev"
 documentation = "https://rustblocks.dev/rust-blocks"
 keywords = ["topcoat", "components", "ui", "charts", "dashboard"]
 categories = ["web-programming"]
-include = ["src/**", "registry/**", "README.md", "LICENSE", "LICENSE-PROMPT"]
+include = ["src/**", "registry/**", "skills/**", "README.md", "LICENSE", "LICENSE-PROMPT"]
 
 [package.metadata.topcoat-ui]
 registry = "registry"
@@ -31,16 +31,19 @@ all = [
     "gantt",
     "graph",
     "grid",
+    "image",
     "kanban",
     "layout",
     "map",
     "media",
     "metrics",
     "notify",
+    "pdf",
     "pivot",
     "prompt",
     "report",
     "sheet",
+    "signature",
     "terminal",
     "timeline",
     "tour",
@@ -61,16 +64,19 @@ forms = ["dep:topcoat-forms"]
 gantt = ["dep:topcoat-gantt"]
 graph = ["dep:topcoat-graph"]
 grid = ["dep:topcoat-grid"]
+image = ["dep:topcoat-image"]
 kanban = ["dep:topcoat-kanban"]
 layout = ["dep:topcoat-layout"]
 map = ["dep:topcoat-map"]
 media = ["dep:topcoat-media"]
 metrics = ["dep:topcoat-metrics"]
 notify = ["dep:topcoat-notify"]
+pdf = ["dep:topcoat-pdf"]
 pivot = ["dep:topcoat-pivot"]
 prompt = ["dep:topcoat-prompt", "dep:pulldown-cmark"]
 report = ["dep:topcoat-report"]
 sheet = ["dep:topcoat-sheet"]
+signature = ["dep:topcoat-signature"]
 terminal = ["dep:topcoat-terminal"]
 timeline = ["dep:topcoat-timeline"]
 tour = ["dep:topcoat-tour"]
@@ -93,16 +99,19 @@ topcoat-forms = { version = "0.1.1", optional = true }
 topcoat-gantt = { version = "0.1.0", optional = true }
 topcoat-graph = { version = "0.1.2", optional = true }
 topcoat-grid = { version = "0.1.0", optional = true }
+topcoat-image = { version = "0.1.0", optional = true }
 topcoat-kanban = { version = "0.1.1", optional = true }
 topcoat-layout = { version = "0.1.1", optional = true }
 topcoat-map = { version = "0.1.0", optional = true }
 topcoat-media = { version = "0.1.0", optional = true }
 topcoat-metrics = { version = "0.1.0", optional = true }
 topcoat-notify = { version = "0.1.0", optional = true }
+topcoat-pdf = { version = "0.1.0", optional = true }
 topcoat-pivot = { version = "0.1.0", optional = true }
 topcoat-prompt = { version = "0.3.1", optional = true }
 topcoat-report = { version = "0.1.0", optional = true }
 topcoat-sheet = { version = "0.1.0", optional = true }
+topcoat-signature = { version = "0.1.0", optional = true }
 topcoat-terminal = { version = "0.1.0", optional = true }
 topcoat-timeline = { version = "0.1.1", optional = true }
 topcoat-tour = { version = "0.1.0", optional = true }

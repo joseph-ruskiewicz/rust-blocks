@@ -97,7 +97,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <main id="home">
         <section class="hero">
             <h1>"UI components for Rust"</h1>
-            <p>"Build Topcoat apps with 29 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/rust-blocks">"choose features in rust-blocks"</a>"."</p>
+            <p>"Build Topcoat apps with 32 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/rust-blocks">"choose features in rust-blocks"</a>"."</p>
             <div class="actions">
                 <a href="/prompt">icon(data:iconify_icon!("lucide:message-square")) "topcoat-prompt"</a>
                 <a href="/graph">icon(data:iconify_icon!("lucide:chart-column")) "topcoat-graph"</a>
@@ -128,6 +128,10 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <a href="/gantt">icon(data:iconify_icon!("lucide:chart-gantt")) "topcoat-gantt"</a>
                 <a href="/whiteboard">icon(data:iconify_icon!("lucide:pencil-ruler")) "topcoat-whiteboard"</a>
                 <a href="/media">icon(data:iconify_icon!("lucide:gallery-horizontal")) "topcoat-media"</a>
+                <a href="/pdf">icon(data:iconify_icon!("lucide:file-text")) "topcoat-pdf"</a>
+                <a href="/image">icon(data:iconify_icon!("lucide:image")) "topcoat-image"</a>
+                <a href="/signature">icon(data:iconify_icon!("lucide:pen-tool")) "topcoat-signature"</a>
+                <a href="/review">icon(data:iconify_icon!("lucide:file-check")) "Document review"</a>
                 <a href="/ide">icon(data:iconify_icon!("lucide:app-window")) "Studio IDE"</a>
                 <a href="/dashboard">icon(data:iconify_icon!("lucide:layout-dashboard")) "Sales dashboard"</a>
             </div>
@@ -280,6 +284,21 @@ async fn home(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-media" aria-label="topcoat-media on GitHub">"GitHub ↗"</a>
                     <a href="https://crates.io/crates/topcoat-media" aria-label="topcoat-media on crates.io">"crates.io ↗"</a>
                 </div>
+                <div>
+                    <span>"topcoat-pdf"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-pdf" aria-label="topcoat-pdf on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-pdf" aria-label="topcoat-pdf on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-image"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-image" aria-label="topcoat-image on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-image" aria-label="topcoat-image on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-signature"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-signature" aria-label="topcoat-signature on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-signature" aria-label="topcoat-signature on crates.io">"crates.io ↗"</a>
+                </div>
             </div>
         </details>
         <section class="demo" id="prompt">
@@ -326,14 +345,14 @@ async fn home(cx: &Cx) -> Result<impl View> {
         examples::gallery()
         <section id="start">
         <h2>"Get started"</h2>
-        <p>"Use " <a href="/rust-blocks">"rust-blocks"</a> " with selected features or enable all 29 libraries. " <a href="/rust-blocks">"Build your install command"</a>"."</p>
+        <p>"Use " <a href="/rust-blocks">"rust-blocks"</a> " with selected features or enable all 32 libraries. " <a href="/rust-blocks">"Build your install command"</a>"."</p>
         <div class="terminal"><pre><code>"cargo add rust-blocks --features gantt,media\ntopcoat ui add gantt_chart media_gallery --registry rust-blocks"</code></pre></div>
         <p>"Enable every library with one feature. Copy the components you need with the Topcoat CLI."</p>
         <div class="terminal"><pre><code>"cargo add rust-blocks --features all"</code></pre></div>
         <details class="skills">
             <summary>"Install agent skills"</summary>
-            <p>"Get Rust examples and setup instructions for all 29 libraries, plus a guide to using them together."</p>
-            <a href="https://rustblocks.dev/skills/all.zip">"Download all 30 skills (ZIP)"</a>
+            <p>"Get Rust examples and setup instructions for all 32 libraries, plus a guide to using them together."</p>
+            <a href="https://rustblocks.dev/skills/all.zip">"Download all 33 skills (ZIP)"</a>
             <p>"Extract the folders into "<code>".agents/skills/"</code>" in your project. For one library, use the download in its docs."</p>
         </details>
         <p>"In a Topcoat app with Tailwind, a theme and Lucide icons, install Prompt and Graph."</p>
@@ -356,6 +375,8 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <div class="terminal"><pre><code>"cargo add topcoat-pivot\ntopcoat ui add pivot_table --registry topcoat-pivot\ncargo add topcoat-metrics\ntopcoat ui add metric_strip --registry topcoat-metrics\ncargo add topcoat-report\ntopcoat ui add print_report --registry topcoat-report"</code></pre></div>
         <p>"Add a project schedule, drawing board or media gallery."</p>
         <div class="terminal"><pre><code>"cargo add topcoat-gantt\ntopcoat ui add gantt_chart --registry topcoat-gantt\ncargo add topcoat-whiteboard\ntopcoat ui add drawing_board --registry topcoat-whiteboard\ncargo add topcoat-media\ntopcoat ui add media_gallery --registry topcoat-media"</code></pre></div>
+        <p>"Combine PDF, Image and Signature in the " <a href="/review">"document review template"</a>"."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-pdf\ntopcoat ui add pdf_viewer --registry topcoat-pdf\ncargo add topcoat-image\ntopcoat ui add image_editor --registry topcoat-image\ncargo add topcoat-signature\ntopcoat ui add signature_pad --registry topcoat-signature"</code></pre></div>
         <p>"Start with a working application from the " <a href="/templates">"Rust Blocks template gallery"</a>"."</p>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>

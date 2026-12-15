@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 out="$PWD/dist"
 mkdir -p "$out/_topcoat/assets"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target/static-demos}"
-for app in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media timeline; do
+for app in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature timeline; do
     (
         cd "../topcoat-$app/site"
         topcoat asset bundle
@@ -31,6 +31,14 @@ for app in layout diff sheet map notify dock filters tour terminal code files pi
                 curl -fsS "$url/$asset" -o "$out/media/$asset"
             done
         fi
+        if [ "$app" = pdf ]; then
+            cp "$out/../templates/document-review/THIRD-PARTY.txt" "$out/pdf/licenses.txt"
+            for asset in brief.pdf reader.mjs worker.mjs writer.mjs; do
+                curl -fsS "$url/$asset" -o "$out/pdf/$asset"
+            done
+        elif [ "$app" = image ]; then
+            curl -fsS "$url/dunes.png" -o "$out/image/dunes.png"
+        fi
         cp "$bin"/assets/*.css "$out/_topcoat/assets/"
     )
 done
@@ -50,6 +58,25 @@ done
     sed 's|</head>|<script defer src="/example-tabs.js"></script></head>|' "$CARGO_TARGET_DIR/ide-standalone.html" > "$out/ide.html"
     for asset in studio.css studio.js; do
         curl -fsS "http://127.0.0.1:39284/ide/$asset" -o "$out/ide/$asset"
+    done
+    cp "$bin"/assets/*.css "$out/_topcoat/assets/"
+)
+
+(
+    cd templates/document-review/site
+    topcoat asset bundle
+    cargo build --locked
+    bin="$CARGO_TARGET_DIR/debug"
+    HOST=127.0.0.1 PORT=39284 "$bin/review-demo" &
+    server=$!
+    trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
+    sleep 1
+    kill -0 "$server"
+    mkdir -p "$out/review"
+    curl --retry 6 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:39284/review -o "$CARGO_TARGET_DIR/review-standalone.html"
+    sed 's|</head>|<script defer src="/example-tabs.js"></script></head>|' "$CARGO_TARGET_DIR/review-standalone.html" > "$out/review.html"
+    for asset in review.css review.js brief.pdf dunes.png; do
+        curl -fsS "http://127.0.0.1:39284/review/$asset" -o "$out/review/$asset"
     done
     cp "$bin"/assets/*.css "$out/_topcoat/assets/"
 )

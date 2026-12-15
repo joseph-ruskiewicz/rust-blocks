@@ -1,4 +1,4 @@
-"""Build the combined Topcoat registry from the 29 sibling repositories."""
+"""Build the combined Topcoat registry from the 32 sibling repositories."""
 from pathlib import Path
 import json
 import re
@@ -9,7 +9,7 @@ PACKAGE = ROOT / "crates/rust-blocks"
 REGISTRY = PACKAGE / "registry"
 HEADER = """[package]
 name = "rust-blocks"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.88"
 description = "Optional Topcoat libraries and an editable component registry for Rust applications"
@@ -19,7 +19,7 @@ homepage = "https://rustblocks.dev"
 documentation = "https://rustblocks.dev/rust-blocks"
 keywords = ["topcoat", "components", "ui", "charts", "dashboard"]
 categories = ["web-programming"]
-include = ["src/**", "registry/**", "README.md", "LICENSE", "LICENSE-PROMPT"]
+include = ["src/**", "registry/**", "skills/**", "README.md", "LICENSE", "LICENSE-PROMPT"]
 
 [package.metadata.topcoat-ui]
 registry = "registry"
@@ -73,6 +73,9 @@ def main():
             files[component] = f"// From {crate} {version}. Enable cargo feature {name}.\n" + code
             section = section.replace(section.split("]")[0]+"]", component+"]", 1)
             registry.append("[components." + section.replace(source, f"components/{component}.rs").strip())
+    skill = Path("skills/rust-blocks/SKILL.md")
+    (PACKAGE / skill).parent.mkdir(parents=True, exist_ok=True)
+    (PACKAGE / skill).write_bytes((ROOT / skill).read_bytes())
     (PACKAGE / "Cargo.toml").write_text(HEADER + "\n".join(features) + "\n\n[dependencies]\n" + "\n".join(deps) + "\n")
     (PACKAGE / "src/lib.rs").write_text("\n\n".join(lib) + "\n")
     (REGISTRY / "registry.toml").write_text("\n\n".join(registry) + "\n")

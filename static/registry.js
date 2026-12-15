@@ -45,6 +45,9 @@ const registry = {
   "grid": [
     "data_grid"
   ],
+  "image": [
+    "image_editor"
+  ],
   "kanban": [
     "kanban_board"
   ],
@@ -62,6 +65,9 @@ const registry = {
   ],
   "notify": [
     "notification_center"
+  ],
+  "pdf": [
+    "pdf_viewer"
   ],
   "pivot": [
     "pivot_table"
@@ -101,6 +107,9 @@ const registry = {
   ],
   "sheet": [
     "spreadsheet"
+  ],
+  "signature": [
+    "signature_pad"
   ],
   "terminal": [
     "terminal_console"

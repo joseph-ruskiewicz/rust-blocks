@@ -66,6 +66,9 @@ dependencies = ["chart", "chart_legend", "chart_tooltip"]
 [components.data_grid]
 source = "components/data_grid.rs"
 
+[components.image_editor]
+source = "components/image_editor.rs"
+
 [components.kanban_board]
 source = "components/kanban_board.rs"
 
@@ -83,6 +86,9 @@ source = "components/metric_strip.rs"
 
 [components.notification_center]
 source = "components/notification_center.rs"
+
+[components.pdf_viewer]
+source = "components/pdf_viewer.rs"
 
 [components.pivot_table]
 source = "components/pivot_table.rs"
@@ -211,6 +217,9 @@ source = "components/print_report.rs"
 
 [components.spreadsheet]
 source = "components/spreadsheet.rs"
+
+[components.signature_pad]
+source = "components/signature_pad.rs"
 
 [components.terminal_console]
 source = "components/terminal_console.rs"

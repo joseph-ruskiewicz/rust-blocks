@@ -24,6 +24,8 @@ def publish(slug, title, files):
     back = "/" + slug[8:] if slug.startswith("topcoat-") else "/#" + ("examples" if slug in ("versions","calendar-example") else slug)
     if slug == "sales-dashboard":
         back = "/dashboard"
+    if slug == "document-review":
+        back = "/review"
     if slug == "studio-ide":
         back = "/ide"
     if slug.startswith("prompt-"):
@@ -76,7 +78,7 @@ publish("calendar-example", "Date ranges", [
 ])
 
 # Public demo routes. Include only files that implement the example.
-libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media"
+libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature"
 for name in libraries.split():
     root = Path("../topcoat-" + name) / "site/src"
     paths = [name + ".rs", "demo.js", "project.js"]
@@ -85,7 +87,7 @@ for name in libraries.split():
     if name == "calendar":
         files.append(("Date range form", section(read("src/examples.rs"),
                      '                <form method="get" action="/calendar">', '            </div>')))
-    publish("topcoat-" + name, "Topcoat " + name.title(), files)
+    publish("topcoat-" + name, "Topcoat " + ("PDF" if name == "pdf" else name.title()), files)
 
 for slug, name in (("forecast", "block_chart_answer"), ("ranked", "block_ranked_bars"),
                    ("season", "block_season")):
@@ -103,6 +105,12 @@ for slug, module in re.findall(r'slug: "([a-z-]+)",\s*example: example!\(\s*(\w+
 for slug, files in [("live", ["live/view.rs", "live/chat.rs"]),
                     ("showcase", ["showcase.rs", "showcase/player.js", "showcase/style.css"])]:
     publish("prompt-" + slug, "Prompt " + slug.title(), [(f, read(prompt / f)) for f in files])
+
+review = Path("templates/document-review/site/src")
+publish("document-review", "Document review", [
+    (file, read(review / file))
+    for file in ("review.rs", "review.js", "review.css", "pdf.rs", "main.rs")
+])
 
 ide = Path("templates/studio-ide/site/src")
 publish("studio-ide", "Studio IDE", [

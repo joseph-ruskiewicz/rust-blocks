@@ -1,6 +1,6 @@
 ---
 name: rust-blocks
-description: Combine multiple Rust Blocks libraries in a Topcoat app, including chat dashboards, planning tools and IDE workspaces. Use for cross-component state, asset setup and event wiring.
+description: Combine multiple Rust Blocks libraries in a Topcoat app, including chat dashboards, planning tools, document review and IDE workspaces. Use for cross-component state, asset setup and event wiring.
 ---
 
 # Rust Blocks
@@ -59,3 +59,12 @@ view! {
 Load each library’s CSS and deferred script once where required. Enable the Topcoat runtime for chart tooltips and stage Lucide icons for Prompt. Run `topcoat asset bundle` and `cargo check` in the app. Exercise a state change, refresh and verify the intended state survives. Check that keyboard actions affect only the focused component.
 
 When editing the Rust Blocks showcase, keep the static export in mind. Its demo switches pre-rendered views in `static/demo.js`. Server routes for persistence, uploads and previews need a running backend.
+
+## Review documents
+
+Use the [document review template](https://rustblocks.dev/review) for a working integration. Install `cargo add rust-blocks --features pdf,image,signature` and run `topcoat ui add pdf_viewer image_editor signature_pad --registry rust-blocks`.
+
+1. Serve CSS and deferred JS for each feature. Mount `rust_blocks::pdf::{PDFJS, WORKER, WRITER}` as JavaScript at `/pdf/reader.mjs`, `/pdf/worker.mjs` and `/pdf/writer.mjs` respectively.
+2. Dispatch `pdfopen` or `imageopen` with a local File in `detail`. Wait for `pdfopenend` before placement. Keep the files local unless the app explicitly supports upload.
+3. Dispatch `signaturerequest` on the signature pad. Pass the PNG data URL from `signatureexport` or the edited canvas to `pdfstamp` on the viewer. The next page click places the mark.
+4. Reopen the downloaded copy to verify page and placement. Export review notes separately. Marks are flattened, do not redact content and provide no identity verification.

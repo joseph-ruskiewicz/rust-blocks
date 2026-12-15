@@ -84,6 +84,26 @@ def package_ide():
                          compress_type=ZIP_DEFLATED)
 
 
+def package_review():
+    root = Path("templates/document-review")
+    paths = [
+        "THIRD-PARTY.txt",
+        "README.md", "Cargo.toml", "Cargo.lock", ".gitignore", "LICENSE",
+        "site/Cargo.toml", "site/build.rs", "site/styles.css", "site/components.toml",
+        "site/src/main.rs", "site/src/review.rs", "site/src/components.rs",
+        "site/src/pdf.rs", "site/src/review.js", "site/src/review.css",
+        "site/src/brief.pdf", "site/src/dunes.png",
+    ]
+    paths += [f"site/src/components/{name}.rs" for name in (
+        "pdf_viewer", "image_editor", "signature_pad", "file_browser",
+        "file_upload", "code_diff", "markdown_editor", "notification_center",
+    )]
+    with ZipFile("dist/document-review.zip", "w") as out:
+        for name in paths:
+            out.writestr(ZipInfo(f"document-review/{name}"), (root / name).read_bytes(),
+                         compress_type=ZIP_DEFLATED)
+
+
 def package_dashboard():
     root = Path("templates/sales-dashboard")
     paths = [
@@ -107,3 +127,4 @@ if __name__ == "__main__":
         package(*starter)
     package_ide()
     package_dashboard()
+    package_review()

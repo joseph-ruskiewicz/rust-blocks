@@ -189,9 +189,8 @@ h2,strong{font-weight:650}
 #tour-example iframe{height:610px}
 @media(max-width:700px){#dock-example iframe{height:780px}#tour-example iframe{height:1010px}#filters-example iframe{height:960px}}
 
-.actions a[href="/dashboard"],.actions a[href="/ide"]{border-color:var(--accent)}
-@media(min-width:901px){.actions a[href="/dashboard"],.actions a[href="/ide"]{flex-basis:24%}}
-@media(max-width:720px){.actions a[href="/media"]{grid-column:1/-1}}
+.actions a[href="/review"],.actions a[href="/dashboard"],.actions a[href="/ide"]{border-color:var(--accent)}
+@media(max-width:720px){.actions a[href="/review"]{grid-column:1/-1}}
 #terminal-example iframe,#code-example iframe,#files-example iframe{height:640px}
 @media(max-width:680px){#files-example iframe,#code-example iframe{height:770px}}
 
@@ -207,3 +206,8 @@ h2,strong{font-weight:650}
 #media-example iframe{height:740px}
 @media(max-width:750px){#gantt-example iframe,#whiteboard-example iframe{height:830px}#media-example iframe{height:715px}}
 .hero .bundle-link{display:inline;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+#pdf-example iframe{height:755px}
+#image-example iframe{height:735px}
+#signature-example iframe{height:580px}
+@media(max-width:750px){#pdf-example iframe,#image-example iframe{height:920px}#signature-example iframe{height:640px}}
