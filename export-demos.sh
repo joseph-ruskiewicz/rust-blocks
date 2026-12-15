@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 out="$PWD/dist"
 mkdir -p "$out/_topcoat/assets"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target/static-demos}"
-for app in layout diff sheet map notify dock filters tour terminal code files pivot metrics report timeline; do
+for app in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media timeline; do
     (
         cd "../topcoat-$app/site"
         topcoat asset bundle
@@ -25,6 +25,11 @@ for app in layout diff sheet map notify dock filters tour terminal code files pi
         done
         if [ "$app" = layout ] || [ "$app" = notify ] || [ "$app" = terminal ]; then
             curl -fsS "$url/demo.js" -o "$out/$app/demo.js"
+        fi
+        if [ "$app" = media ]; then
+            for asset in dunes.png drift.webm drift.vtt bells.wav; do
+                curl -fsS "$url/$asset" -o "$out/media/$asset"
+            done
         fi
         cp "$bin"/assets/*.css "$out/_topcoat/assets/"
     )

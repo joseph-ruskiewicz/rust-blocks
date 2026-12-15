@@ -42,6 +42,9 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="pivot-example">"Pivot table"</button>
                 <button aria-pressed="false" aria-controls="metrics-example">"KPI trends"</button>
                 <button aria-pressed="false" aria-controls="report-example">"Print report"</button>
+                <button aria-pressed="false" aria-controls="gantt-example">"Gantt chart"</button>
+                <button aria-pressed="false" aria-controls="whiteboard-example">"Whiteboard"</button>
+                <button aria-pressed="false" aria-controls="media-example">"Media gallery"</button>
             </div>
             <div class="example" id="layout-example" hidden=(true)>
                 <div class="caption">
@@ -130,6 +133,30 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-report/blob/main/site/src/report.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/report?embed=1" loading="lazy" title="Topcoat Report demo"></iframe>
+            </div>
+            <div class="example" id="gantt-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Move tasks and see dependencies push the opening milestone forward."</p>
+                    <a href="/gantt">"Gantt docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-gantt/blob/main/site/src/gantt.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/gantt?embed=1" loading="lazy" title="Topcoat Gantt demo"></iframe>
+            </div>
+            <div class="example" id="whiteboard-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Sketch ideas, move notes and export your board as SVG."</p>
+                    <a href="/whiteboard">"Whiteboard docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-whiteboard/blob/main/site/src/whiteboard.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/whiteboard?embed=1" loading="lazy" title="Topcoat Whiteboard demo"></iframe>
+            </div>
+            <div class="example" id="media-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Browse a still image, a captioned video and an audio clip."</p>
+                    <a href="/media">"Media docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-media/blob/main/site/src/media.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/media?embed=1" loading="lazy" title="Topcoat Media demo"></iframe>
             </div>
             <div class="example" id="terminal-example" hidden=(true)>
                 <div class="caption">

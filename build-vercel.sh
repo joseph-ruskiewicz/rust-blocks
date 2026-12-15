@@ -1,5 +1,5 @@
 #!/bin/sh
-# Assemble the homepage and fifteen static library demos, the IDE and twelve Rust functions in one Build Output API v3 deployment.
+# Assemble the homepage and eighteen static library demos, the IDE and twelve Rust functions in one Build Output API v3 deployment.
 set -eu
 cd "$(dirname "$0")"
 apps="graph prompt grid calendar flow forms kanban editor tree command upload"
@@ -13,12 +13,13 @@ if [ "${1:-}" != --assemble-only ]; then
 fi
 test -s dist/index.html
 python3 package-skills.py
-for demo in layout diff sheet map notify dock filters tour terminal code files pivot metrics report timeline; do
+for demo in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media timeline; do
     test -s "dist/$demo.html"
     test -s "dist/$demo-embed.html"
     test -s "dist/$demo/$demo.js"
     test -s "dist/$demo/$demo.css"
 done
+for asset in dunes.png drift.webm drift.vtt bells.wav; do test -s "dist/media/$asset"; done
 test -s dist/notify/demo.js
 test -s dist/terminal/demo.js
 test -s dist/ide.html

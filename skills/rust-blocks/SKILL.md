@@ -12,7 +12,8 @@ Choose the libraries the feature needs. For a single component, use the correspo
 - For reports, apply calendar dates and filters to authorized rows before deriving graph series and grid rows. Preserve date parameters across grid submissions. Use metrics for period comparisons, pivot for subtotals, sheet for editable formulas and report for print layouts.
 - For chat, let prompt manage the input UI. Keep model requests and message IDs in the app. Associate a graph or grid with the answer it describes so switching branches restores the right data.
 - For an IDE, connect files to code by stable file ID. Save codechange text before opening another file. Use diff for comparisons, editor for Markdown, tree for hierarchical selection, dock for tabs and layout for split panels. Route terminal commands and command palette selections through explicit app actions.
-- For project planning, keep one task ID across kanban, timeline and flow. Validate dependency changes before updating the board. Use forms and upload for intake, notify for progress, map for locations and tour for onboarding.
+- For project planning, keep one task ID across kanban, gantt, timeline and flow. Map stable IDs to the dependency indices in Schedule when constructing the Gantt view. Validate dependency changes before updating the board. Use forms and upload for intake, notify for progress, map for locations and tour for onboarding.
+- For creative work, keep whiteboard items separate from the viewport transform. Save boardchange snapshots and show exported SVGs alongside captioned video and audio in media.
 
 ## Compose a report
 

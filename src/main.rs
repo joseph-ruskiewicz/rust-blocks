@@ -97,7 +97,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <main id="home">
         <section class="hero">
             <h1>"UI components for Rust"</h1>
-            <p>"Build Topcoat apps with 26 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install each component as editable Rust source."</p>
+            <p>"Build Topcoat apps with 29 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install each component as editable Rust source."</p>
             <div class="actions">
                 <a href="/prompt">icon(data:iconify_icon!("lucide:message-square")) "topcoat-prompt"</a>
                 <a href="/graph">icon(data:iconify_icon!("lucide:chart-column")) "topcoat-graph"</a>
@@ -125,6 +125,9 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <a href="/pivot">icon(data:iconify_icon!("lucide:table-properties")) "topcoat-pivot"</a>
                 <a href="/metrics">icon(data:iconify_icon!("lucide:trending-up")) "topcoat-metrics"</a>
                 <a href="/report">icon(data:iconify_icon!("lucide:printer")) "topcoat-report"</a>
+                <a href="/gantt">icon(data:iconify_icon!("lucide:chart-gantt")) "topcoat-gantt"</a>
+                <a href="/whiteboard">icon(data:iconify_icon!("lucide:pencil-ruler")) "topcoat-whiteboard"</a>
+                <a href="/media">icon(data:iconify_icon!("lucide:gallery-horizontal")) "topcoat-media"</a>
                 <a href="/ide">icon(data:iconify_icon!("lucide:app-window")) "Studio IDE"</a>
                 <a href="/dashboard">icon(data:iconify_icon!("lucide:layout-dashboard")) "Sales dashboard"</a>
             </div>
@@ -262,6 +265,21 @@ async fn home(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-report" aria-label="topcoat-report on GitHub">"GitHub ↗"</a>
                     <a href="https://crates.io/crates/topcoat-report" aria-label="topcoat-report on crates.io">"crates.io ↗"</a>
                 </div>
+                <div>
+                    <span>"topcoat-gantt"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-gantt" aria-label="topcoat-gantt on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-gantt" aria-label="topcoat-gantt on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-whiteboard"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-whiteboard" aria-label="topcoat-whiteboard on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-whiteboard" aria-label="topcoat-whiteboard on crates.io">"crates.io ↗"</a>
+                </div>
+                <div>
+                    <span>"topcoat-media"</span>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-media" aria-label="topcoat-media on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-media" aria-label="topcoat-media on crates.io">"crates.io ↗"</a>
+                </div>
             </div>
         </details>
         <section class="demo" id="prompt">
@@ -310,8 +328,8 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <h2>"Get started"</h2>
         <details class="skills">
             <summary>"Install agent skills"</summary>
-            <p>"Get Rust examples and setup instructions for all 26 libraries, plus a guide to using them together."</p>
-            <a href="https://rustblocks.dev/skills/all.zip">"Download all 27 skills (ZIP)"</a>
+            <p>"Get Rust examples and setup instructions for all 29 libraries, plus a guide to using them together."</p>
+            <a href="https://rustblocks.dev/skills/all.zip">"Download all 30 skills (ZIP)"</a>
             <p>"Extract the folders into "<code>".agents/skills/"</code>" in your project. For one library, use the download in its docs."</p>
         </details>
         <p>"In a Topcoat app with Tailwind, a theme and Lucide icons, install Prompt and Graph."</p>
@@ -332,6 +350,8 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <div class="terminal"><pre><code>"cargo add topcoat-terminal\ntopcoat ui add terminal_console --registry topcoat-terminal\ncargo add topcoat-code\ntopcoat ui add code_editor --registry topcoat-code\ncargo add topcoat-files\ntopcoat ui add file_browser --registry topcoat-files"</code></pre></div>
         <p>"Explore Pivot, Metrics and Report in the " <a href="/dashboard">"sales dashboard"</a>"."</p>
         <div class="terminal"><pre><code>"cargo add topcoat-pivot\ntopcoat ui add pivot_table --registry topcoat-pivot\ncargo add topcoat-metrics\ntopcoat ui add metric_strip --registry topcoat-metrics\ncargo add topcoat-report\ntopcoat ui add print_report --registry topcoat-report"</code></pre></div>
+        <p>"Add a project schedule, drawing board or media gallery."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-gantt\ntopcoat ui add gantt_chart --registry topcoat-gantt\ncargo add topcoat-whiteboard\ntopcoat ui add drawing_board --registry topcoat-whiteboard\ncargo add topcoat-media\ntopcoat ui add media_gallery --registry topcoat-media"</code></pre></div>
         <p>"Start with a working application from the " <a href="/templates">"Rust Blocks template gallery"</a>"."</p>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>

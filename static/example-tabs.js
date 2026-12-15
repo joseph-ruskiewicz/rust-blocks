@@ -136,6 +136,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     select(0);
   }
   const pairings = {
+    gantt: ["timeline", "kanban", "calendar"],
+    whiteboard: ["flow", "media", "dock"],
+    media: ["upload", "whiteboard", "files"],
     pivot: ["metrics", "report", "grid"],
     metrics: ["pivot", "report", "calendar"],
     report: ["pivot", "metrics", "sheet"],
@@ -150,19 +153,22 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     calendar: ["graph", "grid", "timeline"],
     map: ["grid", "sheet", "tree"],
     notify: ["upload", "forms", "tour"],
-    flow: ["tree", "layout", "command"],
+    flow: ["whiteboard", "layout", "command"],
     forms: ["upload", "calendar", "notify"],
     kanban: ["timeline", "editor", "command"],
     editor: ["diff", "upload", "prompt"],
     tree: ["files", "command", "upload"],
-    timeline: ["calendar", "kanban", "flow"],
+    timeline: ["gantt", "kanban", "flow"],
     command: ["layout", "tree", "notify"],
     layout: ["dock", "editor", "command"],
-    upload: ["forms", "notify", "sheet"],
+    upload: ["forms", "notify", "media"],
     diff: ["editor", "tree", "layout"],
     prompt: ["graph", "upload", "command"],
   };
   const summaries = {
+    gantt: "Schedule dependent tasks",
+    whiteboard: "Draw and arrange notes",
+    media: "Browse images, audio and video",
     pivot: "Group records and inspect totals",
     metrics: "Compare trends and targets",
     report: "Print paginated statements",
