@@ -1,9 +1,10 @@
 #!/bin/sh
-# Assemble the homepage and eleven static library demos, the IDE and twelve documentation functions in one Build Output API v3 deployment.
+# Assemble the homepage and fifteen static library demos, the IDE and twelve Rust functions in one Build Output API v3 deployment.
 set -eu
 cd "$(dirname "$0")"
-apps="graph prompt grid calendar flow forms kanban editor tree timeline command upload"
+apps="graph prompt grid calendar flow forms kanban editor tree command upload"
 if [ "${1:-}" != --assemble-only ]; then
+    sh scripts/build-dashboard.sh
     sh export.sh
     sh export-demos.sh
     for app in $apps; do
@@ -11,7 +12,8 @@ if [ "${1:-}" != --assemble-only ]; then
     done
 fi
 test -s dist/index.html
-for demo in layout diff sheet map notify dock filters tour terminal code files; do
+python3 package-skills.py
+for demo in layout diff sheet map notify dock filters tour terminal code files pivot metrics report timeline; do
     test -s "dist/$demo.html"
     test -s "dist/$demo-embed.html"
     test -s "dist/$demo/$demo.js"
@@ -23,17 +25,19 @@ test -s dist/ide.html
 test -s dist/ide/studio.js
 test -s dist/ide/studio.css
 test -s dist/studio-ide.zip
+test -s dist/sales-dashboard.zip
 mkdir -p .vercel
 out=$(mktemp -d .vercel/build.XXXXXX)
 mkdir -p "$out/static/_topcoat/assets"
 cp vercel/config.json "$out/config.json"
 cp -R dist/. "$out/static/"
-for app in $apps; do
+for app in $apps dashboard; do
     case "$app" in
         graph|prompt) executable=site ;;
         *) executable="$app-demo" ;;
     esac
     bin="../topcoat-$app/target/x86_64-unknown-linux-musl/release"
+    if [ "$app" = dashboard ]; then bin="templates/sales-dashboard/target/x86_64-unknown-linux-musl/release"; fi
     test -x "$bin/$executable"
     test -s "$bin/assets/manifest.toml"
     fn="$out/functions/$app.func"

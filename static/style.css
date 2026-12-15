@@ -49,6 +49,11 @@ main>section:not(.hero){width:min(890px,92%);margin:auto}
 h2{font-size:36px;letter-spacing:-.035em;margin-bottom:20px}
 
 #start a{text-decoration:underline}
+#start .skills{margin-bottom:24px;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+#start .skills summary{cursor:pointer;font-weight:600}
+#start .skills p{margin:12px 0 0;color:var(--sub)}
+#start .skills a{margin-top:12px;padding:8px 12px;background:var(--ink);color:var(--paper);border-radius:8px;text-decoration:none;font-size:14px}
+#start .skills a:hover{text-decoration:underline}
 .terminal{margin:20px 0;background:var(--soft);padding:16px;border-radius:12px;font-size:14px}
 #copy{float:right;padding:5px 10px;background:var(--paper);border-radius:6px}
 pre{overflow:auto;line-height:2;margin:0}
@@ -185,6 +190,13 @@ h2,strong{font-weight:650}
 #tour-example iframe{height:610px}
 @media(max-width:700px){#dock-example iframe{height:780px}#tour-example iframe{height:1010px}#filters-example iframe{height:960px}}
 
-.actions a[href="/ide"]{border-color:var(--accent)}
+.actions a[href="/dashboard"],.actions a[href="/ide"]{border-color:var(--accent)}
 #terminal-example iframe,#code-example iframe,#files-example iframe{height:640px}
 @media(max-width:680px){#files-example iframe,#code-example iframe{height:770px}}
+
+#pivot-example iframe{height:640px}
+#metrics-example iframe{height:465px}
+#report-example iframe{height:660px}
+@media(max-width:800px){#metrics-example iframe{height:785px}}
+@media(max-width:580px){#metrics-example iframe{height:1110px}#pivot-example iframe,#report-example iframe{height:770px}.choices button:last-child{grid-column:1/-1}}
+@media(min-width:901px){.choices{grid-template-columns:repeat(9,minmax(0,1fr))}.choices button{font-size:13px}}

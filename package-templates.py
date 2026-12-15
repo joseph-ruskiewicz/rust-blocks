@@ -84,7 +84,26 @@ def package_ide():
                          compress_type=ZIP_DEFLATED)
 
 
+def package_dashboard():
+    root = Path("templates/sales-dashboard")
+    paths = [
+        "README.md", "Cargo.toml", "Cargo.lock", ".gitignore", "LICENSE",
+        "site/Cargo.toml", "site/build.rs", "site/styles.css", "site/components.toml",
+        "site/src/main.rs", "site/src/dashboard.rs", "site/src/components.rs",
+    ]
+    paths += [f"site/src/components/{name}.rs" for name in (
+        "pivot_table", "metric_strip", "print_report", "filter_builder",
+        "spreadsheet", "data_grid", "date_range_picker", "line_chart",
+        "chart", "chart_axis", "chart_tooltip", "chart_legend",
+    )]
+    with ZipFile("dist/sales-dashboard.zip", "w") as out:
+        for name in paths:
+            out.writestr(ZipInfo(f"sales-dashboard/{name}"), (root / name).read_bytes(),
+                         compress_type=ZIP_DEFLATED)
+
+
 if __name__ == "__main__":
     for starter in STARTERS:
         package(*starter)
     package_ide()
+    package_dashboard()

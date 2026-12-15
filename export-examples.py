@@ -22,6 +22,8 @@ def publish(slug, title, files):
         <pre tabindex="0"><code>{escape(code.strip())}</code></pre>
         </section>""")
     back = "/" + slug[8:] if slug.startswith("topcoat-") else "/#" + ("examples" if slug in ("versions","calendar-example") else slug)
+    if slug == "sales-dashboard":
+        back = "/dashboard"
     if slug == "studio-ide":
         back = "/ide"
     if slug.startswith("prompt-"):
@@ -74,7 +76,7 @@ publish("calendar-example", "Date ranges", [
 ])
 
 # Public demo routes. Include only files that implement the example.
-libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files"
+libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files pivot metrics report"
 for name in libraries.split():
     root = Path("../topcoat-" + name) / "site/src"
     paths = [name + ".rs", "demo.js", "project.js"]
@@ -106,4 +108,10 @@ ide = Path("templates/studio-ide/site/src")
 publish("studio-ide", "Studio IDE", [
     (file, read(ide / file))
     for file in ("ide.rs", "bootstrap.js", "studio.js", "studio.css", "main.rs")
+])
+
+dashboard = Path("templates/sales-dashboard/site")
+publish("sales-dashboard", "Sales dashboard", [
+    (file, read(dashboard / file))
+    for file in ("src/dashboard.rs", "src/main.rs", "styles.css", "Cargo.toml")
 ])

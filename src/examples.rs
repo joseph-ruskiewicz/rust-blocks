@@ -39,6 +39,9 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="terminal-example">"Terminal"</button>
                 <button aria-pressed="false" aria-controls="code-example">"Code editor"</button>
                 <button aria-pressed="false" aria-controls="files-example">"File browser"</button>
+                <button aria-pressed="false" aria-controls="pivot-example">"Pivot table"</button>
+                <button aria-pressed="false" aria-controls="metrics-example">"KPI trends"</button>
+                <button aria-pressed="false" aria-controls="report-example">"Print report"</button>
             </div>
             <div class="example" id="layout-example" hidden=(true)>
                 <div class="caption">
@@ -103,6 +106,30 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-tour/blob/main/site/src/tour.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/tour?embed=1" loading="lazy" title="Topcoat Tour demo"></iframe>
+            </div>
+            <div class="example" id="pivot-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Group sales by region or channel and drill into individual records."</p>
+                    <a href="/pivot">"Pivot docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-pivot/blob/main/site/src/pivot.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/pivot?embed=1" loading="lazy" title="Topcoat Pivot demo"></iframe>
+            </div>
+            <div class="example" id="metrics-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Compare recent performance against earlier periods and targets."</p>
+                    <a href="/metrics">"Metrics docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-metrics/blob/main/site/src/metrics.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/metrics?embed=1" loading="lazy" title="Topcoat Metrics demo"></iframe>
+            </div>
+            <div class="example" id="report-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Choose a page layout, then print or save a PDF."</p>
+                    <a href="/report">"Report docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-report/blob/main/site/src/report.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/report?embed=1" loading="lazy" title="Topcoat Report demo"></iframe>
             </div>
             <div class="example" id="terminal-example" hidden=(true)>
                 <div class="caption">

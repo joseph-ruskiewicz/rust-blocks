@@ -1,0 +1,57 @@
+# Topcoat UI install state. Managed by `topcoat ui`.
+version = 1
+components_dir = "src/components"
+
+[theme]
+name = "neutral"
+registry = "topcoat"
+hash = "sha256:5e370e648fef95d78c8b048d99be7f7d79fd82132f8c9cc1ce854d3b73024137"
+file = "styles.css"
+
+[registries.topcoat-calendar.components.date_range_picker]
+hash = "sha256:d08aae5cdf2c0161a5a99b52868cb6578d4546393a9ccbb042f07e976e09644f"
+file = "src/components/date_range_picker.rs"
+
+[registries.topcoat-graph.components.chart]
+hash = "sha256:4c2192af7e5aa2d980b35c91b83201fbf276a87bb87ecdab1d80721545b89a41"
+file = "src/components/chart.rs"
+
+[registries.topcoat-graph.components.chart_axis]
+hash = "sha256:6fd4f48b498ed2da77f7b10a479ab858a3f96099c3daa77ea4b5c7c60994651c"
+file = "src/components/chart_axis.rs"
+
+[registries.topcoat-graph.components.chart_legend]
+hash = "sha256:821ed11cd9dfb58a050334a93e29c8e01f1765c3572a0f4779983adb45bcffd0"
+file = "src/components/chart_legend.rs"
+
+[registries.topcoat-graph.components.chart_tooltip]
+hash = "sha256:095096a2291e714ce3e547f10b9cf028410fa71c7a991284a4a61ec5f9f873cd"
+file = "src/components/chart_tooltip.rs"
+
+[registries.topcoat-graph.components.line_chart]
+hash = "sha256:0a37295a543824c76b5d0b5de47e0af2459e4189c6522544889a7fed3d2fd586"
+file = "src/components/line_chart.rs"
+
+[registries.topcoat-grid.components.data_grid]
+hash = "sha256:fd340e4801f3ba7f475bb6f3c21aad6193b9ffa7760d4edf1d1c97bcf351ddd4"
+file = "src/components/data_grid.rs"
+
+[registries.topcoat-pivot.components.pivot_table]
+hash = "sha256:10445975dea6d37566b2c24b57751e39c521b2405749b794e40b861b39b86dd7"
+file = "src/components/pivot_table.rs"
+
+[registries.topcoat-metrics.components.metric_strip]
+hash = "sha256:0beda29e933c3899de255d943b988e0fbadb02cb6348602f31424890ca6c884a"
+file = "src/components/metric_strip.rs"
+
+[registries.topcoat-report.components.print_report]
+hash = "sha256:1429398d602172449cdce9e0b0223d1146f0ff0cba431acf31122d1ef81c5147"
+file = "src/components/print_report.rs"
+
+[registries.topcoat-filters.components.filter_builder]
+hash = "sha256:c8dcd02fb257ece50ef50018ed8ac105d2078ae336c8708772cf96b9a1751400"
+file = "src/components/filter_builder.rs"
+
+[registries.topcoat-sheet.components.spreadsheet]
+hash = "sha256:b051d31732d399a53f48181a3a4f82d56e8f12a0d95e5cdfe7b07506df1400ec"
+file = "src/components/spreadsheet.rs"

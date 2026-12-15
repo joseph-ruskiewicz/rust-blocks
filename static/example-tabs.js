@@ -136,6 +136,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     select(0);
   }
   const pairings = {
+    pivot: ["metrics", "report", "grid"],
+    metrics: ["pivot", "report", "calendar"],
+    report: ["pivot", "metrics", "sheet"],
     terminal: ["code", "files", "dock"],
     code: ["diff", "terminal", "files"],
     files: ["tree", "code", "upload"],
@@ -160,6 +163,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     prompt: ["graph", "upload", "command"],
   };
   const summaries = {
+    pivot: "Group records and inspect totals",
+    metrics: "Compare trends and targets",
+    report: "Print paginated statements",
     terminal: "Stream command output",
     code: "Edit source files",
     files: "Browse folders and previews",
@@ -258,6 +264,11 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     }
   }
   const name = location.pathname.split("/")[1];
+  if (name === "dashboard") {
+    const main = document.querySelector("#fieldwork");
+    mount("sales-dashboard", [...main.children], null, "Sales dashboard", []);
+    return;
+  }
   if (name === "ide") {
     const main = document.querySelector("#studio");
     mount(

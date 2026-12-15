@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 out="$PWD/dist"
 mkdir -p "$out/_topcoat/assets"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target/static-demos}"
-for app in layout diff sheet map notify dock filters tour terminal code files; do
+for app in layout diff sheet map notify dock filters tour terminal code files pivot metrics report timeline; do
     (
         cd "../topcoat-$app/site"
         topcoat asset bundle
@@ -18,7 +18,7 @@ for app in layout diff sheet map notify dock filters tour terminal code files; d
         kill -0 "$server"
         url="http://127.0.0.1:39284/$app"
         mkdir -p "$out/$app"
-        curl -fsS "$url" -o "$out/$app.html"
+        curl --retry 6 --retry-connrefused --retry-delay 1 -fsS "$url" -o "$out/$app.html"
         curl -fsS "$url?embed=1" -o "$out/$app-embed.html"
         for asset in "$app.css" "$app.js"; do
             curl -fsS "$url/$asset" -o "$out/$app/$asset"
@@ -41,7 +41,7 @@ done
     sleep 1
     kill -0 "$server"
     mkdir -p "$out/ide"
-    curl -fsS http://127.0.0.1:39284/ide -o "$CARGO_TARGET_DIR/ide-standalone.html"
+    curl --retry 6 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:39284/ide -o "$CARGO_TARGET_DIR/ide-standalone.html"
     sed 's|</head>|<script defer src="/example-tabs.js"></script></head>|' "$CARGO_TARGET_DIR/ide-standalone.html" > "$out/ide.html"
     for asset in studio.css studio.js; do
         curl -fsS "http://127.0.0.1:39284/ide/$asset" -o "$out/ide/$asset"
