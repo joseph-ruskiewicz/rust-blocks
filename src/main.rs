@@ -212,14 +212,17 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <div>
                     <span>"topcoat-dock"</span>
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-dock" aria-label="topcoat-dock on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-dock" aria-label="topcoat-dock on crates.io">"crates.io ↗"</a>
                 </div>
                 <div>
                     <span>"topcoat-filters"</span>
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-filters" aria-label="topcoat-filters on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-filters" aria-label="topcoat-filters on crates.io">"crates.io ↗"</a>
                 </div>
                 <div>
                     <span>"topcoat-tour"</span>
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-tour" aria-label="topcoat-tour on GitHub">"GitHub ↗"</a>
+                    <a href="https://crates.io/crates/topcoat-tour" aria-label="topcoat-tour on crates.io">"crates.io ↗"</a>
                 </div>
             </div>
         </details>
@@ -279,8 +282,8 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <div class="terminal"><pre><code>"cargo add topcoat-layout\ntopcoat ui add split_layout --registry topcoat-layout\ncargo add topcoat-upload\ntopcoat ui add file_upload --registry topcoat-upload\ncargo add topcoat-diff\ntopcoat ui add code_diff --registry topcoat-diff"</code></pre></div>
         <p>"Install Sheet, Map and Notify from crates.io."</p>
         <div class="terminal"><pre><code>"cargo add topcoat-sheet\ntopcoat ui add spreadsheet --registry topcoat-sheet\ncargo add topcoat-map\ntopcoat ui add marker_map --registry topcoat-map\ncargo add topcoat-notify\ntopcoat ui add notification_center --registry topcoat-notify"</code></pre></div>
-        <p>"Install Dock, Filters and Tour from GitHub."</p>
-        <div class="terminal"><pre><code>"cargo add topcoat-dock --git https://github.com/joseph-ruskiewicz/topcoat-dock.git\ntopcoat ui add dock_workspace --registry topcoat-dock\ncargo add topcoat-filters --git https://github.com/joseph-ruskiewicz/topcoat-filters.git\ntopcoat ui add filter_builder --registry topcoat-filters\ncargo add topcoat-tour --git https://github.com/joseph-ruskiewicz/topcoat-tour.git\ntopcoat ui add guided_tour --registry topcoat-tour"</code></pre></div>
+        <p>"Install Dock, Filters and Tour from crates.io."</p>
+        <div class="terminal"><pre><code>"cargo add topcoat-dock\ntopcoat ui add dock_workspace --registry topcoat-dock\ncargo add topcoat-filters\ntopcoat ui add filter_builder --registry topcoat-filters\ncargo add topcoat-tour\ntopcoat ui add guided_tour --registry topcoat-tour"</code></pre></div>
         <p>"Start with a working application from the " <a href="/templates">"Rust Blocks template gallery"</a>"."</p>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>
