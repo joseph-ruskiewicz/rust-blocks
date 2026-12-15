@@ -2,3 +2,4 @@ brand-studio studio
 account-center account
 traffic-monitor monitor
 data-lab lab
+publishing-desk publisher

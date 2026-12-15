@@ -230,3 +230,7 @@ h2,strong{font-weight:650}
 .actions a[href="/data-lab"]{border-color:var(--accent)}
 #databuilder-example iframe,#query-example iframe,#inspector-example iframe{height:720px}
 @media(max-width:750px){#databuilder-example iframe,#query-example iframe,#inspector-example iframe{height:950px}}
+
+.actions a[href="/publishing-desk"]{border-color:var(--accent)}
+#markdown-example iframe,#slides-example iframe,#canvas-example iframe{height:720px}
+@media(max-width:750px){#markdown-example iframe,#slides-example iframe,#canvas-example iframe{height:950px}}

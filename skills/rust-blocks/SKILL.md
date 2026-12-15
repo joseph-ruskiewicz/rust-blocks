@@ -117,3 +117,13 @@ Enable databuilder, query, inspector and install `topcoat ui add data_builder qu
 - databuilder. Use text, number and boolean columns with unique names. The seed determines the sample values. Listen for datasetready with an array of objects. The demo limits output to 500 rows and 12 columns.
 - query. Dispatch querydata with a nonempty array of flat records. Listen for queryresult with the filtered records. Numeric comparisons ignore blank and nonnumeric cells. This component never executes SQL.
 - inspector. Supply a JSON string or dispatch inspectdata with a JSON-compatible value. The demo limits input to 200000 characters and previews up to 2000 nodes at 50 levels. Listen for inspectselect with path and value.
+
+## Publishing desk
+
+[Open the template](https://rustblocks.dev/publishing-desk). Read an article, walk through a presentation and sketch a visual for the selected slide.
+
+Enable markdown, slides, canvas and install `topcoat ui add markdown_reader slide_deck drawing_canvas --registry rust-blocks`.
+
+- markdown. Pass raw Markdown to Article. The Rust renderer uses topcoat-editor to escape raw HTML and retain image alt text. Never substitute an unfiltered HTML string. Heading navigation and source download use the deferred script.
+- slides. Use Deck and add a title, body and private presenter reminder for each slide. Notes are part of the delivered page and are visible to anyone with access. Dispatch slidego with a zero-based index and listen for slidechange.
+- canvas. Surface dimensions are in pixels, up to 4096 per side. Pointer positions scale to the backing canvas. Listen for canvaschange with the stroke count. Use canvasexport for the PNG data URL. Drawings remain in memory.

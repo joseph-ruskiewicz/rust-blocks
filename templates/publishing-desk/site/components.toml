@@ -1,0 +1,14 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-markdown.components.markdown_reader]
+hash = "sha256:d55d4282c8cd9bb6a7ceedbd0a0693886c38827051e518091fd3598597c784cb"
+file = "src/components/markdown_reader.rs"
+
+[registries.topcoat-slides.components.slide_deck]
+hash = "sha256:a8aaa9fc4d468bf59c0ee03781805e77f8c675ca08559700332aba66b30241a7"
+file = "src/components/slide_deck.rs"
+
+[registries.topcoat-canvas.components.drawing_canvas]
+hash = "sha256:1b136ff98c5d9508e339ec83ffcf5ca34a2028ff7ab20870a44cebaebce12e8d"
+file = "src/components/drawing_canvas.rs"

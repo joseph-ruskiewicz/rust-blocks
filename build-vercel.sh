@@ -13,7 +13,7 @@ if [ "${1:-}" != --assemble-only ]; then
 fi
 test -s dist/index.html
 python3 package-skills.py
-for demo in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding timeline; do
+for demo in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity markdown slides canvas databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding timeline; do
     test -s "dist/$demo.html"
     test -s "dist/$demo-embed.html"
     test -s "dist/$demo/$demo.js"

@@ -1,6 +1,6 @@
 [package]
 name = "rust-blocks"
-version = "0.1.5"
+version = "0.1.6"
 edition = "2024"
 rust-version = "1.88"
 description = "Optional Topcoat libraries and an editable component registry for Rust applications"
@@ -21,6 +21,7 @@ all = [
     "activity",
     "auth",
     "calendar",
+    "canvas",
     "code",
     "color",
     "command",
@@ -44,6 +45,7 @@ all = [
     "kanban",
     "layout",
     "map",
+    "markdown",
     "media",
     "metrics",
     "notify",
@@ -58,6 +60,7 @@ all = [
     "settings",
     "sheet",
     "signature",
+    "slides",
     "sparkline",
     "terminal",
     "timeline",
@@ -69,6 +72,7 @@ all = [
 activity = ["dep:topcoat-activity"]
 auth = ["dep:topcoat-auth"]
 calendar = ["dep:topcoat-calendar"]
+canvas = ["dep:topcoat-canvas"]
 code = ["dep:topcoat-code"]
 color = ["dep:topcoat-color"]
 command = ["dep:topcoat-command"]
@@ -92,6 +96,7 @@ inspector = ["dep:topcoat-inspector"]
 kanban = ["dep:topcoat-kanban"]
 layout = ["dep:topcoat-layout"]
 map = ["dep:topcoat-map"]
+markdown = ["dep:topcoat-markdown"]
 media = ["dep:topcoat-media"]
 metrics = ["dep:topcoat-metrics"]
 notify = ["dep:topcoat-notify"]
@@ -106,6 +111,7 @@ select = ["dep:topcoat-select"]
 settings = ["dep:topcoat-settings"]
 sheet = ["dep:topcoat-sheet"]
 signature = ["dep:topcoat-signature"]
+slides = ["dep:topcoat-slides"]
 sparkline = ["dep:topcoat-sparkline"]
 terminal = ["dep:topcoat-terminal"]
 timeline = ["dep:topcoat-timeline"]
@@ -119,6 +125,7 @@ pulldown-cmark = { version = "0.13", optional = true, default-features = false, 
 topcoat-activity = { version = "0.1.0", optional = true }
 topcoat-auth = { version = "0.1.0", optional = true }
 topcoat-calendar = { version = "0.1.1", optional = true }
+topcoat-canvas = { version = "0.1.0", optional = true }
 topcoat-code = { version = "0.1.0", optional = true }
 topcoat-color = { version = "0.1.0", optional = true }
 topcoat-command = { version = "0.1.1", optional = true }
@@ -142,6 +149,7 @@ topcoat-inspector = { version = "0.1.0", optional = true }
 topcoat-kanban = { version = "0.1.1", optional = true }
 topcoat-layout = { version = "0.1.1", optional = true }
 topcoat-map = { version = "0.1.0", optional = true }
+topcoat-markdown = { version = "0.1.0", optional = true }
 topcoat-media = { version = "0.1.0", optional = true }
 topcoat-metrics = { version = "0.1.0", optional = true }
 topcoat-notify = { version = "0.1.0", optional = true }
@@ -156,6 +164,7 @@ topcoat-select = { version = "0.1.0", optional = true }
 topcoat-settings = { version = "0.1.0", optional = true }
 topcoat-sheet = { version = "0.1.0", optional = true }
 topcoat-signature = { version = "0.1.0", optional = true }
+topcoat-slides = { version = "0.1.0", optional = true }
 topcoat-sparkline = { version = "0.1.0", optional = true }
 topcoat-terminal = { version = "0.1.0", optional = true }
 topcoat-timeline = { version = "0.1.1", optional = true }

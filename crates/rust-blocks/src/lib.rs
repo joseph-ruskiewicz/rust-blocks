@@ -18,6 +18,10 @@ pub use topcoat_auth as auth;
 #[cfg(feature = "calendar")]
 pub use topcoat_calendar as calendar;
 
+/// [topcoat-canvas](https://rustblocks.dev/canvas)
+#[cfg(feature = "canvas")]
+pub use topcoat_canvas as canvas;
+
 /// [topcoat-code](https://rustblocks.dev/code)
 #[cfg(feature = "code")]
 pub use topcoat_code as code;
@@ -110,6 +114,10 @@ pub use topcoat_layout as layout;
 #[cfg(feature = "map")]
 pub use topcoat_map as map;
 
+/// [topcoat-markdown](https://rustblocks.dev/markdown)
+#[cfg(feature = "markdown")]
+pub use topcoat_markdown as markdown;
+
 /// [topcoat-media](https://rustblocks.dev/media)
 #[cfg(feature = "media")]
 pub use topcoat_media as media;
@@ -165,6 +173,10 @@ pub use topcoat_sheet as sheet;
 /// [topcoat-signature](https://rustblocks.dev/signature)
 #[cfg(feature = "signature")]
 pub use topcoat_signature as signature;
+
+/// [topcoat-slides](https://rustblocks.dev/slides)
+#[cfg(feature = "slides")]
+pub use topcoat_slides as slides;
 
 /// [topcoat-sparkline](https://rustblocks.dev/sparkline)
 #[cfg(feature = "sparkline")]

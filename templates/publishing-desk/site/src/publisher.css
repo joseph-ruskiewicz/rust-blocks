@@ -1,0 +1,144 @@
+body {
+  margin: 0;
+  color: #172e40;
+  background: #f3f6f8;
+  font: 15px/1.5 system-ui;
+}
+.mast {
+  background: #193047;
+  color: white;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 17px 3vw;
+}
+.mast a {
+  font-size: 14px;
+  color: white;
+  text-decoration: none;
+}
+.mast a:hover {
+  text-decoration: underline;
+}
+.mast a:last-child {
+  margin-left: auto;
+}
+.mast strong {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  border-left: 1px solid #647783;
+  padding-left: 18px;
+}
+#demo {
+  max-width: 1500px;
+  padding: 24px 3vw;
+  margin: auto;
+}
+#demo [hidden] {
+  display: none !important;
+}
+.work {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+}
+.work > * {
+  min-width: 0;
+}
+.stack {
+  display: grid;
+  gap: 17px;
+  min-width: 0;
+}
+.stack > * {
+  min-width: 0;
+}
+.work h1 {
+  font-weight: 650;
+  font-size: 27px;
+  letter-spacing: -0.045em;
+}
+.work .bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.work .bar button {
+  padding: 9px 14px;
+  font: 600 14px system-ui;
+  color: white;
+  background: #144c62;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.work .bar button:hover {
+  background: #11314b;
+}
+.work .bar button:disabled {
+  opacity: 0.55;
+}
+.work .hint {
+  color: #46616b;
+  font-size: 14px;
+}
+.work button {
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .work {
+    grid-template-columns: 100%;
+  }
+  .mast strong {
+    order: -1;
+    padding: 0;
+    border: none;
+    width: 100%;
+  }
+  .mast {
+    gap: 8px;
+  }
+  #demo {
+    padding: 14px;
+  }
+}
+.mast {
+  background: #1a3244;
+}
+.work .rbslides .stage {
+  padding: 26px;
+  min-height: 225px;
+}
+.work .rbslides .stage h2 {
+  font-size: 33px;
+}
+.work .rbslides img {
+  margin: 12px auto 0;
+  display: block;
+  max-width: 100%;
+  max-height: 170px;
+}
+.work .bar b {
+  margin-right: auto;
+}
+.work .rbcanvas canvas {
+  max-height: 195px;
+}
+.work .rbmarkdown .reading {
+  display: block;
+}
+.work .rbmarkdown nav {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.work .rbmarkdown article {
+  max-height: 530px;
+}
+.work .rbslides:fullscreen .stage {
+  min-height: 80vh;
+}
+.work .rbslides:fullscreen img {
+  max-height: 45vh;
+}

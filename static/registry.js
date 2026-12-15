@@ -8,6 +8,9 @@ const registry = {
   "calendar": [
     "date_range_picker"
   ],
+  "canvas": [
+    "drawing_canvas"
+  ],
   "code": [
     "code_editor"
   ],
@@ -84,6 +87,9 @@ const registry = {
   "map": [
     "marker_map"
   ],
+  "markdown": [
+    "markdown_reader"
+  ],
   "media": [
     "media_gallery"
   ],
@@ -152,6 +158,9 @@ const registry = {
   ],
   "signature": [
     "signature_pad"
+  ],
+  "slides": [
+    "slide_deck"
   ],
   "sparkline": [
     "spark_line"

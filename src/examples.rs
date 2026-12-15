@@ -51,6 +51,9 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="comments-example">"Comments"</button>
                 <button aria-pressed="false" aria-controls="presence-example">"Presence"</button>
                 <button aria-pressed="false" aria-controls="activity-example">"Activity feed"</button>
+                <button aria-pressed="false" aria-controls="markdown-example">"Markdown"</button>
+                <button aria-pressed="false" aria-controls="slides-example">"Slides"</button>
+                <button aria-pressed="false" aria-controls="canvas-example">"Canvas"</button>
                 <button aria-pressed="false" aria-controls="databuilder-example">"Data builder"</button>
                 <button aria-pressed="false" aria-controls="query-example">"Query builder"</button>
                 <button aria-pressed="false" aria-controls="inspector-example">"JSON inspector"</button>
@@ -223,6 +226,30 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-activity/blob/main/site/src/activity.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/activity?embed=1" loading="lazy" title="Topcoat Activity demo"></iframe>
+            </div>
+            <div class="example" id="markdown-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Render Markdown with a generated outline and downloadable source."</p>
+                    <a href="/markdown">"Markdown docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-markdown/blob/main/site/src/markdown.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/markdown?embed=1" loading="lazy" title="Topcoat Markdown demo"></iframe>
+            </div>
+            <div class="example" id="slides-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Present slides with keyboard controls, speaker notes and fullscreen mode."</p>
+                    <a href="/slides">"Slides docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-slides/blob/main/site/src/slides.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/slides?embed=1" loading="lazy" title="Topcoat Slides demo"></iframe>
+            </div>
+            <div class="example" id="canvas-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Draw freehand paths and shapes with undo, redo and PNG export."</p>
+                    <a href="/canvas">"Canvas docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-canvas/blob/main/site/src/canvas.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/canvas?embed=1" loading="lazy" title="Topcoat Canvas demo"></iframe>
             </div>
             <div class="example" id="databuilder-example" hidden=(true)>
                 <div class="caption">

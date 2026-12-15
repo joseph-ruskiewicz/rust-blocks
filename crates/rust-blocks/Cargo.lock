@@ -76,12 +76,13 @@ dependencies = [
 
 [[package]]
 name = "rust-blocks"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "pulldown-cmark",
  "topcoat-activity",
  "topcoat-auth",
  "topcoat-calendar",
+ "topcoat-canvas",
  "topcoat-code",
  "topcoat-color",
  "topcoat-command",
@@ -105,6 +106,7 @@ dependencies = [
  "topcoat-kanban",
  "topcoat-layout",
  "topcoat-map",
+ "topcoat-markdown",
  "topcoat-media",
  "topcoat-metrics",
  "topcoat-notify",
@@ -119,6 +121,7 @@ dependencies = [
  "topcoat-settings",
  "topcoat-sheet",
  "topcoat-signature",
+ "topcoat-slides",
  "topcoat-sparkline",
  "topcoat-terminal",
  "topcoat-timeline",
@@ -232,6 +235,12 @@ checksum = "5d0bbb38902fd3157a5446c14be3f520f1ea35a58c2b8d447a0cc9a2107a2728"
 dependencies = [
  "time",
 ]
+
+[[package]]
+name = "topcoat-canvas"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1155492c161fa90a221896e89a370f45751fb3b4f3e1bd982d6bb298ee02bde6"
 
 [[package]]
 name = "topcoat-code"
@@ -382,6 +391,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6d00dcf96b1bbc44c1037be6280c1371c37603e10310ca9b6a4f30d93739890d"
 
 [[package]]
+name = "topcoat-markdown"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b8deb45d0283e765e044bb867785eceddcc3b305e98f866f04b2c9e2e211254e"
+dependencies = [
+ "topcoat-editor",
+]
+
+[[package]]
 name = "topcoat-media"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -464,6 +482,12 @@ name = "topcoat-signature"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4cc237283d1b336ea80b100cb3786340f60929908b03107b5316dcbd6462df72"
+
+[[package]]
+name = "topcoat-slides"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fcb9d3030f1a8a0504b69e4c785ac15b2ba7f39b37a9a1d7130f8b6cb47e16a9"
 
 [[package]]
 name = "topcoat-sparkline"
