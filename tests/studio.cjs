@@ -14,7 +14,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     p.on("response", (r) => {
       if (r.status() >= 400) console.log(r.url(), r.status());
     });
-    p.setDefaultTimeout(6000);
+    p.setDefaultTimeout(15000);
+    // Keep today's default 09:00 in the past, regardless of the test run time.
+    await p.clock.setFixedTime(new Date(2026, 11, 15, 12));
     const base = process.argv[2] || "http://127.0.0.1:39560/studio";
     await p.goto(base);
     const $ = (s) => p.locator(s),

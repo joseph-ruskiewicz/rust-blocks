@@ -1,0 +1,14 @@
+version = 1
+components_dir = "src/components"
+
+[registries.topcoat-databuilder.components.data_builder]
+hash = "sha256:25c69c276adc7135c97514c063b52a47327bfd9e676b0ae2daedc566135708a4"
+file = "src/components/data_builder.rs"
+
+[registries.topcoat-query.components.query_builder]
+hash = "sha256:af7ff1323e1d27fce328524de81654c81e11aa9067c8d02e806a28b74e1a0de1"
+file = "src/components/query_builder.rs"
+
+[registries.topcoat-inspector.components.json_inspector]
+hash = "sha256:5c7269d5e2fb2f2316cc18cdd7d37ead3e9d3ba6e8056a7d122e52141fe0c63d"
+file = "src/components/json_inspector.rs"

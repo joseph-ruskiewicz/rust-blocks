@@ -139,6 +139,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     select(0);
   }
   const pairings = {
+    databuilder: ["query", "inspector", "grid"],
+    query: ["databuilder", "inspector", "filters"],
+    inspector: ["databuilder", "query", "tree"],
     heatmap: ["gauge", "sparkline", "graph"],
     gauge: ["heatmap", "sparkline", "metrics"],
     sparkline: ["heatmap", "gauge", "graph"],
@@ -184,6 +187,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     prompt: ["graph", "upload", "command"],
   };
   const summaries = {
+    databuilder: "Generate repeatable datasets with typed columns and JSON export",
+    query: "Filter and sort local data with a visual query builder",
+    inspector: "Browse nested JSON, search values and copy JSON Pointer paths",
     heatmap: "Explore values in a labeled heatmap with a shared color scale",
     gauge: "Compare a live reading against a target and warning threshold",
     sparkline: "Draw compact line and area charts with accessible point values",
@@ -264,6 +270,12 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
       const link = document.createElement("a");
       link.href = "/traffic-monitor";
       link.textContent = "Try the Traffic monitor template ↗";
+      main.querySelector("#api").append(link);
+    }
+    if (["databuilder", "query", "inspector"].includes(name)) {
+      const link = document.createElement("a");
+      link.href = "/data-lab";
+      link.textContent = "Try the Data lab template ↗";
       main.querySelector("#api").append(link);
     }
     if (["comments", "presence", "activity"].includes(name)) {

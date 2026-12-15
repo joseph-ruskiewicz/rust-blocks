@@ -18,6 +18,10 @@ Run `python3 scripts/sync-registry.py` after updating the sibling libraries. Thi
 
 [Source](templates/traffic-monitor) · [Live demo](https://rustblocks.dev/traffic-monitor) · Run `node tests/monitor.cjs https://rustblocks.dev/traffic-monitor` to check the workflow.
 
+## Data lab
+
+[Source](templates/data-lab) · [Live demo](https://rustblocks.dev/data-lab) · Run `node tests/lab.cjs https://rustblocks.dev/data-lab` to check the workflow.
+
 ## Team workspace
 
 [Run the template](templates/team-workspace) or [open a temporary room](https://rustblocks.dev/workspace). The hosted version shares the dashboard function for POST /relay/sync. Rebuild with `sh scripts/build-dashboard.sh` after editing the relay. Verify two separate browser contexts with `node tests/workspace.cjs https://rustblocks.dev/workspace`.
@@ -36,7 +40,7 @@ curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex all
 
 [Review the script](https://rustblocks.dev/install.sh) before running it. Pass `--list` to list names. Put `--global` before the client to install for your user account. The installer verifies SHA-256 checksums and stops if an existing skill differs. Back up customizations before using `--force`. [ZIP fallback](https://rustblocks.dev/skills/all.zip).
 
-With all 44 sibling repositories checked out, run `python3 package-skills.py` to regenerate `dist/skills/`. The Vercel build runs this step during assembly.
+With all 47 sibling repositories checked out, run `python3 package-skills.py` to regenerate `dist/skills/`. The Vercel build runs this step during assembly.
 
 A Topcoat app combining topcoat-prompt conversation, message and prompt input components with topcoat-graph charts and a topcoat-grid table. The rows in src/data.rs are simulated. Local keyword matching in static/demo.js switches between the chart views rendered in Rust. No model or user data storage is involved.
 
@@ -52,9 +56,9 @@ Try “Show signups as bars”, “API errors as a line” or “Downloads as an
 
 The inline gallery in src/examples.rs includes a weather chat, answer picker, season dashboard and ranked bars. The Rust Blocks answer picker switches between pre-rendered responses in static/demo.js. The other examples come from the topcoat-prompt and topcoat-graph repositories.
 
-## Deploy Rust Blocks and the 44 documentation sites
+## Deploy Rust Blocks and the 47 documentation sites
 
-Clone Sheet, Map, Notify, Dock, Filters, Tour, Terminal, Code, Files, Pivot, Metrics, Report, Gantt, Whiteboard, Media, PDF, Image, Signature, Comments, Presence, Activity, Heatmap, Gauge, Sparkline, Select, Datepicker, Color, Auth, Settings, Onboarding, Layout, Diff, Timeline and the eleven sibling repositories named in the apps list in `build-vercel.sh` beside this checkout. Each repository is under `joseph-ruskiewicz/topcoat-<app>` on GitHub. Install Zig 0.14.1,
+Clone Sheet, Map, Notify, Dock, Filters, Tour, Terminal, Code, Files, Pivot, Metrics, Report, Gantt, Whiteboard, Media, PDF, Image, Signature, Comments, Presence, Activity, Databuilder, Query, Inspector, Heatmap, Gauge, Sparkline, Select, Datepicker, Color, Auth, Settings, Onboarding, Layout, Diff, Timeline and the eleven sibling repositories named in the apps list in `build-vercel.sh` beside this checkout. Each repository is under `joseph-ruskiewicz/topcoat-<app>` on GitHub. Install Zig 0.14.1,
 the Topcoat CLI, and the Rust Linux target with `rustup target add x86_64-unknown-linux-musl`.
 Link the Vercel CLI to the rust-blocks project. Build locally from this directory.
 
@@ -63,11 +67,11 @@ Link the Vercel CLI to the rust-blocks project. Build locally from this director
 vercel deploy --prebuilt
 ```
 
-On the preview, check the homepage, /templates, /sheet, /map, /notify, /dock, /filters, /tour, /terminal, /code, /files, /pivot, /metrics, /report, /gantt, /whiteboard, /media, /pdf, /image, /signature, /comments, /presence, /activity, /heatmap, /gauge, /sparkline, /select, /datepicker, /color, /auth, /settings, /onboarding, /dashboard, /workspace, /review, /ide, /layout, /upload, /diff, /tree, /timeline, /command, /forms, /kanban, /editor, /flow, /flow?embed=1, /calendar, /calendar?preset=7d, /grid, /grid?filter_plan=Pro, /grid/teams.csv, /prompt, /prompt/docs/message, /prompt/blocks, /prompt/showcase, /graph, /graph/blocks and the horizontal
+On the preview, check the homepage, /templates, /sheet, /map, /notify, /dock, /filters, /tour, /terminal, /code, /files, /pivot, /metrics, /report, /gantt, /whiteboard, /media, /pdf, /image, /signature, /comments, /presence, /activity, /databuilder, /query, /inspector, /heatmap, /gauge, /sparkline, /select, /datepicker, /color, /auth, /settings, /onboarding, /dashboard, /workspace, /review, /ide, /layout, /upload, /diff, /tree, /timeline, /command, /forms, /kanban, /editor, /flow, /flow?embed=1, /calendar, /calendar?preset=7d, /grid, /grid?filter_plan=Pro, /grid/teams.csv, /prompt, /prompt/docs/message, /prompt/blocks, /prompt/showcase, /graph, /graph/blocks and the horizontal
 toggle at /graph/docs/bar_chart. After those pass, run
 `vercel deploy --prebuilt --prod` with the same output.
 
-The gallery embeds /sheet, /map, /notify, /dock, /filters, /tour, /terminal, /code, /files, /pivot, /metrics, /report, /gantt, /whiteboard, /media, /pdf, /image, /signature, /comments, /presence, /activity, /heatmap, /gauge, /sparkline, /select, /datepicker, /color, /auth, /settings, /onboarding, /layout, /upload, /diff, /tree, /timeline, /command, /forms, /kanban and /editor with ?embed=1. Check form validation at /forms/validate and live Markdown rendering at /editor/preview with the browser tests in each package.
+The gallery embeds /sheet, /map, /notify, /dock, /filters, /tour, /terminal, /code, /files, /pivot, /metrics, /report, /gantt, /whiteboard, /media, /pdf, /image, /signature, /comments, /presence, /activity, /databuilder, /query, /inspector, /heatmap, /gauge, /sparkline, /select, /datepicker, /color, /auth, /settings, /onboarding, /layout, /upload, /diff, /tree, /timeline, /command, /forms, /kanban and /editor with ?embed=1. Check form validation at /forms/validate and live Markdown rendering at /editor/preview with the browser tests in each package.
 
 Flow serves the workflow editor and docs under /flow. The gallery loads /flow?embed=1 from the same deployment.
 
@@ -75,7 +79,7 @@ Calendar serves the date range picker and traffic report under /calendar. The ho
 Grid serves its documentation, scripts, CSS and CSV downloads under /grid.
 The Build Output API routes in `vercel/config.json` send /prompt and /prompt/actions to the Prompt function. The chat demos at `/prompt/full/chat-app` and `/prompt/full/live` use the Prompt function for WebSocket rendering and actions. Reloads and disconnects reset each session. Graph pages, generated
 font CSS and Topcoat runtime requests go to the Graph function. The homepage and
-hashed assets are static. `sh export-demos.sh` renders Sheet, Map, Notify, Dock, Filters, Tour, Terminal, Code, Files, Pivot, Metrics, Report, Gantt, Whiteboard, Media, PDF, Image, Signature, Comments, Presence, Activity, Heatmap, Gauge, Sparkline, Select, Datepicker, Color, Auth, Settings, Onboarding, Layout, Diff and Timeline with and without the docs so they use no serverless functions. Upload validates files on the server and discards the contents. Use `--assemble-only` to repackage existing builds
+hashed assets are static. `sh export-demos.sh` renders Sheet, Map, Notify, Dock, Filters, Tour, Terminal, Code, Files, Pivot, Metrics, Report, Gantt, Whiteboard, Media, PDF, Image, Signature, Comments, Presence, Activity, Databuilder, Query, Inspector, Heatmap, Gauge, Sparkline, Select, Datepicker, Color, Auth, Settings, Onboarding, Layout, Diff and Timeline with and without the docs so they use no serverless functions. Upload validates files on the server and discards the contents. Use `--assemble-only` to repackage existing builds
 when only the routes have changed.
 
 

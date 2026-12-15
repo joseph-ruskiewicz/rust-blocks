@@ -34,6 +34,10 @@ pub use topcoat_command as command;
 #[cfg(feature = "comments")]
 pub use topcoat_comments as comments;
 
+/// [topcoat-databuilder](https://rustblocks.dev/databuilder)
+#[cfg(feature = "databuilder")]
+pub use topcoat_databuilder as databuilder;
+
 /// [topcoat-datepicker](https://rustblocks.dev/datepicker)
 #[cfg(feature = "datepicker")]
 pub use topcoat_datepicker as datepicker;
@@ -90,6 +94,10 @@ pub use topcoat_heatmap as heatmap;
 #[cfg(feature = "image")]
 pub use topcoat_image as image;
 
+/// [topcoat-inspector](https://rustblocks.dev/inspector)
+#[cfg(feature = "inspector")]
+pub use topcoat_inspector as inspector;
+
 /// [topcoat-kanban](https://rustblocks.dev/kanban)
 #[cfg(feature = "kanban")]
 pub use topcoat_kanban as kanban;
@@ -133,6 +141,10 @@ pub use topcoat_presence as presence;
 /// [topcoat-prompt](https://rustblocks.dev/prompt)
 #[cfg(feature = "prompt")]
 pub use topcoat_prompt as prompt;
+
+/// [topcoat-query](https://rustblocks.dev/query)
+#[cfg(feature = "query")]
+pub use topcoat_query as query;
 
 /// [topcoat-report](https://rustblocks.dev/report)
 #[cfg(feature = "report")]

@@ -10,7 +10,7 @@ selected() {
     case " $wanted " in "  "|*" $1 "*) return 0 ;; *) return 1 ;; esac
 }
 wanted="$*"
-for app in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity heatmap gauge sparkline select datepicker color auth settings onboarding timeline; do
+for app in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding timeline; do
     selected "$app" || continue
     (
         cd "../topcoat-$app/site"

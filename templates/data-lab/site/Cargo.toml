@@ -1,0 +1,15 @@
+[package]
+name = "lab-demo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+topcoat = { version = "0.12.1", features = ["tailwind","ui"] }
+tokio = { version = "1", features = ["rt-multi-thread","macros"] }
+topcoat-databuilder = "0.1.0"
+topcoat-query = "0.1.0"
+topcoat-inspector = "0.1.0"
+
+[build-dependencies]
+topcoat = { version = "0.12.1", default-features = false, features = ["tailwind"] }

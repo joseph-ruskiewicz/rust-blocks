@@ -20,6 +20,9 @@ const registry = {
   "comments": [
     "comment_thread"
   ],
+  "databuilder": [
+    "data_builder"
+  ],
   "datepicker": [
     "date_picker"
   ],
@@ -68,6 +71,9 @@ const registry = {
   ],
   "image": [
     "image_editor"
+  ],
+  "inspector": [
+    "json_inspector"
   ],
   "kanban": [
     "kanban_board"
@@ -128,6 +134,9 @@ const registry = {
     "model_selector",
     "message_edit",
     "tool_approval"
+  ],
+  "query": [
+    "query_builder"
   ],
   "report": [
     "print_report"

@@ -1,6 +1,6 @@
 [package]
 name = "rust-blocks"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2024"
 rust-version = "1.88"
 description = "Optional Topcoat libraries and an editable component registry for Rust applications"
@@ -25,6 +25,7 @@ all = [
     "color",
     "command",
     "comments",
+    "databuilder",
     "datepicker",
     "diff",
     "dock",
@@ -39,6 +40,7 @@ all = [
     "grid",
     "heatmap",
     "image",
+    "inspector",
     "kanban",
     "layout",
     "map",
@@ -50,6 +52,7 @@ all = [
     "pivot",
     "presence",
     "prompt",
+    "query",
     "report",
     "select",
     "settings",
@@ -70,6 +73,7 @@ code = ["dep:topcoat-code"]
 color = ["dep:topcoat-color"]
 command = ["dep:topcoat-command"]
 comments = ["dep:topcoat-comments"]
+databuilder = ["dep:topcoat-databuilder"]
 datepicker = ["dep:topcoat-datepicker"]
 diff = ["dep:topcoat-diff"]
 dock = ["dep:topcoat-dock"]
@@ -84,6 +88,7 @@ graph = ["dep:topcoat-graph"]
 grid = ["dep:topcoat-grid"]
 heatmap = ["dep:topcoat-heatmap"]
 image = ["dep:topcoat-image"]
+inspector = ["dep:topcoat-inspector"]
 kanban = ["dep:topcoat-kanban"]
 layout = ["dep:topcoat-layout"]
 map = ["dep:topcoat-map"]
@@ -95,6 +100,7 @@ pdf = ["dep:topcoat-pdf"]
 pivot = ["dep:topcoat-pivot"]
 presence = ["dep:topcoat-presence"]
 prompt = ["dep:topcoat-prompt", "dep:pulldown-cmark"]
+query = ["dep:topcoat-query"]
 report = ["dep:topcoat-report"]
 select = ["dep:topcoat-select"]
 settings = ["dep:topcoat-settings"]
@@ -117,6 +123,7 @@ topcoat-code = { version = "0.1.0", optional = true }
 topcoat-color = { version = "0.1.0", optional = true }
 topcoat-command = { version = "0.1.1", optional = true }
 topcoat-comments = { version = "0.1.0", optional = true }
+topcoat-databuilder = { version = "0.1.0", optional = true }
 topcoat-datepicker = { version = "0.1.0", optional = true }
 topcoat-diff = { version = "0.1.1", optional = true }
 topcoat-dock = { version = "0.1.0", optional = true }
@@ -131,6 +138,7 @@ topcoat-graph = { version = "0.1.2", optional = true }
 topcoat-grid = { version = "0.1.0", optional = true }
 topcoat-heatmap = { version = "0.1.0", optional = true }
 topcoat-image = { version = "0.1.0", optional = true }
+topcoat-inspector = { version = "0.1.0", optional = true }
 topcoat-kanban = { version = "0.1.1", optional = true }
 topcoat-layout = { version = "0.1.1", optional = true }
 topcoat-map = { version = "0.1.0", optional = true }
@@ -142,6 +150,7 @@ topcoat-pdf = { version = "0.1.0", optional = true }
 topcoat-pivot = { version = "0.1.0", optional = true }
 topcoat-presence = { version = "0.1.0", optional = true }
 topcoat-prompt = { version = "0.3.1", optional = true }
+topcoat-query = { version = "0.1.0", optional = true }
 topcoat-report = { version = "0.1.0", optional = true }
 topcoat-select = { version = "0.1.0", optional = true }
 topcoat-settings = { version = "0.1.0", optional = true }

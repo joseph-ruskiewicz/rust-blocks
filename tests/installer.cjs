@@ -11,7 +11,7 @@ const assert = require("node:assert/strict");
     p.on("pageerror", (e) => errors.push(e.message));
     const $ = (s) => p.locator(s);
     await p.goto(process.argv[2] || "https://rustblocks.dev/rust-blocks");
-    assert.equal(await $("#features input").count(), 44);
+    assert.equal(await $("#features input").count(), 47);
     assert.match(await $("#commands").innerText(), /--features gantt,media/);
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
     await $("#clear").click();
@@ -42,12 +42,12 @@ const assert = require("node:assert/strict");
     for (const component of ["activity_feed", "comment_thread", "presence_bar"])
       assert((await $("#modules").innerText()).includes(component));
     await $("#all").click();
-    assert.equal(await $("#features :checked").count(), 44);
+    assert.equal(await $("#features :checked").count(), 47);
     assert.match(await $("#commands").innerText(), /--features all\n/);
     assert.equal(
       (await $("#modules code").allTextContents()).flatMap((x) => x.split(", "))
         .length,
-      78,
+      81,
     );
     await $("#copy-cmd").click();
     assert.equal(

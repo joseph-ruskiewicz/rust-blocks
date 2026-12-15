@@ -76,7 +76,7 @@ dependencies = [
 
 [[package]]
 name = "rust-blocks"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "pulldown-cmark",
  "topcoat-activity",
@@ -86,6 +86,7 @@ dependencies = [
  "topcoat-color",
  "topcoat-command",
  "topcoat-comments",
+ "topcoat-databuilder",
  "topcoat-datepicker",
  "topcoat-diff",
  "topcoat-dock",
@@ -100,6 +101,7 @@ dependencies = [
  "topcoat-grid",
  "topcoat-heatmap",
  "topcoat-image",
+ "topcoat-inspector",
  "topcoat-kanban",
  "topcoat-layout",
  "topcoat-map",
@@ -111,6 +113,7 @@ dependencies = [
  "topcoat-pivot",
  "topcoat-presence",
  "topcoat-prompt",
+ "topcoat-query",
  "topcoat-report",
  "topcoat-select",
  "topcoat-settings",
@@ -255,6 +258,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0b1d8ece10cf8f566bea6a95b149e05123796261d1d98601efb19daccd9a14e"
 
 [[package]]
+name = "topcoat-databuilder"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "375095b1bc7104907fedd1bc728c53c8bf95bbeeac863ce6ffeeda831d6c7910"
+
+[[package]]
 name = "topcoat-datepicker"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -349,6 +358,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "82d6e11db48634ef21dc142c9a5ee35b9d4526902aa6d5b028894bd713ee7055"
 
 [[package]]
+name = "topcoat-inspector"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b82b60940c6cb1eb0dfc51a3dc5df012d6ab28b802362dfa4c7564f8a674ef53"
+
+[[package]]
 name = "topcoat-kanban"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -413,6 +428,12 @@ name = "topcoat-prompt"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c600850aa13d23f2a5a47f9bb634fffb775de7c8b6fc8eed6beaa1de46e0d80c"
+
+[[package]]
+name = "topcoat-query"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "906b8c118349996ab9003ad253ba36843bc1d5a2f446361030c8b36fb436b597"
 
 [[package]]
 name = "topcoat-report"

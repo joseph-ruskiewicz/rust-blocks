@@ -107,3 +107,13 @@ Enable heatmap, gauge, sparkline and install `topcoat ui add heat_map radial_gau
 - heatmap. Construct a rectangular matrix with row and column labels. Cells are keyboard buttons. Listen for heatselect with row, column and value. Values can be negative or constant.
 - gauge. Use a finite minimum and maximum. Set a target within the range. Dispatch gaugeupdate with a number to change the reading. gaugechange reports the reading and whether it reached the threshold.
 - sparkline. Use finite readings in time order. Listen for sparkpoint on hover or keyboard navigation. Replace the series with a sparkdata event carrying an array of numbers.
+
+## Data lab
+
+[Open the template](https://rustblocks.dev/data-lab). Generate typed sample data, filter and sort the records and inspect the resulting JSON.
+
+Enable databuilder, query, inspector and install `topcoat ui add data_builder query_builder json_inspector --registry rust-blocks`.
+
+- databuilder. Use text, number and boolean columns with unique names. The seed determines the sample values. Listen for datasetready with an array of objects. The demo limits output to 500 rows and 12 columns.
+- query. Dispatch querydata with a nonempty array of flat records. Listen for queryresult with the filtered records. Numeric comparisons ignore blank and nonnumeric cells. This component never executes SQL.
+- inspector. Supply a JSON string or dispatch inspectdata with a JSON-compatible value. The demo limits input to 200000 characters and previews up to 2000 nodes at 50 levels. Listen for inspectselect with path and value.

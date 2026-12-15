@@ -21,6 +21,9 @@ source = "components/command_palette.rs"
 [components.comment_thread]
 source = "components/comment_thread.rs"
 
+[components.data_builder]
+source = "components/data_builder.rs"
+
 [components.date_picker]
 source = "components/date_picker.rs"
 
@@ -89,6 +92,9 @@ source = "components/heat_map.rs"
 
 [components.image_editor]
 source = "components/image_editor.rs"
+
+[components.json_inspector]
+source = "components/json_inspector.rs"
 
 [components.kanban_board]
 source = "components/kanban_board.rs"
@@ -238,6 +244,9 @@ source = "components/message_edit.rs"
 
 [components.tool_approval]
 source = "components/tool_approval.rs"
+
+[components.query_builder]
+source = "components/query_builder.rs"
 
 [components.print_report]
 source = "components/print_report.rs"

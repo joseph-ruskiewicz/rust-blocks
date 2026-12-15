@@ -51,6 +51,9 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                 <button aria-pressed="false" aria-controls="comments-example">"Comments"</button>
                 <button aria-pressed="false" aria-controls="presence-example">"Presence"</button>
                 <button aria-pressed="false" aria-controls="activity-example">"Activity feed"</button>
+                <button aria-pressed="false" aria-controls="databuilder-example">"Data builder"</button>
+                <button aria-pressed="false" aria-controls="query-example">"Query builder"</button>
+                <button aria-pressed="false" aria-controls="inspector-example">"JSON inspector"</button>
                 <button aria-pressed="false" aria-controls="heatmap-example">"Heatmap"</button>
                 <button aria-pressed="false" aria-controls="gauge-example">"Gauge"</button>
                 <button aria-pressed="false" aria-controls="sparkline-example">"Sparkline"</button>
@@ -220,6 +223,30 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-activity/blob/main/site/src/activity.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>
                 <iframe src="/activity?embed=1" loading="lazy" title="Topcoat Activity demo"></iframe>
+            </div>
+            <div class="example" id="databuilder-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Generate repeatable datasets with typed columns and JSON export."</p>
+                    <a href="/databuilder">"Databuilder docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-databuilder/blob/main/site/src/databuilder.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/databuilder?embed=1" loading="lazy" title="Topcoat Databuilder demo"></iframe>
+            </div>
+            <div class="example" id="query-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Filter and sort local data with a visual query builder."</p>
+                    <a href="/query">"Query docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-query/blob/main/site/src/query.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/query?embed=1" loading="lazy" title="Topcoat Query demo"></iframe>
+            </div>
+            <div class="example" id="inspector-example" hidden=(true)>
+                <div class="caption">
+                    <p>"Browse nested JSON, search values and copy JSON Pointer paths."</p>
+                    <a href="/inspector">"Inspector docs"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-inspector/blob/main/site/src/inspector.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                </div>
+                <iframe src="/inspector?embed=1" loading="lazy" title="Topcoat Inspector demo"></iframe>
             </div>
             <div class="example" id="heatmap-example" hidden=(true)>
                 <div class="caption">
