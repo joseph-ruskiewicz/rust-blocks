@@ -1,5 +1,7 @@
 # Rust Blocks
 
+Rust Blocks is an open-source collection of editable Rust components for [Topcoat](https://github.com/tokio-rs/topcoat). [Explore the demos](https://rustblocks.dev/) or [browse the component guides](https://rustblocks.dev/docs).
+
 ## Command line
 
 Install with `cargo install topcoat-blocks-cli --locked` or build from this checkout with `cargo install --path crates/topcoat-blocks --locked`. Run `topcoat-blocks list` to browse the catalog or [build a command](https://rustblocks.dev/rust-blocks). The [CLI guide](crates/topcoat-blocks) covers project setup, editable components, offline templates and agent skills.
@@ -10,7 +12,7 @@ Before releasing a CLI update, regenerate the component registry, run `python3 p
 
 The [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) package installs the `topcoat-blocks` command. Run `topcoat-blocks add data_grid bar_chart` in a Topcoat UI app. The CLI copies source and supporting files to `src/components`. It records installed files in `topcoat-blocks.json`. Commit both.
 
-The local packages in `libraries/` support the demos and tests. Run `python3 scripts/sync-registry.py` after editing those sources. The private `crates/rust-blocks` registry supports the catalog generator and compatibility checks for legacy projects.
+The local packages in `libraries/` support the demos and tests. Run `python3 scripts/sync-registry.py` after editing those sources. The internal `crates/rust-blocks` registry supports the catalog generator and compatibility checks for legacy projects.
 
 ## Brand studio
 
@@ -126,3 +128,7 @@ Run `python3 package-templates.py` to build the 12 downloadable workspaces from 
 The homepage and library pages use Preview and Code tabs. The Code tab loads the source on demand and keeps the preview in place. Graph and Prompt use Topcoat tabs in their documentation. The full-page Prompt demos and the other library sites load `static/example-tabs.js` when hosted on Rust Blocks. The script also links related libraries. Embedded demos leave navigation to their parent.
 
 Run `sh export.sh` from this checkout. The export builds source pages in `dist/code` from the demo files listed in `export-examples.py`. Only include files intended for public display. After deployment run `node tests/examples.cjs https://rustblocks.dev` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for custom paths.
+
+## License
+
+Rust Blocks is available under the [MIT License](LICENSE). Bundled third-party software retains its own licenses. See the [PDF library notices](libraries/topcoat-pdf/crates/topcoat-pdf/vendor/NOTICE) and [document review template licenses](templates/document-review/THIRD-PARTY.txt).
