@@ -27,6 +27,16 @@ const base = process.argv[2] || "https://rustblocks.dev";
       for (let i = 0; i < count; i++) {
         await file.selectOption({ index: i });
         assert((await code.textContent()).length > 80, label);
+        if ((await file.locator("option:checked").textContent()).endsWith(".txt")) {
+          assert.equal(await language.locator("option:checked").textContent(), "Auto (Plain text)");
+          assert.equal(await code.locator("span").count(), 0);
+          const original = await code.textContent();
+          await language.selectOption("js");
+          assert.equal(await code.textContent(), original);
+          assert(await code.locator(".rb-number").count() > 0);
+          await language.selectOption("");
+          continue;
+        }
         assert(await code.evaluate(el => {
           const base = getComputedStyle(el).color;
           return Array.from(el.querySelectorAll("span")).some(
