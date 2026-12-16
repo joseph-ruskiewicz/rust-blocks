@@ -17,7 +17,7 @@ const base = process.argv[2] || "https://rustblocks.dev";
       await input.click();
       await input.fill(query);
       await input.press("Enter");
-      assert.equal(await input.getAttribute("aria-expanded"), "false");
+      assert.equal(await input.getAttribute("aria-expanded"), "false", query);
     }
     async function verify(root, label) {
       const tabs = root.locator(".rb-tabs [role=tab]");
@@ -28,12 +28,15 @@ const base = process.argv[2] || "https://rustblocks.dev";
       await root.locator(".rb-code button:enabled").waitFor();
       const file = root.getByLabel("Source file", { exact: true });
       const language = root.getByLabel("Highlight language", { exact: true });
-      const count = await file.locator("option").count();
-      assert(count > 0, label);
-      for (let i = 0; i < count; i++) {
-        await file.selectOption({ index: i });
+      await file.click();
+      const titles = await root.locator(".rb-source").getByRole("option").allTextContents();
+      assert(titles.length > 0, label);
+      await file.press("Escape");
+      for (const title of titles) {
+        await choose(file, title);
+        assert.equal(await file.inputValue(), title);
         assert((await code.textContent()).length > 80, label);
-        if ((await file.locator("option:checked").textContent()).endsWith(".txt")) {
+        if (title.endsWith(".txt")) {
           assert.equal(await language.inputValue(), "Auto (Plain text)");
           assert.equal(await code.locator("span").count(), 0);
           const original = await code.textContent();
@@ -48,9 +51,16 @@ const base = process.argv[2] || "https://rustblocks.dev";
           return Array.from(el.querySelectorAll("span")).some(
             token => getComputedStyle(token).color !== base,
           );
-        }), label + " file " + i);
+        }), label + " file " + title);
       }
       if (label === "sheet") {
+        await file.click();
+        await file.fill("assets/");
+        const menu = await root.getByRole("listbox").boundingBox();
+        assert(menu.x >= 0 && menu.x + menu.width <= p.viewportSize().width);
+        await file.press("ArrowDown");
+        await file.press("Enter");
+        assert.equal(await file.inputValue(), "assets/sheet.js");
         await language.click();
         const bounds = await root.getByRole("listbox").boundingBox();
         assert(bounds.x >= 0 && bounds.x + bounds.width <= p.viewportSize().width);
@@ -63,9 +73,17 @@ const base = process.argv[2] || "https://rustblocks.dev";
         assert.equal(await language.inputValue(), "Auto (Rust)");
         await choose(language, "plain");
         assert.equal(await code.locator("span").count(), 0);
-        await file.selectOption({ index: 2 });
+        await file.click();
+        await file.fill("missing-file");
+        await root.getByText("No matches", { exact: true }).waitFor();
+        await file.press("Escape");
+        assert.equal(await file.inputValue(), "src/data.rs");
+        await choose(file, "CHART CONTROLS");
+        assert.equal(await code.textContent(), promptSource[2]);
         assert.equal(await language.inputValue(), "Auto (JavaScript)");
-        await file.selectOption({ index: count - 1 });
+        await file.click();
+        await file.fill("data");
+        await root.getByRole("option", { name: "src/data.rs" }).click();
         assert.equal(await language.inputValue(), "Plain text");
         await choose(language, "PYt");
         assert.equal(await language.inputValue(), "Python");

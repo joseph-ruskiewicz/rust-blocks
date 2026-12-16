@@ -84,10 +84,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
           s.querySelector("code"),
         ]);
         if (!docs.length) throw Error();
-        docs.forEach(([title], i) => file.add(new Option(title, i)));
         let picker;
-        file.onchange = () => {
-          const source = docs[file.value][1];
+        function showFile(index) {
+          const source = docs[index][1];
           if (syntax) {
             picker?.remove();
             picker = syntax.languagePicker(code, source);
@@ -95,8 +94,15 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
           } else code.textContent = source.textContent;
           code.parentElement.scrollTo(0, 0);
           copy.textContent = "Copy";
-        };
-        file.onchange();
+        }
+        const titles = docs.map(([title]) => title);
+        if (syntax?.filePicker) {
+          file.replaceWith(syntax.filePicker(titles, showFile));
+        } else {
+          titles.forEach((title, i) => file.add(new Option(title, i)));
+          file.onchange = () => showFile(file.selectedIndex);
+        }
+        showFile(0);
         copy.disabled = false;
       } catch {
         loading = false;

@@ -87,19 +87,21 @@ for (const [ext, id] of Object.entries(extensions))
 
 const style = document.createElement("style");
 style.textContent = `
-.rb-language {position:relative;display:inline-block;max-width:100%;color:#243039;font:400 14px/1.4 system-ui,sans-serif}
-.rb-language input {box-sizing:border-box;width:12rem;max-width:100%;padding:6px 28px 6px 10px;border:1px solid #ccd1d4;border-radius:6px;font:inherit;color:inherit;background:white;text-overflow:ellipsis}
-.rb-language::after {content:"";position:absolute;right:12px;top:40%;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
-.rb-language:focus-within::after {display:none}
-.rb-language input:focus {outline:2px solid #60abe5;outline-offset:1px;padding-right:8px}
-.rb-language input::placeholder {color:inherit;opacity:.75}
-.rb-language .options {box-sizing:border-box;position:fixed;inset:auto;margin:0;overflow:auto;overscroll-behavior:contain;background:white;color:inherit;border:1px solid #ccd1d4;border-radius:8px;padding:4px;box-shadow:0 6px 22px #0003;text-align:left;font:inherit}
-.rb-language [role=option],.rb-language .options p {padding:7px 10px;border-radius:5px;cursor:pointer;margin:0}
-.rb-language [aria-selected=true] {font-weight:700}
-.rb-language .current,.rb-language [role=option]:hover {background:#e2eff5}
-.rb-file .rb-language {color:#eef4f2}
-.rb-file .rb-language :is(input,.options) {background:#25363e;border-color:#ffffff40}
-.rb-file .rb-language :is(.current,[role=option]:hover) {background:#405967}
+.rb-picker {position:relative;display:inline-block;max-width:100%;color:#243039;font:400 14px/1.4 system-ui,sans-serif}
+.rb-picker.rb-source {flex:1 1 14rem;min-width:0}
+.rb-picker.rb-source input {width:100%}
+.rb-picker input {box-sizing:border-box;width:12rem;max-width:100%;padding:6px 28px 6px 10px;border:1px solid #ccd1d4;border-radius:6px;font:inherit;color:inherit;background:white;text-overflow:ellipsis}
+.rb-picker::after {content:"";position:absolute;right:12px;top:40%;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.rb-picker:focus-within::after {display:none}
+.rb-picker input:focus {outline:2px solid #60abe5;outline-offset:1px;padding-right:8px}
+.rb-picker input::placeholder {color:inherit;opacity:.75}
+.rb-picker .options {box-sizing:border-box;position:fixed;inset:auto;margin:0;overflow:auto;overscroll-behavior:contain;background:white;color:inherit;border:1px solid #ccd1d4;border-radius:8px;padding:4px;box-shadow:0 6px 22px #0003;text-align:left;font:inherit}
+.rb-picker [role=option],.rb-picker .options p {overflow-wrap:anywhere;padding:7px 10px;border-radius:5px;cursor:pointer;margin:0}
+.rb-picker [aria-selected=true] {font-weight:700}
+.rb-picker .current,.rb-picker [role=option]:hover {background:#e2eff5}
+.rb-file .rb-picker {color:#eef4f2}
+.rb-file .rb-picker :is(input,.options) {background:#25363e;border-color:#ffffff40}
+.rb-file .rb-picker :is(.current,[role=option]:hover) {background:#405967}
 `;
 document.head.append(style);
 
@@ -117,26 +119,23 @@ function positionList(input, list) {
   });
 }
 
-// Keep the override with the source file when the panel switches files.
-export function languagePicker(code, source = code) {
-  const detected = source.dataset.language || "plain";
-  const text = source.textContent;
+function searchPicker({ label, placeholder, choices, value, onChange, aliases }) {
   const root = document.createElement("span");
-  root.className = "rb-language";
-  root.innerHTML = `<input role="combobox" aria-label="Highlight language"
-    aria-autocomplete="list" aria-expanded="false" placeholder="Search languages"
+  root.className = "rb-picker";
+  root.innerHTML = `<input role="combobox"
+    aria-autocomplete="list" aria-expanded="false"
     autocomplete="off" spellcheck="false">
     <span class="options" role="listbox" popover="manual"></span>`;
   const input = root.querySelector("input");
   const list = root.querySelector(".options");
-  const choices = new Map([["Auto (" + languages[detected] + ")", ""]]);
-  for (const [id, name] of Object.entries(languages)) choices.set(name, id);
+  input.setAttribute("aria-label", label);
+  input.placeholder = placeholder;
   for (const [label, id] of choices) {
     const item = document.createElement("span");
     item.textContent = label;
-    item.dataset.aliases = aliases.get(id) || id;
+    if (aliases) item.dataset.aliases = aliases.get(id) || id;
     list.append(item);
-    if (id === (source.dataset.override || "")) input.value = label;
+    if (id === value) input.value = label;
   }
   const position = () => positionList(input, list);
   list.onbeforetoggle = (event) => {
@@ -153,9 +152,42 @@ export function languagePicker(code, source = code) {
   root.addEventListener("selectionchange", (event) => {
     // Native selectionchange also bubbles from the text input.
     if (event.target !== root) return;
-    source.dataset.override = choices.get(event.detail[0]);
-    highlight(code, text, source.dataset.override || detected);
+    onChange(choices.get(event.detail[0]));
   });
-  highlight(code, text, source.dataset.override || detected);
+  return root;
+}
+
+export function filePicker(titles, onChange) {
+  const root = searchPicker({
+    label: "Source file",
+    placeholder: "Search files",
+    choices: new Map(titles.map((title, index) => [title, index])),
+    value: 0,
+    onChange,
+  });
+  root.classList.add("rb-source");
+  return root;
+}
+
+// Keep the override with the source file when the panel switches files.
+export function languagePicker(code, source = code) {
+  const detected = source.dataset.language || "plain";
+  const text = source.textContent;
+  const choices = new Map([["Auto (" + languages[detected] + ")", ""]]);
+  for (const [id, name] of Object.entries(languages)) choices.set(name, id);
+  const value = source.dataset.override || "";
+  highlight(code, text, value || detected);
+  const root = searchPicker({
+    label: "Highlight language",
+    placeholder: "Search languages",
+    choices,
+    value,
+    aliases,
+    onChange(id) {
+      source.dataset.override = id;
+      highlight(code, text, id || detected);
+    },
+  });
+  root.classList.add("rb-language");
   return root;
 }
