@@ -1,21 +1,21 @@
-document.querySelectorAll(".rbselect").forEach((root) => {
+function mountSearchSelect(root, compact = false) {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);
       n.textContent = text;
       parent.append(n);
       return n;
-    },
-    fmt = (n) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    };
 
   const input = $("input"),
     list = $(".options"),
     tags = $(".tags"),
-    many = $(".tools").dataset.many === "true",
-    chosen = new Set(),
+    many = !compact && $(".tools").dataset.many === "true",
+    chosen = new Set(compact ? [input.value] : []),
     prefix = "sel-" + crypto.randomUUID();
   let items = [...list.children].map((n) => ({
       group: n.dataset.group,
+      aliases: n.dataset.aliases?.split(" "),
       label: n.textContent,
     })),
     index = 0;
@@ -25,40 +25,64 @@ document.querySelectorAll(".rbselect").forEach((root) => {
   const emit = (type, detail) =>
     root.dispatchEvent(new CustomEvent(type, { detail, bubbles: true }));
   function toggle(label) {
-    if (chosen.has(label)) chosen.delete(label);
+    if (!compact && chosen.has(label)) chosen.delete(label);
     else {
       if (!many) chosen.clear();
       chosen.add(label);
     }
     input.value = "";
     index = 0;
-    render();
+    if (!compact) render();
     emit("selectionchange", [...chosen]);
     if (!many) open(false);
   }
-  function open(v) {
-    list.hidden = !v;
+  function open(v, query = "") {
+    if (compact) {
+      if (v === list.matches(":popover-open")) return;
+      if (v) {
+        input.value = query;
+        index = 0;
+        render();
+        list.showPopover();
+      } else {
+        list.hidePopover();
+        input.value = [...chosen][0];
+        if (input === document.activeElement) input.select();
+        input.removeAttribute("aria-activedescendant");
+      }
+    } else list.hidden = !v;
     input.setAttribute("aria-expanded", String(v));
   }
   function render() {
-    tags.replaceChildren();
+    tags?.replaceChildren();
     list.replaceChildren();
     input.removeAttribute("aria-activedescendant");
-    for (const l of chosen) {
+    for (const l of compact ? [] : chosen) {
       const b = el(tags, "button", l + " ×");
       b.type = "button";
       b.onclick = () => toggle(l);
     }
     let group = null,
       i = 0;
-    for (const { label, group: g } of items) {
-      if (!label.toLowerCase().includes(input.value.toLowerCase())) continue;
+    const query = input.value.trim().toLowerCase();
+    const matches = items.filter(({ label, aliases }) =>
+      label.toLowerCase().includes(query) || aliases?.includes(query)
+    );
+    if (compact && query) {
+      const rank = ({ label, aliases }) => {
+        const name = label.toLowerCase();
+        if (name === query || aliases?.includes(query)) return 0;
+        return name.startsWith(query) ? 1 : 2;
+      };
+      matches.sort((a, b) => rank(a) - rank(b));
+    }
+    for (const { label, group: g } of matches) {
       if (group !== g) {
         group = g;
-        el(list, "b", g);
+        if (g) el(list, "b", g);
       }
-      const b = el(list, "button", label);
-      b.type = "button";
+      const b = el(list, compact ? "div" : "button", label);
+      if (!compact) b.type = "button";
       b.tabIndex = -1;
       b.setAttribute("role", "option");
       b.id = prefix + "-" + i;
@@ -70,31 +94,42 @@ document.querySelectorAll(".rbselect").forEach((root) => {
       b.onclick = () => toggle(label);
     }
     if (!i) el(list, "p", "No matches");
-    $("output").textContent = chosen.size + " selected";
+    if (!compact) $("output").textContent = chosen.size + " selected";
   }
   input.onfocus = () => open(true);
+  if (compact) {
+    input.onclick = () => open(true);
+    input.onblur = () => open(false);
+    list.onmousedown = (e) => e.preventDefault();
+  }
   input.oninput = () => {
     index = 0;
-    open(true);
+    open(true, input.value);
     render();
     emit("selectsearch", input.value);
   };
   input.onkeydown = (e) => {
-    const n = list.querySelectorAll("button").length;
-    if (e.key === "Escape") open(false);
+    if (e.isComposing) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      open(false);
+    }
     if (e.key === "Enter") {
       e.preventDefault();
-      if (list.hidden) open(true);
+      if (input.getAttribute("aria-expanded") === "false") open(true);
       else $(".current")?.click();
     }
-    if (n && ["ArrowUp", "ArrowDown"].includes(e.key)) {
+    if (["ArrowUp", "ArrowDown"].includes(e.key)) {
       e.preventDefault();
       open(true);
+      const n = list.querySelectorAll('[role="option"]').length;
+      if (!n) return;
       index = (index + n + (e.key === "ArrowDown" ? 1 : -1)) % n;
       render();
       $(".current").scrollIntoView({ block: "nearest" });
     }
   };
+  if (compact) return;
   $("[data-clear]").onclick = () => {
     chosen.clear();
     input.value = "";
@@ -111,4 +146,9 @@ document.querySelectorAll(".rbselect").forEach((root) => {
     }
   });
   render();
-});
+}
+
+// The deferred block script mounts the server-rendered controls.
+// The code viewer imports this file as a module and mounts controls on demand.
+if (document.currentScript)
+  document.querySelectorAll(".rbselect").forEach(root => mountSearchSelect(root));

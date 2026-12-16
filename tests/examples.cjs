@@ -13,6 +13,12 @@ const base = process.argv[2] || "https://rustblocks.dev";
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     p.setDefaultTimeout(10000);
+    async function choose(input, query) {
+      await input.click();
+      await input.fill(query);
+      await input.press("Enter");
+      assert.equal(await input.getAttribute("aria-expanded"), "false");
+    }
     async function verify(root, label) {
       const tabs = root.locator(".rb-tabs [role=tab]");
       assert.equal(await tabs.count(), 2, label);
@@ -28,13 +34,13 @@ const base = process.argv[2] || "https://rustblocks.dev";
         await file.selectOption({ index: i });
         assert((await code.textContent()).length > 80, label);
         if ((await file.locator("option:checked").textContent()).endsWith(".txt")) {
-          assert.equal(await language.locator("option:checked").textContent(), "Auto (Plain text)");
+          assert.equal(await language.inputValue(), "Auto (Plain text)");
           assert.equal(await code.locator("span").count(), 0);
           const original = await code.textContent();
-          await language.selectOption("js");
+          await choose(language, "js");
           assert.equal(await code.textContent(), original);
           assert(await code.locator(".rb-number").count() > 0);
-          await language.selectOption("");
+          await choose(language, "auto");
           continue;
         }
         assert(await code.evaluate(el => {
@@ -44,23 +50,32 @@ const base = process.argv[2] || "https://rustblocks.dev";
           );
         }), label + " file " + i);
       }
+      if (label === "sheet") {
+        await language.click();
+        const bounds = await root.getByRole("listbox").boundingBox();
+        assert(bounds.x >= 0 && bounds.x + bounds.width <= p.viewportSize().width);
+        await language.fill(".ts");
+        await language.press("Enter");
+        assert.equal(await language.inputValue(), "TypeScript");
+      }
       if (label === "prompt") {
         assert.equal(await code.textContent(), promptSource.at(-1));
-        assert.equal(await language.locator("option:checked").textContent(), "Auto (Rust)");
-        await language.selectOption("plain");
+        assert.equal(await language.inputValue(), "Auto (Rust)");
+        await choose(language, "plain");
         assert.equal(await code.locator("span").count(), 0);
         await file.selectOption({ index: 2 });
-        assert.equal(await language.locator("option:checked").textContent(), "Auto (JavaScript)");
+        assert.equal(await language.inputValue(), "Auto (JavaScript)");
         await file.selectOption({ index: count - 1 });
-        assert.equal(await language.inputValue(), "plain");
-        await language.selectOption("python");
+        assert.equal(await language.inputValue(), "Plain text");
+        await choose(language, "PYt");
+        assert.equal(await language.inputValue(), "Python");
         assert.equal(await code.textContent(), promptSource.at(-1));
         await copy.click();
         assert.equal(
           await p.evaluate(() => navigator.clipboard.readText()),
           await code.textContent(),
         );
-        await language.selectOption("");
+        await choose(language, "auto");
         assert(await code.locator(".rb-keyword").count() > 0);
       }
       await tabs.last().press("ArrowLeft");
@@ -71,17 +86,35 @@ const base = process.argv[2] || "https://rustblocks.dev";
     await p.locator("code .rb-string").first().waitFor();
     const promptSource = await p.locator("pre code").allTextContents();
     const picker = p.getByLabel("Highlight language").first();
-    await picker.selectOption("html");
+    await picker.click();
+    await picker.fill("no such language");
+    await p.getByText("No matches", { exact: true }).waitFor();
+    await picker.press("Escape");
+    assert.equal(await picker.inputValue(), "Auto (Rust)");
+    await picker.click();
+    await picker.fill("java");
+    await picker.press("ArrowDown");
+    await picker.press("Enter");
+    assert.equal(await picker.inputValue(), "JavaScript");
+    await picker.click();
+    await picker.fill("htm");
+    await p.getByRole("option", { name: "HTML", exact: true }).click();
+    assert.equal(await picker.inputValue(), "HTML");
     assert(await p.locator("pre code").first().locator(".rb-tag").count() > 0);
     assert.deepEqual(await p.locator("pre code").allTextContents(), promptSource);
-    await picker.evaluate(async select => {
+    await picker.evaluate(async input => {
       const { default: prism } = await import("/prism.js");
-      const code = select.closest("section").querySelector("code");
+      const code = input.closest("section").querySelector("code");
       const original = code.textContent;
-      for (const { value } of select.options) {
+      const list = document.getElementById(input.getAttribute("aria-controls"));
+      input.click();
+      const names = Array.from(list.children, item => item.textContent);
+      if (names.length < 77) throw Error("Missing languages");
+      for (const name of names) {
+        input.click();
+        Array.from(list.children).find(item => item.textContent === name).click();
+        const value = code.dataset.override;
         if (value && !prism.languages[value]) throw Error("Missing grammar " + value);
-        select.value = value;
-        select.dispatchEvent(new Event("change"));
         if (code.textContent !== original) throw Error("Changed source in " + value);
       }
     });

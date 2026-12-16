@@ -1,4 +1,5 @@
 """Publish only the Rust and JavaScript used by the homepage demos."""
+import json
 import re
 from html import escape
 from pathlib import Path
@@ -88,7 +89,7 @@ def publish(slug, title, files):
 body{{font:16px/1.5 system-ui;margin:32px auto;max-width:960px;padding:0 16px;color:#202224}}
 a{{color:#ac3505}}h1{{letter-spacing:-.04em}}h2{{font-size:16px;display:flex;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere;align-items:center}}
 section{{margin:36px 0}}button,select{{cursor:pointer;background:white;border:1px solid #ccd1d4;border-radius:7px;padding:6px 12px}}
-h2 select, h2 button:only-child{{margin-left:auto}}
+h2 .rb-language, h2 button:only-child{{margin-left:auto}}
 pre{{overflow:auto;padding:20px;background:#192226;color:#edf4ef;border-radius:12px;font:14px/1.6 monospace}}
 </style></head><body>
 <a href="{back}">← Rust Blocks</a><h1>{title}</h1>
@@ -109,6 +110,14 @@ for(const button of document.querySelectorAll('button')) button.onclick=async()=
 }}
 </script></body></html>""", encoding="utf-8")
 
+
+# Expose the same select implementation to dynamically mounted code panels.
+Path("dist/search-select.js").write_text(
+    read("libraries/topcoat-select/assets/select.js")
+    + "\nexport { mountSearchSelect };\n"
+    + f"export const extensions = {json.dumps(languages)};\n",
+    encoding="utf-8",
+)
 
 main = read("src/main.rs")
 js = read("static/demo.js")
