@@ -35,4 +35,4 @@ view! {
 
 Draw a stroke, move a note, undo and redo. Verify the SVG export and test zoom with a touchpad.
 
-[Documentation and demo](https://rustblocks.dev/whiteboard) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-whiteboard)
+[Documentation and demo](https://rustblocks.dev/whiteboard) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-whiteboard)

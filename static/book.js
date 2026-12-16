@@ -91,7 +91,7 @@ async function load() {
   document.body.className = mode;
   $("guide").hidden = $("studio").hidden = true;
   $("title").textContent = display(current);
-  document.title = display(current) + " · " + display(mode) + " · Rust Blocks";
+  document.title = display(current) + " · " + display(mode) + " · Topcoat Blocks";
   $("breadcrumb").textContent = display(mode) + " / topcoat-" + current;
   $("description").textContent = item.summary;
   $("open").href = "/" + current;
@@ -111,7 +111,7 @@ async function load() {
     .querySelector("[aria-current]")
     ?.scrollIntoView({ block: "nearest", inline: "nearest" });
   if (docs) {
-    $("crate").href = "https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-" + current;
+    $("crate").href = "https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-" + current;
     $("skill").href = "/skills/topcoat-" + current + "/SKILL.md";
     $("play").hidden = !item.editable;
     $("play").href = "/playground?library=" + current;

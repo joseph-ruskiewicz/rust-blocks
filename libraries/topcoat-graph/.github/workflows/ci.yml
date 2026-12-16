@@ -20,14 +20,17 @@ env:
   TOPCOAT_CLI_VERSION: 0.12.1
 
 jobs:
-  geometry-msrv:
+  minimum-rust:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: rustup toolchain install 1.88.0 --profile minimal
-      - run: cargo +1.88.0 test --locked -p topcoat-graph
+      - run: rustup toolchain install 1.99.1 --profile minimal
+      - run: cargo +1.99.1 check --manifest-path libraries/Cargo.toml --locked -p graph-demo --all-targets
 
   check:
+    defaults:
+      run:
+        working-directory: libraries/topcoat-graph
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -59,16 +62,16 @@ jobs:
         run: echo "$HOME/.topcoat-cli/bin" >> "$GITHUB_PATH"
 
       - name: cargo fmt
-        run: cargo fmt --check
+        run: cargo fmt -p graph-demo --check
       - name: topcoat fmt (site)
-        working-directory: site
+        working-directory: libraries/topcoat-graph/site
         run: topcoat fmt --check
 
       # site/build.rs downloads Tailwind and the Lucide icons; the script retries only
       # when that build script fails (see the script for why).
       - name: cargo build
-        run: .github/scripts/cargo-retry.sh cargo build --workspace
+        run: .github/scripts/cargo-retry.sh cargo build --locked -p graph-demo
       - name: cargo clippy
-        run: .github/scripts/cargo-retry.sh cargo clippy --workspace --all-targets -- -D warnings
+        run: .github/scripts/cargo-retry.sh cargo clippy --locked -p graph-demo --all-targets -- -D warnings
       - name: cargo test
-        run: .github/scripts/cargo-retry.sh cargo test --workspace
+        run: .github/scripts/cargo-retry.sh cargo test --locked -p graph-demo

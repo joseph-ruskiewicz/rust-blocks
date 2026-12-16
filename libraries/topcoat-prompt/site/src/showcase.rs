@@ -63,7 +63,7 @@ async fn page(cx: &Cx) -> Result<impl View> {
                     icon(data: iconify_icon!("lucide:square-terminal"))
                     "topcoat-prompt"
                 </a>
-                <a href="https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-prompt/site/src/showcase.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-prompt/site/src/showcase.rs" target="_blank" rel="noopener">"View code ↗"</a>
             </header>
             <p class="sr-only">
                 "A scripted conversation asks whether caching sped up an API. The assistant checks seven days of simulated data, shows a Rust cache lookup, then plots median response times of 240 ms without caching and 84 ms with caching. A second reply describes the same change as a saving of 156 ms."

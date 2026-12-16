@@ -66,14 +66,14 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <head>
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>"Account center · Rust Blocks"</title>
+                <title>"Account center · Topcoat Blocks"</title>
                 <link rel="stylesheet" href=(tailwind::stylesheet!())>
                 <link rel="stylesheet" href="/account/account.css">
                 <script defer=(true) src="/account/account.js"></script>
             </head>
             <body>
                 <header class="mast">
-                    <a href="https://rustblocks.dev/">"← Rust Blocks"</a>
+                    <a href="https://rustblocks.dev/">"← Topcoat Blocks"</a>
                     <strong>"Account center"</strong>
                     <a href="https://rustblocks.dev/account-center.zip">
                         "Download template ↓"

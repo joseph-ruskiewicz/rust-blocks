@@ -41,4 +41,4 @@ view! { flow_canvas(label: String::from("Pipeline"), flow: flow) }
 
 Reject a cycle and a missing endpoint. Reload a moved node and verify its coordinates survived.
 
-[Documentation and demo](https://rustblocks.dev/flow) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-flow)
+[Documentation and demo](https://rustblocks.dev/flow) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-flow)

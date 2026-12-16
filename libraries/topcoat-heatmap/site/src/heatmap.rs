@@ -57,7 +57,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                             <a href="#install">"Install"</a>
                             <a href="#api">"API"</a>
                             <a
-                                href="https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-heatmap"
+                                href="https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-heatmap"
                             >
                                 "GitHub"
                             </a>
@@ -92,7 +92,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 <p>
                                     "Serve crate::components::topcoat_heatmap::CSS as a stylesheet and crate::components::topcoat_heatmap::JS as a deferred script. "
                                     <a
-                                        href="https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-heatmap/site/src/heatmap.rs"
+                                        href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-heatmap/site/src/heatmap.rs"
                                     >
                                         "View the demo routes"
                                     </a>

@@ -38,4 +38,4 @@ view! {
 
 Switch from a playing video to an image and confirm playback stops. Check alt text, captions and keyboard navigation.
 
-[Documentation and demo](https://rustblocks.dev/media) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-media)
+[Documentation and demo](https://rustblocks.dev/media) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-media)

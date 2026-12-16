@@ -42,4 +42,4 @@ view! {
 
 Schedule across a weekend and delay a predecessor. Verify dependents start no earlier than the day after it finishes.
 
-[Documentation and demo](https://rustblocks.dev/timeline) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-timeline)
+[Documentation and demo](https://rustblocks.dev/timeline) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-timeline)

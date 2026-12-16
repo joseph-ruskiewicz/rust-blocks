@@ -180,11 +180,11 @@ const base = process.argv[2] || "https://rustblocks.dev";
       ]) {
         await p.goto(base + "/" + path);
         await p
-          .getByText("← Back to Rust Blocks", { exact: true })
+          .getByText("← Back to Topcoat Blocks", { exact: true })
           .first()
           .waitFor();
         await p
-          .getByText("More from Rust Blocks ↗", { exact: true })
+          .getByText("More from Topcoat Blocks ↗", { exact: true })
           .first()
           .waitFor();
         const group = p.locator("[role=tablist]").first();

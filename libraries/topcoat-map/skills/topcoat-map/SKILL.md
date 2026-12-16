@@ -39,4 +39,4 @@ view! {
 
 Put two markers close together, zoom the cluster and select each from the list. Verify the correct record opens.
 
-[Documentation and demo](https://rustblocks.dev/map) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-map)
+[Documentation and demo](https://rustblocks.dev/map) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-map)

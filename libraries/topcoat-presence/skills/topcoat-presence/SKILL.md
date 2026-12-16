@@ -35,4 +35,4 @@ view! {
 
 Check two sessions, cursor position, editing status, disconnect and timeout. Never transmit the text being edited.
 
-[Documentation and demo](https://rustblocks.dev/presence) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-presence)
+[Documentation and demo](https://rustblocks.dev/presence) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-presence)

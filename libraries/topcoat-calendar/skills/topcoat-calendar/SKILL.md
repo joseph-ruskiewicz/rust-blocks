@@ -40,4 +40,4 @@ view! { date_range_picker(state: picker) }
 
 Pick January 3 then December 28. Check that the previous seven days end December 27. Try a range over the configured limit and surface the picker error.
 
-[Documentation and demo](https://rustblocks.dev/calendar) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-calendar)
+[Documentation and demo](https://rustblocks.dev/calendar) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-calendar)

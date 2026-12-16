@@ -45,4 +45,4 @@ view! {
 
 Compare plotted values with the accessible table. Check label, category_header, keyboard tooltips and theme contrast. For custom SVG, use the installed geometry helpers in `crate::components::topcoat_graph`.
 
-[Documentation and demo](https://rustblocks.dev/graph) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-graph)
+[Documentation and demo](https://rustblocks.dev/graph) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-graph)

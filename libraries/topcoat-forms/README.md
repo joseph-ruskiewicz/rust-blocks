@@ -1,6 +1,6 @@
 # Topcoat Forms
 
-[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+[Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
 Multi-step forms with shared browser and Rust validation.
 
@@ -38,7 +38,7 @@ Use .optional(), .repeat(max) and .when(key, value) to configure fields. POST a 
 
 Edit the Rust components in [components/](components/), shared logic in [helpers/](helpers/), and browser assets in [assets/](assets/). The demo compiles these files directly.
 
-Run `cargo test --workspace --locked`. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium. Set PLAYWRIGHT_PATH and CHROMIUM if the module or executable lives outside its standard location.
+Run `cargo test --locked -p forms-demo`. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium. Set PLAYWRIGHT_PATH and CHROMIUM if the module or executable lives outside its standard location.
 
 MIT licensed.
 

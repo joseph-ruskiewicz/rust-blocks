@@ -1,6 +1,6 @@
 # Fieldwork sales dashboard
 
-Run this Rust Blocks starter with Rust stable and the Topcoat 0.12 CLI.
+Run this Topcoat Blocks starter with Rust stable and the Topcoat 0.12 CLI.
 
 ```sh
 cd site
@@ -16,6 +16,6 @@ Filters explores a segment of the daily ledger. Grid searches and sorts the dail
 
 Replace `sample` and the channel and region assignments in `site/src/dashboard.rs` to connect your data. The dashboard serves the libraries' CSS and JavaScript from its own routes. Edit the components under `site/src/components` and the theme in `site/styles.css`.
 
-[Live dashboard](https://rustblocks.dev/dashboard) · [Rust Blocks](https://rustblocks.dev)
+[Live dashboard](https://rustblocks.dev/dashboard) · [Topcoat Blocks](https://rustblocks.dev)
 
 MIT licensed.

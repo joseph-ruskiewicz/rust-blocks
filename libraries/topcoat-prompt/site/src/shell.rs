@@ -125,10 +125,10 @@ pub async fn shell(
                     if wide { "max-w-5xl" } else { "max-w-3xl" },
                 ))
             >
-                <a class="mb-5 inline-block text-sm text-muted-foreground hover:underline" href="https://rustblocks.dev/">"← Back to Rust Blocks"</a>
+                <a class="mb-5 inline-block text-sm text-muted-foreground hover:underline" href="https://rustblocks.dev/">"← Back to Topcoat Blocks"</a>
                 (child)
                 <div class="mt-12 border-t border-border pt-6">
-                    <a class="text-sm font-medium hover:underline" href="https://rustblocks.dev/#home">"More from Rust Blocks ↗"</a>
+                    <a class="text-sm font-medium hover:underline" href="https://rustblocks.dev/#home">"More from Topcoat Blocks ↗"</a>
                     <div class="mt-4 grid gap-3 sm:grid-cols-3">
                     <a href="https://rustblocks.dev/graph" class="rounded-xl border border-border p-4 hover:bg-muted">
                         <strong class="block font-medium">"topcoat-graph ↗"</strong>
@@ -497,7 +497,7 @@ pub async fn example_section(
             class="flex scroll-mt-20 flex-col gap-2.5 not-first:mt-10"
         >
             if wide { <h2 class="text-base font-medium">(example.title)</h2> } else { <h3 class="text-base font-medium">(example.title)</h3> }
-            <a class="self-start text-sm text-muted-foreground underline" target="_blank" rel="noopener" href=(format!("https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-prompt/site/src/examples/{}.rs", example.id))>"GitHub ↗"</a>
+            <a class="self-start text-sm text-muted-foreground underline" target="_blank" rel="noopener" href=(format!("https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-prompt/site/src/examples/{}.rs", example.id))>"GitHub ↗"</a>
             if !example.description.is_empty() {
                 <p class="text-sm leading-relaxed text-muted-foreground">
                     (inline_code(example.description))

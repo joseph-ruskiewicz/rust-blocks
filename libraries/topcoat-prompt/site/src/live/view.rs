@@ -150,7 +150,7 @@ async fn key_form(cx: &Cx, provider: Provider, key_error: Signal<String>) -> Res
                     <h1 class="text-2xl font-[450] tracking-tight">
                         "Live model demo"
                     </h1>
-            <a class="text-sm underline" target="_blank" rel="noopener" href="https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-prompt/site/src/live/view.rs">"View code ↗"</a>
+            <a class="text-sm underline" target="_blank" rel="noopener" href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-prompt/site/src/live/view.rs">"View code ↗"</a>
                     <p class="text-sm leading-relaxed text-muted-foreground">
                         "The same components as the "
                         <a
@@ -328,7 +328,7 @@ async fn chat_panel(cx: &Cx, snapshot: Snapshot, draft: Signal<String>) -> Resul
                 "Fake-model demo"
             </a>
             <span class="font-medium">(provider.label())</span>
-            <a class="text-sm underline" target="_blank" rel="noopener" href="https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-prompt/site/src/live/view.rs">"View code ↗"</a>
+            <a class="text-sm underline" target="_blank" rel="noopener" href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-prompt/site/src/live/view.rs">"View code ↗"</a>
             model_selector(
                 attrs: attributes! {
                     disabled=(busy)

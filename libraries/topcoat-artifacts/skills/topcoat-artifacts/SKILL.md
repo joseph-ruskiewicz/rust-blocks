@@ -35,4 +35,4 @@ view! {
 
 Select a different revision, compare its text and verify the downloaded file.
 
-[Documentation and demo](https://rustblocks.dev/artifacts) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-artifacts)
+[Documentation and demo](https://rustblocks.dev/artifacts) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-artifacts)

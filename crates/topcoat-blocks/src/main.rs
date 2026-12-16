@@ -46,7 +46,9 @@ fn select<'a>(names: &[String], registry: &'a Value, skills: bool) -> Result<BTr
         .iter()
         .map(|name| {
             let short = name.strip_prefix("topcoat-").unwrap_or(name);
-            let key = if skills && name != "rust-blocks" {
+            let key = if skills && name == "rust-blocks" {
+                "topcoat-blocks".to_owned()
+            } else if skills {
                 format!("topcoat-{short}")
             } else {
                 short.to_owned()

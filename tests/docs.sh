@@ -11,7 +11,7 @@ trap 'kill "$server" 2>/dev/null || true; unlink "$log"' EXIT
 sleep 1
 kill -0 "$server"
 node tests/book.cjs "$base"
-node tests/installer.cjs "$base/rust-blocks"
+node tests/installer.cjs "$base/topcoat-blocks"
 STATIC_ONLY=1 node tests/examples.cjs "$base"
 for test in libraries/topcoat-*/tests/demo.cjs; do
     name=${test#libraries/topcoat-}

@@ -1,9 +1,9 @@
 [package]
-name = "site"
+name = "graph-demo"
 description = "The topcoat-graph docs site, built with Topcoat and the topcoat-graph components."
-version.workspace = true
-edition.workspace = true
-license.workspace = true
+version = "0.1.2"
+edition = "2024"
+license = "MIT"
 rust-version = "1.99"
 publish = false
 

@@ -27,7 +27,7 @@ def main():
     repos = [ROOT] + [ROOT / "libraries" / f"topcoat-{key}" for key in LIBRARIES]
     skills = {}
     for repo in repos:
-        name = "rust-blocks" if repo == ROOT else repo.name
+        name = "topcoat-blocks" if repo == ROOT else repo.name
         source = repo / "skills" / name / "SKILL.md"
         content = source.read_text(encoding="utf-8")
         if not content.startswith(f"---\nname: {name}\n"):

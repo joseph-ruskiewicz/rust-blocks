@@ -1,6 +1,6 @@
 # Topcoat Blocks
 
-Install editable Rust components into a Topcoat UI project. The CLI includes the component sources, Rust helpers, assets, licenses, templates and agent skills. You don't need to add a Rust Blocks crate to your application.
+Install editable Rust components into a Topcoat UI project. The CLI includes the component sources, Rust helpers, assets, licenses, templates and agent skills. You don't need to add a Topcoat Blocks crate to your application.
 
 ## Start a project
 

@@ -119,7 +119,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                             </a>
                             <a href="#install">"Install"</a>
                             <a href="#api">"API"</a>
-                            <a href="https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-flow">
+                            <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-flow">
                                 "GitHub"
                             </a>
                         </nav>
@@ -162,7 +162,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 <p>
                                     "Serve FLOW_CSS as a stylesheet and FLOW_JS as a deferred script. See the "
                                     <a
-                                        href="https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-flow/site/src/flow.rs"
+                                        href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-flow/site/src/flow.rs"
                                     >
                                         "example routes"
                                     </a>

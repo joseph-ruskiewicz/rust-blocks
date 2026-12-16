@@ -290,11 +290,11 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     const back = document.createElement("a");
     back.className = "rb-home";
     back.href = "/";
-    back.textContent = "← Back to Rust Blocks";
+    back.textContent = "← Back to Topcoat Blocks";
     const related = document.createElement("div");
     related.className = "rb-related";
     related.innerHTML =
-      '<a href="/docs?library=' + name + '">Browse docs ↗</a> · <a href="/#home">More from Rust Blocks ↗</a><div></div>';
+      '<a href="/docs?library=' + name + '">Browse docs ↗</a> · <a href="/#home">More from Topcoat Blocks ↗</a><div></div>';
     for (const app of pairings[name]) {
       const link = document.createElement("a");
       link.href = "/" + app;
@@ -457,7 +457,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     mount(
       "topcoat-" + name,
       nodes.slice(start, end),
-      "https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-" + name + "/site/src/" +
+      "https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-" + name + "/site/src/" +
         name +
         ".rs",
       name,

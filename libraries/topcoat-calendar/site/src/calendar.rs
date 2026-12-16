@@ -196,7 +196,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                         </p>
                         <p>
                             <a
-                                href="https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-calendar/site/src/calendar.rs"
+                                href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-calendar/site/src/calendar.rs"
                             >
                                 "View this example on GitHub"
                             </a>
@@ -205,7 +205,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                             " · "
                             <a href="/grid">"Grid docs"</a>
                             " · "
-                            <a href="/">"Rust Blocks"</a>
+                            <a href="/">"Topcoat Blocks"</a>
                         </p>
                     </article>
                 </main>

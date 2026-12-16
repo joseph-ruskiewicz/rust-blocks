@@ -159,7 +159,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <head>
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width,initial-scale=1">
-                <title>"Studio IDE · Rust Blocks"</title>
+                <title>"Studio IDE · Topcoat Blocks"</title>
                 <link rel="stylesheet" href=(tailwind::stylesheet!())>
                 <link rel="stylesheet" href="/ide/studio.css">
                 <script defer=(true) src="/ide/studio.js"></script>
@@ -167,7 +167,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <body>
                 <main id="studio">
                     <header class="studio-bar">
-                        <a href="https://rustblocks.dev/templates">"← Rust Blocks"</a>
+                        <a href="https://rustblocks.dev/templates">"← Topcoat Blocks"</a>
                         <strong>"Studio IDE"</strong>
                         command_palette(
                             label: String::from("Commands"),

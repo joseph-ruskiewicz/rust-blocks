@@ -38,7 +38,7 @@ pub async fn page(cx: &Cx) -> Result<impl View> {
             }
             <section class="flex flex-col gap-2.5">
                 <h3 class="text-base font-medium">"Full chat app on a real model"</h3>
-                <a class="text-sm underline" target="_blank" rel="noopener" href="https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-prompt/site/src/live/view.rs">"View code ↗"</a>
+                <a class="text-sm underline" target="_blank" rel="noopener" href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-prompt/site/src/live/view.rs">"View code ↗"</a>
                 <p class="text-sm leading-relaxed text-muted-foreground">
                     "The chat app above, answered by a real model on your own Anthropic or \
                      OpenAI key: streamed Markdown, summarized reasoning in the reasoning \

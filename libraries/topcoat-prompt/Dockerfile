@@ -1,4 +1,4 @@
-# Builds the docs site (the `site` package) and bundles its assets next to the binary.
+# Builds the docs site (the `prompt-demo` package) and bundles its assets next to the binary.
 #
 # The dependencies are built in a layer of their own (cargo-chef), which Docker reuses
 # until Cargo.toml or Cargo.lock change, so most builds compile only this workspace.
@@ -14,9 +14,9 @@ RUN cargo chef prepare --recipe-path recipe.json
 
 FROM chef AS build
 COPY --from=planner /app/recipe.json recipe.json
-RUN cargo chef cook --release --package site --recipe-path recipe.json
+RUN cargo chef cook --release --package prompt-demo --recipe-path recipe.json
 COPY . .
-RUN topcoat asset bundle --release --package site
+RUN topcoat asset bundle --release --package prompt-demo
 
 # Run: the binary with its assets beside it.
 FROM debian:bookworm-slim
@@ -24,7 +24,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-COPY --from=build /app/target/release/site /app/bin/site
+COPY --from=build /app/target/release/prompt-demo /app/bin/site
 COPY --from=build /app/target/release/assets /app/bin/assets
 ENV HOST=0.0.0.0 \
     PORT=8080

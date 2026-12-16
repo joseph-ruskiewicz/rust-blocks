@@ -23,7 +23,7 @@ def check(name):
         assert archive.namelist() == [filename]
         assert archive.read(filename) == skills[filename]
     slug = name.removeprefix("topcoat-")
-    if slug != "rust-blocks":
+    if name != "topcoat-blocks":
         route = "/" + slug
         if slug in {"graph", "prompt"}:
             route += "/docs/installation"

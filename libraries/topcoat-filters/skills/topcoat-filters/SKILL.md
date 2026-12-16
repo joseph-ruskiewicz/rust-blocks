@@ -42,4 +42,4 @@ view! {
 
 Compare server results with detail.count for nested groups. Empty AND matches all, empty OR matches none. Test numeric thresholds with 2 and 10.
 
-[Documentation and demo](https://rustblocks.dev/filters) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-filters)
+[Documentation and demo](https://rustblocks.dev/filters) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-filters)

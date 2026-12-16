@@ -113,7 +113,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <nav aria-label="Documentation">
                     <strong>"Getting started"</strong>
                     <a href="#preview">"Interactive demo"</a>
-                    <a href="https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-grid/site/src/grid.rs" target="_blank" rel="noopener">"View code ↗"</a>
+                    <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-grid/site/src/grid.rs" target="_blank" rel="noopener">"View code ↗"</a>
                     <a href="#install">"Installation"</a>
                     <a href="#columns">"Define columns"</a>
                     <strong>"Guides"</strong>

@@ -14,7 +14,7 @@ for attempt in 1 2 3; do
   if [ "$status" -eq 0 ]; then
     exit 0
   fi
-  if ! grep -q 'failed to run custom build command for `site' "$log"; then
+  if ! grep -q 'failed to run custom build command for `prompt-demo' "$log"; then
     exit "$status"
   fi
   echo "::warning::site/build.rs failed (attempt $attempt); retrying in 15 seconds"

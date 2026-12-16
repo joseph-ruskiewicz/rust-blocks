@@ -54,7 +54,7 @@ async fn component_page(cx: &Cx, doc: &'static ComponentDoc) -> Result<impl View
         page_header(title: doc.title, description: doc.description)
         if let Some(playground) = doc.playground {
             section_heading(id: "playground", "Playground")
-            <a class="text-sm underline" href=(format!("https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-graph/site/src/playground/{}.rs",doc.name.trim_end_matches("_chart"))) target="_blank" rel="noopener">"Playground on GitHub ↗"</a>
+            <a class="text-sm underline" href=(format!("https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-graph/site/src/playground/{}.rs",doc.name.trim_end_matches("_chart"))) target="_blank" rel="noopener">"Playground on GitHub ↗"</a>
             <div data-slot="playground" class="min-w-0">(playground(cx))</div>
         }
         section_heading(id: "examples", "Examples")

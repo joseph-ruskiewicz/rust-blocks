@@ -43,4 +43,4 @@ view! {
 
 Move into a full column and verify the original order stays intact. Reload after a permitted reorder.
 
-[Documentation and demo](https://rustblocks.dev/kanban) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-kanban)
+[Documentation and demo](https://rustblocks.dev/kanban) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-kanban)

@@ -41,4 +41,4 @@ view! {
 
 Open with Ctrl/Cmd+K, search by synonym and press Enter. Verify one action fires. Escape should close without executing.
 
-[Documentation and demo](https://rustblocks.dev/command) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-command)
+[Documentation and demo](https://rustblocks.dev/command) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-command)

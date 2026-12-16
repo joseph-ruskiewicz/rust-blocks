@@ -1,10 +1,12 @@
-# Rust Blocks component sources
+# Topcoat Blocks component sources
 
 Each of the 65 libraries lists its editable Rust files in `registry.toml`. The demo in `site/` imports the files in `components/` and any modules in `helpers/` directly. Browser scripts, styles and data live in `assets/`. The CLI bundles these same sources. Each library also includes an agent skill.
 
-Run `topcoat asset bundle && cargo run --locked` in a demo’s `site/` directory. Run `cargo test --locked` there to test its components and helpers.
+All 65 demos share [Cargo.toml](Cargo.toml) and [Cargo.lock](Cargo.lock). Each `site/Cargo.toml` defines a private demo binary. Cargo discovers new demos through the `topcoat-*/site` workspace pattern.
 
-The original 15 demos below share this directory’s Cargo workspace. The other demos retain their local workspaces and lockfiles so they can use their own dependencies and build settings.
+From `libraries/`, run `cargo test --workspace --locked` for all demos or `cargo test --locked -p auth-demo` for one. Run `topcoat asset bundle && cargo run --locked` from a demo’s `site/` directory.
+
+## Example libraries
 
 | Library | Purpose |
 | --- | --- |

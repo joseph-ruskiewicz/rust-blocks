@@ -1,6 +1,6 @@
 # Topcoat Editor
 
-[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+[Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
 Markdown editing with a Rust preview.
 
@@ -38,7 +38,7 @@ POST plain Markdown to a trusted endpoint that returns render(source) as UTF-8 t
 
 Edit the Rust components in [components/](components/), shared logic in [helpers/](helpers/), and browser assets in [assets/](assets/). The demo compiles these files directly.
 
-Run `cargo test --workspace --locked`. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium. Set PLAYWRIGHT_PATH and CHROMIUM if the module or executable lives outside its standard location.
+Run `cargo test --locked -p editor-demo`. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium. Set PLAYWRIGHT_PATH and CHROMIUM if the module or executable lives outside its standard location.
 
 MIT licensed.
 

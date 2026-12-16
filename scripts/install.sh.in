@@ -36,13 +36,14 @@ install_skills() {
     if [ "$#" -eq 0 ] || { [ "$#" -eq 1 ] && [ "$1" = all ]; }; then
         set -- $(printf '%s\n' "$catalog" | cut -d' ' -f1)
     fi
-    tmp=$(mktemp -d "${TMPDIR:-/tmp}/rust-blocks.XXXXXXXX")
+    tmp=$(mktemp -d "${TMPDIR:-/tmp}/topcoat-blocks.XXXXXXXX")
     trap 'rm -rf "$tmp"' EXIT
     trap 'exit 1' HUP INT TERM
     for skill in "$@"; do
         case "$skill" in
             *[!a-z0-9-]*|'') die "Invalid skill name" ;;
-            rust-blocks|topcoat-*) name=$skill ;;
+            rust-blocks) name=topcoat-blocks ;;
+            topcoat-*) name=$skill ;;
             *) name=topcoat-$skill ;;
         esac
         hash=$(printf '%s\n' "$catalog" | awk -v key="$name" '$1==key {print $2}')
@@ -61,7 +62,7 @@ install_skills() {
         curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 "https://rustblocks.dev/skills/$name/SKILL.md" -o "$tmp/$name"
         [ "$(checksum "$tmp/$name")" = "$hash" ] || die "Checksum mismatch: $name. Fetch the latest installer."
     done < "$tmp/plan"
-    for source in "$tmp"/rust-blocks "$tmp"/topcoat-*; do
+    for source in "$tmp"/topcoat-*; do
         [ -f "$source" ] || continue
         name=${source##*/}
         mkdir -p "$dest/$name"

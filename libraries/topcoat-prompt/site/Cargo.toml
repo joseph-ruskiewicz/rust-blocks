@@ -1,9 +1,9 @@
 [package]
-name = "site"
+name = "prompt-demo"
 description = "The topcoat-prompt docs site, built with Topcoat and the topcoat-prompt components."
-version.workspace = true
-edition.workspace = true
-license.workspace = true
+version = "0.3.1"
+edition = "2024"
+license = "MIT"
 rust-version = "1.99"
 publish = false
 

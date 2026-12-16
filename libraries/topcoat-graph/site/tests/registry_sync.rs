@@ -20,7 +20,7 @@ use topcoat_ui::manage::{InstallStatus, Package, list};
 
 #[test]
 fn built_in_components_are_up_to_date() {
-    let package = Package::locate(Some(String::from("site"))).expect("the site is a package");
+    let package = Package::locate(Some(String::from("graph-demo"))).expect("the site is a package");
     let listings = list(&package, Some("topcoat")).expect("the built-in registry can be listed");
     let statuses = listings
         .into_iter()

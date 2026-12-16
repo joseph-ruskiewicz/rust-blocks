@@ -1,6 +1,6 @@
 # Topcoat Databuilder
 
-[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+[Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
 Generate repeatable datasets with typed columns and JSON export.
 
@@ -46,7 +46,7 @@ Open http://127.0.0.1:39550/databuilder. Add ?embed=1 to hide navigation and doc
 
 Edit the Rust components in [components/](components/), shared logic in [helpers/](helpers/), and browser assets in [assets/](assets/). The demo compiles these files directly.
 
-Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+Run `cargo test --locked -p databuilder-demo` from this library’s directory. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
 
 MIT licensed.
 

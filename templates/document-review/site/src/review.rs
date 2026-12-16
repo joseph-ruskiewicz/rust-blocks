@@ -87,14 +87,14 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <head>
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>"Document review · Rust Blocks"</title>
+                <title>"Document review · Topcoat Blocks"</title>
                 <link rel="stylesheet" href=(tailwind::stylesheet!())>
                 <link rel="stylesheet" href="/review/review.css">
                 <script defer=(true) src="/review/review.js"></script>
             </head>
             <body>
                 <header class="bar">
-                    <a href="https://rustblocks.dev/">"← Rust Blocks"</a>
+                    <a href="https://rustblocks.dev/">"← Topcoat Blocks"</a>
                     <strong>"Document review"</strong>
                     <a href="https://rustblocks.dev/document-review.zip">
                         "Download template ↓"

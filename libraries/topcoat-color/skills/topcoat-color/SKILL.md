@@ -35,4 +35,4 @@ view! {
 
 Compare black on white and identical colors. Verify both stops, invalid hex, swatch selection and gradient angle.
 
-[Documentation and demo](https://rustblocks.dev/color) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-color)
+[Documentation and demo](https://rustblocks.dev/color) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-color)

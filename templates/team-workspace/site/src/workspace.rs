@@ -111,7 +111,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <header class="mast">
                     <strong>"Beacon"</strong>
                     <span>"Editorial desk"</span>
-                    <a href="https://rustblocks.dev/">"Rust Blocks"</a>
+                    <a href="https://rustblocks.dev/">"Topcoat Blocks"</a>
                     <a href="https://rustblocks.dev/team-workspace.zip">
                         "Download template ↓"
                     </a>

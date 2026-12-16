@@ -63,4 +63,4 @@ view! {
 
 Reject a send and confirm the draft remains. Stop a stream, switch branches and verify late chunks stay with the original answer.
 
-[Documentation and demo](https://rustblocks.dev/prompt) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-prompt)
+[Documentation and demo](https://rustblocks.dev/prompt) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-prompt)

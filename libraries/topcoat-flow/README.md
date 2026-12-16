@@ -1,6 +1,6 @@
 # Topcoat Flow
 
-[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+[Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
 [Interactive editor and documentation](https://rustblocks.dev/flow)
 
@@ -60,8 +60,8 @@ document.querySelector("[data-flow]").addEventListener("flowchange", event => {
 
 ## Checks
 
-Run `cargo test --workspace --locked` and
-`cargo clippy --workspace --all-targets -- -D warnings`.
+Run `cargo test --locked -p flow-demo` and
+`cargo clippy --locked -p flow-demo --all-targets -- -D warnings`.
 With the demo running, run `node tests/editor.cjs 39411` with playwright-core
 and Chromium installed. Set PLAYWRIGHT_PATH to the module directory and
 CHROMIUM to the browser executable if they live outside the default locations.

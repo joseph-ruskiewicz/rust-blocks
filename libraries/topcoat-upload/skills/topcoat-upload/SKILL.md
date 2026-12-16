@@ -39,4 +39,4 @@ view! {
 
 Try an oversized file and a mismatched signature. Check the server rejects both and the queue reports failure.
 
-[Documentation and demo](https://rustblocks.dev/upload) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-upload)
+[Documentation and demo](https://rustblocks.dev/upload) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-upload)

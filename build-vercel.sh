@@ -46,10 +46,7 @@ cp vercel/config.json "$out/config.json"
 cp -R dist/. "$out/static/"
 cp libraries/topcoat-graph/docs/images/social-preview.png "$out/static/graph-social-preview.png"
 for app in $apps dashboard; do
-    case "$app" in
-        graph|prompt) executable=site ;;
-        *) executable="$app-demo" ;;
-    esac
+    executable="$app-demo"
     bin="libraries/topcoat-$app/target/x86_64-unknown-linux-musl/release"
     if [ "$app" = dashboard ]; then bin="templates/sales-dashboard/target/x86_64-unknown-linux-musl/release"; fi
     test -x "$bin/$executable"

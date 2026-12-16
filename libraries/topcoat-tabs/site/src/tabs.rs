@@ -56,7 +56,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                             </a>
                             <a href="#install">"Install"</a>
                             <a href="#api">"API"</a>
-                            <a href="https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-tabs">
+                            <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-tabs">
                                 "GitHub"
                             </a>
                         </nav>
@@ -88,7 +88,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 <p>
                                     "Serve crate::components::topcoat_tabs::CSS as a stylesheet and crate::components::topcoat_tabs::JS as a deferred script. "
                                     <a
-                                        href="https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-tabs/site/src/tabs.rs"
+                                        href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-tabs/site/src/tabs.rs"
                                     >
                                         "View the demo routes"
                                     </a>

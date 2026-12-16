@@ -1,6 +1,6 @@
 # Data lab
 
-[Live demo](https://rustblocks.dev/data-lab) · [Rust Blocks](https://rustblocks.dev/)
+[Live demo](https://rustblocks.dev/data-lab) · [Topcoat Blocks](https://rustblocks.dev/)
 
 Generate typed sample data, filter and sort the records and inspect the resulting JSON.
 

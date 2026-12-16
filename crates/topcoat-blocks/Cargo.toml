@@ -3,8 +3,8 @@ name = "topcoat-blocks-cli"
 version = "0.1.1"
 edition = "2024"
 license = "MIT"
-description = "Install Rust Blocks components, templates and agent skills"
-repository = "https://github.com/joseph-ruskiewicz/rust-blocks"
+description = "Install Topcoat Blocks components, templates and agent skills"
+repository = "https://github.com/joseph-ruskiewicz/topcoat-blocks"
 homepage = "https://rustblocks.dev"
 include = ["src/**","tests/**","catalog.json.gz","templates.json.gz","README.md","LICENSE"]
 

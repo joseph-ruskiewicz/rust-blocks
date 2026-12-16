@@ -1,6 +1,6 @@
 # topcoat-graph
 
-[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+[Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
 Build bar, line, area and pie charts in Rust. [Topcoat](https://github.com/tokio-rs/topcoat)
 renders the SVG, HTML labels and accessible data tables on the server. Add its browser
@@ -9,11 +9,11 @@ runtime for tooltips on hover and keyboard focus.
 [Website](https://rustblocks.dev/graph) · [Documentation](https://rustblocks.dev/graph/docs/introduction) · [Try the playground](https://rustblocks.dev/graph/docs/bar_chart) · [Browse dashboard examples](https://rustblocks.dev/graph/blocks)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joseph-ruskiewicz/rust-blocks/main/libraries/topcoat-graph/docs/images/season-dark.png">
-  <img src="https://raw.githubusercontent.com/joseph-ruskiewicz/rust-blocks/main/libraries/topcoat-graph/docs/images/season-light.png" width="920" alt="A 260-game season shown as weekly wins and losses, a donut of deck choices, a win rate line and a bar chart of card costs.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joseph-ruskiewicz/topcoat-blocks/main/libraries/topcoat-graph/docs/images/season-dark.png">
+  <img src="https://raw.githubusercontent.com/joseph-ruskiewicz/topcoat-blocks/main/libraries/topcoat-graph/docs/images/season-light.png" width="920" alt="A 260-game season shown as weekly wins and losses, a donut of deck choices, a win rate line and a bar chart of card costs.">
 </picture>
 
-[Copy the dashboard source](https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-graph/site/src/examples/block_season.rs)
+[Copy the dashboard source](https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-graph/site/src/examples/block_season.rs)
 
 **Using Topcoat?** Install the components as Rust source in your app. You can edit the
 markup, change the colors and style the charts with your existing theme.
@@ -245,13 +245,13 @@ chart still gets an axis. `xy_layout` does the same for line and area charts and
 - [components/](components/) contains the charts listed in [registry.toml](registry.toml).
 - [site/](site/) compiles the shared source files and runs the documentation examples.
 
-Start the demo with `cd site && topcoat dev`. Run `cargo test --workspace --locked`
+Start the demo with `cd site && topcoat dev`. Run `cargo test --locked -p graph-demo`
 from the library directory to check the charts, geometry and examples.
 
 ### Hosting the docs
 
-[Rust Blocks](https://rustblocks.dev/graph) serves the interactive documentation
-as a Vercel Rust Function. The [Rust Blocks build script](https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/build-vercel.sh)
+[Topcoat Blocks](https://rustblocks.dev/graph) serves the interactive documentation
+as a Vercel Rust Function. The [Topcoat Blocks build script](https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/build-vercel.sh)
 runs `scripts/build-vercel.sh` in this directory and
 packages the Linux binary, asset manifest and static files together.
 The Dockerfile and Fly.io configuration serve only redirects for old links.

@@ -35,4 +35,4 @@ view! {
 
 Test zero quantities and removing the final product.
 
-[Documentation and demo](https://rustblocks.dev/cart) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-cart)
+[Documentation and demo](https://rustblocks.dev/cart) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-cart)

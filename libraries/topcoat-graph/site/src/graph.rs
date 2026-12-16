@@ -1,4 +1,4 @@
-//! Public routes mounted at /graph on Rust Blocks.
+//! Public routes mounted at /graph on Topcoat Blocks.
 
 mod blocks;
 mod docs;

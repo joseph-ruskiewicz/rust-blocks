@@ -48,4 +48,4 @@ view! {
 
 Resize a focused divider with arrow keys, reorder and collapse panels. Keep at least one visible panel.
 
-[Documentation and demo](https://rustblocks.dev/layout) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-layout)
+[Documentation and demo](https://rustblocks.dev/layout) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-layout)

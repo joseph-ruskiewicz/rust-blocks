@@ -143,10 +143,10 @@ pub async fn shell(
                     if wide { "max-w-5xl" } else { "max-w-3xl" },
                 ))
             >
-                <a class="mb-5 inline-block text-sm text-muted-foreground hover:underline" href="https://rustblocks.dev/">"← Back to Rust Blocks"</a>
+                <a class="mb-5 inline-block text-sm text-muted-foreground hover:underline" href="https://rustblocks.dev/">"← Back to Topcoat Blocks"</a>
                 (child)
                 <div class="mt-12 border-t border-border pt-6">
-                    <a class="text-sm font-medium hover:underline" href="https://rustblocks.dev/#home">"More from Rust Blocks ↗"</a>
+                    <a class="text-sm font-medium hover:underline" href="https://rustblocks.dev/#home">"More from Topcoat Blocks ↗"</a>
                     <div class="mt-4 grid gap-3 sm:grid-cols-3">
                     <a href="https://rustblocks.dev/grid" class="rounded-xl border border-border p-4 hover:bg-muted">
                         <strong class="block font-medium">"topcoat-grid ↗"</strong>
@@ -227,7 +227,7 @@ async fn sidebar_body(cx: &Cx, path: &str, dark: Signal<bool>) -> Result<impl Vi
                     "Geometry module"
                 )
                 nav_link(href: "/graph/llms.txt", plain: true, "llms.txt")
-                nav_link(href: "https://rustblocks.dev", plain: true, "Rust Blocks")
+                nav_link(href: "https://rustblocks.dev", plain: true, "Topcoat Blocks")
                 nav_link(href: GITHUB_URL, plain: true, "GitHub")
             )
         </nav>
@@ -526,7 +526,7 @@ pub async fn example_section(
             } else {
                 <h3 class="text-base font-medium">(example.title)</h3>
             }
-            <a class="self-start text-sm text-muted-foreground underline" target="_blank" rel="noopener" href=(format!("https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-graph/site/src/examples/{}.rs", example.id))>"GitHub ↗"</a>
+            <a class="self-start text-sm text-muted-foreground underline" target="_blank" rel="noopener" href=(format!("https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-graph/site/src/examples/{}.rs", example.id))>"GitHub ↗"</a>
             if !example.description.is_empty() {
                 <p class="text-sm leading-relaxed text-muted-foreground">
                     (inline_code(example.description))

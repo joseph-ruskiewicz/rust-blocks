@@ -1,6 +1,6 @@
 # Studio IDE
 
-A Rust Blocks starter for a browser workspace. It uses Topcoat Dock, Code, Files, Terminal, Tree, Command, Diff and Notify. The sample files and commands live in memory. This template has no shell access, compiler or server-side file storage.
+A Topcoat Blocks starter for a browser workspace. It uses Topcoat Dock, Code, Files, Terminal, Tree, Command, Diff and Notify. The sample files and commands live in memory. This template has no shell access, compiler or server-side file storage.
 
 Install Rust stable and the Topcoat 0.12 CLI. From the unzipped folder run
 

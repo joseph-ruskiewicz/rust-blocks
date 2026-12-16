@@ -41,4 +41,4 @@ view! {
 
 Change A2 and check C2 recalculates. Reload from raw rows and verify the formula still works after another edit.
 
-[Documentation and demo](https://rustblocks.dev/sheet) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-sheet)
+[Documentation and demo](https://rustblocks.dev/sheet) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-sheet)

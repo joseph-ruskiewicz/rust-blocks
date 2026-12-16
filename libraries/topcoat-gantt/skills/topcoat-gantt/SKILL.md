@@ -38,4 +38,4 @@ view! {
 
 Delay a predecessor, verify the dependent tasks move, then reset. Check that independent tasks keep their start dates.
 
-[Documentation and demo](https://rustblocks.dev/gantt) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-gantt)
+[Documentation and demo](https://rustblocks.dev/gantt) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-gantt)

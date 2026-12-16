@@ -75,14 +75,14 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <head>
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>"Brand studio · Rust Blocks"</title>
+                <title>"Brand studio · Topcoat Blocks"</title>
                 <link rel="stylesheet" href=(tailwind::stylesheet!())>
                 <link rel="stylesheet" href="/studio/studio.css">
                 <script defer=(true) src="/studio/studio.js"></script>
             </head>
             <body>
                 <header class="mast">
-                    <a href="https://rustblocks.dev/">"← Rust Blocks"</a>
+                    <a href="https://rustblocks.dev/">"← Topcoat Blocks"</a>
                     <strong>"Brand studio"</strong>
                     <a href="https://rustblocks.dev/brand-studio.zip">
                         "Download template ↓"

@@ -78,7 +78,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
-            <title>"Rust Blocks · UI components for Topcoat"</title>
+            <title>"Topcoat Blocks · UI components for Topcoat"</title>
             <link rel="icon" href="/mark.svg">
             <link rel="stylesheet" href=(tailwind::stylesheet!())>
             <link rel="stylesheet" href="/style.css">
@@ -88,19 +88,19 @@ async fn home(cx: &Cx) -> Result<impl View> {
         </head>
         <body>
         <header><nav>
-            <a class="brand" href="#home"><img src="/mark.svg" width="33" alt="">"Rust Blocks"</a>
+            <a class="brand" href="#home"><img src="/mark.svg" width="33" alt="">"Topcoat Blocks"</a>
             <a href="/docs">"Docs"</a>
             <a href="/playground">"Playground"</a>
             <a href="/templates">"Templates"</a>
             <a href="#examples">"Examples"</a>
             <a href="#start">"Get started"</a>
-            <a href="https://github.com/joseph-ruskiewicz/rust-blocks">"GitHub ↗"</a>
+            <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks">"GitHub ↗"</a>
             <button id="theme" aria-label="Dark mode" aria-pressed="false">icon(data:iconify_icon!("lucide:moon"))</button>
         </nav></header>
         <main id="home">
         <section class="hero">
             <h1>"UI components for Rust"</h1>
-            <p>"Build Topcoat apps with 65 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/rust-blocks">"build an install command"</a>"."</p>
+            <p>"Build Topcoat apps with 65 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/topcoat-blocks">"build an install command"</a>"."</p>
             <div class="actions">
                 for (href, glyph, label) in [
                     ("/prompt", iconify_icon!("lucide:message-square"), "topcoat-prompt"),
@@ -238,7 +238,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         examples::gallery()
         <section id="start">
         <h2>"Get started"</h2>
-        <p>"Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> " once. In a Topcoat UI app, choose from 99 editable components across 65 libraries. " <a href="/rust-blocks">"Build your install command"</a>"."</p>
+        <p>"Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> " once. In a Topcoat UI app, choose from 99 editable components across 65 libraries. " <a href="/topcoat-blocks">"Build your install command"</a>"."</p>
         <div class="terminal"><pre><code>"cargo install topcoat-blocks-cli --locked"</code></pre></div>
         <div class="terminal"><button id="copy">"Copy"</button><pre><code>"topcoat-blocks add data_grid bar_chart date_range_picker"</code></pre></div>
         <p>"Open the " <a href="/docs">"component guides"</a> " for setup, examples and asset routes."</p>
@@ -250,11 +250,11 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <a href="/install.sh">"Inspect installer"</a>
             <a href="https://rustblocks.dev/skills/all.zip">"Download all 66 skills (ZIP)"</a>
         </details>
-        <p>"Start with a working application from the " <a href="/templates">"Rust Blocks template gallery"</a>"."</p>
+        <p>"Start with a working application from the " <a href="/templates">"Topcoat Blocks template gallery"</a>"."</p>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
         </section>
         </main>
-        <footer>"Rust Blocks · MIT license"<span>"Demo uses simulated data"</span></footer>
+        <footer>"Topcoat Blocks · MIT license"<span>"Demo uses simulated data"</span></footer>
         </body></html>
     })
 }

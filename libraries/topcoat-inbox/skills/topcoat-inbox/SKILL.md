@@ -35,4 +35,4 @@ view! {
 
 Check search, changing the unread filter and restoring an archived message.
 
-[Documentation and demo](https://rustblocks.dev/inbox) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-inbox)
+[Documentation and demo](https://rustblocks.dev/inbox) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-inbox)

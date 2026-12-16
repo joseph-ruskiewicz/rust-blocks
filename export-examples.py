@@ -84,7 +84,7 @@ def publish(slug, title, files):
     (out / f"{slug}.html").write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} source · Rust Blocks</title>
+<title>{title} source · Topcoat Blocks</title>
 <style>
 body{{font:16px/1.5 system-ui;margin:32px auto;max-width:960px;padding:0 16px;color:#202224}}
 a{{color:#ac3505}}h1{{letter-spacing:-.04em}}h2{{font-size:16px;display:flex;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere;align-items:center}}
@@ -92,9 +92,9 @@ section{{margin:36px 0}}button,select{{cursor:pointer;background:white;border:1p
 h2 .rb-language, h2 button:only-child{{margin-left:auto}}
 pre{{overflow:auto;padding:20px;background:#192226;color:#edf4ef;border-radius:12px;font:14px/1.6 monospace}}
 </style></head><body>
-<a href="{back}">← Rust Blocks</a><h1>{title}</h1>
+<a href="{back}">← Topcoat Blocks</a><h1>{title}</h1>
 <p>Install components with <a href="https://crates.io/crates/topcoat-blocks-cli">topcoat-blocks-cli</a>.
-<a href="/rust-blocks">Build an install command</a>.</p>
+<a href="/topcoat-blocks">Build an install command</a>.</p>
 {''.join(panels)}
 <script type="module">
 import {{ languagePicker }} from "/language-picker.js";

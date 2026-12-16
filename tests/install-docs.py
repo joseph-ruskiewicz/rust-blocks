@@ -5,7 +5,7 @@ import re
 
 root = Path(__file__).resolve().parents[1]
 catalog = json.loads((root / "static/registry.js").read_text().split(" = ", 1)[1].strip().rstrip(";"))
-repo = "https://github.com/joseph-ruskiewicz/rust-blocks"
+repo = "https://github.com/joseph-ruskiewicz/topcoat-blocks"
 cli = "https://crates.io/crates/topcoat-blocks-cli"
 install = "cargo install topcoat-blocks-cli --locked"
 legacy = re.compile(
@@ -41,9 +41,9 @@ for key, components in catalog.items():
     assert cli in check(guide), guide
 
 for path in [root / "README.md", *root.glob("crates/*/README.md"),
-             root / "static/docs.html", root / "static/rust-blocks.html", root / "src/main.rs"]:
+             root / "static/docs.html", root / "static/topcoat-blocks.html", root / "src/main.rs"]:
     assert cli in check(path), path
-for page in ["src/main.rs", "static/docs.html", "static/templates.html", "static/rust-blocks.html"]:
+for page in ["src/main.rs", "static/docs.html", "static/templates.html", "static/topcoat-blocks.html"]:
     assert f'href="{repo}"' in check(root / page), page
 check(root / "static/book.js")
 print(f"Checked installation docs for {len(catalog)} libraries")

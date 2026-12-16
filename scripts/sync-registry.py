@@ -6,7 +6,7 @@ registry, components, _ = load_catalog()
 links = []
 for name in registry:
     library = f"topcoat-{name}"
-    url = f"https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/{library}"
+    url = f"https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/{library}"
     links.append(f'    ("{library}", "{url}"),')
 (ROOT / "static/registry.js").write_text("const registry = " + json.dumps(registry, indent=2) + ";\n")
 (ROOT / "src/repositories.rs").write_text(

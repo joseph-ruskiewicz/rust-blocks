@@ -1,4 +1,4 @@
-//! Mount the docs at /prompt on Rust Blocks. The standalone server stays at /.
+//! Mount the docs at /prompt on Topcoat Blocks. The standalone server stays at /.
 use crate::live::chat::Demo;
 use std::sync::Arc;
 use topcoat::{

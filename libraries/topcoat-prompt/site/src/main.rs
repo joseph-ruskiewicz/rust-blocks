@@ -46,7 +46,7 @@ use crate::{
 };
 
 /// Where the GitHub links point. A placeholder until the repository is public.
-pub const GITHUB_URL: &str = "https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-prompt";
+pub const GITHUB_URL: &str = "https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-prompt";
 
 #[tokio::main]
 async fn main() {

@@ -1,6 +1,6 @@
 # topcoat-grid
 
-[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+[Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
 [Documentation and live demo](https://rustblocks.dev/grid) · [Rust API](https://rustblocks.dev/grid#api)
 
@@ -50,7 +50,7 @@ The grid works with an in-memory slice. Filter rows for access
 before building the grid. Recheck permissions before any action on selected IDs. Search formats values across the dataset on each request.
 Cells render escaped text by default. This first version supports one grid per page.
 
-Run `cargo test --workspace --locked` for the core tests.
+Run `cargo test --locked -p grid-demo` for the core tests.
 
 ## Live updates and resizing
 

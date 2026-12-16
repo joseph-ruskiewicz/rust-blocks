@@ -163,7 +163,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <head>
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width,initial-scale=1">
-                <title>"Fieldwork sales · Rust Blocks"</title>
+                <title>"Fieldwork sales · Topcoat Blocks"</title>
                 <link rel="stylesheet" href=(tailwind::stylesheet!())>
                 <link rel="stylesheet" href="/dashboard/widgets.css">
                 topcoat::runtime::script()
@@ -176,7 +176,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
             </head>
             <body>
                 <nav>
-                    <a href="https://rustblocks.dev/templates">"← Rust Blocks"</a>
+                    <a href="https://rustblocks.dev/templates">"← Topcoat Blocks"</a>
                     <a href="#statement">"Print report"</a>
                     <a href="https://rustblocks.dev/sales-dashboard.zip">
                         "Download ZIP"

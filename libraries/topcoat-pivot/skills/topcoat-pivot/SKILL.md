@@ -35,4 +35,4 @@ view! {
 
 Swap axes and confirm the grand total stays fixed. Inspect a subtotal and compare its records with the input, including duplicate categories.
 
-[Documentation and demo](https://rustblocks.dev/pivot) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-pivot)
+[Documentation and demo](https://rustblocks.dev/pivot) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-pivot)

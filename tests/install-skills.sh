@@ -28,6 +28,8 @@ SH
 fi
 sh install.sh claude pdf grid
 sh install.sh gemini topcoat-grid
+sh install.sh codex rust-blocks
+cmp "$base/skills/topcoat-blocks/SKILL.md" .agents/skills/topcoat-blocks/SKILL.md
 sh install.sh codex all
 sh install.sh codex grid
 for d in .agents .claude .gemini; do

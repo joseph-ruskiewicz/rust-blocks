@@ -1,6 +1,6 @@
 # topcoat-prompt
 
-[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+[Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
 **28 AI chat components for [Topcoat](https://github.com/tokio-rs/topcoat), written in Rust.**
 Stream Markdown, show tool calls, and let people switch between answers.
@@ -13,7 +13,7 @@ Your app manages the conversation and calls the model.
 [Installation guide](https://rustblocks.dev/prompt/docs/installation) ·
 [Browse examples](https://rustblocks.dev/prompt/blocks)
 
-[![A chat streams a Rust cache lookup, then plots API response times with and without caching.](https://raw.githubusercontent.com/joseph-ruskiewicz/rust-blocks/main/libraries/topcoat-prompt/media/showcase.gif)](https://rustblocks.dev/prompt/showcase)
+[![A chat streams a Rust cache lookup, then plots API response times with and without caching.](https://raw.githubusercontent.com/joseph-ruskiewicz/topcoat-blocks/main/libraries/topcoat-prompt/media/showcase.gif)](https://rustblocks.dev/prompt/showcase)
 
 The demo uses simulated data. The chart comes from [the charts library](https://rustblocks.dev/graph).
 [See how the chart fits into a reply](https://rustblocks.dev/prompt/blocks#block_chart_answer).
@@ -120,17 +120,19 @@ source. It builds the API tables from the component signatures and doc comments.
 `site/src/catalog.rs` drives navigation and [llms.txt](https://rustblocks.dev/prompt/llms.txt).
 
 Edit the source in `components/`. List new components in
-`registry.toml`. Run the workspace tests after editing.
+`registry.toml`. Run the demo tests after editing.
 
 ```sh
-cargo test --workspace
+cargo test --locked -p prompt-demo
 ```
 
 Tests check that the demo imports each registered source and that examples cover the public
-API. Run `cargo test -p site concurrent_fake_streams` to exercise 32 simultaneous streams
-or `cargo bench -p site --bench render` to benchmark Markdown and highlighting.
+API. Run `cargo test -p prompt-demo concurrent_fake_streams` to exercise 32 simultaneous streams
+or `cargo bench -p prompt-demo --bench render` to benchmark Markdown and highlighting.
+
+Build the optional Docker image from `libraries/` with `docker build -f topcoat-prompt/Dockerfile .` so Docker can read the shared workspace and lockfile.
 
 ## License
 
-[MIT](https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-prompt/LICENSE).
+[MIT](https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-prompt/LICENSE).
 This community project is independent of Topcoat and tokio-rs.

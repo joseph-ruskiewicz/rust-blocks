@@ -35,4 +35,4 @@ view! {
 
 Check delivery totals, review, edit and confirmation. No purchase should occur.
 
-[Documentation and demo](https://rustblocks.dev/checkout) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-checkout)
+[Documentation and demo](https://rustblocks.dev/checkout) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-checkout)

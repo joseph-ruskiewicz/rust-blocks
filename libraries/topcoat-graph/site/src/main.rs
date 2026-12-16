@@ -35,7 +35,7 @@ const PUBLIC_ORIGIN: &str = "https://rustblocks.dev";
 const SOCIAL_IMAGE: &str = "https://rustblocks.dev/graph-social-preview.png";
 
 /// Where the GitHub links point.
-pub const GITHUB_URL: &str = "https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-graph";
+pub const GITHUB_URL: &str = "https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-graph";
 
 #[tokio::main]
 async fn main() {

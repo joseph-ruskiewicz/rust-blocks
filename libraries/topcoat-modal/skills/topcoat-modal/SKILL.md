@@ -35,4 +35,4 @@ view! {
 
 Check Escape, keyboard activation and focus restoration after closing.
 
-[Documentation and demo](https://rustblocks.dev/modal) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-modal)
+[Documentation and demo](https://rustblocks.dev/modal) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-modal)

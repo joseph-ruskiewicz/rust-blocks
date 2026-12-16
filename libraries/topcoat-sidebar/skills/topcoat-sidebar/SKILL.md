@@ -35,4 +35,4 @@ view! {
 
 Check the selected item survives collapse and keyboard focus stays visible.
 
-[Documentation and demo](https://rustblocks.dev/sidebar) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-sidebar)
+[Documentation and demo](https://rustblocks.dev/sidebar) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-sidebar)

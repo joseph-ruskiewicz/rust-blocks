@@ -1,6 +1,6 @@
 # topcoat-calendar
 
-[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+[Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
 [Documentation and live demo](https://rustblocks.dev/calendar)
 
@@ -64,5 +64,5 @@ Open http://127.0.0.1:39404/calendar to explore simulated daily visits in UTC.
 The selected dates drive the line chart and data grid. Sorting, searching
 and paging the grid preserve the report dates.
 
-Run `cargo test --workspace --locked` from the workspace root for range and
+Run `cargo test --locked -p calendar-demo` from the workspace root for range and
 month calculations.

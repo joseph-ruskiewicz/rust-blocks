@@ -1,9 +1,9 @@
 ---
-name: rust-blocks
-description: Combine multiple Rust Blocks libraries in a Topcoat app, including chat dashboards, planning tools, team collaboration, document review and IDE workspaces. Use for cross-component state, asset setup and event wiring.
+name: topcoat-blocks
+description: Combine multiple Topcoat Blocks libraries in a Topcoat app, including chat dashboards, planning tools, team collaboration, document review and IDE workspaces. Use for cross-component state, asset setup and event wiring.
 ---
 
-# Rust Blocks
+# Topcoat Blocks
 
 Choose the libraries the feature needs. For a single component, use the corresponding topcoat-* skill if available. The [catalog](https://rustblocks.dev/) links each library’s demo and installation guide.
 
@@ -56,7 +56,7 @@ view! {
 
 Load each library’s CSS and deferred script once where required. Enable the Topcoat runtime for chart tooltips and stage Lucide icons for Prompt. Run `topcoat asset bundle` and `cargo check` in the app. Exercise a state change, refresh and verify the intended state survives. Check that keyboard actions affect only the focused component.
 
-When editing the Rust Blocks showcase, keep the static export in mind. Its demo switches pre-rendered views in `static/demo.js`. Server routes for persistence, uploads and previews need a running backend.
+When editing the Topcoat Blocks showcase, keep the static export in mind. Its demo switches pre-rendered views in `static/demo.js`. Server routes for persistence, uploads and previews need a running backend.
 
 ## Review documents
 

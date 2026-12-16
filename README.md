@@ -1,4 +1,4 @@
-# Rust Blocks
+# Topcoat Blocks
 
 Build [Topcoat](https://github.com/tokio-rs/topcoat) apps with **99 editable Rust components across 65 libraries**. Explore [12 app templates](#template-demos), try the [library demos](#library-demos) or [browse the guides](https://rustblocks.dev/docs).
 
@@ -189,7 +189,7 @@ Run `topcoat asset bundle && cargo run` to serve the app locally. For static hos
 
 Try “Show signups as bars”, “API errors as a line” or “Downloads as an area chart”.
 
-The inline gallery in src/examples.rs includes a weather chat, answer picker, season dashboard and ranked bars. The Rust Blocks answer picker switches between pre-rendered responses in static/demo.js. The other examples come from the local Prompt and Graph sites.
+The inline gallery in src/examples.rs includes a weather chat, answer picker, season dashboard and ranked bars. The Topcoat Blocks answer picker switches between pre-rendered responses in static/demo.js. The other examples come from the local Prompt and Graph sites.
 
 ## Docs, playground and themes
 
@@ -211,11 +211,11 @@ The theme builder shares the current palette across examples in the same tab. Ex
 
 After export, run `sh tests/docs.sh` with Chromium and playwright-core available. Set PLAYWRIGHT_PATH and CHROMIUM if needed. The test starts a temporary web server on port 39765. Set PORT to use a different one.
 
-## Deploy Rust Blocks and the 65 documentation sites
+## Deploy Topcoat Blocks and the 65 documentation sites
 
 The build uses this checkout alone. Install Zig 0.14.1,
 the Topcoat CLI, and the Rust Linux target with `rustup target add x86_64-unknown-linux-musl`.
-Link the Vercel CLI to the rust-blocks project. Build locally from this directory.
+Link the Vercel CLI to the topcoat-blocks project. Build locally from this directory.
 
 ```sh
 ./build-vercel.sh
@@ -266,10 +266,10 @@ Run `python3 package-templates.py` to build the 12 downloadable workspaces from 
 
 ## Example source and library navigation
 
-The homepage and library pages use Preview and Code tabs. The Code tab loads the source on demand and keeps the preview in place. Graph and Prompt use Topcoat tabs in their documentation. The full-page Prompt demos and the other library sites load `static/example-tabs.js` when hosted on Rust Blocks. The script also links related libraries. Embedded demos leave navigation to their parent.
+The homepage and library pages use Preview and Code tabs. The Code tab loads the source on demand and keeps the preview in place. Graph and Prompt use Topcoat tabs in their documentation. The full-page Prompt demos and the other library sites load `static/example-tabs.js` when hosted on Topcoat Blocks. The script also links related libraries. Embedded demos leave navigation to their parent.
 
 Run `sh export.sh` from this checkout. The export builds source pages in `dist/code` from the demo files listed in `export-examples.py`. Only include files intended for public display. After deployment run `node tests/examples.cjs https://rustblocks.dev` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for custom paths.
 
 ## License
 
-Rust Blocks is available under the [MIT License](LICENSE). Bundled third-party software retains its own licenses. See the [PDF library notices](libraries/topcoat-pdf/assets/NOTICE) and [document review template licenses](templates/document-review/THIRD-PARTY.txt).
+Topcoat Blocks is available under the [MIT License](LICENSE). Bundled third-party software retains its own licenses. See the [PDF library notices](libraries/topcoat-pdf/assets/NOTICE) and [document review template licenses](templates/document-review/THIRD-PARTY.txt).

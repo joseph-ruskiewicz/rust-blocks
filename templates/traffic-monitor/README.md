@@ -1,6 +1,6 @@
 # Traffic monitor
 
-[Live demo](https://rustblocks.dev/traffic-monitor) · [Rust Blocks](https://rustblocks.dev/)
+[Live demo](https://rustblocks.dev/traffic-monitor) · [Topcoat Blocks](https://rustblocks.dev/)
 
 Select a traffic reading to see capacity and the weekly trend for that time of day.
 

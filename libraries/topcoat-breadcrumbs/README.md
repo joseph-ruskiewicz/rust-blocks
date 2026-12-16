@@ -1,6 +1,6 @@
 # Topcoat Breadcrumbs
 
-[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+[Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
 Collapse long breadcrumb trails and navigate to ancestors.
 
@@ -45,7 +45,7 @@ Open http://127.0.0.1:39643/breadcrumbs. Add ?embed=1 to hide navigation and doc
 
 Edit the Rust components in [components/](components/), shared logic in [helpers/](helpers/), and browser assets in [assets/](assets/). The demo compiles these files directly.
 
-Run `cargo test --workspace --locked` from the libraries workspace. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
+Run `cargo test --locked -p breadcrumbs-demo` from this library’s directory. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
 
 MIT licensed.
 

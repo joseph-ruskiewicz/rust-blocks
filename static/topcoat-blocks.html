@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Install Topcoat Blocks · Rust Blocks</title>
+    <title>Install · Topcoat Blocks</title>
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="/style.css" />
     <style>
@@ -203,11 +203,11 @@
     <header>
       <nav>
         <a class="brand" href="/"
-          ><img src="/mark.svg" alt="" width="33" />Rust Blocks</a
+          ><img src="/mark.svg" alt="" width="33" />Topcoat Blocks</a
         ><a href="/#examples">Examples</a
         ><a href="/docs">Docs</a
         ><a
-          href="https://github.com/joseph-ruskiewicz/rust-blocks"
+          href="https://github.com/joseph-ruskiewicz/topcoat-blocks"
           >GitHub ↗</a
         >
       </nav>
@@ -263,7 +263,7 @@ cd my-app
 topcoat-blocks add data_grid date_range_picker form_wizard
 topcoat-blocks skills install codex grid calendar forms
 topcoat dev</code></pre>
-        <p>Run <code>topcoat-blocks list</code> to browse the catalog. Use <code>topcoat-blocks template dashboard</code> in a new location for a working example. Templates and skills work offline. <a href="https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/crates/topcoat-blocks">Read the CLI guide</a>.</p>
+        <p>Run <code>topcoat-blocks list</code> to browse the catalog. Use <code>topcoat-blocks template dashboard</code> in a new location for a working example. Templates and skills work offline. <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/crates/topcoat-blocks">Read the CLI guide</a>.</p>
         <h2>Use the Rust API</h2>
         <p>
           After installing <code>gantt_chart</code>, use its local helper module to
@@ -292,7 +292,7 @@ let plan = Schedule::new(vec![
           zone. Upload uses <code>file_upload</code>. For Prompt views with
           icons, enable Topcoat’s <code>icon-iconify</code> feature and
           <a
-            href="https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/build.rs"
+            href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/build.rs"
             >stage Lucide in build.rs</a
           >.
         </p>
@@ -356,7 +356,7 @@ let plan = Schedule::new(vec![
           : "Select a library to generate commands.";
         $("hint").textContent = cli
           ? "Run in a Topcoat UI app with the Topcoat Blocks CLI installed. This copies the selected components and their dependencies."
-          : "Run in your project directory. Selecting all libraries includes the rust-blocks guide.";
+          : "Run in your project directory. Selecting all libraries includes the topcoat-blocks guide.";
         $("modules").replaceChildren();
         for (const name of selected) {
           const row = document.createElement("div"),

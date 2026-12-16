@@ -36,4 +36,4 @@ view! {
 
 Test duplicate names, zero rows, deterministic results, adding a column, removing it and exporting JSON.
 
-[Documentation and demo](https://rustblocks.dev/databuilder) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-databuilder)
+[Documentation and demo](https://rustblocks.dev/databuilder) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-databuilder)
