@@ -6,6 +6,8 @@ Review delivery options and preview an order total without processing payments.
 
 [Live demo and documentation](https://rustblocks.dev/checkout)
 
+[![Topcoat Checkout demo](../../docs/screenshots/checkout.jpg)](https://rustblocks.dev/checkout)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

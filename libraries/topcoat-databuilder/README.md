@@ -6,6 +6,8 @@ Generate repeatable datasets with typed columns and JSON export.
 
 [Live demo and documentation](https://rustblocks.dev/databuilder)
 
+[![Topcoat Data Builder demo](../../docs/screenshots/databuilder.jpg)](https://rustblocks.dev/databuilder)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

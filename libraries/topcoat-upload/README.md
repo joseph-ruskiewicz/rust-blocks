@@ -6,6 +6,8 @@ Drag and drop uploads with previews and progress.
 
 [Live demo and documentation](https://rustblocks.dev/upload)
 
+[![Topcoat Upload demo](../../docs/screenshots/upload.jpg)](https://rustblocks.dev/upload)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

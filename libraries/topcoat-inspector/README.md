@@ -6,6 +6,8 @@ Browse nested JSON, search values and copy JSON Pointer paths.
 
 [Live demo and documentation](https://rustblocks.dev/inspector)
 
+[![Topcoat Inspector demo](../../docs/screenshots/inspector.jpg)](https://rustblocks.dev/inspector)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

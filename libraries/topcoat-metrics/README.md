@@ -6,6 +6,8 @@ Compare KPI trends, targets and changes across reporting periods.
 
 [Live demo and documentation](https://rustblocks.dev/metrics)
 
+[![Topcoat Metrics demo](../../docs/screenshots/metrics.jpg)](https://rustblocks.dev/metrics)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

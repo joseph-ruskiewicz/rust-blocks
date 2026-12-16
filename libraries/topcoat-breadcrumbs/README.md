@@ -6,6 +6,8 @@ Collapse long breadcrumb trails and navigate to ancestors.
 
 [Live demo and documentation](https://rustblocks.dev/breadcrumbs)
 
+[![Topcoat Breadcrumbs demo](../../docs/screenshots/breadcrumbs.jpg)](https://rustblocks.dev/breadcrumbs)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

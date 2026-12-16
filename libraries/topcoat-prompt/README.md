@@ -18,6 +18,8 @@ Your app manages the conversation and calls the model.
 The demo uses simulated data. The chart comes from [the charts library](https://rustblocks.dev/graph).
 [See how the chart fits into a reply](https://rustblocks.dev/prompt/blocks#block_chart_answer).
 
+[![Topcoat Prompt demo](../../docs/screenshots/prompt.jpg)](https://rustblocks.dev/prompt)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) and run the component command in a themed Topcoat UI app.

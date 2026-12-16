@@ -6,6 +6,8 @@ Syntax highlighting, line numbers and find and replace for source files.
 
 [Live demo and documentation](https://rustblocks.dev/code)
 
+[![Topcoat Code demo](../../docs/screenshots/code.jpg)](https://rustblocks.dev/code)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

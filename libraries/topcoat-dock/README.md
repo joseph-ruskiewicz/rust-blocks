@@ -6,6 +6,8 @@ Resizable workspaces with draggable tabs and custom panels.
 
 [Live demo and documentation](https://rustblocks.dev/dock)
 
+[![Topcoat Dock demo](../../docs/screenshots/dock.jpg)](https://rustblocks.dev/dock)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

@@ -6,6 +6,8 @@ Show online teammates, live cursors and editing status.
 
 [Live demo and documentation](https://rustblocks.dev/presence)
 
+[![Topcoat Presence demo](../../docs/screenshots/presence.jpg)](https://rustblocks.dev/presence)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

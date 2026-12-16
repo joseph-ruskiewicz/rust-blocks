@@ -6,6 +6,8 @@ Group, filter and export a project activity history.
 
 [Live demo and documentation](https://rustblocks.dev/activity)
 
+[![Topcoat Activity demo](../../docs/screenshots/activity.jpg)](https://rustblocks.dev/activity)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

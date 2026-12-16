@@ -6,6 +6,8 @@ Convert colors, build gradients and measure text contrast.
 
 [Live demo and documentation](https://rustblocks.dev/color)
 
+[![Topcoat Color demo](../../docs/screenshots/color.jpg)](https://rustblocks.dev/color)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

@@ -6,6 +6,8 @@ Crop, rotate, resize and filter images locally.
 
 [Live demo and documentation](https://rustblocks.dev/image)
 
+[![Topcoat Image demo](../../docs/screenshots/image.jpg)](https://rustblocks.dev/image)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

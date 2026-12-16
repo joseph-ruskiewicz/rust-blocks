@@ -6,6 +6,8 @@ Searchable, editable trees with drag and drop.
 
 [Live demo and documentation](https://rustblocks.dev/tree)
 
+[![Topcoat Tree demo](../../docs/screenshots/tree.jpg)](https://rustblocks.dev/tree)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

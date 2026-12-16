@@ -6,6 +6,8 @@ Nested AND and OR conditions for filtering records.
 
 [Live demo and documentation](https://rustblocks.dev/filters)
 
+[![Topcoat Filters demo](../../docs/screenshots/filters.jpg)](https://rustblocks.dev/filters)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

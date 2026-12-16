@@ -6,6 +6,8 @@ Reveal contextual actions in a dismissible nonmodal popup.
 
 [Live demo and documentation](https://rustblocks.dev/popover)
 
+[![Topcoat Popover demo](../../docs/screenshots/popover.jpg)](https://rustblocks.dev/popover)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

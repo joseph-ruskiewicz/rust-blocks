@@ -6,6 +6,8 @@ Filter and sort local data with a visual query builder.
 
 [Live demo and documentation](https://rustblocks.dev/query)
 
+[![Topcoat Query demo](../../docs/screenshots/query.jpg)](https://rustblocks.dev/query)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

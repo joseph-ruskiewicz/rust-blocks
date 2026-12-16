@@ -6,6 +6,8 @@ Draw compact line and area charts with accessible point values.
 
 [Live demo and documentation](https://rustblocks.dev/sparkline)
 
+[![Topcoat Sparkline demo](../../docs/screenshots/sparkline.jpg)](https://rustblocks.dev/sparkline)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

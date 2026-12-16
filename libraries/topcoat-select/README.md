@@ -6,6 +6,8 @@ Search grouped options and select one or more tags.
 
 [Live demo and documentation](https://rustblocks.dev/select)
 
+[![Topcoat Select demo](../../docs/screenshots/select.jpg)](https://rustblocks.dev/select)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

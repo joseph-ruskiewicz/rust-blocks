@@ -6,6 +6,8 @@ Toasts, progress updates and a notification center.
 
 [Live demo and documentation](https://rustblocks.dev/notify)
 
+[![Topcoat Notify demo](../../docs/screenshots/notify.jpg)](https://rustblocks.dev/notify)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

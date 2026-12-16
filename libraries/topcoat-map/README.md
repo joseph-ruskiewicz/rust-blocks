@@ -6,6 +6,8 @@ Interactive maps with clustered geographic markers.
 
 [Live demo and documentation](https://rustblocks.dev/map)
 
+[![Topcoat Map demo](../../docs/screenshots/map.jpg)](https://rustblocks.dev/map)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

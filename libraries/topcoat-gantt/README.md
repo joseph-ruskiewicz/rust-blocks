@@ -6,6 +6,8 @@ Plan tasks with dependencies, milestones and progress.
 
 [Live demo and documentation](https://rustblocks.dev/gantt)
 
+[![Topcoat Gantt demo](../../docs/screenshots/gantt.jpg)](https://rustblocks.dev/gantt)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

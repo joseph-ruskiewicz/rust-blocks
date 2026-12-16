@@ -6,6 +6,8 @@ Open a side panel for contextual details and actions.
 
 [Live demo and documentation](https://rustblocks.dev/drawer)
 
+[![Topcoat Drawer demo](../../docs/screenshots/drawer.jpg)](https://rustblocks.dev/drawer)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

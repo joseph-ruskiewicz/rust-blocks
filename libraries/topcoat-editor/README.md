@@ -6,6 +6,8 @@ Markdown editing with a Rust preview.
 
 [Live demo and documentation](https://rustblocks.dev/editor)
 
+[![Topcoat Editor demo](../../docs/screenshots/editor.jpg)](https://rustblocks.dev/editor)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

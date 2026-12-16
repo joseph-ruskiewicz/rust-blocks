@@ -6,6 +6,8 @@ Draw or type a signature and export SVG or PNG.
 
 [Live demo and documentation](https://rustblocks.dev/signature)
 
+[![Topcoat Signature demo](../../docs/screenshots/signature.jpg)](https://rustblocks.dev/signature)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

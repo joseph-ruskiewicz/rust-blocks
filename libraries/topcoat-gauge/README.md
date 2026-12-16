@@ -6,6 +6,8 @@ Compare a live reading against a target and warning threshold.
 
 [Live demo and documentation](https://rustblocks.dev/gauge)
 
+[![Topcoat Gauge demo](../../docs/screenshots/gauge.jpg)](https://rustblocks.dev/gauge)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

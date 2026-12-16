@@ -6,6 +6,8 @@ Editable spreadsheets with formulas and CSV import and export.
 
 [Live demo and documentation](https://rustblocks.dev/sheet)
 
+[![Topcoat Sheet demo](../../docs/screenshots/sheet.jpg)](https://rustblocks.dev/sheet)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

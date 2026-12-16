@@ -7,6 +7,8 @@
 Server-rendered tables for Topcoat. Search across displayed values, sort by typed
 Rust fields and page through results using ordinary GET forms. No JavaScript required.
 
+[![Topcoat Grid demo](../../docs/screenshots/grid.jpg)](https://rustblocks.dev/grid)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

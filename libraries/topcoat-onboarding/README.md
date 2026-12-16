@@ -6,6 +6,8 @@ Track setup steps, prerequisites and completion progress.
 
 [Live demo and documentation](https://rustblocks.dev/onboarding)
 
+[![Topcoat Onboarding demo](../../docs/screenshots/onboarding.jpg)](https://rustblocks.dev/onboarding)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

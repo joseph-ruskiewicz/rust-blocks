@@ -6,6 +6,8 @@ Drag dimensions to group records, aggregate values and inspect subtotals.
 
 [Live demo and documentation](https://rustblocks.dev/pivot)
 
+[![Topcoat Pivot demo](../../docs/screenshots/pivot.jpg)](https://rustblocks.dev/pivot)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

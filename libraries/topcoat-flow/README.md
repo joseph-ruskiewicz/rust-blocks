@@ -8,6 +8,8 @@ A Rust model for directed acyclic graphs and a Topcoat canvas for editing them.
 The model has no dependencies. Topcoat renders the initial diagram as HTML and SVG.
 The included browser script handles pan, zoom, selection, editing and layout.
 
+[![Topcoat Flow demo](../../docs/screenshots/flow.jpg)](https://rustblocks.dev/flow)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

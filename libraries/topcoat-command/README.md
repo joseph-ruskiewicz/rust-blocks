@@ -6,6 +6,8 @@ Searchable command palettes with keyboard shortcuts.
 
 [Live demo and documentation](https://rustblocks.dev/command)
 
+[![Topcoat Command demo](../../docs/screenshots/command.jpg)](https://rustblocks.dev/command)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

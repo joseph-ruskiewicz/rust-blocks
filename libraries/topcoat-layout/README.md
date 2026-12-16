@@ -6,6 +6,8 @@ Resizable, collapsible and reorderable panels.
 
 [Live demo and documentation](https://rustblocks.dev/layout)
 
+[![Topcoat Layout demo](../../docs/screenshots/layout.jpg)](https://rustblocks.dev/layout)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

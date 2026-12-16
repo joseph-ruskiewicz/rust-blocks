@@ -6,6 +6,8 @@ Navigate workspace sections with a collapsible sidebar.
 
 [Live demo and documentation](https://rustblocks.dev/sidebar)
 
+[![Topcoat Sidebar demo](../../docs/screenshots/sidebar.jpg)](https://rustblocks.dev/sidebar)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

@@ -6,6 +6,8 @@ Switch accessible panels with arrow keys and Home or End.
 
 [Live demo and documentation](https://rustblocks.dev/tabs)
 
+[![Topcoat Tabs demo](../../docs/screenshots/tabs.jpg)](https://rustblocks.dev/tabs)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

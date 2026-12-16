@@ -6,6 +6,8 @@ Browse images, audio and video with captions and keyboard navigation.
 
 [Live demo and documentation](https://rustblocks.dev/media)
 
+[![Topcoat Media demo](../../docs/screenshots/media.jpg)](https://rustblocks.dev/media)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

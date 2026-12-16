@@ -6,6 +6,8 @@ Accessible page tours with spotlighted targets and step navigation.
 
 [Live demo and documentation](https://rustblocks.dev/tour)
 
+[![Topcoat Tour demo](../../docs/screenshots/tour.jpg)](https://rustblocks.dev/tour)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

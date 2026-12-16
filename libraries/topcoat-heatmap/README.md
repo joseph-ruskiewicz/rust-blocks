@@ -6,6 +6,8 @@ Explore values in a labeled heatmap with a shared color scale.
 
 [Live demo and documentation](https://rustblocks.dev/heatmap)
 
+[![Topcoat Heatmap demo](../../docs/screenshots/heatmap.jpg)](https://rustblocks.dev/heatmap)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

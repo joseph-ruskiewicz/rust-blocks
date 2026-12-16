@@ -6,6 +6,8 @@ Build a sign-in and account menu around your identity provider.
 
 [Live demo and documentation](https://rustblocks.dev/auth)
 
+[![Topcoat Auth demo](../../docs/screenshots/auth.jpg)](https://rustblocks.dev/auth)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

@@ -6,6 +6,8 @@ Side-by-side and unified code comparisons.
 
 [Live demo and documentation](https://rustblocks.dev/diff)
 
+[![Topcoat Diff demo](../../docs/screenshots/diff.jpg)](https://rustblocks.dev/diff)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

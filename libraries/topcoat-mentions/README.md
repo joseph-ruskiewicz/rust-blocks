@@ -6,6 +6,8 @@ Complete handles inside a message with keyboard suggestions.
 
 [Live demo and documentation](https://rustblocks.dev/mentions)
 
+[![Topcoat Mentions demo](../../docs/screenshots/mentions.jpg)](https://rustblocks.dev/mentions)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

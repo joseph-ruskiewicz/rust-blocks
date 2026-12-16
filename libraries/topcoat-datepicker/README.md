@@ -6,6 +6,8 @@ Pick a single date or range with local times and presets.
 
 [Live demo and documentation](https://rustblocks.dev/datepicker)
 
+[![Topcoat Date Picker demo](../../docs/screenshots/datepicker.jpg)](https://rustblocks.dev/datepicker)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

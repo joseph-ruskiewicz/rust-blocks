@@ -22,6 +22,8 @@ markup, change the colors and style the charts with your existing theme.
 has zero dependencies. It calculates scales, ticks, stacks, SVG paths and pie slices
 without Topcoat or a browser.
 
+[![Topcoat Graph demo](../../docs/screenshots/graph.jpg)](https://rustblocks.dev/graph)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) and run the component command in a themed Topcoat UI app.

@@ -6,6 +6,8 @@ Sketch, annotate and arrange notes on a zoomable canvas.
 
 [Live demo and documentation](https://rustblocks.dev/whiteboard)
 
+[![Topcoat Whiteboard demo](../../docs/screenshots/whiteboard.jpg)](https://rustblocks.dev/whiteboard)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

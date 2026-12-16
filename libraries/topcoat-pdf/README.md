@@ -6,6 +6,8 @@ Read, search and annotate PDFs in your browser.
 
 [Live demo and documentation](https://rustblocks.dev/pdf)
 
+[![Topcoat PDF demo](../../docs/screenshots/pdf.jpg)](https://rustblocks.dev/pdf)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

@@ -6,6 +6,8 @@ Virtual file explorer with breadcrumbs, previews and drag and drop.
 
 [Live demo and documentation](https://rustblocks.dev/files)
 
+[![Topcoat Files demo](../../docs/screenshots/files.jpg)](https://rustblocks.dev/files)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

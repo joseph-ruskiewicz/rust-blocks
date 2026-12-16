@@ -6,6 +6,8 @@ Edit grouped preferences and review unsaved changes.
 
 [Live demo and documentation](https://rustblocks.dev/settings)
 
+[![Topcoat Settings demo](../../docs/screenshots/settings.jpg)](https://rustblocks.dev/settings)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

@@ -6,6 +6,8 @@ Present slides with keyboard controls, speaker notes and fullscreen mode.
 
 [Live demo and documentation](https://rustblocks.dev/slides)
 
+[![Topcoat Slides demo](../../docs/screenshots/slides.jpg)](https://rustblocks.dev/slides)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

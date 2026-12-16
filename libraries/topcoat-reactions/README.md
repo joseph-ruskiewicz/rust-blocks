@@ -6,6 +6,8 @@ Toggle named reactions and update counts for one viewer.
 
 [Live demo and documentation](https://rustblocks.dev/reactions)
 
+[![Topcoat Reactions demo](../../docs/screenshots/reactions.jpg)](https://rustblocks.dev/reactions)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

@@ -6,6 +6,8 @@ Draw freehand paths and shapes with undo, redo and PNG export.
 
 [Live demo and documentation](https://rustblocks.dev/canvas)
 
+[![Topcoat Canvas demo](../../docs/screenshots/canvas.jpg)](https://rustblocks.dev/canvas)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

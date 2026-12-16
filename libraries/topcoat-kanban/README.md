@@ -6,6 +6,8 @@ Project boards with card ordering and work limits.
 
 [Live demo and documentation](https://rustblocks.dev/kanban)
 
+[![Topcoat Kanban demo](../../docs/screenshots/kanban.jpg)](https://rustblocks.dev/kanban)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

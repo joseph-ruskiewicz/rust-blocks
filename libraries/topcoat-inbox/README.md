@@ -6,6 +6,8 @@ Search messages, filter unread conversations and archive threads.
 
 [Live demo and documentation](https://rustblocks.dev/inbox)
 
+[![Topcoat Inbox demo](../../docs/screenshots/inbox.jpg)](https://rustblocks.dev/inbox)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

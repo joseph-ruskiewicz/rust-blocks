@@ -6,6 +6,8 @@ Build paginated reports with page headers, footers and print layouts.
 
 [Live demo and documentation](https://rustblocks.dev/report)
 
+[![Topcoat Report demo](../../docs/screenshots/report.jpg)](https://rustblocks.dev/report)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

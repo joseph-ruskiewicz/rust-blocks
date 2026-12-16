@@ -6,6 +6,8 @@ Adjust quantities, remove items and calculate a subtotal.
 
 [Live demo and documentation](https://rustblocks.dev/cart)
 
+[![Topcoat Cart demo](../../docs/screenshots/cart.jpg)](https://rustblocks.dev/cart)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

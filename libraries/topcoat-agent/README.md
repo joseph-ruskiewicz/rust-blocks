@@ -6,6 +6,8 @@ Track task progress with pause, resume and cancellation controls.
 
 [Live demo and documentation](https://rustblocks.dev/agent)
 
+[![Topcoat Agent demo](../../docs/screenshots/agent.jpg)](https://rustblocks.dev/agent)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

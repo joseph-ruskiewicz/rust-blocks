@@ -6,6 +6,8 @@ Inspect, compare and download versioned text artifacts.
 
 [Live demo and documentation](https://rustblocks.dev/artifacts)
 
+[![Topcoat Artifacts demo](../../docs/screenshots/artifacts.jpg)](https://rustblocks.dev/artifacts)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

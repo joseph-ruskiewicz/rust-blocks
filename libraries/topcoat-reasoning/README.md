@@ -6,6 +6,8 @@ Show a reviewable decision summary with evidence and assumptions.
 
 [Live demo and documentation](https://rustblocks.dev/reasoning)
 
+[![Topcoat Reasoning demo](../../docs/screenshots/reasoning.jpg)](https://rustblocks.dev/reasoning)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

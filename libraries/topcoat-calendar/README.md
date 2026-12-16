@@ -8,6 +8,8 @@ A two-month date range picker for Topcoat. Choose two days in either order,
 enter dates directly, or use Last 7 days, Last 30 days, Month to date or Last
 month. The picker submits ordinary GET requests and works without JavaScript.
 
+[![Topcoat Calendar demo](../../docs/screenshots/calendar.jpg)](https://rustblocks.dev/calendar)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

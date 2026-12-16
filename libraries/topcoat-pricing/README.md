@@ -6,6 +6,8 @@ Compare monthly and annual plan prices with a billing toggle.
 
 [Live demo and documentation](https://rustblocks.dev/pricing)
 
+[![Topcoat Pricing demo](../../docs/screenshots/pricing.jpg)](https://rustblocks.dev/pricing)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

@@ -6,6 +6,8 @@ Confirm or cancel an action in a native modal dialog.
 
 [Live demo and documentation](https://rustblocks.dev/modal)
 
+[![Topcoat Modal demo](../../docs/screenshots/modal.jpg)](https://rustblocks.dev/modal)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

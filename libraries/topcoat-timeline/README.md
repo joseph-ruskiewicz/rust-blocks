@@ -6,6 +6,8 @@ Interactive Gantt charts with task dependencies.
 
 [Live demo and documentation](https://rustblocks.dev/timeline)
 
+[![Topcoat Timeline demo](../../docs/screenshots/timeline.jpg)](https://rustblocks.dev/timeline)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.

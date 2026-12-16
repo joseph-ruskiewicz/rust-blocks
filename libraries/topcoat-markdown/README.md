@@ -6,6 +6,8 @@ Render Markdown with a generated outline and downloadable source.
 
 [Live demo and documentation](https://rustblocks.dev/markdown)
 
+[![Topcoat Markdown demo](../../docs/screenshots/markdown.jpg)](https://rustblocks.dev/markdown)
+
 ## Install
 
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
