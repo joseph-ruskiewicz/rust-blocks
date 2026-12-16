@@ -26,8 +26,15 @@ const base = process.argv[2] || "https://rustblocks.dev";
       for (let i = 0; i < count; i++) {
         await file.selectOption({ index: i });
         assert((await code.textContent()).length > 80, label);
+        assert(await code.evaluate(el => {
+          const base = getComputedStyle(el).color;
+          return Array.from(el.querySelectorAll("span")).some(
+            token => getComputedStyle(token).color !== base,
+          );
+        }), label + " file " + i);
       }
       if (label === "prompt") {
+        assert.equal(await code.textContent(), promptSource.at(-1));
         await copy.click();
         assert.equal(
           await p.evaluate(() => navigator.clipboard.readText()),
@@ -38,6 +45,9 @@ const base = process.argv[2] || "https://rustblocks.dev";
       assert(await code.isHidden(), label);
       console.log("Passed", label);
     }
+    await p.goto(base + "/code/prompt.html");
+    await p.locator("code .rb-string").first().waitFor();
+    const promptSource = await p.locator("pre code").allTextContents();
     await p.goto(base);
     await p.locator("#prompt textarea").first().fill("Show signups");
     await verify(p.locator("#prompt"), "prompt");

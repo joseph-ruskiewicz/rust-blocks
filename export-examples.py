@@ -22,9 +22,12 @@ def publish(slug, title, files):
     for label, code in files:
         # The demo workspaces use local packages. The CLI installs sibling modules.
         code = re.sub(r"(?<![\w:])(topcoat_[a-z_]+)::", r"crate::components::\1::", code)
+        language = "js" if label.startswith("JavaScript") else {
+            ".js": "js", ".css": "css", ".toml": "toml",
+        }.get(Path(label).suffix, "rust")
         panels.append(f"""<section>
         <h2>{escape(label)} <button type="button">Copy</button></h2>
-        <pre tabindex="0"><code>{escape(code.strip())}</code></pre>
+        <pre tabindex="0"><code data-language="{language}">{escape(code.strip())}</code></pre>
         </section>""")
     back = "/" + slug[8:] if slug.startswith("topcoat-") else "/#" + ("examples" if slug in ("versions","calendar-example") else slug)
     if slug == "sales-dashboard":
@@ -55,6 +58,11 @@ pre{{overflow:auto;padding:20px;background:#192226;color:#edf4ef;border-radius:1
 <p>Install components with <a href="https://crates.io/crates/topcoat-blocks-cli">topcoat-blocks-cli</a>.
 <a href="/rust-blocks">Build an install command</a>.</p>
 {''.join(panels)}
+<script type="module">
+import {{ highlight }} from "/highlight.js";
+for (const code of document.querySelectorAll("code[data-language]"))
+  highlight(code, code.textContent, code.dataset.language);
+</script>
 <script>
 for(const button of document.querySelectorAll('button')) button.onclick=async()=>{{
  const code=button.closest('section').querySelector('code')

@@ -69,7 +69,10 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
       copy.disabled = true;
       code.textContent = "Loading source…";
       try {
-        const response = await fetch("/code/" + slug + ".html");
+        const [response, syntax] = await Promise.all([
+          fetch("/code/" + slug + ".html"),
+          import("/highlight.js").catch(() => null),
+        ]);
         if (!response.ok) throw Error();
         const page = new DOMParser().parseFromString(
           await response.text(),
@@ -77,12 +80,14 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
         );
         const docs = Array.from(page.querySelectorAll("section"), (s) => [
           s.querySelector("h2").firstChild.textContent.trim(),
-          s.querySelector("code").textContent,
+          s.querySelector("code"),
         ]);
         if (!docs.length) throw Error();
         docs.forEach(([title], i) => file.add(new Option(title, i)));
         file.onchange = () => {
-          code.textContent = docs[file.value][1];
+          const source = docs[file.value][1];
+          if (syntax) syntax.highlight(code, source.textContent, source.dataset.language);
+          else code.textContent = source.textContent;
           code.parentElement.scrollTo(0, 0);
           copy.textContent = "Copy";
         };

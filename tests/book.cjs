@@ -31,12 +31,24 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await $("#editor").waitFor();
     const f = p.frameLocator("#preview");
     await f.locator(".rbgauge").waitFor();
+    await $('[data-tab="css"]').click();
+    await $("#editor").fill(".example { color: red; }\n".repeat(80));
+    await $("#paint .rb-property").first().waitFor();
+    await $("#editor").evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await p.waitForFunction(() => {
+      const editor = document.querySelector("#editor");
+      return editor.scrollTop > 0 && editor.scrollTop === document.querySelector("#paint").scrollTop;
+    });
+    await $('[data-tab="html"]').click();
     await $("#editor").fill("<h1>Edited</h1>");
+    await $("#paint .rb-tag").first().waitFor();
+    assert.equal(await $("#paint").textContent(), "<h1>Edited</h1>");
     await f.locator("h1").filter({ hasText: "Edited" }).waitFor();
     await $('[data-tab="js"]').click();
     await $("#editor").fill(
       'document.querySelector("h1").textContent="Running"',
     );
+    await $("#paint .rb-string").first().waitFor();
     await f.getByText("Running").waitFor();
     await $("#editor").fill('throw Error("visible")');
     await $("#status.error").waitFor();

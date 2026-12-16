@@ -100,12 +100,15 @@
             </div>
           </div>
           <div id="panes">
-            <textarea
-              spellcheck="false"
-              id="editor"
-              aria-label="Example code"
-            ></textarea
-            ><iframe
+            <div class="editor-wrap">
+              <pre id="paint" aria-hidden="true"></pre>
+              <textarea
+                spellcheck="false"
+                id="editor"
+                aria-label="Example code"
+              ></textarea>
+            </div>
+            <iframe
               id="preview"
               title="Isolated example preview"
               sandbox="allow-scripts"

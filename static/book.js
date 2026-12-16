@@ -121,7 +121,8 @@ async function load() {
       text.match(/^# [^\n]+\n+([\s\S]*?)(?:\n\n|$)/m)?.[1] || item.summary;
     const snippet = text.match(/\x60{3}rust\n([\s\S]*?)\x60{3}/)?.[1];
     $("snippet").hidden = !snippet;
-    $("snippet").textContent = snippet || "";
+    if (highlight) highlight($("snippet"), snippet || "", "rust");
+    else $("snippet").textContent = snippet || "";
     $("modules").replaceChildren();
     for (const module of registry[current]) {
       const b = document.createElement("button");
@@ -146,9 +147,33 @@ async function load() {
     render();
   }
 }
+let highlight;
+const editor = $("editor"), paint = $("paint");
+function syncScroll() {
+  paint.scrollTop = editor.scrollTop;
+  paint.scrollLeft = editor.scrollLeft;
+}
+function paintEditor() {
+  if (!highlight) return;
+  highlight(paint, editor.value + (editor.value.endsWith("\n") ? " " : ""), tab);
+  editor.classList.add("painted");
+  syncScroll();
+}
+editor.addEventListener("scroll", syncScroll);
+new ResizeObserver(() => {
+  paint.style.width = editor.clientWidth + "px";
+  syncScroll();
+}).observe(editor);
+import("/highlight.js").then((syntax) => {
+  highlight = syntax.highlight;
+  if (docs) highlight($("snippet"), $("snippet").textContent, "rust");
+  else paintEditor();
+}).catch(() => {}); // Keep the plain textarea usable offline.
+
 function selectTab(key) {
   tab = key;
-  $("editor").value = draft[key];
+  editor.value = draft[key];
+  paintEditor();
   for (const b of document.querySelectorAll("[data-tab]"))
     b.setAttribute("aria-pressed", b.dataset.tab === key);
 }
@@ -283,7 +308,8 @@ $("copy").onclick = async () => {
 for (const b of document.querySelectorAll("[data-tab]"))
   b.onclick = () => selectTab(b.dataset.tab);
 $("editor").oninput = () => {
-  draft[tab] = $("editor").value;
+  draft[tab] = editor.value;
+  paintEditor();
   clearTimeout(timer);
   $("status").textContent = "Pending changes";
   if ($("auto").checked) timer = setTimeout(render, 420);
