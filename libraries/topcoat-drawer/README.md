@@ -1,5 +1,7 @@
 # Topcoat Drawer
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Open a side panel for contextual details and actions.
 
 [Live demo and documentation](https://rustblocks.dev/drawer)

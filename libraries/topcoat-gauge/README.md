@@ -1,5 +1,7 @@
 # Topcoat Gauge
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Compare a live reading against a target and warning threshold.
 
 [Live demo and documentation](https://rustblocks.dev/gauge)

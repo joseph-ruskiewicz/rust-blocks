@@ -1,5 +1,7 @@
 # Topcoat Reactions
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Toggle named reactions and update counts for one viewer.
 
 [Live demo and documentation](https://rustblocks.dev/reactions)

@@ -1,5 +1,7 @@
 # Topcoat PDF
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Read, search and annotate PDFs in your browser.
 
 [Live demo and documentation](https://rustblocks.dev/pdf)

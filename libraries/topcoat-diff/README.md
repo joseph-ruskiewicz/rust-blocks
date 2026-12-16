@@ -1,5 +1,7 @@
 # Topcoat Diff
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Side-by-side and unified code comparisons.
 
 [Live demo and documentation](https://rustblocks.dev/diff)

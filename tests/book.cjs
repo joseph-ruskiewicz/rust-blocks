@@ -22,6 +22,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     assert.deepEqual(await $("#method option").allTextContents(), [
       "Topcoat Blocks CLI", "Codex skill", "Claude Code skill", "Gemini CLI skill",
     ]);
+    const repo = "https://github.com/joseph-ruskiewicz/rust-blocks";
+    assert.equal(await $('nav a[href^="https:"]').getAttribute("href"), repo);
+    assert.equal(await $("#crate").getAttribute("href"), repo + "/tree/main/libraries/topcoat-gauge");
     await $("#method").selectOption({ label: "Codex skill" });
     assert.match(await $("#commands").innerText(), /codex gauge$/);
     await $("#play").click();

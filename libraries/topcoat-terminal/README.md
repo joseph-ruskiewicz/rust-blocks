@@ -1,5 +1,7 @@
 # Topcoat Terminal
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Streaming ANSI output and command history for browser terminals.
 
 [Live demo and documentation](https://rustblocks.dev/terminal)

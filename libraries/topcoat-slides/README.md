@@ -1,5 +1,7 @@
 # Topcoat Slides
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Present slides with keyboard controls, speaker notes and fullscreen mode.
 
 [Live demo and documentation](https://rustblocks.dev/slides)

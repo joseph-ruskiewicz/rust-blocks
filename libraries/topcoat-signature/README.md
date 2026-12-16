@@ -1,5 +1,7 @@
 # Topcoat Signature
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Draw or type a signature and export SVG or PNG.
 
 [Live demo and documentation](https://rustblocks.dev/signature)

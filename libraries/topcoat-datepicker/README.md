@@ -1,5 +1,7 @@
 # Topcoat Datepicker
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Pick a single date or range with local times and presets.
 
 [Live demo and documentation](https://rustblocks.dev/datepicker)

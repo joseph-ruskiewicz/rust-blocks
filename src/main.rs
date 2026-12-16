@@ -95,12 +95,13 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <a href="/templates">"Templates"</a>
             <a href="#examples">"Examples"</a>
             <a href="#start">"Get started"</a>
+            <a href="https://github.com/joseph-ruskiewicz/rust-blocks">"GitHub ↗"</a>
             <button id="theme" aria-label="Dark mode" aria-pressed="false">icon(data:iconify_icon!("lucide:moon"))</button>
         </nav></header>
         <main id="home">
         <section class="hero">
             <h1>"UI components for Rust"</h1>
-            <p>"Build Topcoat apps with 65 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/rust-blocks">"choose features in rust-blocks"</a>"."</p>
+            <p>"Build Topcoat apps with 65 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/rust-blocks">"build an install command"</a>"."</p>
             <div class="actions">
                 for (href, glyph, label) in [
                     ("/prompt", iconify_icon!("lucide:message-square"), "topcoat-prompt"),

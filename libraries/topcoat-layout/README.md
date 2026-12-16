@@ -1,5 +1,7 @@
 # Topcoat Layout
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Resizable, collapsible and reorderable panels.
 
 [Live demo and documentation](https://rustblocks.dev/layout)

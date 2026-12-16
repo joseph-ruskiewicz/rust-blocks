@@ -1,5 +1,7 @@
 # Topcoat Notify
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Toasts, progress updates and a notification center.
 
 [Live demo and documentation](https://rustblocks.dev/notify)

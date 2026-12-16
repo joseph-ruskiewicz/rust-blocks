@@ -1,5 +1,7 @@
 # Topcoat Kanban
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Project boards with card ordering and work limits.
 
 [Live demo and documentation](https://rustblocks.dev/kanban)

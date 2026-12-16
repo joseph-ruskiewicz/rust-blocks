@@ -1,5 +1,7 @@
 # Topcoat Canvas
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Draw freehand paths and shapes with undo, redo and PNG export.
 
 [Live demo and documentation](https://rustblocks.dev/canvas)

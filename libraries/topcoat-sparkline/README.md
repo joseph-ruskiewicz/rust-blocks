@@ -1,5 +1,7 @@
 # Topcoat Sparkline
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Draw compact line and area charts with accessible point values.
 
 [Live demo and documentation](https://rustblocks.dev/sparkline)

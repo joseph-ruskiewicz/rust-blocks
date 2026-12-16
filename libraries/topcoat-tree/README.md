@@ -1,5 +1,7 @@
 # Topcoat Tree
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Searchable, editable trees with drag and drop.
 
 [Live demo and documentation](https://rustblocks.dev/tree)

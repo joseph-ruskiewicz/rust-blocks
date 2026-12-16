@@ -1,5 +1,7 @@
 # Topcoat Modal
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Confirm or cancel an action in a native modal dialog.
 
 [Live demo and documentation](https://rustblocks.dev/modal)

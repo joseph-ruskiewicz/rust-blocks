@@ -1,5 +1,7 @@
 # Topcoat Metrics
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Compare KPI trends, targets and changes across reporting periods.
 
 [Live demo and documentation](https://rustblocks.dev/metrics)

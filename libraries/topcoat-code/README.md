@@ -1,5 +1,7 @@
 # Topcoat Code
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Syntax highlighting, line numbers and find and replace for source files.
 
 [Live demo and documentation](https://rustblocks.dev/code)

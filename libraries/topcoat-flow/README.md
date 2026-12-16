@@ -1,5 +1,7 @@
 # Topcoat Flow
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 [Interactive editor and documentation](https://rustblocks.dev/flow)
 
 A Rust model for directed acyclic graphs and a Topcoat canvas for editing them.

@@ -1,5 +1,7 @@
 # Topcoat Artifacts
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Inspect, compare and download versioned text artifacts.
 
 [Live demo and documentation](https://rustblocks.dev/artifacts)

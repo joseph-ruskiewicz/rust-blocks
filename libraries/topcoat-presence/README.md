@@ -1,5 +1,7 @@
 # Topcoat Presence
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Show online teammates, live cursors and editing status.
 
 [Live demo and documentation](https://rustblocks.dev/presence)

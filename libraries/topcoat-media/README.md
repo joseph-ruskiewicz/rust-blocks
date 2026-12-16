@@ -1,5 +1,7 @@
 # Topcoat Media
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Browse images, audio and video with captions and keyboard navigation.
 
 [Live demo and documentation](https://rustblocks.dev/media)

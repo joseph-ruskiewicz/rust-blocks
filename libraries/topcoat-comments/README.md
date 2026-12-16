@@ -1,5 +1,7 @@
 # Topcoat Comments
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Anchor discussions to tasks with replies, mentions, reactions and resolution.
 
 [Live demo and documentation](https://rustblocks.dev/comments)

@@ -1,5 +1,7 @@
 # Topcoat Agent
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Track task progress with pause, resume and cancellation controls.
 
 [Live demo and documentation](https://rustblocks.dev/agent)

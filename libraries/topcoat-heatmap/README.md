@@ -1,5 +1,7 @@
 # Topcoat Heatmap
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Explore values in a labeled heatmap with a shared color scale.
 
 [Live demo and documentation](https://rustblocks.dev/heatmap)

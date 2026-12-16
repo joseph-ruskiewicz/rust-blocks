@@ -1,5 +1,7 @@
 # Topcoat Checkout
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Review delivery options and preview an order total without processing payments.
 
 [Live demo and documentation](https://rustblocks.dev/checkout)

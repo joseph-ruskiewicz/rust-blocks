@@ -1,5 +1,7 @@
 # topcoat-prompt
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 **28 AI chat components for [Topcoat](https://github.com/tokio-rs/topcoat), written in Rust.**
 Stream Markdown, show tool calls, and let people switch between answers.
 The Topcoat Blocks CLI copies the components you choose into your app as editable Rust source.

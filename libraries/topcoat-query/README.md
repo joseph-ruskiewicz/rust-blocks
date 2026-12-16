@@ -1,5 +1,7 @@
 # Topcoat Query
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Filter and sort local data with a visual query builder.
 
 [Live demo and documentation](https://rustblocks.dev/query)

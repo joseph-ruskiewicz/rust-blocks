@@ -1,5 +1,7 @@
 # topcoat-calendar
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 [Documentation and live demo](https://rustblocks.dev/calendar)
 
 A two-month date range picker for Topcoat. Choose two days in either order,

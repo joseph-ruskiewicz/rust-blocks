@@ -1,5 +1,7 @@
 # topcoat-grid
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 [Documentation and live demo](https://rustblocks.dev/grid) · [Rust API](https://rustblocks.dev/grid#api)
 
 Server-rendered tables for Topcoat. Search across displayed values, sort by typed

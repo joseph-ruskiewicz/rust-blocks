@@ -1,5 +1,7 @@
 # topcoat-graph
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Build bar, line, area and pie charts in Rust. [Topcoat](https://github.com/tokio-rs/topcoat)
 renders the SVG, HTML labels and accessible data tables on the server. Add its browser
 runtime for tooltips on hover and keyboard focus.

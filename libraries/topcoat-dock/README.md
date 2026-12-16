@@ -1,5 +1,7 @@
 # Topcoat Dock
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Resizable workspaces with draggable tabs and custom panels.
 
 [Live demo and documentation](https://rustblocks.dev/dock)

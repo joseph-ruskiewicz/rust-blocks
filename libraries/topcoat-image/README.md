@@ -1,5 +1,7 @@
 # Topcoat Image
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Crop, rotate, resize and filter images locally.
 
 [Live demo and documentation](https://rustblocks.dev/image)

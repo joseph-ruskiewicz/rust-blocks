@@ -1,5 +1,7 @@
 # Topcoat Cart
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Adjust quantities, remove items and calculate a subtotal.
 
 [Live demo and documentation](https://rustblocks.dev/cart)

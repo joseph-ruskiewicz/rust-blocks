@@ -1,5 +1,7 @@
 # Topcoat Sidebar
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Navigate workspace sections with a collapsible sidebar.
 
 [Live demo and documentation](https://rustblocks.dev/sidebar)

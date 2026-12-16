@@ -1,5 +1,7 @@
 # Topcoat Databuilder
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Generate repeatable datasets with typed columns and JSON export.
 
 [Live demo and documentation](https://rustblocks.dev/databuilder)

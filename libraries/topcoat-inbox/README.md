@@ -1,5 +1,7 @@
 # Topcoat Inbox
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Search messages, filter unread conversations and archive threads.
 
 [Live demo and documentation](https://rustblocks.dev/inbox)

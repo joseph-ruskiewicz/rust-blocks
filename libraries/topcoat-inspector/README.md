@@ -1,5 +1,7 @@
 # Topcoat Inspector
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Browse nested JSON, search values and copy JSON Pointer paths.
 
 [Live demo and documentation](https://rustblocks.dev/inspector)

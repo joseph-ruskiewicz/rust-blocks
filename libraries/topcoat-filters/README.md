@@ -1,5 +1,7 @@
 # Topcoat Filters
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Nested AND and OR conditions for filtering records.
 
 [Live demo and documentation](https://rustblocks.dev/filters)

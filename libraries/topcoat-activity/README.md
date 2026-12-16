@@ -1,5 +1,7 @@
 # Topcoat Activity
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Group, filter and export a project activity history.
 
 [Live demo and documentation](https://rustblocks.dev/activity)

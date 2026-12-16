@@ -1,5 +1,7 @@
 # Topcoat Markdown
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Render Markdown with a generated outline and downloadable source.
 
 [Live demo and documentation](https://rustblocks.dev/markdown)

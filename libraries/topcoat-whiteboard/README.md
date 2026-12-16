@@ -1,5 +1,7 @@
 # Topcoat Whiteboard
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Sketch, annotate and arrange notes on a zoomable canvas.
 
 [Live demo and documentation](https://rustblocks.dev/whiteboard)

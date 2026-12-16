@@ -1,5 +1,7 @@
 # Topcoat Files
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Virtual file explorer with breadcrumbs, previews and drag and drop.
 
 [Live demo and documentation](https://rustblocks.dev/files)

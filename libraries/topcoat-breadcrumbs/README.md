@@ -1,5 +1,7 @@
 # Topcoat Breadcrumbs
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Collapse long breadcrumb trails and navigate to ancestors.
 
 [Live demo and documentation](https://rustblocks.dev/breadcrumbs)

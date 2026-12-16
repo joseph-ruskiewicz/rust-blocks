@@ -1,5 +1,7 @@
 # Topcoat Report
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Build paginated reports with page headers, footers and print layouts.
 
 [Live demo and documentation](https://rustblocks.dev/report)

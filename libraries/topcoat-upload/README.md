@@ -1,5 +1,7 @@
 # Topcoat Upload
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Drag and drop uploads with previews and progress.
 
 [Live demo and documentation](https://rustblocks.dev/upload)

@@ -1,5 +1,7 @@
 # Topcoat Gantt
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Plan tasks with dependencies, milestones and progress.
 
 [Live demo and documentation](https://rustblocks.dev/gantt)

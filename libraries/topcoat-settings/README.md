@@ -1,5 +1,7 @@
 # Topcoat Settings
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Edit grouped preferences and review unsaved changes.
 
 [Live demo and documentation](https://rustblocks.dev/settings)

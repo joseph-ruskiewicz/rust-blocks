@@ -1,5 +1,7 @@
 # Topcoat Popover
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Reveal contextual actions in a dismissible nonmodal popup.
 
 [Live demo and documentation](https://rustblocks.dev/popover)

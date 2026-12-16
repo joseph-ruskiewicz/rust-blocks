@@ -1,5 +1,7 @@
 # Topcoat Color
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Convert colors, build gradients and measure text contrast.
 
 [Live demo and documentation](https://rustblocks.dev/color)

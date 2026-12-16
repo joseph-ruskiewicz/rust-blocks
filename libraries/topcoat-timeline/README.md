@@ -1,5 +1,7 @@
 # Topcoat Timeline
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Interactive Gantt charts with task dependencies.
 
 [Live demo and documentation](https://rustblocks.dev/timeline)

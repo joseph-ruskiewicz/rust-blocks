@@ -1,5 +1,7 @@
 # Topcoat Select
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Search grouped options and select one or more tags.
 
 [Live demo and documentation](https://rustblocks.dev/select)

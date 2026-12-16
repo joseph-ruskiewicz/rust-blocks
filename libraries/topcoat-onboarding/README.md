@@ -1,5 +1,7 @@
 # Topcoat Onboarding
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Track setup steps, prerequisites and completion progress.
 
 [Live demo and documentation](https://rustblocks.dev/onboarding)

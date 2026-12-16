@@ -1,5 +1,7 @@
 # Topcoat Editor
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Markdown editing with a Rust preview.
 
 [Live demo and documentation](https://rustblocks.dev/editor)

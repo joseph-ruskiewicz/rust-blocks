@@ -1,5 +1,7 @@
 # Topcoat Mentions
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Complete handles inside a message with keyboard suggestions.
 
 [Live demo and documentation](https://rustblocks.dev/mentions)

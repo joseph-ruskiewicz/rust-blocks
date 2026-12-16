@@ -1,5 +1,7 @@
 # Topcoat Pivot
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Drag dimensions to group records, aggregate values and inspect subtotals.
 
 [Live demo and documentation](https://rustblocks.dev/pivot)

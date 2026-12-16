@@ -1,5 +1,7 @@
 # Topcoat Tabs
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Switch accessible panels with arrow keys and Home or End.
 
 [Live demo and documentation](https://rustblocks.dev/tabs)

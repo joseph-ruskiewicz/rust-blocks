@@ -1,5 +1,7 @@
 # Topcoat Pricing
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Compare monthly and annual plan prices with a billing toggle.
 
 [Live demo and documentation](https://rustblocks.dev/pricing)

@@ -97,6 +97,7 @@ async function load() {
   $("open").href = "/" + current;
   $("source").href = $("rust").href = "/code/" + item.source + ".html";
   for (const a of document.querySelectorAll("nav a")) {
+    if (a.origin !== location.origin) continue;
     const target = a.pathname.slice(1);
     if (target === mode) a.setAttribute("aria-current", "page");
     if (target !== "templates")

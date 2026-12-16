@@ -1,5 +1,7 @@
 # Topcoat Tour
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Accessible page tours with spotlighted targets and step navigation.
 
 [Live demo and documentation](https://rustblocks.dev/tour)

@@ -1,5 +1,7 @@
 # Topcoat Auth
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Build a sign-in and account menu around your identity provider.
 
 [Live demo and documentation](https://rustblocks.dev/auth)

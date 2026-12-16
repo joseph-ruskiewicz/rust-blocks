@@ -1,5 +1,7 @@
 # Topcoat Sheet
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Editable spreadsheets with formulas and CSV import and export.
 
 [Live demo and documentation](https://rustblocks.dev/sheet)

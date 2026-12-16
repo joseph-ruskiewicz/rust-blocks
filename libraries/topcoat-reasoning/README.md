@@ -1,5 +1,7 @@
 # Topcoat Reasoning
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Show a reviewable decision summary with evidence and assumptions.
 
 [Live demo and documentation](https://rustblocks.dev/reasoning)

@@ -1,5 +1,7 @@
 # Topcoat Map
 
+[Rust Blocks on GitHub](https://github.com/joseph-ruskiewicz/rust-blocks)
+
 Interactive maps with clustered geographic markers.
 
 [Live demo and documentation](https://rustblocks.dev/map)
