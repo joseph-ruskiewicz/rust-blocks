@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-databuilder.components.data_builder]
-hash = "sha256:25c69c276adc7135c97514c063b52a47327bfd9e676b0ae2daedc566135708a4"
-file = "src/components/data_builder.rs"

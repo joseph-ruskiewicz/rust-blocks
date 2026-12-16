@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-presence.components.presence_bar]
-hash = "sha256:0e9218e868c9a3f614718c27b4dc69218dfc08219a5e5da65cbd82714dd092d1"
-file = "src/components/presence_bar.rs"

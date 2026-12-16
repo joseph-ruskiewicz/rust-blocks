@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_pivot::*;
+use crate::components::topcoat_pivot::*;
 
 #[route(GET "./pivot.js")]
 async fn script(cx: &Cx) -> Result<Response> {

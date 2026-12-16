@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-report.components.print_report]
-hash = "sha256:1429398d602172449cdce9e0b0223d1146f0ff0cba431acf31122d1ef81c5147"
-file = "src/components/print_report.rs"

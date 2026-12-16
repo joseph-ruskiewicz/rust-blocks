@@ -1971,10 +1971,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-tour"
-version = "0.1.0"
-
-[[package]]
 name = "topcoat-ui-registry"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2027,7 +2023,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-tour",
  "vercel_runtime",
 ]
 

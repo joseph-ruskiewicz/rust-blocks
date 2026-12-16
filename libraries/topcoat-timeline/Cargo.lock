@@ -1479,9 +1479,9 @@ dependencies = [
 name = "timeline-demo"
 version = "0.1.0"
 dependencies = [
+ "time",
  "tokio",
  "topcoat",
- "topcoat-timeline",
  "vercel_runtime",
 ]
 
@@ -1978,13 +1978,6 @@ dependencies = [
  "thiserror",
  "topcoat-core",
  "ureq",
-]
-
-[[package]]
-name = "topcoat-timeline"
-version = "0.1.1"
-dependencies = [
- "time",
 ]
 
 [[package]]

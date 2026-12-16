@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-pivot.components.pivot_table]
-hash = "sha256:10445975dea6d37566b2c24b57751e39c521b2405749b794e40b861b39b86dd7"
-file = "src/components/pivot_table.rs"

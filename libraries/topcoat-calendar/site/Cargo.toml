@@ -7,11 +7,8 @@ publish = false
 [dependencies]
 vercel_runtime = "2.4.1"
 time = "0.3.55"
-topcoat-graph = { path = "../../topcoat-graph/crates/topcoat-graph" }
-topcoat-grid = { path = "../../topcoat-grid/crates/topcoat-grid" }
 topcoat = { version = "0.12.1", features = ["tailwind","ui"] }
 tokio = { version = "1", features = ["rt-multi-thread","macros"] }
-topcoat-calendar = { path = "../crates/topcoat-calendar" }
 
 [build-dependencies]
 topcoat = { version = "0.12.1", default-features = false, features = ["tailwind"] }

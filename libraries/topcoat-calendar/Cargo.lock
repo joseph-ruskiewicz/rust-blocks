@@ -174,9 +174,6 @@ dependencies = [
  "time",
  "tokio",
  "topcoat",
- "topcoat-calendar",
- "topcoat-graph",
- "topcoat-grid",
  "vercel_runtime",
 ]
 
@@ -1692,13 +1689,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-calendar"
-version = "0.1.1"
-dependencies = [
- "time",
-]
-
-[[package]]
 name = "topcoat-cookie"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1791,14 +1781,6 @@ dependencies = [
  "syn 3.0.10",
  "topcoat-font-grammar",
 ]
-
-[[package]]
-name = "topcoat-graph"
-version = "0.1.2"
-
-[[package]]
-name = "topcoat-grid"
-version = "0.1.0"
 
 [[package]]
 name = "topcoat-icon"

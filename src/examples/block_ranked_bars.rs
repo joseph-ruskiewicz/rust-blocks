@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, attributes, component, view},
 };
-use topcoat_graph::Orientation;
+use crate::components::topcoat_graph::Orientation;
 
 use crate::components::{
     bar_chart::bar_chart,

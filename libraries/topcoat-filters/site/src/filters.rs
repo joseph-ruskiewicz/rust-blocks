@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_filters::*;
+use crate::components::topcoat_filters::*;
 
 #[route(GET "./filters.js")]
 async fn script(cx: &Cx) -> Result<Response> {

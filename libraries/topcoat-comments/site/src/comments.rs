@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_comments::*;
+use crate::components::topcoat_comments::*;
 
 #[route(GET "./comments.js")]
 async fn script(cx: &Cx) -> Result<Response> {

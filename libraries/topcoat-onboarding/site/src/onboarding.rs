@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_onboarding::*;
+use crate::components::topcoat_onboarding::*;
 
 #[route(GET "./onboarding.js")]
 async fn script(cx: &Cx) -> Result<Response> {

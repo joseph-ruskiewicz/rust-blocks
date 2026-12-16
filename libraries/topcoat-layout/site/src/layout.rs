@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_layout::*;
+use crate::components::topcoat_layout::*;
 
 #[route(GET "./layout.js")]
 async fn script(cx: &Cx) -> Result<Response> {

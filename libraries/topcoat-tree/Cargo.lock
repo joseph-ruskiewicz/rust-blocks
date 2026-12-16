@@ -1750,13 +1750,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-editor"
-version = "0.1.1"
-dependencies = [
- "pulldown-cmark",
-]
-
-[[package]]
 name = "topcoat-font"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1996,10 +1989,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-tree"
-version = "0.1.1"
-
-[[package]]
 name = "topcoat-ui-registry"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2112,10 +2101,9 @@ checksum = "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
 name = "tree-demo"
 version = "0.1.0"
 dependencies = [
+ "pulldown-cmark",
  "tokio",
  "topcoat",
- "topcoat-editor",
- "topcoat-tree",
  "vercel_runtime",
 ]
 

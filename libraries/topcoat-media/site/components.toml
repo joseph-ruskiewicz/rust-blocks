@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-media.components.media_gallery]
-hash = "sha256:c4c4f0b7b145da7363eff1f277931ec78490541b91aeea73fdb929c6bc2fe78b"
-file = "src/components/media_gallery.rs"

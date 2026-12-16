@@ -1,7 +1,3 @@
 # Topcoat UI install state. Managed by `topcoat ui`.
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-terminal.components.terminal_console]
-hash = "sha256:0743e551ec8dcef58e4d83c601185f0ac4b09e5f9949ee852acdd4653a717732"
-file = "src/components/terminal_console.rs"

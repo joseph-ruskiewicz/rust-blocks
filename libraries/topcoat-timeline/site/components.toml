@@ -1,7 +1,3 @@
 # Topcoat UI install state. Managed by `topcoat ui`.
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-timeline.components.project_timeline]
-hash = "sha256:6ba8e873754975a0b323a45f30de34c84508aa07d33f9a5729ce65401c34fc5d"
-file = "src/components/project_timeline.rs"

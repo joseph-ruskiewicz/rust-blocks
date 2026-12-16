@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_inspector::*;
+use crate::components::topcoat_inspector::*;
 
 #[route(GET "./inspector.js")]
 async fn script(cx: &Cx) -> Result<Response> {

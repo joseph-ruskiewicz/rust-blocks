@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_sparkline::*;
+use crate::components::topcoat_sparkline::*;
 
 #[route(GET "./sparkline.js")]
 async fn script(cx: &Cx) -> Result<Response> {

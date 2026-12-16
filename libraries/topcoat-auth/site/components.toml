@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-auth.components.auth_panel]
-hash = "sha256:03aee72dada000c2daa918e9135423f62a1d26a0bda60b6d86878ff8390388eb"
-file = "src/components/auth_panel.rs"

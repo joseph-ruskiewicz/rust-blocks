@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_timeline::*;
+use crate::components::topcoat_timeline::*;
 
 #[route(GET "./timeline.js")]
 async fn script(cx: &Cx) -> Result<Response> {

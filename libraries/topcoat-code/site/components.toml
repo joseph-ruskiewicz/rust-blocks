@@ -1,7 +1,3 @@
 # Topcoat UI install state. Managed by `topcoat ui`.
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-code.components.code_editor]
-hash = "sha256:bf8d27e040aa914231f4afb067ce82054e0e82fab1de8f1f263cec3162881a66"
-file = "src/components/code_editor.rs"

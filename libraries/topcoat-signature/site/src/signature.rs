@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_signature::*;
+use crate::components::topcoat_signature::*;
 
 #[route(GET "./signature.js")]
 async fn script(cx: &Cx) -> Result<Response> {

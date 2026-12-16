@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-markdown.components.markdown_reader]
-hash = "sha256:d55d4282c8cd9bb6a7ceedbd0a0693886c38827051e518091fd3598597c784cb"
-file = "src/components/markdown_reader.rs"

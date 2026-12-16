@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_sheet::*;
+use crate::components::topcoat_sheet::*;
 
 #[route(GET "./sheet.js")]
 async fn script(cx: &Cx) -> Result<Response> {

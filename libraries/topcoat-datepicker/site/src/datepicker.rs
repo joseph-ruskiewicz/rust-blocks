@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_datepicker::*;
+use crate::components::topcoat_datepicker::*;
 
 #[route(GET "./datepicker.js")]
 async fn script(cx: &Cx) -> Result<Response> {

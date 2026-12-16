@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_modal::*;
+use crate::components::topcoat_modal::*;
 
 #[route(GET "./modal.js")]
 async fn script(cx: &Cx) -> Result<Response> {

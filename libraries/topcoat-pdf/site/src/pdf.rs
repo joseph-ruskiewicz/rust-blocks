@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_pdf::*;
+use crate::components::topcoat_pdf::*;
 
 #[route(GET "./pdf.js")]
 async fn script(cx: &Cx) -> Result<Response> {

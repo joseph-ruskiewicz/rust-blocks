@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_kanban::*;
+use crate::components::topcoat_kanban::*;
 
 #[route(GET "./kanban.js")]
 async fn script(cx: &Cx) -> Result<Response> {

@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_databuilder::*;
+use crate::components::topcoat_databuilder::*;
 
 #[route(GET "./databuilder.js")]
 async fn script(cx: &Cx) -> Result<Response> {

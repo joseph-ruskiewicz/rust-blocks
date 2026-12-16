@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_diff::*;
+use crate::components::topcoat_diff::*;
 
 #[route(GET "./diff.js")]
 async fn script(cx: &Cx) -> Result<Response> {

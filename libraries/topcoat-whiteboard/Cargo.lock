@@ -2018,10 +2018,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-whiteboard"
-version = "0.1.0"
-
-[[package]]
 name = "tower"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2303,7 +2299,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-whiteboard",
  "vercel_runtime",
 ]
 

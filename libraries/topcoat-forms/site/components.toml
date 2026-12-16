@@ -1,7 +1,3 @@
 # Topcoat UI install state. Managed by `topcoat ui`.
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-forms.components.form_wizard]
-hash = "sha256:7de3ed3541bcae849366fbe4f0a2250a51fc59beae7ac9b5ab9a00eaebdcf4e4"
-file = "src/components/form_wizard.rs"

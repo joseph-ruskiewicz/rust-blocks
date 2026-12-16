@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-breadcrumbs.components.breadcrumb_trail]
-hash = "sha256:5a1320341a8358b5a5807a3aa286ae7b390b522b790f56e9376424920eb8f627"
-file = "src/components/breadcrumb_trail.rs"

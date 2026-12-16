@@ -8,9 +8,6 @@ license = "MIT"
 [dependencies]
 topcoat = { version = "0.12.1", features = ["icon-iconify","tailwind","ui"] }
 tokio = { version = "1", features = ["rt-multi-thread","macros"] }
-topcoat-prompt = { path = "libraries/topcoat-prompt/crates/topcoat-prompt" }
-topcoat-graph = { path = "libraries/topcoat-graph/crates/topcoat-graph" }
-topcoat-grid = { path = "libraries/topcoat-grid/crates/topcoat-grid" }
 
 [build-dependencies]
 topcoat = { version = "0.12.1", default-features = false, features = ["icon-iconify","tailwind"] }

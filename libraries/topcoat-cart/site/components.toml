@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-cart.components.shopping_cart]
-hash = "sha256:cfd191097e8301714d2269497179d702443b8b83dc6eb6cec9beef440b53cc71"
-file = "src/components/shopping_cart.rs"

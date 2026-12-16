@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-pdf.components.pdf_viewer]
-hash = "sha256:b11ff61c4e781077de024d2acd89620c6146ced3bb04c2ce2b87512c5d03b2aa"
-file = "src/components/pdf_viewer.rs"

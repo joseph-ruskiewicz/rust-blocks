@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_tabs::*;
+use crate::components::topcoat_tabs::*;
 
 #[route(GET "./tabs.js")]
 async fn script(cx: &Cx) -> Result<Response> {

@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_auth::*;
+use crate::components::topcoat_auth::*;
 
 #[route(GET "./auth.js")]
 async fn script(cx: &Cx) -> Result<Response> {

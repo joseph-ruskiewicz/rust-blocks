@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_slides::*;
+use crate::components::topcoat_slides::*;
 
 #[route(GET "./slides.js")]
 async fn script(cx: &Cx) -> Result<Response> {

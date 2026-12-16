@@ -1,16 +1,8 @@
 #!/bin/sh
+# Compile every demo and run the tests embedded in its components and helpers.
 set -eu
-cd "$(dirname "$0")/../crates/rust-blocks"
-cargo test --locked
-test "$(cargo tree --locked -e normal --depth 1 | wc -l | tr -d ' ')" = 1
-features=$(sed -n 's/^topcoat-\([a-z]*\) = {.*optional = true.*/\1/p' Cargo.toml)
-test "$(printf '%s\n' "$features" | wc -l | tr -d ' ')" = 65
-for name in $features; do
-    cargo check --quiet --locked --features "$name"
-    enabled=$(cargo tree --locked -e normal --depth 1 --features "$name" --prefix none | awk '/^topcoat-/ {print $1}')
-    test "$enabled" = "topcoat-$name"
-    echo "Verified $name"
+cd "$(dirname "$0")/.."
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target/static-demos}"
+for manifest in Cargo.toml libraries/Cargo.toml libraries/topcoat-*/Cargo.toml; do
+    cargo test --locked --workspace --manifest-path "$manifest"
 done
-test "$(cargo tree --locked -e normal --depth 1 --features all --prefix none | grep -c '^topcoat-')" = 65
-cargo test --locked --features all
-cargo clippy --locked --all-targets --all-features -- -D warnings

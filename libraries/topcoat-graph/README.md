@@ -241,28 +241,12 @@ chart still gets an axis. `xy_layout` does the same for line and area charts and
 
 ## Development
 
-- `crates/topcoat-graph/src` is the geometry module.
-- `crates/topcoat-graph/registry` holds the component sources and `registry.toml`. No crate
-  compiles them here.
-- `site` is the docs site. It installs every component, so it is also their compile and
-  test check. `site/src/catalog.rs` lists each page's examples, which are files in
-  `site/src/examples/`.
+- [helpers/](helpers/) contains the chart geometry.
+- [components/](components/) contains the charts listed in [registry.toml](registry.toml).
+- [site/](site/) compiles the shared source files and runs the documentation examples.
 
-Run the site:
-
-```sh
-cd site
-topcoat dev
-```
-
-Edit components in the registry, never the copies in `site/src/components`. After editing
-one, format the sources and reinstall them into the site:
-
-```sh
-./scripts/sync-site.sh
-```
-
-`cargo test --workspace` fails if an installed copy differs from its registry source.
+Start the demo with `cd site && topcoat dev`. Run `cargo test --workspace --locked`
+from the library directory to check the charts, geometry and examples.
 
 ### Hosting the docs
 

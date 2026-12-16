@@ -5,7 +5,7 @@ use topcoat::{
     view::{View, class, component, view},
 };
 
-use topcoat_graph::{Band, Orientation, fmt::value};
+use crate::components::topcoat_graph::{Band, Orientation, fmt::value};
 
 use super::chart::{ChartSeries, percent};
 

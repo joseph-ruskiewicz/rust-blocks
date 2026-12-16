@@ -10,9 +10,6 @@ publish = false
 [dependencies]
 vercel_runtime = "2.4.1"
 tokio = { version = "1.43", features = ["rt-multi-thread", "macros"] }
-# The component registry and the chart geometry the components call. `topcoat ui` only
-# offers registries that are direct dependencies.
-topcoat-graph = { path = "../crates/topcoat-graph" }
 topcoat = { version = "0.12.1", features = ["font-fontsource", "icon-iconify", "tailwind", "ui"] }
 
 [build-dependencies]

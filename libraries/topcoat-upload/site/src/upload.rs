@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_upload::*;
+use crate::components::topcoat_upload::*;
 
 #[route(GET "./upload.js")]
 async fn script(cx: &Cx) -> Result<Response> {

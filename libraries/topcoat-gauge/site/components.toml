@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-gauge.components.radial_gauge]
-hash = "sha256:d0654468c52537e4166a1d2b9f24a0551f8426c0c6b9fdb2781b7f2e6ae227b9"
-file = "src/components/radial_gauge.rs"

@@ -7,7 +7,7 @@ use topcoat::{
     tailwind,
     view::{Child, View, view},
 };
-use topcoat_grid::{Column, Grid};
+use crate::components::topcoat_grid::{Column, Grid};
 
 type Team = (&'static str, &'static str, u32, u32);
 const TEAMS: &[Team] = &[
@@ -68,7 +68,7 @@ async fn export(cx: &Cx) -> Result<Response> {
 async fn script(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "text/javascript")
-        .body(Body::from(topcoat_grid::GRID_JS))?)
+        .body(Body::from(crate::components::topcoat_grid::GRID_JS))?)
 }
 
 #[route(GET "./docs.css")]

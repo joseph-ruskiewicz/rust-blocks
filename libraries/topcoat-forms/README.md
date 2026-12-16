@@ -36,7 +36,7 @@ Use .optional(), .repeat(max) and .when(key, value) to configure fields. POST a 
 
 ## Development
 
-Edit the component source in `crates/topcoat-forms/registry/components`.
+Edit the Rust components in [components/](components/), shared logic in [helpers/](helpers/), and browser assets in [assets/](assets/). The demo compiles these files directly.
 
 Run `cargo test --workspace --locked`. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium. Set PLAYWRIGHT_PATH and CHROMIUM if the module or executable lives outside its standard location.
 

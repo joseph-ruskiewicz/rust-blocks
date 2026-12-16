@@ -119,23 +119,16 @@ The site renders each example from `site/src/examples/` and displays the same fi
 source. It builds the API tables from the component signatures and doc comments.
 `site/src/catalog.rs` drives navigation and [llms.txt](https://rustblocks.dev/prompt/llms.txt).
 
-Edit the source in `crates/topcoat-prompt/src/components/`. List new components in
-`crates/topcoat-prompt/registry.toml`. Run the workspace tests after editing.
+Edit the source in `components/`. List new components in
+`registry.toml`. Run the workspace tests after editing.
 
 ```sh
 cargo test --workspace
 ```
 
-Tests check that installed sources match the registry and that examples cover the public
+Tests check that the demo imports each registered source and that examples cover the public
 API. Run `cargo test -p site concurrent_fake_streams` to exercise 32 simultaneous streams
 or `cargo bench -p site --bench render` to benchmark Markdown and highlighting.
-
-The registry files sit outside the crate’s module tree, so format them separately.
-
-```sh
-rustfmt --edition 2024 crates/topcoat-prompt/src/components/*.rs
-(cd crates/topcoat-prompt && topcoat fmt)
-```
 
 ## License
 

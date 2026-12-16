@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-modal.components.confirm_modal]
-hash = "sha256:c88b5389b7e7edd9a43ab3ec7ad9d180f6aba83635d1a211e04939680977a2e0"
-file = "src/components/confirm_modal.rs"

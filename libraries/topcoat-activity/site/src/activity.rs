@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_activity::*;
+use crate::components::topcoat_activity::*;
 
 #[route(GET "./activity.js")]
 async fn script(cx: &Cx) -> Result<Response> {

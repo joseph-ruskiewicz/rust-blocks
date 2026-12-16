@@ -210,7 +210,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-command",
  "vercel_runtime",
 ]
 
@@ -1687,10 +1686,6 @@ dependencies = [
  "syn 3.0.10",
  "topcoat-asset-grammar",
 ]
-
-[[package]]
-name = "topcoat-command"
-version = "0.1.1"
 
 [[package]]
 name = "topcoat-cookie"

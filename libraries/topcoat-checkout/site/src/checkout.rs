@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_checkout::*;
+use crate::components::topcoat_checkout::*;
 
 #[route(GET "./checkout.js")]
 async fn script(cx: &Cx) -> Result<Response> {

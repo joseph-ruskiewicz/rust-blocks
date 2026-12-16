@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_forms::*;
+use crate::components::topcoat_forms::*;
 
 #[route(GET "./forms.js")]
 async fn script(cx: &Cx) -> Result<Response> {

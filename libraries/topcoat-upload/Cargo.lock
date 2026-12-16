@@ -1977,10 +1977,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f13f2a60f5c80732511b9c30bcc3d40317d0d6d7801835b4668f259c0a8922b7"
 
 [[package]]
-name = "topcoat-upload"
-version = "0.1.1"
-
-[[package]]
 name = "topcoat-view"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2139,7 +2135,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-upload",
  "vercel_runtime",
 ]
 

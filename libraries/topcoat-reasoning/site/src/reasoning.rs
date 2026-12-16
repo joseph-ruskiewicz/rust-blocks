@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_reasoning::*;
+use crate::components::topcoat_reasoning::*;
 
 #[route(GET "./reasoning.js")]
 async fn script(cx: &Cx) -> Result<Response> {

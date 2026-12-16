@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-reactions.components.reaction_bar]
-hash = "sha256:927aa2d2ccaad2757cf89be352fbabeedf956e82408749be24208b4878750a64"
-file = "src/components/reaction_bar.rs"

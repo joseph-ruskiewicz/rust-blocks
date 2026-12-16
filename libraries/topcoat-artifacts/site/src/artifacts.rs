@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_artifacts::*;
+use crate::components::topcoat_artifacts::*;
 
 #[route(GET "./artifacts.js")]
 async fn script(cx: &Cx) -> Result<Response> {

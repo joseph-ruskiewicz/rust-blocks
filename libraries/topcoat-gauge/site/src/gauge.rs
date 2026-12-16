@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_gauge::*;
+use crate::components::topcoat_gauge::*;
 
 #[route(GET "./gauge.js")]
 async fn script(cx: &Cx) -> Result<Response> {

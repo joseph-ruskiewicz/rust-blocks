@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_mentions::*;
+use crate::components::topcoat_mentions::*;
 
 #[route(GET "./mentions.js")]
 async fn script(cx: &Cx) -> Result<Response> {

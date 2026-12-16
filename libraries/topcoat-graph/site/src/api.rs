@@ -6,11 +6,11 @@
 //! sources keeps the tables from drifting: changing a prop changes its row. The sources
 //! are rustfmt-formatted, so a line-based reader is enough.
 
-/// The geometry crate's sources, where the enums the props use are defined, for their
+/// The geometry module's sources, where the enums the props use are defined, for their
 /// `#[default]` variants.
 const GEOMETRY: &[&str] = &[
-    include_str!("../../crates/topcoat-graph/src/layout.rs"),
-    include_str!("../../crates/topcoat-graph/src/path.rs"),
+    include_str!("../../helpers/layout.rs"),
+    include_str!("../../helpers/path.rs"),
 ];
 
 /// One public component function.
@@ -437,7 +437,7 @@ async fn private_helper(cx: &Cx) {}
                         Some("Variant::Dots"),
                         "The animation to show."
                     ),
-                    // Defined in the geometry crate, not in the source.
+                    // Defined in the geometry module, not in the source.
                     prop(
                         "orientation",
                         "Orientation",
@@ -607,12 +607,12 @@ async fn private_helper(cx: &Cx) {}
             .collect();
         sources.push((
             "layout",
-            include_str!("../../crates/topcoat-graph/src/layout.rs"),
+            include_str!("../../helpers/layout.rs"),
         ));
-        sources.push(("pie", include_str!("../../crates/topcoat-graph/src/pie.rs")));
+        sources.push(("pie", include_str!("../../helpers/pie.rs")));
         sources.push((
             "path",
-            include_str!("../../crates/topcoat-graph/src/path.rs"),
+            include_str!("../../helpers/path.rs"),
         ));
         sources
     }

@@ -874,9 +874,9 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 name = "markdown-demo"
 version = "0.1.0"
 dependencies = [
+ "pulldown-cmark",
  "tokio",
  "topcoat",
- "topcoat-markdown",
  "vercel_runtime",
 ]
 
@@ -1760,13 +1760,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-editor"
-version = "0.1.1"
-dependencies = [
- "pulldown-cmark",
-]
-
-[[package]]
 name = "topcoat-font"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1856,13 +1849,6 @@ dependencies = [
  "icu_locale_core",
  "topcoat-core",
  "topcoat-view",
-]
-
-[[package]]
-name = "topcoat-markdown"
-version = "0.1.0"
-dependencies = [
- "topcoat-editor",
 ]
 
 [[package]]

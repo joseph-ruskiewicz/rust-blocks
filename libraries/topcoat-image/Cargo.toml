@@ -1,3 +1,3 @@
 [workspace]
-members = ["crates/topcoat-image", "site"]
+members = ["site"]
 resolver = "3"

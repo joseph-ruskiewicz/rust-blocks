@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_settings::*;
+use crate::components::topcoat_settings::*;
 
 #[route(GET "./settings.js")]
 async fn script(cx: &Cx) -> Result<Response> {

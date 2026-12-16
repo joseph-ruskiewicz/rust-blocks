@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_graph::{BarOptions, bar_layout, fmt::num};
+use crate::components::topcoat_graph::{BarOptions, bar_layout, fmt::num};
 
 use crate::components::{
     chart::{ChartSeries, chart, chart_table, labels, series_color},

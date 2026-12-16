@@ -5,9 +5,9 @@ use std::hint::black_box;
 
 #[path = "../src/components/button.rs"]
 mod button;
-#[path = "../src/components/code_block.rs"]
+#[path = "../../components/code_block.rs"]
 mod code_block;
-#[path = "../src/components/copy_button.rs"]
+#[path = "../../components/copy_button.rs"]
 mod copy_button;
 #[path = "../src/components/floating.rs"]
 mod floating;
@@ -17,7 +17,7 @@ mod markdown {
     pub fn render(source: &str) {
         std::hint::black_box(render_with_options(source, true));
     }
-    include!("../src/components/markdown.rs");
+    include!("../../components/markdown.rs");
 }
 
 fn render(c: &mut Criterion) {

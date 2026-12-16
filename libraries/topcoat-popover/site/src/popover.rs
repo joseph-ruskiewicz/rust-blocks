@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_popover::*;
+use crate::components::topcoat_popover::*;
 
 #[route(GET "./popover.js")]
 async fn script(cx: &Cx) -> Result<Response> {

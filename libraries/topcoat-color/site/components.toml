@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-color.components.color_picker]
-hash = "sha256:f569dadd4e1611860339a586a417c3b2422b54009a6b734d0cb0f92223c78322"
-file = "src/components/color_picker.rs"

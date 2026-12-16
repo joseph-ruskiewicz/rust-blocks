@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_image::*;
+use crate::components::topcoat_image::*;
 
 #[route(GET "./image.js")]
 async fn script(cx: &Cx) -> Result<Response> {

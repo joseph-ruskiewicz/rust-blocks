@@ -60,8 +60,6 @@ def detect_language(label):
 def publish(slug, title, files):
     panels = []
     for label, code in files:
-        # The demo workspaces use local packages. The CLI installs sibling modules.
-        code = re.sub(r"(?<![\w:])(topcoat_[a-z_]+)::", r"crate::components::\1::", code)
         language = detect_language(label)
         panels.append(f"""<section>
         <h2>{escape(label)} <button type="button">Copy</button></h2>
@@ -144,8 +142,8 @@ for name in libraries.split():
     files = [(path, read(root / path)) for path in paths if (root / path).is_file()]
     assert files and files[0][0] == name + ".rs"
     if local.is_dir():
-        for directory in [root/"components", local/"crates"/local.name/"src"]:
-            files.extend((str(path.relative_to(local)),read(path)) for path in sorted(directory.glob("*")) if path.is_file())
+        for directory in [root/"components", local/"components", local/"helpers", local/"assets"]:
+            files.extend((str(path.relative_to(local)),read(path)) for path in sorted(directory.glob("*")) if path.suffix in {".rs", ".css", ".js", ".txt"})
     if name == "calendar":
         files.append(("Date range form", section(read("src/examples.rs"),
                      '                <form method="get" action="/calendar">', '            </div>')))

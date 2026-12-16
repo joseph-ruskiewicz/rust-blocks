@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_color::*;
+use crate::components::topcoat_color::*;
 
 #[route(GET "./color.js")]
 async fn script(cx: &Cx) -> Result<Response> {

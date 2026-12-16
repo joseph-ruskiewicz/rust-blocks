@@ -1,6 +1,6 @@
 [package]
 name = "topcoat-blocks-cli"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 description = "Install Rust Blocks components, templates and agent skills"

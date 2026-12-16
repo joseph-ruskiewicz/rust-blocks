@@ -459,9 +459,9 @@ for slice in pie_layout(&games, &options) {
 "#;
 
 /// The geometry module's sources whose types the Geometry page lists.
-const LAYOUT_SOURCE: &str = include_str!("../../crates/topcoat-graph/src/layout.rs");
-const PIE_SOURCE: &str = include_str!("../../crates/topcoat-graph/src/pie.rs");
-const PATH_SOURCE: &str = include_str!("../../crates/topcoat-graph/src/path.rs");
+const LAYOUT_SOURCE: &str = include_str!("../../helpers/layout.rs");
+const PIE_SOURCE: &str = include_str!("../../helpers/pie.rs");
+const PATH_SOURCE: &str = include_str!("../../helpers/path.rs");
 
 #[component]
 pub async fn geometry(cx: &Cx) -> Result<impl View> {
@@ -600,7 +600,7 @@ mod tests {
 
     #[test]
     fn the_readme_colors_are_the_components_defaults() {
-        let chart = include_str!("../../crates/topcoat-graph/registry/components/chart.rs");
+        let chart = include_str!("../../components/chart.rs");
         let css = readme_block("```css");
         let values: Vec<&str> = css
             .lines()

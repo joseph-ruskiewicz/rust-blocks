@@ -4,7 +4,7 @@ use topcoat::{
     runtime::signal,
     view::{View, attributes, component, element_id, view},
 };
-use topcoat_graph::{BarOptions, bar_layout, fmt::num};
+use crate::components::topcoat_graph::{BarOptions, bar_layout, fmt::num};
 
 use crate::components::{
     chart::{ChartSeries, chart, chart_hit_bands, chart_table, labels, series_color},

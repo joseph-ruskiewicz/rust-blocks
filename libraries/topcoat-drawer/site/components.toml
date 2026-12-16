@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-drawer.components.side_drawer]
-hash = "sha256:b68e027122fb8ae77635dbfa0f240b2d4aa30367c01b97e8ddeaa4101c9ee38e"
-file = "src/components/side_drawer.rs"

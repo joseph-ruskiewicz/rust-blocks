@@ -6,7 +6,7 @@ use topcoat::{
     runtime::{Event, shard, signal},
     view::{View, attributes, component, view},
 };
-use topcoat_graph::Curve;
+use crate::components::topcoat_graph::Curve;
 
 use super::{
     WEEKS, choice, control, game_series, series_count, series_prop, series_uses, source, weeks_prop,

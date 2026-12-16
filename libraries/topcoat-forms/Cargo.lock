@@ -430,9 +430,9 @@ dependencies = [
 name = "forms-demo"
 version = "0.1.0"
 dependencies = [
+ "time",
  "tokio",
  "topcoat",
- "topcoat-forms",
  "vercel_runtime",
 ]
 
@@ -1780,13 +1780,6 @@ dependencies = [
  "quote",
  "syn 3.0.10",
  "topcoat-font-grammar",
-]
-
-[[package]]
-name = "topcoat-forms"
-version = "0.1.1"
-dependencies = [
- "time",
 ]
 
 [[package]]

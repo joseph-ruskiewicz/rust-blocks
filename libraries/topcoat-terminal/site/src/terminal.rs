@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_terminal::*;
+use crate::components::topcoat_terminal::*;
 
 #[route(GET "./terminal.js")]
 async fn script(cx: &Cx) -> Result<Response> {

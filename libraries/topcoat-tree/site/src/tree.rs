@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_tree::*;
+use crate::components::topcoat_tree::*;
 
 #[route(GET "./tree.js")]
 async fn script(cx: &Cx) -> Result<Response> {
@@ -113,7 +113,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
     })
 }
 use crate::components::markdown_editor::markdown_editor;
-use topcoat_editor::render;
+use crate::components::topcoat_editor::render;
 const README: &str = "# Trail guide\n\nA Rust project for tracking routes in the Cascades.\n\n## Getting started\n\n- Run `cargo test` to check distances.\n- Open **src/main.rs** to change the sample trail.\n- Add notes to **docs/routes.md**.\n\n> Leave the trail better than you found it.";
 fn sample() -> Tree {
     Tree::new(vec![
@@ -136,11 +136,11 @@ fn text(value: &'static str, mime: &str) -> Result<Response> {
 }
 #[route(GET "./editor.js")]
 async fn editor_script(cx: &Cx) -> Result<Response> {
-    text(topcoat_editor::JS, "text/javascript")
+    text(crate::components::topcoat_editor::JS, "text/javascript")
 }
 #[route(GET "./editor.css")]
 async fn editor_style(cx: &Cx) -> Result<Response> {
-    text(topcoat_editor::CSS, "text/css")
+    text(crate::components::topcoat_editor::CSS, "text/css")
 }
 #[route(GET "./project.js")]
 async fn project(cx: &Cx) -> Result<Response> {

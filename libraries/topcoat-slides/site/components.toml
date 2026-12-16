@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-slides.components.slide_deck]
-hash = "sha256:a8aaa9fc4d468bf59c0ee03781805e77f8c675ca08559700332aba66b30241a7"
-file = "src/components/slide_deck.rs"

@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_canvas::*;
+use crate::components::topcoat_canvas::*;
 
 #[route(GET "./canvas.js")]
 async fn script(cx: &Cx) -> Result<Response> {

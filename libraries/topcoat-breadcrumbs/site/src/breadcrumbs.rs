@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_breadcrumbs::*;
+use crate::components::topcoat_breadcrumbs::*;
 
 #[route(GET "./breadcrumbs.js")]
 async fn script(cx: &Cx) -> Result<Response> {

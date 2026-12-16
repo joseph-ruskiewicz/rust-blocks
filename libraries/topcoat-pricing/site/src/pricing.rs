@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_pricing::*;
+use crate::components::topcoat_pricing::*;
 
 #[route(GET "./pricing.js")]
 async fn script(cx: &Cx) -> Result<Response> {

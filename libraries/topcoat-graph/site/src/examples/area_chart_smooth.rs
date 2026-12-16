@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_graph::Curve;
+use crate::components::topcoat_graph::Curve;
 
 use crate::components::{
     area_chart::area_chart,

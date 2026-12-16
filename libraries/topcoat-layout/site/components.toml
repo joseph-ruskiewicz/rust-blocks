@@ -1,7 +1,3 @@
 # Topcoat UI install state. Managed by `topcoat ui`.
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-layout.components.split_layout]
-hash = "sha256:edf4ded0856d6ce3f92af451b1c2d38881657256a4e04a0da8edfb4e7084422f"
-file = "src/components/split_layout.rs"

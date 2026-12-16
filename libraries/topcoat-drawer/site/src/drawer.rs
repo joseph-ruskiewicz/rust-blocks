@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_drawer::*;
+use crate::components::topcoat_drawer::*;
 
 #[route(GET "./drawer.js")]
 async fn script(cx: &Cx) -> Result<Response> {

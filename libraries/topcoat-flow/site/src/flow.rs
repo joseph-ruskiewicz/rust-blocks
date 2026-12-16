@@ -6,13 +6,13 @@ use topcoat::{
     tailwind,
     view::{Child, View, view},
 };
-use topcoat_flow::{Edge, Flow, Node};
+use crate::components::topcoat_flow::{Edge, Flow, Node};
 
 #[route(GET "./flow.js")]
 async fn script(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "text/javascript")
-        .body(Body::from(topcoat_flow::FLOW_JS))?)
+        .body(Body::from(crate::components::topcoat_flow::FLOW_JS))?)
 }
 #[route(GET "./demo.js")]
 async fn demo(cx: &Cx) -> Result<Response> {
@@ -24,7 +24,7 @@ async fn demo(cx: &Cx) -> Result<Response> {
 async fn css(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "text/css")
-        .body(Body::from(topcoat_flow::FLOW_CSS))?)
+        .body(Body::from(crate::components::topcoat_flow::FLOW_CSS))?)
 }
 
 fn icon<'a>(cx: &'a Cx, n: &'a Node) -> Child<'a> {

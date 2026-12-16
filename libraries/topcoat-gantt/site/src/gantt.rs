@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_gantt::*;
+use crate::components::topcoat_gantt::*;
 
 #[route(GET "./gantt.js")]
 async fn script(cx: &Cx) -> Result<Response> {

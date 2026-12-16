@@ -7,7 +7,3 @@ name = "neutral"
 registry = "topcoat"
 hash = "sha256:5e370e648fef95d78c8b048d99be7f7d79fd82132f8c9cc1ce854d3b73024137"
 file = "styles.css"
-
-[registries.topcoat-grid.components.data_grid]
-hash = "sha256:fd340e4801f3ba7f475bb6f3c21aad6193b9ffa7760d4edf1d1c97bcf351ddd4"
-file = "src/components/data_grid.rs"

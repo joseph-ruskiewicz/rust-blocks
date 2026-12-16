@@ -26,8 +26,7 @@ use topcoat::{
     tailwind,
     view::{View, attributes, component, view},
 };
-use topcoat_graph::Curve;
-use topcoat_prompt as _;
+use crate::components::topcoat_graph::Curve;
 
 #[tokio::main]
 async fn main() {

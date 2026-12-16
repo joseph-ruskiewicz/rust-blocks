@@ -60,14 +60,8 @@ jobs:
 
       - name: cargo fmt
         run: cargo fmt --check
-      # cargo fmt skips the registry sources, which no crate compiles as modules.
-      - name: rustfmt (registry components)
-        run: rustfmt --check --edition 2024 crates/topcoat-graph/registry/components/*.rs
       - name: topcoat fmt (site)
         working-directory: site
-        run: topcoat fmt --check
-      - name: topcoat fmt (registry)
-        working-directory: crates/topcoat-graph
         run: topcoat fmt --check
 
       # site/build.rs downloads Tailwind and the Lucide icons; the script retries only

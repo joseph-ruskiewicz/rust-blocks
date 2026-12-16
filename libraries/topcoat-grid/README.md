@@ -50,7 +50,7 @@ The grid works with an in-memory slice. Filter rows for access
 before building the grid. Recheck permissions before any action on selected IDs. Search formats values across the dataset on each request.
 Cells render escaped text by default. This first version supports one grid per page.
 
-Run `cargo test -p topcoat-grid` for the core tests.
+Run `cargo test --workspace --locked` for the core tests.
 
 ## Live updates and resizing
 
@@ -70,6 +70,8 @@ The export is built in memory and prefixes formula-like text with an apostrophe.
 
 
 ## Run the demo
+
+The demo imports the Rust files in [components/](components/) and [helpers/](helpers/) directly. The grid script lives in [assets/](assets/).
 
 Use Rust 1.99+ and the Topcoat CLI (0.12.x).
 

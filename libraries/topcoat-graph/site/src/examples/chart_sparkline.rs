@@ -3,7 +3,7 @@ use topcoat::{
     context::Cx,
     view::{View, attributes, component, view},
 };
-use topcoat_graph::{XyOptions, xy_layout};
+use crate::components::topcoat_graph::{XyOptions, xy_layout};
 
 use crate::components::chart::{ChartSeries, chart, chart_table, labels, series_color};
 
@@ -11,7 +11,7 @@ use crate::components::chart::{ChartSeries, chart, chart_table, labels, series_c
 pub async fn example(cx: &Cx) -> Result<impl View> {
     let days = labels(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]);
     let players = [120.0, 135.0, 128.0, 150.0, 160.0, 210.0, 190.0];
-    // The geometry crate lays the line out in a 0 0 100 100 box.
+    // The geometry module lays the line out in a 0 0 100 100 box.
     let layout = xy_layout(days.len(), &[&players], &XyOptions::default());
     let line = layout.series[0].line.clone();
 

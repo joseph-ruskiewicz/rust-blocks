@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_dock::*;
+use crate::components::topcoat_dock::*;
 
 #[route(GET "./dock.js")]
 async fn script(cx: &Cx) -> Result<Response> {

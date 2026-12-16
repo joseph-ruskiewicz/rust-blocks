@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_heatmap::*;
+use crate::components::topcoat_heatmap::*;
 
 #[route(GET "./heatmap.js")]
 async fn script(cx: &Cx) -> Result<Response> {

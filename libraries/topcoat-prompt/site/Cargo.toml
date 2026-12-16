@@ -21,11 +21,6 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1.0.157"
 tokio = { version = "1.43", features = ["rt-multi-thread", "macros", "sync", "time"] }
-# The component registry. `topcoat ui` only offers registries that are direct
-# dependencies; the crate itself adds no code.
-topcoat-prompt = { path = "../crates/topcoat-prompt" }
-# Charts for the "chart in an answer" block: a second registry next to topcoat-prompt.
-topcoat-graph = { path = "../../topcoat-graph/crates/topcoat-graph" }
 topcoat = { version = "0.12.1", features = ["font-fontsource", "icon-iconify", "session", "tailwind", "ui"] }
 
 [build-dependencies]

@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_query::*;
+use crate::components::topcoat_query::*;
 
 #[route(GET "./query.js")]
 async fn script(cx: &Cx) -> Result<Response> {

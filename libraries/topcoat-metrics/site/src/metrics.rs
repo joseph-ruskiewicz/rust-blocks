@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_metrics::*;
+use crate::components::topcoat_metrics::*;
 
 #[route(GET "./metrics.js")]
 async fn script(cx: &Cx) -> Result<Response> {

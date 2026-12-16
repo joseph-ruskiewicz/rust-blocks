@@ -11,8 +11,8 @@ use topcoat::{
     tailwind,
     view::{View, attributes, view},
 };
-use topcoat_calendar::Picker;
-use topcoat_grid::{Column, Grid};
+use crate::components::topcoat_calendar::Picker;
+use crate::components::topcoat_grid::{Column, Grid};
 
 struct Sample {
     date: Date,

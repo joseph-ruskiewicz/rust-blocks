@@ -876,7 +876,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-map",
  "vercel_runtime",
 ]
 
@@ -1832,10 +1831,6 @@ dependencies = [
  "topcoat-core",
  "topcoat-view",
 ]
-
-[[package]]
-name = "topcoat-map"
-version = "0.1.0"
 
 [[package]]
 name = "topcoat-metadata"

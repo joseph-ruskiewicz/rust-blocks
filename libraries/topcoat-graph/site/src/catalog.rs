@@ -70,7 +70,7 @@ macro_rules! example {
 macro_rules! registry_source {
     ($name:literal) => {
         include_str!(concat!(
-            "../../crates/topcoat-graph/registry/components/",
+            "../../components/",
             $name,
             ".rs"
         ))
@@ -416,7 +416,7 @@ pub static BLOCKS: &[Example] = &[
 ];
 
 /// The registry manifest, read for the parts each component needs.
-const REGISTRY: &str = include_str!("../../crates/topcoat-graph/registry/registry.toml");
+const REGISTRY: &str = include_str!("../../registry.toml");
 
 /// The topcoat-graph components that `registry.toml` lists as dependencies of `name`.
 /// `topcoat-blocks add` installs them along with it.
@@ -629,7 +629,7 @@ pub(crate) mod tests {
     #[test]
     fn every_registry_component_has_a_page_with_an_example() {
         let registry = Registry::load(
-            Path::new(env!("CARGO_MANIFEST_DIR")).join("../crates/topcoat-graph/registry"),
+            Path::new(env!("CARGO_MANIFEST_DIR")).join(".."),
         )
         .expect("the workspace's topcoat-graph registry loads");
         let registry: BTreeSet<&str> = registry.names().collect();

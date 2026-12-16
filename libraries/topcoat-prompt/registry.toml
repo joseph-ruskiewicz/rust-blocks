@@ -1,0 +1,120 @@
+version = 1
+
+[components.attachment]
+source = "components/attachment.rs"
+dependencies = [{ registry = "topcoat", name = "button" }]
+
+[components.branch_picker]
+source = "components/branch_picker.rs"
+dependencies = [{ registry = "topcoat", name = "button" }]
+
+[components.chain_of_thought]
+source = "components/chain_of_thought.rs"
+
+[components.code_block]
+source = "components/code_block.rs"
+dependencies = ["copy_button"]
+
+[components.conversation]
+source = "components/conversation.rs"
+dependencies = [{ registry = "topcoat", name = "button" }]
+
+[components.copy_button]
+source = "components/copy_button.rs"
+dependencies = [
+    { registry = "topcoat", name = "button" },
+    { registry = "topcoat", name = "tooltip" },
+]
+
+[components.feedback_bar]
+source = "components/feedback_bar.rs"
+dependencies = [{ registry = "topcoat", name = "button" }]
+
+[components.file_upload]
+source = "components/file_upload.rs"
+dependencies = [{ registry = "topcoat", name = "button" }]
+
+[components.image]
+source = "components/image.rs"
+
+[components.loader]
+source = "components/loader.rs"
+dependencies = ["text_shimmer", { registry = "topcoat", name = "spinner" }]
+
+[components.markdown]
+source = "components/markdown.rs"
+dependencies = ["code_block"]
+
+[components.message]
+source = "components/message.rs"
+dependencies = [
+    { registry = "topcoat", name = "avatar" },
+    { registry = "topcoat", name = "button" },
+    { registry = "topcoat", name = "floating" },
+    { registry = "topcoat", name = "tooltip" },
+]
+
+[components.prompt_input]
+source = "components/prompt_input.rs"
+dependencies = [
+    { registry = "topcoat", name = "button" },
+    { registry = "topcoat", name = "spinner" },
+]
+
+[components.reasoning]
+source = "components/reasoning.rs"
+dependencies = ["text_shimmer"]
+
+[components.sources]
+source = "components/sources.rs"
+dependencies = [
+    { registry = "topcoat", name = "badge" },
+    { registry = "topcoat", name = "hover_card" },
+]
+
+[components.steps]
+source = "components/steps.rs"
+
+[components.suggestion]
+source = "components/suggestion.rs"
+dependencies = [{ registry = "topcoat", name = "button" }]
+
+[components.system_message]
+source = "components/system_message.rs"
+dependencies = [{ registry = "topcoat", name = "button" }]
+
+[components.text_shimmer]
+source = "components/text_shimmer.rs"
+
+[components.thinking_bar]
+source = "components/thinking_bar.rs"
+dependencies = ["text_shimmer", { registry = "topcoat", name = "button" }]
+
+[components.tool_call]
+source = "components/tool_call.rs"
+dependencies = [
+    { registry = "topcoat", name = "badge" },
+    { registry = "topcoat", name = "spinner" },
+]
+
+[components.artifact]
+source = "components/artifact.rs"
+
+[components.context_meter]
+source = "components/context_meter.rs"
+
+[components.token_usage]
+source = "components/token_usage.rs"
+
+[components.diff]
+source = "components/diff.rs"
+dependencies = ["code_block"]
+
+[components.model_selector]
+source = "components/model_selector.rs"
+
+[components.message_edit]
+source = "components/message_edit.rs"
+
+[components.tool_approval]
+source = "components/tool_approval.rs"

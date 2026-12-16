@@ -66,7 +66,7 @@ With the demo running, run `node tests/editor.cjs 39411` with playwright-core
 and Chromium installed. Set PLAYWRIGHT_PATH to the module directory and
 CHROMIUM to the browser executable if they live outside the default locations.
 
-Edit the component source in `crates/topcoat-flow/registry/components`.
+Edit the Rust components in [components/](components/), shared logic in [helpers/](helpers/), and browser assets in [assets/](assets/). The demo compiles these files directly.
 
 MIT licensed.
 

@@ -3,7 +3,7 @@
 //! `COMPONENTS` drives the sidebar, the component pages, their previous and next links,
 //! and `llms.txt`. Each example is a real component in `src/examples/`: the page renders
 //! it as the preview and shows the same file, through `include_str!`, as its code. The
-//! manual-install source and the API tables come from the registry crate's files. So
+//! manual-install source and the API tables come from the library's files. So
 //! the only prose here is a title, a one-line description and the example headings.
 
 use topcoat::{
@@ -61,7 +61,7 @@ macro_rules! example {
 macro_rules! registry_source {
     ($name:literal) => {
         include_str!(concat!(
-            "../../crates/topcoat-prompt/src/components/",
+            "../../components/",
             $name,
             ".rs"
         ))
@@ -775,7 +775,7 @@ pub enum Dependency {
 }
 
 /// The registry manifest, read for component dependencies.
-const REGISTRY: &str = include_str!("../../crates/topcoat-prompt/registry.toml");
+const REGISTRY: &str = include_str!("../../registry.toml");
 
 /// The dependencies `registry.toml` lists for the component `name`.
 pub fn dependencies(name: &str) -> Vec<Dependency> {
@@ -888,7 +888,7 @@ mod tests {
     #[test]
     fn every_registry_component_has_a_page_with_an_example() {
         let registry =
-            Registry::load(Path::new(env!("CARGO_MANIFEST_DIR")).join("../crates/topcoat-prompt"))
+            Registry::load(Path::new(env!("CARGO_MANIFEST_DIR")).join(".."))
                 .expect("the workspace's topcoat-prompt registry loads");
         let registry: BTreeSet<&str> = registry.names().collect();
         let documented: BTreeSet<&str> = COMPONENTS.iter().map(|doc| doc.name).collect();

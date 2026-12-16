@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-mentions.components.mention_input]
-hash = "sha256:2739354936c9cd1d54a1d8e69b06992f82404ab3a620a83291f97c5061be8c22"
-file = "src/components/mention_input.rs"

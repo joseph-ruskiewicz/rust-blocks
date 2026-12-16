@@ -1,29 +1,28 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-root=$PWD
-pkg=$root/crates/rust-blocks
-export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$root/target/registry-test}"
-dir=$(mktemp -d "${TMPDIR:-/tmp}/umbrella.XXXXXX")
-echo "Testing in $dir"
-cd "$dir"
-cargo init --name umbrella-check --bin --edition 2024
-echo 'topcoat = { version = "0.12.1", features = ["ui", "tailwind", "icon-iconify"] }' >> Cargo.toml
-mode=${1:-local}
-case "$mode" in
-local) echo "rust-blocks = { path = \"$pkg\", features = [\"all\"] }" >> Cargo.toml ;;
-published) cargo add rust-blocks@0.1.7 --features gantt,media ;;
-*) echo "Choose local or published" >&2; exit 2 ;;
-esac
-printf '\n[build-dependencies]\ntopcoat = { version = "0.12.1", default-features = false, features = ["icon-iconify","tailwind"] }\n' >>Cargo.toml
-topcoat ui init --theme neutral
-cp "$root/build.rs" build.rs
-printf '#[allow(dead_code)]\nmod components;\nfn main(){let _ = rust_blocks::gantt::Schedule::new(vec![]);}\n' >src/main.rs
-topcoat ui add gantt_chart media_gallery --registry rust-blocks
-cargo check --quiet
-if [ "$mode" = published ];then cargo add rust-blocks@0.1.7 --features all;fi
-names=$(sed -n 's/^\[components\.\([a-z_]*\)\]$/\1/p' "$pkg/registry/registry.toml")
-topcoat ui add $names --registry rust-blocks --overwrite
-cargo check --quiet
-test "$(grep -c '^\[registries.rust-blocks.components.' components.toml)" = 99
-echo "Registry OK"
+PYTHONPATH=scripts python3 - <<'PY'
+import gzip
+import json
+from pathlib import Path
+from catalog import helper_files, load_catalog
+
+registry, components, manifest = load_catalog()
+assert len(registry) == 65 and len(components) == 99
+with gzip.open("crates/topcoat-blocks/catalog.json.gz") as catalog:
+    bundle = json.load(catalog)
+assert bundle["registry"] == registry
+assert bundle["components"] == components
+assert bundle["manifest"] == manifest
+assert Path("static/registry.js").read_text() == "const registry = " + json.dumps(registry, indent=2) + ";\n"
+for name in registry:
+    library = Path("libraries") / ("topcoat-" + name)
+    assert not (library / "crates").exists(), library
+    assert helper_files(library) == bundle["helpers"].get(name, {}), name
+    assert (library / "LICENSE").read_text() == bundle["licenses"][name], name
+    modules = (library / "site/src/components.rs").read_text()
+    for path in (library / "components").glob("*.rs"):
+        assert f'#[path = "../../components/{path.name}"]' in modules, path
+        assert f'source = "components/{path.name}"' in (library / "registry.toml").read_text(), path
+print("Verified 65 libraries and 99 components against the site and CLI")
+PY

@@ -5,11 +5,10 @@ edition = "2024"
 publish = false
 
 [dependencies]
+pulldown-cmark = {version="0.13",default-features=false,features=["html"]}
 vercel_runtime = "2.4.1"
 topcoat = { version = "0.12.1", features = ["tailwind","ui"] }
 tokio = { version = "1", features = ["rt-multi-thread","macros"] }
-topcoat-tree = { path = "../crates/topcoat-tree" }
-topcoat-editor = { path = "../../topcoat-editor/crates/topcoat-editor" }
 
 [build-dependencies]
 topcoat = { version = "0.12.1", default-features = false, features = ["tailwind"] }

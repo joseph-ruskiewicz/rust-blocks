@@ -49,7 +49,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-agent",
  "vercel_runtime",
 ]
 
@@ -74,7 +73,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-artifacts",
  "vercel_runtime",
 ]
 
@@ -160,7 +158,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-breadcrumbs",
  "vercel_runtime",
 ]
 
@@ -203,7 +200,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-cart",
  "vercel_runtime",
 ]
 
@@ -231,7 +227,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-checkout",
  "vercel_runtime",
 ]
 
@@ -419,7 +414,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-drawer",
  "vercel_runtime",
 ]
 
@@ -842,7 +836,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-inbox",
  "vercel_runtime",
 ]
 
@@ -958,7 +951,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-mentions",
  "vercel_runtime",
 ]
 
@@ -989,7 +981,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-modal",
  "vercel_runtime",
 ]
 
@@ -1070,7 +1061,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-popover",
  "vercel_runtime",
 ]
 
@@ -1106,7 +1096,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-pricing",
  "vercel_runtime",
 ]
 
@@ -1214,7 +1203,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-reactions",
  "vercel_runtime",
 ]
 
@@ -1224,7 +1212,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-reasoning",
  "vercel_runtime",
 ]
 
@@ -1445,7 +1432,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-sidebar",
  "vercel_runtime",
 ]
 
@@ -1571,7 +1557,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-tabs",
  "vercel_runtime",
 ]
 
@@ -1787,14 +1772,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-agent"
-version = "0.1.0"
-
-[[package]]
-name = "topcoat-artifacts"
-version = "0.1.0"
-
-[[package]]
 name = "topcoat-asset"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1835,18 +1812,6 @@ dependencies = [
  "syn 3.0.10",
  "topcoat-asset-grammar",
 ]
-
-[[package]]
-name = "topcoat-breadcrumbs"
-version = "0.1.0"
-
-[[package]]
-name = "topcoat-cart"
-version = "0.1.0"
-
-[[package]]
-name = "topcoat-checkout"
-version = "0.1.0"
 
 [[package]]
 name = "topcoat-cookie"
@@ -1900,10 +1865,6 @@ dependencies = [
  "syn 3.0.10",
  "topcoat-core-grammar",
 ]
-
-[[package]]
-name = "topcoat-drawer"
-version = "0.1.0"
 
 [[package]]
 name = "topcoat-font"
@@ -1985,10 +1946,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-inbox"
-version = "0.1.0"
-
-[[package]]
 name = "topcoat-l10n"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2000,10 +1957,6 @@ dependencies = [
  "topcoat-core",
  "topcoat-view",
 ]
-
-[[package]]
-name = "topcoat-mentions"
-version = "0.1.0"
 
 [[package]]
 name = "topcoat-metadata"
@@ -2018,26 +1971,6 @@ dependencies = [
  "topcoat-view",
  "topcoat-view-macro",
 ]
-
-[[package]]
-name = "topcoat-modal"
-version = "0.1.0"
-
-[[package]]
-name = "topcoat-popover"
-version = "0.1.0"
-
-[[package]]
-name = "topcoat-pricing"
-version = "0.1.0"
-
-[[package]]
-name = "topcoat-reactions"
-version = "0.1.0"
-
-[[package]]
-name = "topcoat-reasoning"
-version = "0.1.0"
 
 [[package]]
 name = "topcoat-router"
@@ -2159,14 +2092,6 @@ dependencies = [
  "topcoat-core",
  "web-time",
 ]
-
-[[package]]
-name = "topcoat-sidebar"
-version = "0.1.0"
-
-[[package]]
-name = "topcoat-tabs"
-version = "0.1.0"
 
 [[package]]
 name = "topcoat-tailwind"

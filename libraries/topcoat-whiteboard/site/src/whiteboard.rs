@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_whiteboard::*;
+use crate::components::topcoat_whiteboard::*;
 
 #[route(GET "./whiteboard.js")]
 async fn script(cx: &Cx) -> Result<Response> {

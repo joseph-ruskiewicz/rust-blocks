@@ -1024,7 +1024,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-query",
  "vercel_runtime",
 ]
 
@@ -1846,10 +1845,6 @@ dependencies = [
  "topcoat-view",
  "topcoat-view-macro",
 ]
-
-[[package]]
-name = "topcoat-query"
-version = "0.1.0"
 
 [[package]]
 name = "topcoat-router"

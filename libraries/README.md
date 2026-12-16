@@ -1,6 +1,8 @@
 # Rust Blocks component sources
 
-All 65 libraries live here. Each directory contains a demo in `site/`, component sources and helper code under `crates/`, and an agent skill. The public CLI bundles editable files from these private build packages. Run `topcoat asset bundle && cargo run --locked` in a site directory. Run `cargo test --locked -p topcoat-grid` from `topcoat-grid/crates/topcoat-grid` to test the grid helpers.
+Each of the 65 libraries lists its editable Rust files in `registry.toml`. The demo in `site/` imports the files in `components/` and any modules in `helpers/` directly. Browser scripts, styles and data live in `assets/`. The CLI bundles these same sources. Each library also includes an agent skill.
+
+Run `topcoat asset bundle && cargo run --locked` in a demo’s `site/` directory. Run `cargo test --locked` there to test its components and helpers.
 
 The original 15 demos below share this directory’s Cargo workspace. The other demos retain their local workspaces and lockfiles so they can use their own dependencies and build settings.
 

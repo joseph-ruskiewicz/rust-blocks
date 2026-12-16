@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-tabs.components.tab_group]
-hash = "sha256:f0d82b97e25d5ab32be2af7c34083e8f869773a0294bab7006000c7db38c686e"
-file = "src/components/tab_group.rs"

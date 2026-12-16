@@ -1325,7 +1325,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-signature",
  "vercel_runtime",
 ]
 
@@ -1967,10 +1966,6 @@ dependencies = [
  "topcoat-core",
  "web-time",
 ]
-
-[[package]]
-name = "topcoat-signature"
-version = "0.1.0"
 
 [[package]]
 name = "topcoat-tailwind"

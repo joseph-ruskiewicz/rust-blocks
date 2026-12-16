@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_notify::*;
+use crate::components::topcoat_notify::*;
 
 #[route(GET "./notify.js")]
 async fn script(cx: &Cx) -> Result<Response> {

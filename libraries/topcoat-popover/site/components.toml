@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-popover.components.action_popover]
-hash = "sha256:2330ba143d9bf421e7661c9405d8fa7697cc15218c57bceaec32ebbe5653fe6d"
-file = "src/components/action_popover.rs"

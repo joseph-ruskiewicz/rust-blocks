@@ -1949,8 +1949,6 @@ dependencies = [
  "serde_json",
  "tokio",
  "topcoat",
- "topcoat-graph",
- "topcoat-prompt",
  "topcoat-ui",
  "vercel_runtime",
  "zeroize",
@@ -2434,10 +2432,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "topcoat-graph"
-version = "0.1.2"
-
-[[package]]
 name = "topcoat-icon"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2505,10 +2499,6 @@ dependencies = [
  "topcoat-view",
  "topcoat-view-macro",
 ]
-
-[[package]]
-name = "topcoat-prompt"
-version = "0.3.1"
 
 [[package]]
 name = "topcoat-router"

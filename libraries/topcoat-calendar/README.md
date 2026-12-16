@@ -49,6 +49,8 @@ inputs. The demo's edited Grid component shows how.
 
 ## Run the demo
 
+The demo imports the Rust files in [components/](components/) and [helpers/](helpers/) directly.
+
 Use Rust 1.99+ and Topcoat CLI 0.12.x.
 The demo also uses local chart and grid helpers. The picker works on its own.
 
@@ -62,5 +64,5 @@ Open http://127.0.0.1:39404/calendar to explore simulated daily visits in UTC.
 The selected dates drive the line chart and data grid. Sorting, searching
 and paging the grid preserve the report dates.
 
-Run `cargo test -p topcoat-calendar` from the workspace root for range and
+Run `cargo test --workspace --locked` from the workspace root for range and
 month calculations.

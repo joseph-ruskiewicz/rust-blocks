@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_report::*;
+use crate::components::topcoat_report::*;
 
 #[route(GET "./report.js")]
 async fn script(cx: &Cx) -> Result<Response> {

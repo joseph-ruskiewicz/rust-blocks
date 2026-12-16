@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-pricing.components.plan_picker]
-hash = "sha256:bdfa9c473d4323c732b1668b1313724a32737c5470d797abcf230b25e3ebbf23"
-file = "src/components/plan_picker.rs"

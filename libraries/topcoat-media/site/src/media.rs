@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_media::*;
+use crate::components::topcoat_media::*;
 
 #[route(GET "./media.js")]
 async fn script(cx: &Cx) -> Result<Response> {

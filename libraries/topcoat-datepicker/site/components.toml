@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-datepicker.components.date_picker]
-hash = "sha256:2c93f696a2e0ba2d03226a0b8dfcf3beb44dce07bfd1879b01c41c04b111a481"
-file = "src/components/date_picker.rs"

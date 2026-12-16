@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_map::*;
+use crate::components::topcoat_map::*;
 
 #[route(GET "./map.js")]
 async fn script(cx: &Cx) -> Result<Response> {

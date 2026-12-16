@@ -542,7 +542,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-grid",
  "vercel_runtime",
 ]
 
@@ -1781,10 +1780,6 @@ dependencies = [
  "syn 3.0.10",
  "topcoat-font-grammar",
 ]
-
-[[package]]
-name = "topcoat-grid"
-version = "0.1.0"
 
 [[package]]
 name = "topcoat-icon"

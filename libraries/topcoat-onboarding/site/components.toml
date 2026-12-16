@@ -1,6 +1,2 @@
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-onboarding.components.onboarding_checklist]
-hash = "sha256:d3f81f165b804442b52248c69a558aae779b64c37b67b0fb6979101ff5dba9de"
-file = "src/components/onboarding_checklist.rs"

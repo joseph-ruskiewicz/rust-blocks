@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_markdown::*;
+use crate::components::topcoat_markdown::*;
 
 #[route(GET "./markdown.js")]
 async fn script(cx: &Cx) -> Result<Response> {

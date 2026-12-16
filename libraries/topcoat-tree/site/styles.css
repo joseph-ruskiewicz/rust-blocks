@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "../../topcoat-editor/components/**/*.rs";
+@source "../components/**/*.rs";
 @source "./src/**/*.rs";
 body {
   --tone: #006658;

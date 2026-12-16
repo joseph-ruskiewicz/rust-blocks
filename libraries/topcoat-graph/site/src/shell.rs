@@ -381,13 +381,11 @@ pub async fn code_panel(
     source: &str,
     #[default] language: Option<&str>,
 ) -> Result<impl View> {
-    // Examples compile against a local package. Snippets use the CLI's module path.
-    let source = source.replace("use topcoat_graph::", "use crate::components::topcoat_graph::");
     Ok(view! {
         <div class="code-panel min-w-0">
             code_block(
                 language: language.unwrap_or("rust"),
-                code: &source,
+                code: source,
                 attrs: attributes! {
                     class="[&_pre]:max-h-[650px] [&_pre]:overflow-y-auto [&_pre]:text-[13px] [&_pre]:leading-[1.75]"
                 }

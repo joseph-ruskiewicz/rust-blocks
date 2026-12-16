@@ -36,7 +36,7 @@ POST plain Markdown to a trusted endpoint that returns render(source) as UTF-8 t
 
 ## Development
 
-Edit the component source in `crates/topcoat-editor/registry/components`.
+Edit the Rust components in [components/](components/), shared logic in [helpers/](helpers/), and browser assets in [assets/](assets/). The demo compiles these files directly.
 
 Run `cargo test --workspace --locked`. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium. Set PLAYWRIGHT_PATH and CHROMIUM if the module or executable lives outside its standard location.
 

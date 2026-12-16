@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_editor::*;
+use crate::components::topcoat_editor::*;
 
 #[route(GET "./editor.js")]
 async fn script(cx: &Cx) -> Result<Response> {

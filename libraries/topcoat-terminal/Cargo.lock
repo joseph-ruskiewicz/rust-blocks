@@ -1431,7 +1431,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-terminal",
  "vercel_runtime",
 ]
 
@@ -1979,10 +1978,6 @@ dependencies = [
  "topcoat-core",
  "ureq",
 ]
-
-[[package]]
-name = "topcoat-terminal"
-version = "0.1.0"
 
 [[package]]
 name = "topcoat-ui-registry"

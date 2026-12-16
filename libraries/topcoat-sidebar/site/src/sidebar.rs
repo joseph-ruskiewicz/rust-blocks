@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_sidebar::*;
+use crate::components::topcoat_sidebar::*;
 
 #[route(GET "./sidebar.js")]
 async fn script(cx: &Cx) -> Result<Response> {

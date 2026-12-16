@@ -8,7 +8,6 @@ publish = false
 vercel_runtime = "2.4.1"
 topcoat = { version = "0.12.1", features = ["tailwind","ui"] }
 tokio = { version = "1", features = ["rt-multi-thread","macros"] }
-topcoat-query = { path = "../crates/topcoat-query" }
 
 [build-dependencies]
 topcoat = { version = "0.12.1", default-features = false, features = ["tailwind"] }

@@ -40,6 +40,9 @@
    The Geist font is not bundled here; provide it with topcoat-font. */
 
 @import "tailwindcss";
+@source "libraries/topcoat-graph/components/**/*.rs";
+@source "libraries/topcoat-grid/components/**/*.rs";
+@source "libraries/topcoat-prompt/components/**/*.rs";
 
 /* Scan the project's Rust sources for the Tailwind classes they use. This
    file is installed at the project root, so `./src` is the crate's source. */

@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_presence::*;
+use crate::components::topcoat_presence::*;
 
 #[route(GET "./presence.js")]
 async fn script(cx: &Cx) -> Result<Response> {

@@ -4,7 +4,7 @@ use topcoat::{
     context::Cx,
     view::{View, component, view},
 };
-use topcoat_grid::{Column, Grid};
+use crate::components::topcoat_grid::{Column, Grid};
 
 struct Day {
     day: usize,

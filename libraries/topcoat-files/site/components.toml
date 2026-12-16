@@ -1,7 +1,3 @@
 # Topcoat UI install state. Managed by `topcoat ui`.
 version = 1
 components_dir = "src/components"
-
-[registries.topcoat-files.components.file_browser]
-hash = "sha256:d9b1905c5033a54c6a84b9fd9d7d8e6daa84f48856ecd22e5cfadfcd5c26970e"
-file = "src/components/file_browser.rs"

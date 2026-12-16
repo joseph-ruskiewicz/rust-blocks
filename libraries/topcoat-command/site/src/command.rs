@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_command::*;
+use crate::components::topcoat_command::*;
 
 #[route(GET "./command.js")]
 async fn script(cx: &Cx) -> Result<Response> {

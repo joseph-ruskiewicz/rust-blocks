@@ -336,7 +336,6 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "topcoat",
- "topcoat-diff",
  "vercel_runtime",
 ]
 
@@ -1740,10 +1739,6 @@ dependencies = [
  "syn 3.0.10",
  "topcoat-core-grammar",
 ]
-
-[[package]]
-name = "topcoat-diff"
-version = "0.1.1"
 
 [[package]]
 name = "topcoat-font"

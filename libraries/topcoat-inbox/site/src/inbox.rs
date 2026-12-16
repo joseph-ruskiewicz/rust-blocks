@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_inbox::*;
+use crate::components::topcoat_inbox::*;
 
 #[route(GET "./inbox.js")]
 async fn script(cx: &Cx) -> Result<Response> {

@@ -159,11 +159,11 @@ Select a screenshot to try the live demo on [rustblocks.dev](https://rustblocks.
 
 The [CLI guide](crates/topcoat-blocks) covers project setup, editable components, offline templates and agent skills. To build from this checkout, run `cargo install --path crates/topcoat-blocks --locked`.
 
-Before releasing a CLI update, regenerate the component registry, run `python3 package-templates.py`, `python3 package-skills.py` and `python3 scripts/bundle-cli.py` in order. Test with `cargo test --manifest-path crates/topcoat-blocks/Cargo.toml --locked`. Run `sh tests/standalone.sh` to compile a clean Topcoat project with two components, all 99, and finally none.
+Before releasing a CLI update, run `python3 scripts/sync-registry.py`, `python3 package-templates.py`, `python3 package-skills.py` and `python3 scripts/bundle-cli.py` in order. Test with `cargo test --manifest-path crates/topcoat-blocks/Cargo.toml --locked`. Run `sh tests/standalone.sh` to compile a clean Topcoat project with two components, all 99, and finally none.
 
 ## Component sources
 
-The local packages in `libraries/` support the demos and tests. Run `python3 scripts/sync-registry.py` after editing those sources. The internal `crates/rust-blocks` registry supports the catalog generator and compatibility checks for legacy projects.
+The [65 libraries](libraries/) share their `components/`, `helpers/` and `assets/` files with the demos and the CLI. Each library’s `registry.toml` lists its components and dependencies. Run `sh tests/registry.sh` to compare the bundled catalog with the sources.
 
 ## Website
 
@@ -272,4 +272,4 @@ Run `sh export.sh` from this checkout. The export builds source pages in `dist/c
 
 ## License
 
-Rust Blocks is available under the [MIT License](LICENSE). Bundled third-party software retains its own licenses. See the [PDF library notices](libraries/topcoat-pdf/crates/topcoat-pdf/vendor/NOTICE) and [document review template licenses](templates/document-review/THIRD-PARTY.txt).
+Rust Blocks is available under the [MIT License](LICENSE). Bundled third-party software retains its own licenses. See the [PDF library notices](libraries/topcoat-pdf/assets/NOTICE) and [document review template licenses](templates/document-review/THIRD-PARTY.txt).

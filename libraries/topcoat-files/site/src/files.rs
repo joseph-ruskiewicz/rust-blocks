@@ -6,7 +6,7 @@ use topcoat::{
     tailwind,
     view::{View, view},
 };
-use topcoat_files::*;
+use crate::components::topcoat_files::*;
 
 #[route(GET "./files.js")]
 async fn script(cx: &Cx) -> Result<Response> {
