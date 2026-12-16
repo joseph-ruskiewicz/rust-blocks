@@ -1,6 +1,6 @@
 # Rust Blocks
 
-Build [Topcoat](https://github.com/tokio-rs/topcoat) apps with **99 editable Rust components across 65 libraries**. Try a [live demo](#library-demos), [browse the guides](https://rustblocks.dev/docs) or [start with a template](https://rustblocks.dev/templates).
+Build [Topcoat](https://github.com/tokio-rs/topcoat) apps with **99 editable Rust components across 65 libraries**. Explore [12 app templates](#template-demos), try the [library demos](#library-demos) or [browse the guides](https://rustblocks.dev/docs).
 
 ## Quick start
 
@@ -12,6 +12,27 @@ topcoat-blocks add data_grid bar_chart
 ```
 
 The CLI copies editable source into `src/components/`. Commit those files and `topcoat-blocks.json` with your app. Run `topcoat-blocks list` to find more components or [build an install command](https://rustblocks.dev/rust-blocks).
+
+## Template demos
+
+Open a preview to try the live app, or follow **Source** to its code and setup guide. The [template gallery](https://rustblocks.dev/templates) also offers ZIP downloads.
+
+| Template | Live demo |
+| --- | --- |
+| [<img src="static/sales-dashboard.jpg" alt="Sales dashboard preview" width="240">](https://rustblocks.dev/dashboard) | **[Sales dashboard](https://rustblocks.dev/dashboard)**<br>Compare sales periods, drill into channel totals and model new targets.<br>[Source](templates/sales-dashboard) |
+| [<img src="static/studio-ide.jpg" alt="Studio IDE preview" width="240">](https://rustblocks.dev/ide) | **[Studio IDE](https://rustblocks.dev/ide)**<br>Edit Rust files, review diffs and try a simulated terminal.<br>[Source](templates/studio-ide) |
+| [<img src="static/team-workspace.jpg" alt="Team workspace preview" width="240">](https://rustblocks.dev/workspace) | **[Team workspace](https://rustblocks.dev/workspace)**<br>Share a temporary project board, move cards and discuss tasks with teammates.<br>[Source](templates/team-workspace) |
+| [<img src="static/document-review.jpg" alt="Document review preview" width="240">](https://rustblocks.dev/review) | **[Document review](https://rustblocks.dev/review)**<br>Annotate a PDF, crop an image and place a signature.<br>[Source](templates/document-review) |
+| [<img src="static/publishing-desk.jpg" alt="Publishing desk preview" width="240">](https://rustblocks.dev/publishing-desk) | **[Publishing desk](https://rustblocks.dev/publishing-desk)**<br>Read an article, present its slides and sketch a visual for a slide.<br>[Source](templates/publishing-desk) |
+| [<img src="static/brand-studio.jpg" alt="Brand studio preview" width="240">](https://rustblocks.dev/brand-studio) | **[Brand studio](https://rustblocks.dev/brand-studio)**<br>Choose a typeface and palette, preview a theme and export CSS or JSON.<br>[Source](templates/brand-studio) |
+| [<img src="static/data-lab.jpg" alt="Data lab preview" width="240">](https://rustblocks.dev/data-lab) | **[Data lab](https://rustblocks.dev/data-lab)**<br>Generate sample records, filter and sort them, then inspect the JSON.<br>[Source](templates/data-lab) |
+| [<img src="static/traffic-monitor.jpg" alt="Traffic monitor preview" width="240">](https://rustblocks.dev/traffic-monitor) | **[Traffic monitor](https://rustblocks.dev/traffic-monitor)**<br>Select a reading on the heatmap to check capacity and weekly trends.<br>[Source](templates/traffic-monitor) |
+| [<img src="static/account-center.jpg" alt="Account center preview" width="240">](https://rustblocks.dev/account-center) | **[Account center](https://rustblocks.dev/account-center)**<br>Try a simulated sign-in, edit preferences and follow the setup checklist.<br>[Source](templates/account-center) |
+| [<img src="static/support-inbox.jpg" alt="Support inbox preview" width="240">](https://rustblocks.dev/layout) | **[Support inbox](https://rustblocks.dev/layout)**<br>Rearrange the inbox panels, draft replies and resolve tickets.<br>[Source](templates/support-inbox) |
+| [<img src="static/file-workspace.jpg" alt="File workspace preview" width="240">](https://rustblocks.dev/tree) | **[File workspace](https://rustblocks.dev/tree)**<br>Search a Rust project, move files and preview Markdown as you type.<br>[Source](templates/file-workspace) |
+| [<img src="static/traffic-dashboard.jpg" alt="Traffic dashboard preview" width="240">](https://rustblocks.dev/calendar) | **[Traffic dashboard](https://rustblocks.dev/calendar)**<br>Compare visits across date ranges and inspect daily totals.<br>[Source](templates/traffic-dashboard) |
+
+To start a local project with the CLI, run `topcoat-blocks template data-lab my-lab` and follow the README in `my-lab/`.
 
 ## Library demos
 
@@ -144,34 +165,6 @@ Before releasing a CLI update, regenerate the component registry, run `python3 p
 
 The local packages in `libraries/` support the demos and tests. Run `python3 scripts/sync-registry.py` after editing those sources. The internal `crates/rust-blocks` registry supports the catalog generator and compatibility checks for legacy projects.
 
-## Brand studio
-
-[Source](templates/brand-studio) · [Live demo](https://rustblocks.dev/brand-studio) · Run `node tests/studio.cjs https://rustblocks.dev/brand-studio` to check the workflow.
-
-## Account center
-
-[Source](templates/account-center) · [Live demo](https://rustblocks.dev/account-center) · Run `node tests/account.cjs https://rustblocks.dev/account-center` to check the workflow.
-
-## Traffic monitor
-
-[Source](templates/traffic-monitor) · [Live demo](https://rustblocks.dev/traffic-monitor) · Run `node tests/monitor.cjs https://rustblocks.dev/traffic-monitor` to check the workflow.
-
-## Data lab
-
-[Source](templates/data-lab) · [Live demo](https://rustblocks.dev/data-lab) · Run `node tests/lab.cjs https://rustblocks.dev/data-lab` to check the workflow.
-
-## Publishing desk
-
-[Source](templates/publishing-desk) · [Live demo](https://rustblocks.dev/publishing-desk) · Run `node tests/publisher.cjs https://rustblocks.dev/publishing-desk` to check the workflow.
-
-## Team workspace
-
-[Run the template](templates/team-workspace) or [open a temporary room](https://rustblocks.dev/workspace). The hosted version shares the dashboard function for POST /relay/sync. Rebuild with `sh scripts/build-dashboard.sh` after editing the relay. Verify two separate browser contexts with `node tests/workspace.cjs https://rustblocks.dev/workspace`.
-
-## Document review
-
-[Run the template](templates/document-review) or [try it online](https://rustblocks.dev/review). Run `node tests/review.cjs https://rustblocks.dev/review` with Playwright to verify placement, export, notes and mobile layouts.
-
 ## Website
 
 Install agent skills from your project directory. Replace `codex` with `claude` or `gemini` to choose the client. Replace `all` with names like `grid pdf` for a subset.
@@ -246,6 +239,24 @@ when only the routes have changed.
 
 
 ## Starter applications
+
+### Template checks
+
+Run these Playwright checks against the live demos from the repository root.
+
+```sh
+node tests/studio.cjs https://rustblocks.dev/brand-studio
+node tests/account.cjs https://rustblocks.dev/account-center
+node tests/monitor.cjs https://rustblocks.dev/traffic-monitor
+node tests/lab.cjs https://rustblocks.dev/data-lab
+node tests/publisher.cjs https://rustblocks.dev/publishing-desk
+node tests/workspace.cjs https://rustblocks.dev/workspace
+node tests/review.cjs https://rustblocks.dev/review
+```
+
+The Team workspace test uses two browser contexts. The hosted app shares the dashboard function for `POST /relay/sync`. Rebuild it with `sh scripts/build-dashboard.sh` after editing the relay. The Document review test checks placement, export, notes and mobile layouts.
+
+### Building templates
 
 The sales dashboard at /dashboard combines eight libraries in `templates/sales-dashboard`. Run `sh scripts/build-dashboard.sh` to rebuild its Linux function. Run `node tests/dashboard.cjs https://rustblocks.dev/dashboard` to verify the live app.
 
