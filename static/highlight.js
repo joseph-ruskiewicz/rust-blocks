@@ -2,12 +2,15 @@ import Prism from "./prism.js";
 
 const style = document.createElement("style");
 style.textContent = `
+.rb-syntax .rb-operator,.rb-syntax .rb-punctuation {color:#b2c6d2}
+.rb-syntax .rb-inserted,.rb-syntax .rb-value,.rb-syntax .rb-symbol {color:#ade6ac}
+.rb-syntax .rb-deleted,.rb-syntax .rb-important,.rb-syntax .rb-regex {color:#ff99ae}
 .rb-syntax .rb-comment,.rb-syntax .rb-doctype {color:#a1b2bc}
-.rb-syntax .rb-keyword,.rb-syntax .rb-atrule,.rb-syntax .rb-tag {color:#ff99ae}
+.rb-syntax .rb-keyword,.rb-syntax .rb-atrule,.rb-syntax .rb-tag,.rb-syntax .rb-title {color:#ff99ae}
 .rb-syntax .rb-string,.rb-syntax .rb-char,.rb-syntax .rb-attr-value,.rb-syntax .rb-selector {color:#ade6ac}
 .rb-syntax .rb-function,.rb-syntax .rb-macro,.rb-syntax .rb-attr-name {color:#cbb4ff}
 .rb-syntax .rb-number,.rb-syntax .rb-boolean,.rb-syntax .rb-constant {color:#ffbf85}
-.rb-syntax .rb-class-name,.rb-syntax .rb-builtin,.rb-syntax .rb-property,.rb-syntax .rb-key {color:#85dbff}
+.rb-syntax .rb-class-name,.rb-syntax .rb-builtin,.rb-syntax .rb-property,.rb-syntax .rb-key,.rb-syntax .rb-variable,.rb-syntax .rb-url {color:#85dbff}
 `;
 document.head.append(style);
 
@@ -33,7 +36,12 @@ export function highlight(element, source, language) {
     return;
   }
   const fragment = document.createDocumentFragment();
-  append(fragment, Prism.tokenize(source, grammar));
+  // Embedded languages such as PHP and JSX use Prism's tokenization hooks.
+  const env = { code: source, grammar, language };
+  Prism.hooks.run("before-tokenize", env);
+  env.tokens = Prism.tokenize(env.code, env.grammar);
+  Prism.hooks.run("after-tokenize", env);
+  append(fragment, env.tokens);
   element.classList.add("rb-syntax");
   element.replaceChildren(fragment);
 }

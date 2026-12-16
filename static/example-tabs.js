@@ -31,7 +31,8 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
 .rb-tabs a:hover{text-decoration:underline}
 .rb-code{background:#172126;color:#eef4f2;border-radius:12px;overflow:hidden;min-width:0;margin:12px 0}
 .rb-code .rb-file{padding:8px 16px;border-bottom:1px solid #ffffff30}
-.rb-file select{max-width:70%;background:#25363e;color:white;padding:6px 9px;border:1px solid #ffffff40;border-radius:6px;font:inherit}
+.rb-file select{min-width:0;max-width:100%;background:#25363e;color:white;padding:6px 9px;border:1px solid #ffffff40;border-radius:6px;font:inherit}
+.rb-file select:first-child{flex:1 1 14rem}
 .rb-file button{margin-left:auto;padding:6px}
 .rb-code pre{margin:0;padding:18px;background:transparent;color:inherit;white-space:pre;overflow:auto;max-height:min(65vh,680px);font:13px/1.65 ui-monospace,monospace;tab-size:4;text-align:left}
 .rb-code[hidden],.rb-away{display:none!important}
@@ -71,7 +72,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
       try {
         const [response, syntax] = await Promise.all([
           fetch("/code/" + slug + ".html"),
-          import("/highlight.js").catch(() => null),
+          import("/language-picker.js").catch(() => null),
         ]);
         if (!response.ok) throw Error();
         const page = new DOMParser().parseFromString(
@@ -84,10 +85,14 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
         ]);
         if (!docs.length) throw Error();
         docs.forEach(([title], i) => file.add(new Option(title, i)));
+        let picker;
         file.onchange = () => {
           const source = docs[file.value][1];
-          if (syntax) syntax.highlight(code, source.textContent, source.dataset.language);
-          else code.textContent = source.textContent;
+          if (syntax) {
+            picker?.remove();
+            picker = syntax.languagePicker(code, source);
+            copy.before(picker);
+          } else code.textContent = source.textContent;
           code.parentElement.scrollTo(0, 0);
           copy.textContent = "Copy";
         };

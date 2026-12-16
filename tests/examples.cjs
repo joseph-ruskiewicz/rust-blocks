@@ -20,7 +20,8 @@ const base = process.argv[2] || "https://rustblocks.dev";
       const code = root.locator(".rb-code code");
       const copy = root.locator(".rb-code button");
       await root.locator(".rb-code button:enabled").waitFor();
-      const file = root.locator(".rb-code select");
+      const file = root.getByLabel("Source file", { exact: true });
+      const language = root.getByLabel("Highlight language", { exact: true });
       const count = await file.locator("option").count();
       assert(count > 0, label);
       for (let i = 0; i < count; i++) {
@@ -35,11 +36,22 @@ const base = process.argv[2] || "https://rustblocks.dev";
       }
       if (label === "prompt") {
         assert.equal(await code.textContent(), promptSource.at(-1));
+        assert.equal(await language.locator("option:checked").textContent(), "Auto (Rust)");
+        await language.selectOption("plain");
+        assert.equal(await code.locator("span").count(), 0);
+        await file.selectOption({ index: 2 });
+        assert.equal(await language.locator("option:checked").textContent(), "Auto (JavaScript)");
+        await file.selectOption({ index: count - 1 });
+        assert.equal(await language.inputValue(), "plain");
+        await language.selectOption("python");
+        assert.equal(await code.textContent(), promptSource.at(-1));
         await copy.click();
         assert.equal(
           await p.evaluate(() => navigator.clipboard.readText()),
           await code.textContent(),
         );
+        await language.selectOption("");
+        assert(await code.locator(".rb-keyword").count() > 0);
       }
       await tabs.last().press("ArrowLeft");
       assert(await code.isHidden(), label);
@@ -48,6 +60,21 @@ const base = process.argv[2] || "https://rustblocks.dev";
     await p.goto(base + "/code/prompt.html");
     await p.locator("code .rb-string").first().waitFor();
     const promptSource = await p.locator("pre code").allTextContents();
+    const picker = p.getByLabel("Highlight language").first();
+    await picker.selectOption("html");
+    assert(await p.locator("pre code").first().locator(".rb-tag").count() > 0);
+    assert.deepEqual(await p.locator("pre code").allTextContents(), promptSource);
+    await picker.evaluate(async select => {
+      const { default: prism } = await import("/prism.js");
+      const code = select.closest("section").querySelector("code");
+      const original = code.textContent;
+      for (const { value } of select.options) {
+        if (value && !prism.languages[value]) throw Error("Missing grammar " + value);
+        select.value = value;
+        select.dispatchEvent(new Event("change"));
+        if (code.textContent !== original) throw Error("Changed source in " + value);
+      }
+    });
     await p.goto(base);
     await p.locator("#prompt textarea").first().fill("Show signups");
     await verify(p.locator("#prompt"), "prompt");

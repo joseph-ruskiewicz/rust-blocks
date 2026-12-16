@@ -16,15 +16,53 @@ def section(source, start, end):
 
 template_apps = dict(line.split() for line in Path("templates/apps.txt").read_text().splitlines())
 
+languages = {
+    suffix: language
+    for language, suffixes in {
+        "ada": "ada adb ads", "nasm": "asm nasm", "basic": "bas", "batch": "bat cmd",
+        "clojure": "clj cljs cljc edn", "cmake": "cmake", "cobol": "cob cbl",
+        "csv": "csv", "d": "d", "dart": "dart", "diff": "diff patch", "docker": "dockerfile",
+        "elixir": "ex exs", "erlang": "erl hrl", "fsharp": "fs fsx fsi",
+        "fortran": "f f90 f95 f03", "gradle": "gradle", "graphql": "graphql gql",
+        "groovy": "groovy", "handlebars": "hbs handlebars", "haskell": "hs lhs",
+        "hcl": "tf hcl tfvars", "http": "http rest", "ini": "ini cfg",
+        "json5": "json5", "julia": "jl", "latex": "tex latex", "less": "less",
+        "lisp": "lisp lsp", "lua": "lua", "makefile": "mk", "matlab": "m",
+        "mermaid": "mmd mermaid", "nim": "nim", "objectivec": "mm", "ocaml": "ml mli",
+        "pascal": "pas", "perl": "pl pm", "php": "php phtml", "powershell": "ps1 psm1",
+        "protobuf": "proto", "r": "r", "regex": "regex", "sass": "sass",
+        "scala": "scala sc", "scheme": "scm", "scss": "scss", "solidity": "sol",
+        "vbnet": "vb", "wasm": "wat", "zig": "zig",
+        "bash": "sh bash", "c": "c h", "cpp": "cpp cc cxx hpp", "csharp": "cs",
+        "css": "css", "go": "go", "html": "html htm", "java": "java",
+        "js": "js mjs cjs", "json": "json", "jsx": "jsx", "kotlin": "kt kts",
+        "markdown": "md markdown", "python": "py", "ruby": "rb", "rust": "rs",
+        "sql": "sql", "swift": "swift", "toml": "toml", "tsx": "tsx",
+        "typescript": "ts mts cts", "xml": "xml svg", "yaml": "yaml yml",
+    }.items()
+    for suffix in suffixes.split()
+}
+
+
+def detect_language(label):
+    if label.startswith("JavaScript"):
+        return "js"
+    name = Path(label).name.lower()
+    special = {"dockerfile": "docker", "makefile": "makefile", "cmakelists.txt": "cmake",
+               "nginx.conf": "nginx", "gemfile": "ruby", "rakefile": "ruby"}
+    if name in special:
+        return special[name]
+    suffix = Path(name).suffix.lstrip(".")
+    # The untitled view! snippets in the gallery are Rust.
+    return languages.get(suffix, "plain") if suffix else "rust"
+
 
 def publish(slug, title, files):
     panels = []
     for label, code in files:
         # The demo workspaces use local packages. The CLI installs sibling modules.
         code = re.sub(r"(?<![\w:])(topcoat_[a-z_]+)::", r"crate::components::\1::", code)
-        language = "js" if label.startswith("JavaScript") else {
-            ".js": "js", ".css": "css", ".toml": "toml",
-        }.get(Path(label).suffix, "rust")
+        language = detect_language(label)
         panels.append(f"""<section>
         <h2>{escape(label)} <button type="button">Copy</button></h2>
         <pre tabindex="0"><code data-language="{language}">{escape(code.strip())}</code></pre>
@@ -50,8 +88,9 @@ def publish(slug, title, files):
 <title>{title} source · Rust Blocks</title>
 <style>
 body{{font:16px/1.5 system-ui;margin:32px auto;max-width:960px;padding:0 16px;color:#202224}}
-a{{color:#ac3505}}h1{{letter-spacing:-.04em}}h2{{font-size:16px;display:flex;justify-content:space-between;align-items:center}}
-section{{margin:36px 0}}button{{cursor:pointer;background:white;border:1px solid #ccd1d4;border-radius:7px;padding:6px 15px}}
+a{{color:#ac3505}}h1{{letter-spacing:-.04em}}h2{{font-size:16px;display:flex;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere;align-items:center}}
+section{{margin:36px 0}}button,select{{cursor:pointer;background:white;border:1px solid #ccd1d4;border-radius:7px;padding:6px 12px}}
+h2 select, h2 button:only-child{{margin-left:auto}}
 pre{{overflow:auto;padding:20px;background:#192226;color:#edf4ef;border-radius:12px;font:14px/1.6 monospace}}
 </style></head><body>
 <a href="{back}">← Rust Blocks</a><h1>{title}</h1>
@@ -59,9 +98,9 @@ pre{{overflow:auto;padding:20px;background:#192226;color:#edf4ef;border-radius:1
 <a href="/rust-blocks">Build an install command</a>.</p>
 {''.join(panels)}
 <script type="module">
-import {{ highlight }} from "/highlight.js";
+import {{ languagePicker }} from "/language-picker.js";
 for (const code of document.querySelectorAll("code[data-language]"))
-  highlight(code, code.textContent, code.dataset.language);
+  code.closest("section").querySelector("button").before(languagePicker(code));
 </script>
 <script>
 for(const button of document.querySelectorAll('button')) button.onclick=async()=>{{
