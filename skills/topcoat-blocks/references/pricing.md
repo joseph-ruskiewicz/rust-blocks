@@ -29,4 +29,4 @@ view! {
 
 Check annual billing and the selected plan total.
 
-[Documentation and demo](https://rustblocks.dev/pricing) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-pricing)
+[Documentation and demo](https://topcoat-blocks.dev/pricing) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-pricing)

@@ -4,9 +4,9 @@
 
 Browse images, audio and video with captions and keyboard navigation.
 
-[Live demo and documentation](https://rustblocks.dev/media)
+[Live demo and documentation](https://topcoat-blocks.dev/media)
 
-[![Topcoat Media demo](../../docs/screenshots/media.jpg)](https://rustblocks.dev/media)
+[![Topcoat Media demo](../../docs/screenshots/media.jpg)](https://topcoat-blocks.dev/media)
 
 ## Install
 
@@ -52,4 +52,4 @@ Run `cargo test --locked -p media-demo` from this library’s directory. With th
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/media.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/media.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

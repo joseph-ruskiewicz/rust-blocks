@@ -34,4 +34,4 @@ view! {
 
 Hide a target and advance with the arrow keys. Press Escape and check focus returns to the launcher.
 
-[Documentation and demo](https://rustblocks.dev/tour) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-tour)
+[Documentation and demo](https://topcoat-blocks.dev/tour) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-tour)

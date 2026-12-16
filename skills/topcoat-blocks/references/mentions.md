@@ -29,4 +29,4 @@ view! {
 
 Check insertion in the middle of text, Escape and arrow navigation.
 
-[Documentation and demo](https://rustblocks.dev/mentions) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-mentions)
+[Documentation and demo](https://topcoat-blocks.dev/mentions) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-mentions)

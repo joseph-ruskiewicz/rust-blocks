@@ -4,9 +4,9 @@
 
 Show a reviewable decision summary with evidence and assumptions.
 
-[Live demo and documentation](https://rustblocks.dev/reasoning)
+[Live demo and documentation](https://topcoat-blocks.dev/reasoning)
 
-[![Topcoat Reasoning demo](../../docs/screenshots/reasoning.jpg)](https://rustblocks.dev/reasoning)
+[![Topcoat Reasoning demo](../../docs/screenshots/reasoning.jpg)](https://topcoat-blocks.dev/reasoning)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p reasoning-demo` from this library’s directory. Wit
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/reasoning.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/reasoning.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

@@ -29,4 +29,4 @@ view! {
 
 Verify failed and signed-in states and logout. Keep preview disabled in deployed applications and enforce authorization independently of the UI.
 
-[Documentation and demo](https://rustblocks.dev/auth) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-auth)
+[Documentation and demo](https://topcoat-blocks.dev/auth) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-auth)

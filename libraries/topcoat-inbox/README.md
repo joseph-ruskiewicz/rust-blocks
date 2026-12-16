@@ -4,9 +4,9 @@
 
 Search messages, filter unread conversations and archive threads.
 
-[Live demo and documentation](https://rustblocks.dev/inbox)
+[Live demo and documentation](https://topcoat-blocks.dev/inbox)
 
-[![Topcoat Inbox demo](../../docs/screenshots/inbox.jpg)](https://rustblocks.dev/inbox)
+[![Topcoat Inbox demo](../../docs/screenshots/inbox.jpg)](https://topcoat-blocks.dev/inbox)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p inbox-demo` from this library’s directory. With th
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/inbox.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/inbox.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

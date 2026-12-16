@@ -4,9 +4,9 @@
 
 Interactive maps with clustered geographic markers.
 
-[Live demo and documentation](https://rustblocks.dev/map)
+[Live demo and documentation](https://topcoat-blocks.dev/map)
 
-[![Topcoat Map demo](../../docs/screenshots/map.jpg)](https://rustblocks.dev/map)
+[![Topcoat Map demo](../../docs/screenshots/map.jpg)](https://topcoat-blocks.dev/map)
 
 ## Install
 
@@ -55,4 +55,4 @@ MIT licensed.
 
 Map outlines adapted from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public domain [land polygons](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson).
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/map.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/map.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

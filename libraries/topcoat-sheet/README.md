@@ -4,9 +4,9 @@
 
 Editable spreadsheets with formulas and CSV import and export.
 
-[Live demo and documentation](https://rustblocks.dev/sheet)
+[Live demo and documentation](https://topcoat-blocks.dev/sheet)
 
-[![Topcoat Sheet demo](../../docs/screenshots/sheet.jpg)](https://rustblocks.dev/sheet)
+[![Topcoat Sheet demo](../../docs/screenshots/sheet.jpg)](https://topcoat-blocks.dev/sheet)
 
 ## Install
 
@@ -55,4 +55,4 @@ Run `cargo test --locked -p sheet-demo` from this library’s directory. With th
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/sheet.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/sheet.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

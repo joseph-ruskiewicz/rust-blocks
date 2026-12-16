@@ -4,9 +4,9 @@
 
 Draw freehand paths and shapes with undo, redo and PNG export.
 
-[Live demo and documentation](https://rustblocks.dev/canvas)
+[Live demo and documentation](https://topcoat-blocks.dev/canvas)
 
-[![Topcoat Canvas demo](../../docs/screenshots/canvas.jpg)](https://rustblocks.dev/canvas)
+[![Topcoat Canvas demo](../../docs/screenshots/canvas.jpg)](https://topcoat-blocks.dev/canvas)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p canvas-demo` from this library’s directory. With t
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/canvas.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/canvas.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

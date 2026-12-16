@@ -348,7 +348,7 @@ let plan = Schedule::new(vec![
         $("copy-cmd").disabled = cli && !selected.length;
         $("copy-cmd").textContent = "Copy commands";
         $("commands").textContent = !cli
-          ? "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " + format
+          ? "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- " + format
           : selected.length
             ? "topcoat-blocks add " + (all ? "all" : selected.flatMap(k => registry[k]).join(" "))
             : "Select a library to generate commands.";

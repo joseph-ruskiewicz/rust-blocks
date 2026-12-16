@@ -4,9 +4,9 @@
 
 Build a sign-in and account menu around your identity provider.
 
-[Live demo and documentation](https://rustblocks.dev/auth)
+[Live demo and documentation](https://topcoat-blocks.dev/auth)
 
-[![Topcoat Auth demo](../../docs/screenshots/auth.jpg)](https://rustblocks.dev/auth)
+[![Topcoat Auth demo](../../docs/screenshots/auth.jpg)](https://topcoat-blocks.dev/auth)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p auth-demo` from this library’s directory. With the
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/auth.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/auth.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

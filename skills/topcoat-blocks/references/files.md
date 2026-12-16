@@ -34,4 +34,4 @@ view! {
 
 Move a file between folders and update it by ID. Check the new path and preview, then exercise filereset.
 
-[Documentation and demo](https://rustblocks.dev/files) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-files)
+[Documentation and demo](https://topcoat-blocks.dev/files) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-files)

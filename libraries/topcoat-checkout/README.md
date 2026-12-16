@@ -4,9 +4,9 @@
 
 Review delivery options and preview an order total without processing payments.
 
-[Live demo and documentation](https://rustblocks.dev/checkout)
+[Live demo and documentation](https://topcoat-blocks.dev/checkout)
 
-[![Topcoat Checkout demo](../../docs/screenshots/checkout.jpg)](https://rustblocks.dev/checkout)
+[![Topcoat Checkout demo](../../docs/screenshots/checkout.jpg)](https://topcoat-blocks.dev/checkout)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p checkout-demo` from this library’s directory. With
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/checkout.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/checkout.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

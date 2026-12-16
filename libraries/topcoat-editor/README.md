@@ -4,9 +4,9 @@
 
 Markdown editing with a Rust preview.
 
-[Live demo and documentation](https://rustblocks.dev/editor)
+[Live demo and documentation](https://topcoat-blocks.dev/editor)
 
-[![Topcoat Editor demo](../../docs/screenshots/editor.jpg)](https://rustblocks.dev/editor)
+[![Topcoat Editor demo](../../docs/screenshots/editor.jpg)](https://topcoat-blocks.dev/editor)
 
 ## Install
 
@@ -57,4 +57,4 @@ Open http://127.0.0.1:39433/editor. Add ?embed=1 for the demo without navigation
 
 The demo sends the draft to /editor/preview for rendering after a pause in typing. It does not store it. The demo limits drafts to 128 KiB. Use a trusted same-origin preview endpoint. Its response is inserted as HTML. Download the Markdown before closing the tab.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/editor.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/editor.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

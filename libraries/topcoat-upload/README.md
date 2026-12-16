@@ -4,9 +4,9 @@
 
 Drag and drop uploads with previews and progress.
 
-[Live demo and documentation](https://rustblocks.dev/upload)
+[Live demo and documentation](https://topcoat-blocks.dev/upload)
 
-[![Topcoat Upload demo](../../docs/screenshots/upload.jpg)](https://rustblocks.dev/upload)
+[![Topcoat Upload demo](../../docs/screenshots/upload.jpg)](https://topcoat-blocks.dev/upload)
 
 ## Install
 
@@ -53,4 +53,4 @@ Run `cargo test --locked -p upload-demo` from this library’s directory. With t
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/upload.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/upload.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

@@ -1238,14 +1238,14 @@ async fn sharing_cards_use_public_page_urls_and_the_bundled_png() {
         let head = page.split_once("</head>").unwrap().0;
         for tag in [
             format!(
-                r#"property="og:url" content="https://rustblocks.dev/prompt{}""#,
+                r#"property="og:url" content="https://topcoat-blocks.dev/prompt{}""#,
                 path.trim_end_matches('/')
             ),
             format!(r#"property="og:title" content="{title} | topcoat-prompt""#),
             format!(r#"name="twitter:title" content="{title} | topcoat-prompt""#),
             r#"name="twitter:card" content="summary_large_image""#.to_owned(),
-            r#"property="og:image" content="https://rustblocks.dev/prompt/social.png""#.to_owned(),
-            r#"name="twitter:image" content="https://rustblocks.dev/prompt/social.png""#.to_owned(),
+            r#"property="og:image" content="https://topcoat-blocks.dev/prompt/social.png""#.to_owned(),
+            r#"name="twitter:image" content="https://topcoat-blocks.dev/prompt/social.png""#.to_owned(),
         ] {
             assert!(head.contains(&tag), "missing {tag} on {path}");
         }

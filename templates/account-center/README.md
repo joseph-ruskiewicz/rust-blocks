@@ -1,6 +1,6 @@
 # Account center
 
-[Live demo](https://rustblocks.dev/account-center) · [Topcoat Blocks](https://rustblocks.dev/)
+[Live demo](https://topcoat-blocks.dev/account-center) · [Topcoat Blocks](https://topcoat-blocks.dev/)
 
 Preview provider sign-in, edit preferences and walk through setup. This demo does not authenticate users.
 

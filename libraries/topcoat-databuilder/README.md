@@ -4,9 +4,9 @@
 
 Generate repeatable datasets with typed columns and JSON export.
 
-[Live demo and documentation](https://rustblocks.dev/databuilder)
+[Live demo and documentation](https://topcoat-blocks.dev/databuilder)
 
-[![Topcoat Data Builder demo](../../docs/screenshots/databuilder.jpg)](https://rustblocks.dev/databuilder)
+[![Topcoat Data Builder demo](../../docs/screenshots/databuilder.jpg)](https://topcoat-blocks.dev/databuilder)
 
 ## Install
 
@@ -50,4 +50,4 @@ Run `cargo test --locked -p databuilder-demo` from this library’s directory. W
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/databuilder.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/databuilder.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

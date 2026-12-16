@@ -4,9 +4,9 @@
 
 Open a side panel for contextual details and actions.
 
-[Live demo and documentation](https://rustblocks.dev/drawer)
+[Live demo and documentation](https://topcoat-blocks.dev/drawer)
 
-[![Topcoat Drawer demo](../../docs/screenshots/drawer.jpg)](https://rustblocks.dev/drawer)
+[![Topcoat Drawer demo](../../docs/screenshots/drawer.jpg)](https://topcoat-blocks.dev/drawer)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p drawer-demo` from this library’s directory. With t
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/drawer.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/drawer.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

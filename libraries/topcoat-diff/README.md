@@ -4,9 +4,9 @@
 
 Side-by-side and unified code comparisons.
 
-[Live demo and documentation](https://rustblocks.dev/diff)
+[Live demo and documentation](https://topcoat-blocks.dev/diff)
 
-[![Topcoat Diff demo](../../docs/screenshots/diff.jpg)](https://rustblocks.dev/diff)
+[![Topcoat Diff demo](../../docs/screenshots/diff.jpg)](https://topcoat-blocks.dev/diff)
 
 ## Install
 
@@ -52,4 +52,4 @@ Run `cargo test --locked -p diff-demo` from this library’s directory. With the
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/diff.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/diff.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

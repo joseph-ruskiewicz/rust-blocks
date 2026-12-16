@@ -2,13 +2,13 @@
 
 [Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
-[Interactive editor and documentation](https://rustblocks.dev/flow)
+[Interactive editor and documentation](https://topcoat-blocks.dev/flow)
 
 A Rust model for directed acyclic graphs and a Topcoat canvas for editing them.
 The model has no dependencies. Topcoat renders the initial diagram as HTML and SVG.
 The included browser script handles pan, zoom, selection, editing and layout.
 
-[![Topcoat Flow demo](../../docs/screenshots/flow.jpg)](https://rustblocks.dev/flow)
+[![Topcoat Flow demo](../../docs/screenshots/flow.jpg)](https://topcoat-blocks.dev/flow)
 
 ## Install
 
@@ -90,4 +90,4 @@ Select a link or step and press Delete to remove it. Arrange recalculates
 positions. Run demo simulates each layer in order. It never executes commands.
 Reset reloads the original graph. Edits stay in memory.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/flow.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/flow.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

@@ -4,9 +4,9 @@
 
 Switch accessible panels with arrow keys and Home or End.
 
-[Live demo and documentation](https://rustblocks.dev/tabs)
+[Live demo and documentation](https://topcoat-blocks.dev/tabs)
 
-[![Topcoat Tabs demo](../../docs/screenshots/tabs.jpg)](https://rustblocks.dev/tabs)
+[![Topcoat Tabs demo](../../docs/screenshots/tabs.jpg)](https://topcoat-blocks.dev/tabs)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p tabs-demo` from this library’s directory. With the
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/tabs.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/tabs.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

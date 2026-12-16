@@ -29,4 +29,4 @@ view! {
 
 Check wrapping focus, a single visible panel and independent tab groups.
 
-[Documentation and demo](https://rustblocks.dev/tabs) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-tabs)
+[Documentation and demo](https://topcoat-blocks.dev/tabs) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-tabs)

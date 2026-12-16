@@ -29,11 +29,11 @@ view! {
 
 Check navigation, search and zoom. Export a note, then reopen the copy and confirm the page count.
 
-[Documentation and demo](https://rustblocks.dev/pdf) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-pdf)
+[Documentation and demo](https://topcoat-blocks.dev/pdf) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-pdf)
 
 ## Review documents
 
-Use the [document review template](https://rustblocks.dev/review) for a working integration. Run `topcoat-blocks add pdf_viewer image_editor signature_pad`.
+Use the [document review template](https://topcoat-blocks.dev/review) for a working integration. Run `topcoat-blocks add pdf_viewer image_editor signature_pad`.
 
 1. Serve CSS and deferred JS for each feature. Mount `crate::components::topcoat_pdf::{PDFJS, WORKER, WRITER}` as JavaScript at `/pdf/reader.mjs`, `/pdf/worker.mjs` and `/pdf/writer.mjs` respectively.
 2. Dispatch `pdfopen` or `imageopen` with a local File in `detail`. Wait for `pdfopenend` before placement. Keep the files local unless the app explicitly supports upload.

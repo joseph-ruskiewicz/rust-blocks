@@ -4,9 +4,9 @@
 
 Pick a single date or range with local times and presets.
 
-[Live demo and documentation](https://rustblocks.dev/datepicker)
+[Live demo and documentation](https://topcoat-blocks.dev/datepicker)
 
-[![Topcoat Date Picker demo](../../docs/screenshots/datepicker.jpg)](https://rustblocks.dev/datepicker)
+[![Topcoat Date Picker demo](../../docs/screenshots/datepicker.jpg)](https://topcoat-blocks.dev/datepicker)
 
 ## Install
 
@@ -50,4 +50,4 @@ Run `cargo test --locked -p datepicker-demo` from this library’s directory. Wi
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/datepicker.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/datepicker.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

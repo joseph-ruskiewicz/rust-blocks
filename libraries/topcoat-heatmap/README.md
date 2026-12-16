@@ -4,9 +4,9 @@
 
 Explore values in a labeled heatmap with a shared color scale.
 
-[Live demo and documentation](https://rustblocks.dev/heatmap)
+[Live demo and documentation](https://topcoat-blocks.dev/heatmap)
 
-[![Topcoat Heatmap demo](../../docs/screenshots/heatmap.jpg)](https://rustblocks.dev/heatmap)
+[![Topcoat Heatmap demo](../../docs/screenshots/heatmap.jpg)](https://topcoat-blocks.dev/heatmap)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p heatmap-demo` from this library’s directory. With 
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/heatmap.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/heatmap.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

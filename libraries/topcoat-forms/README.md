@@ -4,9 +4,9 @@
 
 Multi-step forms with shared browser and Rust validation.
 
-[Live demo and documentation](https://rustblocks.dev/forms)
+[Live demo and documentation](https://topcoat-blocks.dev/forms)
 
-[![Topcoat Forms demo](../../docs/screenshots/forms.jpg)](https://rustblocks.dev/forms)
+[![Topcoat Forms demo](../../docs/screenshots/forms.jpg)](https://topcoat-blocks.dev/forms)
 
 ## Install
 
@@ -57,4 +57,4 @@ Open http://127.0.0.1:39431/forms. Add ?embed=1 for the demo without navigation 
 
 Use sample employee details. Selecting documents only shows their names on the review step. The demo does not transmit file contents or persist entries. The form emits formvalidated after a successful check. Use the cleaned server-side values for storage.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/forms.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/forms.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

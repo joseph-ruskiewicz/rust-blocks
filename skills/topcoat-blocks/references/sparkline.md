@@ -29,4 +29,4 @@ view! {
 
 Check a flat series, negative values, first and last points and keyboard selection.
 
-[Documentation and demo](https://rustblocks.dev/sparkline) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-sparkline)
+[Documentation and demo](https://topcoat-blocks.dev/sparkline) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-sparkline)

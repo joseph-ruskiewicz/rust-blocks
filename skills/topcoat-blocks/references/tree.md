@@ -34,4 +34,4 @@ view! {
 
 Rename with F2, reorder siblings and move a file into a folder. Verify selection follows the ID.
 
-[Documentation and demo](https://rustblocks.dev/tree) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-tree)
+[Documentation and demo](https://topcoat-blocks.dev/tree) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-tree)

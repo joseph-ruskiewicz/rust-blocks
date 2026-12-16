@@ -167,7 +167,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <body>
                 <main id="studio">
                     <header class="studio-bar">
-                        <a href="https://rustblocks.dev/templates">"← Topcoat Blocks"</a>
+                        <a href="https://topcoat-blocks.dev/templates">"← Topcoat Blocks"</a>
                         <strong>"Studio IDE"</strong>
                         command_palette(
                             label: String::from("Commands"),
@@ -194,10 +194,10 @@ async fn home(cx: &Cx) -> Result<impl View> {
                         <span>
                             "Edits and saves last until reload. Download a file to keep it."
                         </span>
-                        <a href="https://rustblocks.dev/code/studio-ide.html">
+                        <a href="https://topcoat-blocks.dev/code/studio-ide.html">
                             "View code ↗"
                         </a>
-                        <a href="https://rustblocks.dev/studio-ide.zip">
+                        <a href="https://topcoat-blocks.dev/studio-ide.zip">
                             "Template ZIP ↓"
                         </a>
                     </footer>

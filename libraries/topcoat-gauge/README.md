@@ -4,9 +4,9 @@
 
 Compare a live reading against a target and warning threshold.
 
-[Live demo and documentation](https://rustblocks.dev/gauge)
+[Live demo and documentation](https://topcoat-blocks.dev/gauge)
 
-[![Topcoat Gauge demo](../../docs/screenshots/gauge.jpg)](https://rustblocks.dev/gauge)
+[![Topcoat Gauge demo](../../docs/screenshots/gauge.jpg)](https://topcoat-blocks.dev/gauge)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p gauge-demo` from this library’s directory. With th
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/gauge.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/gauge.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

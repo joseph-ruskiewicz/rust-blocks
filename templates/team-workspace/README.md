@@ -1,6 +1,6 @@
 # Team workspace
 
-[Live demo](https://rustblocks.dev/workspace) · [Topcoat Blocks](https://rustblocks.dev/)
+[Live demo](https://topcoat-blocks.dev/workspace) · [Topcoat Blocks](https://topcoat-blocks.dev/)
 
 Use Rust 1.99 or newer and Topcoat 0.12. From the extracted folder run
 

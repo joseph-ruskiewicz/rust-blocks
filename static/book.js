@@ -65,7 +65,7 @@ function commands() {
   $("commands").textContent =
     m === 0
       ? "topcoat-blocks add " + component
-      : "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " +
+      : "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- " +
         ["codex", "claude", "gemini"][m - 1];
   $("copy").textContent = "Copy commands";
   for (const b of $("modules").children)

@@ -6,7 +6,7 @@ trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
 export HOME="$tmp" BASE="$base"
 if [ "${1:-}" = live ]; then
-    curl -fsSL https://rustblocks.dev/install.sh -o install.sh
+    curl -fsSL https://topcoat-blocks.dev/install.sh -o install.sh
     cmp "$base/install.sh" install.sh
 else
     cp "$base/install.sh" .
@@ -15,7 +15,7 @@ else
 set -eu
 while [ "$#" -gt 0 ]; do
     case "$1" in
-        https://rustblocks.dev/skills/*) src="$BASE/${1#https://rustblocks.dev/}" ;;
+        https://topcoat-blocks.dev/skills/*) src="$BASE/${1#https://topcoat-blocks.dev/}" ;;
         -o) shift; cp "$src" "$1"; if [ "${BAD:-}" = yes ]; then echo broken >>"$1"; fi ;;
     esac
     shift

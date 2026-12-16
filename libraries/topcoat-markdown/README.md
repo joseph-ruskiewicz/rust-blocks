@@ -4,9 +4,9 @@
 
 Render Markdown with a generated outline and downloadable source.
 
-[Live demo and documentation](https://rustblocks.dev/markdown)
+[Live demo and documentation](https://topcoat-blocks.dev/markdown)
 
-[![Topcoat Markdown demo](../../docs/screenshots/markdown.jpg)](https://rustblocks.dev/markdown)
+[![Topcoat Markdown demo](../../docs/screenshots/markdown.jpg)](https://topcoat-blocks.dev/markdown)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p markdown-demo` from this library’s directory. With
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/markdown.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/markdown.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

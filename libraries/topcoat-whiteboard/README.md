@@ -4,9 +4,9 @@
 
 Sketch, annotate and arrange notes on a zoomable canvas.
 
-[Live demo and documentation](https://rustblocks.dev/whiteboard)
+[Live demo and documentation](https://topcoat-blocks.dev/whiteboard)
 
-[![Topcoat Whiteboard demo](../../docs/screenshots/whiteboard.jpg)](https://rustblocks.dev/whiteboard)
+[![Topcoat Whiteboard demo](../../docs/screenshots/whiteboard.jpg)](https://topcoat-blocks.dev/whiteboard)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p whiteboard-demo` from this library’s directory. Wi
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/whiteboard.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/whiteboard.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

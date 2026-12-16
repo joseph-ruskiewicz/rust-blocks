@@ -30,4 +30,4 @@ view! {
 
 Test reversed ranges, blocked dates, a locale switch and a next-week preset.
 
-[Documentation and demo](https://rustblocks.dev/datepicker) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-datepicker)
+[Documentation and demo](https://topcoat-blocks.dev/datepicker) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-datepicker)

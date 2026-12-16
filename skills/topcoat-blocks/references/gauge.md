@@ -29,4 +29,4 @@ view! {
 
 Test both limits, a nonzero minimum, rejected invalid input and the exact warning threshold.
 
-[Documentation and demo](https://rustblocks.dev/gauge) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-gauge)
+[Documentation and demo](https://topcoat-blocks.dev/gauge) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-gauge)

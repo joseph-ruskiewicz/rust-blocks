@@ -4,9 +4,9 @@
 
 Draw or type a signature and export SVG or PNG.
 
-[Live demo and documentation](https://rustblocks.dev/signature)
+[Live demo and documentation](https://topcoat-blocks.dev/signature)
 
-[![Topcoat Signature demo](../../docs/screenshots/signature.jpg)](https://rustblocks.dev/signature)
+[![Topcoat Signature demo](../../docs/screenshots/signature.jpg)](https://topcoat-blocks.dev/signature)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p signature-demo` from this library’s directory. Wit
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/signature.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/signature.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

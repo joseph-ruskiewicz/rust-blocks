@@ -29,4 +29,4 @@ view! {
 
 Check expansion and moving back to an earlier level.
 
-[Documentation and demo](https://rustblocks.dev/breadcrumbs) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-breadcrumbs)
+[Documentation and demo](https://topcoat-blocks.dev/breadcrumbs) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-breadcrumbs)

@@ -4,9 +4,9 @@
 
 Track setup steps, prerequisites and completion progress.
 
-[Live demo and documentation](https://rustblocks.dev/onboarding)
+[Live demo and documentation](https://topcoat-blocks.dev/onboarding)
 
-[![Topcoat Onboarding demo](../../docs/screenshots/onboarding.jpg)](https://rustblocks.dev/onboarding)
+[![Topcoat Onboarding demo](../../docs/screenshots/onboarding.jpg)](https://topcoat-blocks.dev/onboarding)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p onboarding-demo` from this library’s directory. Wi
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/onboarding.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/onboarding.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

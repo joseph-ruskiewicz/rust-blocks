@@ -4,9 +4,9 @@
 
 Navigate workspace sections with a collapsible sidebar.
 
-[Live demo and documentation](https://rustblocks.dev/sidebar)
+[Live demo and documentation](https://topcoat-blocks.dev/sidebar)
 
-[![Topcoat Sidebar demo](../../docs/screenshots/sidebar.jpg)](https://rustblocks.dev/sidebar)
+[![Topcoat Sidebar demo](../../docs/screenshots/sidebar.jpg)](https://topcoat-blocks.dev/sidebar)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p sidebar-demo` from this library’s directory. With 
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/sidebar.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/sidebar.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

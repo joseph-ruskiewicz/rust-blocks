@@ -31,4 +31,4 @@ view! {
 
 Stream colored output in chunks. Check history with Up and Down and clear the transcript with Ctrl+L.
 
-[Documentation and demo](https://rustblocks.dev/terminal) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-terminal)
+[Documentation and demo](https://topcoat-blocks.dev/terminal) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-terminal)

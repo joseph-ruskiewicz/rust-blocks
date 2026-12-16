@@ -29,11 +29,11 @@ view! {
 
 Check two sessions, cursor position, editing status, disconnect and timeout. Never transmit the text being edited.
 
-[Documentation and demo](https://rustblocks.dev/presence) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-presence)
+[Documentation and demo](https://topcoat-blocks.dev/presence) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-presence)
 
 ## Collaborate on a board
 
-Use the [workspace example](https://rustblocks.dev/workspace) to combine comments, presence, activity, kanban and notify. Run `topcoat-blocks add comment_thread presence_bar activity_feed kanban_board notification_center`.
+Use the [workspace example](https://topcoat-blocks.dev/workspace) to combine comments, presence, activity, kanban and notify. Run `topcoat-blocks add comment_thread presence_bar activity_feed kanban_board notification_center`.
 
 1. Anchor conversations to stable card IDs. Dispatch `commentselect` on selection. Persist `commentchange` operations by unique ID and replay with `commentapply`.
 2. Use Presence with the default same-browser transport for tabs. For multiple browsers, set data-remote on the presence section before loading JS and forward `presencechange` to other sessions via `presenceapply`. Send editing state without draft text.

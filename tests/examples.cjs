@@ -1,6 +1,6 @@
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core");
 const assert = require("node:assert/strict");
-const base = process.argv[2] || "https://rustblocks.dev";
+const base = process.argv[2] || "https://topcoat-blocks.dev";
 (async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,

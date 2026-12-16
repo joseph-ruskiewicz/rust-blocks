@@ -4,9 +4,9 @@
 
 Nested AND and OR conditions for filtering records.
 
-[Live demo and documentation](https://rustblocks.dev/filters)
+[Live demo and documentation](https://topcoat-blocks.dev/filters)
 
-[![Topcoat Filters demo](../../docs/screenshots/filters.jpg)](https://rustblocks.dev/filters)
+[![Topcoat Filters demo](../../docs/screenshots/filters.jpg)](https://topcoat-blocks.dev/filters)
 
 ## Install
 
@@ -56,4 +56,4 @@ Run `cargo test --locked -p filters-demo` from this library’s directory. With 
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/filters.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/filters.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

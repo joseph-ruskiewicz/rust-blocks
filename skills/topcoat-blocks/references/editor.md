@@ -34,4 +34,4 @@ view! {
 
 Preview raw HTML and an image. Expect literal markup and image alt text. Reopen the saved Markdown and check the original source.
 
-[Documentation and demo](https://rustblocks.dev/editor) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-editor)
+[Documentation and demo](https://topcoat-blocks.dev/editor) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-editor)

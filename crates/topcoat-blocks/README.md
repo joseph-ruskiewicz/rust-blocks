@@ -18,7 +18,7 @@ topcoat dev
 
 The installer expects `components.toml`, `src/components.rs` and `src/components/`. It copies each selected component, resolves shared modules, and calls `topcoat ui add` for missing built-in components. It uses Cargo to enable required features and add third-party dependencies such as `time` when needed. Cargo and Topcoat may need network access. Review the changes to your project if either command fails.
 
-For example, import `crate::components::data_grid::data_grid` and `crate::components::topcoat_grid::{Column, Grid}`. The helper module contains the grid logic and `GRID_JS`. Follow the [Grid guide](https://rustblocks.dev/grid) to wire up the asset route. Each [component guide](https://rustblocks.dev/docs) covers its own CSS, scripts and handlers.
+For example, import `crate::components::data_grid::data_grid` and `crate::components::topcoat_grid::{Column, Grid}`. The helper module contains the grid logic and `GRID_JS`. Follow the [Grid guide](https://topcoat-blocks.dev/grid) to wire up the asset route. Each [component guide](https://topcoat-blocks.dev/docs) covers its own CSS, scripts and handlers.
 
 ## Choose and maintain components
 

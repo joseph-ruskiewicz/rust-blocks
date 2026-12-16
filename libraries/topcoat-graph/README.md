@@ -6,7 +6,7 @@ Build bar, line, area and pie charts in Rust. [Topcoat](https://github.com/tokio
 renders the SVG, HTML labels and accessible data tables on the server. Add its browser
 runtime for tooltips on hover and keyboard focus.
 
-[Website](https://rustblocks.dev/graph) · [Documentation](https://rustblocks.dev/graph/docs/introduction) · [Try the playground](https://rustblocks.dev/graph/docs/bar_chart) · [Browse dashboard examples](https://rustblocks.dev/graph/blocks)
+[Website](https://topcoat-blocks.dev/graph) · [Documentation](https://topcoat-blocks.dev/graph/docs/introduction) · [Try the playground](https://topcoat-blocks.dev/graph/docs/bar_chart) · [Browse dashboard examples](https://topcoat-blocks.dev/graph/blocks)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joseph-ruskiewicz/topcoat-blocks/main/libraries/topcoat-graph/docs/images/season-dark.png">
@@ -22,7 +22,7 @@ markup, change the colors and style the charts with your existing theme.
 has zero dependencies. It calculates scales, ticks, stacks, SVG paths and pie slices
 without Topcoat or a browser.
 
-[![Topcoat Graph demo](../../docs/screenshots/graph.jpg)](https://rustblocks.dev/graph)
+[![Topcoat Graph demo](../../docs/screenshots/graph.jpg)](https://topcoat-blocks.dev/graph)
 
 ## Install
 
@@ -250,7 +250,7 @@ from the library directory to check the charts, geometry and examples.
 
 ### Hosting the docs
 
-[Topcoat Blocks](https://rustblocks.dev/graph) serves the interactive documentation
+[Topcoat Blocks](https://topcoat-blocks.dev/graph) serves the interactive documentation
 as a Vercel Rust Function. The [Topcoat Blocks build script](https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/build-vercel.sh)
 runs `scripts/build-vercel.sh` in this directory and
 packages the Linux binary, asset manifest and static files together.
@@ -262,4 +262,4 @@ topcoat-graph is an independent community project. The Topcoat and tokio-rs team
 
 MIT
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/graph.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/graph.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

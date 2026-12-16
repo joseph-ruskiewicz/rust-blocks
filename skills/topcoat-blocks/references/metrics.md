@@ -29,4 +29,4 @@ view! {
 
 For the sample, compare(2) should yield 181 against 134 with a target of 180. When the previous total is zero, change() returns None. Show an unavailable indicator.
 
-[Documentation and demo](https://rustblocks.dev/metrics) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-metrics)
+[Documentation and demo](https://topcoat-blocks.dev/metrics) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-metrics)

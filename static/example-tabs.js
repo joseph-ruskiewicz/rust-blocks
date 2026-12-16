@@ -390,7 +390,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     const code = document.createElement("code"), copy = document.createElement("button");
     copy.type = "button";
     const update = () => {
-      code.textContent = "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " + selector.value;
+      code.textContent = "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- " + selector.value;
       copy.textContent = "Copy command";
     };
     selector.onchange = update;

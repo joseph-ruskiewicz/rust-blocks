@@ -4,9 +4,9 @@
 
 Anchor discussions to tasks with replies, mentions, reactions and resolution.
 
-[Live demo and documentation](https://rustblocks.dev/comments)
+[Live demo and documentation](https://topcoat-blocks.dev/comments)
 
-[![Topcoat Comments demo](../../docs/screenshots/comments.jpg)](https://rustblocks.dev/comments)
+[![Topcoat Comments demo](../../docs/screenshots/comments.jpg)](https://topcoat-blocks.dev/comments)
 
 ## Install
 
@@ -50,4 +50,4 @@ Run `cargo test --locked -p comments-demo` from this library’s directory. With
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/comments.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/comments.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

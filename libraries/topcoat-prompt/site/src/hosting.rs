@@ -9,7 +9,7 @@ use topcoat::{
 
 use vercel_runtime::{Error, Request, Response};
 
-pub const PUBLIC: &str = "https://rustblocks.dev/prompt";
+pub const PUBLIC: &str = "https://topcoat-blocks.dev/prompt";
 
 pub fn mounted() -> bool {
     std::env::var_os("VERCEL_IPC_PATH").is_some() || std::env::var_os("VERCEL_DEV_PORT").is_some()

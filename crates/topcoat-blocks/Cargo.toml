@@ -5,7 +5,7 @@ edition = "2024"
 license = "MIT"
 description = "Install Topcoat Blocks components, templates and the agent skill"
 repository = "https://github.com/joseph-ruskiewicz/topcoat-blocks"
-homepage = "https://rustblocks.dev"
+homepage = "https://topcoat-blocks.dev"
 include = ["src/**","tests/**","catalog.json.gz","templates.json.gz","README.md","LICENSE"]
 
 [[bin]]

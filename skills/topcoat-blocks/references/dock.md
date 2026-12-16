@@ -42,4 +42,4 @@ view! {
 
 Move a tab by touch or keyboard controls and reset the layout. Confirm unsaved panel content survives.
 
-[Documentation and demo](https://rustblocks.dev/dock) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-dock)
+[Documentation and demo](https://topcoat-blocks.dev/dock) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-dock)

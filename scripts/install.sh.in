@@ -50,7 +50,7 @@ install_skill() {
     tmp=$(mktemp -d "${TMPDIR:-/tmp}/topcoat-blocks.XXXXXXXX")
     trap 'rm -rf "$tmp"' EXIT
     trap 'exit 1' HUP INT TERM
-    curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 https://rustblocks.dev/skills/topcoat-blocks.zip -o "$tmp/skill.zip"
+    curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 https://topcoat-blocks.dev/skills/topcoat-blocks.zip -o "$tmp/skill.zip"
     [ "$(checksum "$tmp/skill.zip")" = '@CHECKSUM@' ] || die "Checksum mismatch. Fetch the latest installer."
     unzip -q "$tmp/skill.zip" -d "$tmp"
     for file in "$tmp"/topcoat-blocks/references/*.md "$tmp/topcoat-blocks/SKILL.md"; do

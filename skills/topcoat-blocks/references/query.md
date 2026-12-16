@@ -30,4 +30,4 @@ view! {
 
 Verify text search, numeric comparison, sorting, reset and replacing the source data.
 
-[Documentation and demo](https://rustblocks.dev/query) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-query)
+[Documentation and demo](https://topcoat-blocks.dev/query) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-query)

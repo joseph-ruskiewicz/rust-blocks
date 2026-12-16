@@ -11,7 +11,7 @@ use topcoat::{
 fn demo_markdown() -> crate::components::topcoat_markdown::Article {
     use crate::components::topcoat_markdown::*;
     Article::new(
-        "# Field notes\n\nA short guide to **coastal light**.\n\n## Morning\n\n- Watch the water\n- Check the tide\n\n## Evening\n\n> Bring a tripod and a warm jacket.\n\n[Read more](https://rustblocks.dev)",
+        "# Field notes\n\nA short guide to **coastal light**.\n\n## Morning\n\n- Watch the water\n- Check the tide\n\n## Evening\n\n> Bring a tripod and a warm jacket.\n\n[Read more](https://topcoat-blocks.dev)",
     )
 }
 
@@ -84,9 +84,9 @@ async fn home(cx: &Cx) -> Result<impl View> {
             </head>
             <body>
                 <header class="mast">
-                    <a href="https://rustblocks.dev/">"← Topcoat Blocks"</a>
+                    <a href="https://topcoat-blocks.dev/">"← Topcoat Blocks"</a>
                     <strong>"Publishing desk"</strong>
-                    <a href="https://rustblocks.dev/publishing-desk.zip">
+                    <a href="https://topcoat-blocks.dev/publishing-desk.zip">
                         "Download template ↓"
                     </a>
                 </header>

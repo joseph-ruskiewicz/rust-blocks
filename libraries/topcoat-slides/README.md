@@ -4,9 +4,9 @@
 
 Present slides with keyboard controls, speaker notes and fullscreen mode.
 
-[Live demo and documentation](https://rustblocks.dev/slides)
+[Live demo and documentation](https://topcoat-blocks.dev/slides)
 
-[![Topcoat Slides demo](../../docs/screenshots/slides.jpg)](https://rustblocks.dev/slides)
+[![Topcoat Slides demo](../../docs/screenshots/slides.jpg)](https://topcoat-blocks.dev/slides)
 
 ## Install
 
@@ -50,4 +50,4 @@ Run `cargo test --locked -p slides-demo` from this library’s directory. With t
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/slides.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/slides.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

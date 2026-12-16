@@ -1,6 +1,6 @@
 # Brand studio
 
-[Live demo](https://rustblocks.dev/brand-studio) · [Topcoat Blocks](https://rustblocks.dev/)
+[Live demo](https://topcoat-blocks.dev/brand-studio) · [Topcoat Blocks](https://topcoat-blocks.dev/)
 
 Pick a typeface and palette, preview a scheduled theme and export CSS or JSON.
 

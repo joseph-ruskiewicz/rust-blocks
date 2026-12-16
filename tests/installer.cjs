@@ -10,7 +10,7 @@ const assert = require("node:assert/strict");
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     const $ = (s) => p.locator(s);
-    await p.goto(process.argv[2] || "https://rustblocks.dev/topcoat-blocks");
+    await p.goto(process.argv[2] || "https://topcoat-blocks.dev/topcoat-blocks");
     assert.equal(await $("#features input").count(), 65);
     assert.equal(await $("#commands").innerText(), "topcoat-blocks add gantt_chart media_gallery");
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
@@ -27,7 +27,7 @@ const assert = require("node:assert/strict");
     assert.equal(await $("#commands").innerText(), "topcoat-blocks add date_range_picker flow_canvas gantt_chart data_grid kanban_board project_timeline");
     for (const client of ["codex","gemini","claude"]) {
       await $("#format").selectOption(client);
-      assert.equal(await $("#commands").innerText(), "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- "+client);
+      assert.equal(await $("#commands").innerText(), "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- "+client);
     }
     await $("#category").selectOption("");
     assert.equal(await $('#format option[value="cargo"]').count(), 0);

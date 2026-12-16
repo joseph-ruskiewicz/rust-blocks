@@ -4,9 +4,9 @@
 
 Search grouped options and select one or more tags.
 
-[Live demo and documentation](https://rustblocks.dev/select)
+[Live demo and documentation](https://topcoat-blocks.dev/select)
 
-[![Topcoat Select demo](../../docs/screenshots/select.jpg)](https://rustblocks.dev/select)
+[![Topcoat Select demo](../../docs/screenshots/select.jpg)](https://topcoat-blocks.dev/select)
 
 ## Install
 
@@ -50,4 +50,4 @@ Run `cargo test --locked -p select-demo` from this library’s directory. With t
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/select.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/select.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

@@ -4,9 +4,9 @@
 
 Reveal contextual actions in a dismissible nonmodal popup.
 
-[Live demo and documentation](https://rustblocks.dev/popover)
+[Live demo and documentation](https://topcoat-blocks.dev/popover)
 
-[![Topcoat Popover demo](../../docs/screenshots/popover.jpg)](https://rustblocks.dev/popover)
+[![Topcoat Popover demo](../../docs/screenshots/popover.jpg)](https://topcoat-blocks.dev/popover)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p popover-demo` from this library’s directory. With 
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/popover.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/popover.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

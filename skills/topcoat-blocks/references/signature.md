@@ -29,4 +29,4 @@ view! {
 
 Test drawing, undo, text input, clearing and both exports. Never send a signature without an explicit user action.
 
-[Documentation and demo](https://rustblocks.dev/signature) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-signature)
+[Documentation and demo](https://topcoat-blocks.dev/signature) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-signature)

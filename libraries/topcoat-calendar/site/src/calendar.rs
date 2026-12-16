@@ -89,7 +89,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <head>
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width,initial-scale=1">
-                <link rel="canonical" href="https://rustblocks.dev/calendar">
+                <link rel="canonical" href="https://topcoat-blocks.dev/calendar">
                 <meta
                     name="description"
                     content="A two-month date range picker for Rust and Topcoat. Try presets, compare periods and connect the picker to charts and tables."
@@ -154,7 +154,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                     </section>
                     <article id="install">
                         <h2>"Installation"</h2>
-                        <p><a href="https://rustblocks.dev/skills/topcoat-blocks.zip">"Topcoat Blocks skill (ZIP)"</a>" · Extract into "<code>".agents/skills/"</code>" in your project."</p>
+                        <p><a href="https://topcoat-blocks.dev/skills/topcoat-blocks.zip">"Topcoat Blocks skill (ZIP)"</a>" · Extract into "<code>".agents/skills/"</code>" in your project."</p>
                         <p>
                             "Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> ", then run this command in your themed Topcoat UI app."
                         </p>

@@ -31,4 +31,4 @@ view! {
 
 Switch between two files and reopen the first. Verify edits survive and case-sensitive search finds only the intended matches.
 
-[Documentation and demo](https://rustblocks.dev/code) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-code)
+[Documentation and demo](https://topcoat-blocks.dev/code) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-code)

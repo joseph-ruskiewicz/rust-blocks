@@ -29,4 +29,4 @@ view! {
 
 Check removal, toggling twice and independent counters.
 
-[Documentation and demo](https://rustblocks.dev/reactions) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-reactions)
+[Documentation and demo](https://topcoat-blocks.dev/reactions) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-reactions)

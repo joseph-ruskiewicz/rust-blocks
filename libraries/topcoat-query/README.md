@@ -4,9 +4,9 @@
 
 Filter and sort local data with a visual query builder.
 
-[Live demo and documentation](https://rustblocks.dev/query)
+[Live demo and documentation](https://topcoat-blocks.dev/query)
 
-[![Topcoat Query demo](../../docs/screenshots/query.jpg)](https://rustblocks.dev/query)
+[![Topcoat Query demo](../../docs/screenshots/query.jpg)](https://topcoat-blocks.dev/query)
 
 ## Install
 
@@ -50,4 +50,4 @@ Run `cargo test --locked -p query-demo` from this library’s directory. With th
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/query.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/query.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

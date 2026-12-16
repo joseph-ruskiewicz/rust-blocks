@@ -4,9 +4,9 @@
 
 Draw compact line and area charts with accessible point values.
 
-[Live demo and documentation](https://rustblocks.dev/sparkline)
+[Live demo and documentation](https://topcoat-blocks.dev/sparkline)
 
-[![Topcoat Sparkline demo](../../docs/screenshots/sparkline.jpg)](https://rustblocks.dev/sparkline)
+[![Topcoat Sparkline demo](../../docs/screenshots/sparkline.jpg)](https://topcoat-blocks.dev/sparkline)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p sparkline-demo` from this library’s directory. Wit
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/sparkline.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/sparkline.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

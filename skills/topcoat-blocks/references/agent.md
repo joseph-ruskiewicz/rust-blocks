@@ -29,4 +29,4 @@ view! {
 
 Pause a run, verify that progress stops and cancel without completing the remaining steps.
 
-[Documentation and demo](https://rustblocks.dev/agent) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-agent)
+[Documentation and demo](https://topcoat-blocks.dev/agent) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-agent)

@@ -4,9 +4,9 @@
 
 Convert colors, build gradients and measure text contrast.
 
-[Live demo and documentation](https://rustblocks.dev/color)
+[Live demo and documentation](https://topcoat-blocks.dev/color)
 
-[![Topcoat Color demo](../../docs/screenshots/color.jpg)](https://rustblocks.dev/color)
+[![Topcoat Color demo](../../docs/screenshots/color.jpg)](https://topcoat-blocks.dev/color)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p color-demo` from this library’s directory. With th
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/color.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/color.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

@@ -2,12 +2,12 @@
 
 [Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
-[Documentation and live demo](https://rustblocks.dev/grid) · [Rust API](https://rustblocks.dev/grid#api)
+[Documentation and live demo](https://topcoat-blocks.dev/grid) · [Rust API](https://topcoat-blocks.dev/grid#api)
 
 Server-rendered tables for Topcoat. Search across displayed values, sort by typed
 Rust fields and page through results using ordinary GET forms. No JavaScript required.
 
-[![Topcoat Grid demo](../../docs/screenshots/grid.jpg)](https://rustblocks.dev/grid)
+[![Topcoat Grid demo](../../docs/screenshots/grid.jpg)](https://topcoat-blocks.dev/grid)
 
 ## Install
 
@@ -55,7 +55,7 @@ Run `cargo test --locked -p grid-demo` for the core tests.
 ## Live updates and resizing
 
 Serve `crate::components::topcoat_grid::GRID_JS` as JavaScript and load it with a deferred script
-tag. See [the live updates guide](https://rustblocks.dev/grid#live) for a complete example. Search waits
+tag. See [the live updates guide](https://topcoat-blocks.dev/grid#live) for a complete example. Search waits
 220 ms after typing. Form actions fetch the current route and replace just the
 grid, or the surrounding `data-grid-region` if present. Widths survive updates
 until reload. Drag a header divider or focus it and press Left or Right.
@@ -83,4 +83,4 @@ HOST=127.0.0.1 PORT=39310 cargo run
 
 Open http://127.0.0.1:39310/grid?q=pro&sort=-seats to see Pro teams ranked by seat count.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/grid.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/grid.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

@@ -4,9 +4,9 @@
 
 Confirm or cancel an action in a native modal dialog.
 
-[Live demo and documentation](https://rustblocks.dev/modal)
+[Live demo and documentation](https://topcoat-blocks.dev/modal)
 
-[![Topcoat Modal demo](../../docs/screenshots/modal.jpg)](https://rustblocks.dev/modal)
+[![Topcoat Modal demo](../../docs/screenshots/modal.jpg)](https://topcoat-blocks.dev/modal)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p modal-demo` from this library’s directory. With th
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/modal.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/modal.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

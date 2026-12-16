@@ -4,9 +4,9 @@
 
 Accessible page tours with spotlighted targets and step navigation.
 
-[Live demo and documentation](https://rustblocks.dev/tour)
+[Live demo and documentation](https://topcoat-blocks.dev/tour)
 
-[![Topcoat Tour demo](../../docs/screenshots/tour.jpg)](https://rustblocks.dev/tour)
+[![Topcoat Tour demo](../../docs/screenshots/tour.jpg)](https://topcoat-blocks.dev/tour)
 
 ## Install
 
@@ -54,4 +54,4 @@ Run `cargo test --locked -p tour-demo` from this library’s directory. With the
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/tour.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/tour.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

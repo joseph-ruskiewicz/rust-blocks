@@ -4,9 +4,9 @@
 
 Track task progress with pause, resume and cancellation controls.
 
-[Live demo and documentation](https://rustblocks.dev/agent)
+[Live demo and documentation](https://topcoat-blocks.dev/agent)
 
-[![Topcoat Agent demo](../../docs/screenshots/agent.jpg)](https://rustblocks.dev/agent)
+[![Topcoat Agent demo](../../docs/screenshots/agent.jpg)](https://topcoat-blocks.dev/agent)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p agent-demo` from this library’s directory. With th
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/agent.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/agent.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

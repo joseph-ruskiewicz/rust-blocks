@@ -4,9 +4,9 @@
 
 Collapse long breadcrumb trails and navigate to ancestors.
 
-[Live demo and documentation](https://rustblocks.dev/breadcrumbs)
+[Live demo and documentation](https://topcoat-blocks.dev/breadcrumbs)
 
-[![Topcoat Breadcrumbs demo](../../docs/screenshots/breadcrumbs.jpg)](https://rustblocks.dev/breadcrumbs)
+[![Topcoat Breadcrumbs demo](../../docs/screenshots/breadcrumbs.jpg)](https://topcoat-blocks.dev/breadcrumbs)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p breadcrumbs-demo` from this library’s directory. W
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/breadcrumbs.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/breadcrumbs.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

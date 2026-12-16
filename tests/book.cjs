@@ -4,7 +4,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM });
   try {
     const p = await b.newPage({ viewport: { width: 1400, height: 960 } }),
-      base = process.argv[2] || "https://rustblocks.dev";
+      base = process.argv[2] || "https://topcoat-blocks.dev";
     p.setDefaultTimeout(6500);
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));

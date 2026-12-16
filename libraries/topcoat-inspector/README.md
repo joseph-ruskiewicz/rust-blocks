@@ -4,9 +4,9 @@
 
 Browse nested JSON, search values and copy JSON Pointer paths.
 
-[Live demo and documentation](https://rustblocks.dev/inspector)
+[Live demo and documentation](https://topcoat-blocks.dev/inspector)
 
-[![Topcoat Inspector demo](../../docs/screenshots/inspector.jpg)](https://rustblocks.dev/inspector)
+[![Topcoat Inspector demo](../../docs/screenshots/inspector.jpg)](https://topcoat-blocks.dev/inspector)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p inspector-demo` from this library’s directory. Wit
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/inspector.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/inspector.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

@@ -1,6 +1,6 @@
 # Publishing desk
 
-[Live demo](https://rustblocks.dev/publishing-desk) · [Topcoat Blocks](https://rustblocks.dev/)
+[Live demo](https://topcoat-blocks.dev/publishing-desk) · [Topcoat Blocks](https://topcoat-blocks.dev/)
 
 Read an article, walk through a presentation and sketch a visual for the selected slide.
 

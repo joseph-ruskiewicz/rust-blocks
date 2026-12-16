@@ -4,9 +4,9 @@
 
 Drag dimensions to group records, aggregate values and inspect subtotals.
 
-[Live demo and documentation](https://rustblocks.dev/pivot)
+[Live demo and documentation](https://topcoat-blocks.dev/pivot)
 
-[![Topcoat Pivot demo](../../docs/screenshots/pivot.jpg)](https://rustblocks.dev/pivot)
+[![Topcoat Pivot demo](../../docs/screenshots/pivot.jpg)](https://topcoat-blocks.dev/pivot)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p pivot-demo` from this library’s directory. With th
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/pivot.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/pivot.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

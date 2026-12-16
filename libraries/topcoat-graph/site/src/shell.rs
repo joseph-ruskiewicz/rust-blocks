@@ -143,20 +143,20 @@ pub async fn shell(
                     if wide { "max-w-5xl" } else { "max-w-3xl" },
                 ))
             >
-                <a class="mb-5 inline-block text-sm text-muted-foreground hover:underline" href="https://rustblocks.dev/">"← Back to Topcoat Blocks"</a>
+                <a class="mb-5 inline-block text-sm text-muted-foreground hover:underline" href="https://topcoat-blocks.dev/">"← Back to Topcoat Blocks"</a>
                 (child)
                 <div class="mt-12 border-t border-border pt-6">
-                    <a class="text-sm font-medium hover:underline" href="https://rustblocks.dev/#home">"More from Topcoat Blocks ↗"</a>
+                    <a class="text-sm font-medium hover:underline" href="https://topcoat-blocks.dev/#home">"More from Topcoat Blocks ↗"</a>
                     <div class="mt-4 grid gap-3 sm:grid-cols-3">
-                    <a href="https://rustblocks.dev/grid" class="rounded-xl border border-border p-4 hover:bg-muted">
+                    <a href="https://topcoat-blocks.dev/grid" class="rounded-xl border border-border p-4 hover:bg-muted">
                         <strong class="block font-medium">"topcoat-grid ↗"</strong>
                         <span class="text-sm text-muted-foreground">"Sort and filter chart data"</span>
                     </a>
-                    <a href="https://rustblocks.dev/sheet" class="rounded-xl border border-border p-4 hover:bg-muted">
+                    <a href="https://topcoat-blocks.dev/sheet" class="rounded-xl border border-border p-4 hover:bg-muted">
                         <strong class="block font-medium">"topcoat-sheet ↗"</strong>
                         <span class="text-sm text-muted-foreground">"Edit values and formulas"</span>
                     </a>
-                    <a href="https://rustblocks.dev/calendar" class="rounded-xl border border-border p-4 hover:bg-muted">
+                    <a href="https://topcoat-blocks.dev/calendar" class="rounded-xl border border-border p-4 hover:bg-muted">
                         <strong class="block font-medium">"topcoat-calendar ↗"</strong>
                         <span class="text-sm text-muted-foreground">"Compare date ranges"</span>
                     </a>
@@ -227,7 +227,7 @@ async fn sidebar_body(cx: &Cx, path: &str, dark: Signal<bool>) -> Result<impl Vi
                     "Geometry module"
                 )
                 nav_link(href: "/graph/llms.txt", plain: true, "llms.txt")
-                nav_link(href: "https://rustblocks.dev", plain: true, "Topcoat Blocks")
+                nav_link(href: "https://topcoat-blocks.dev", plain: true, "Topcoat Blocks")
                 nav_link(href: GITHUB_URL, plain: true, "GitHub")
             )
         </nav>

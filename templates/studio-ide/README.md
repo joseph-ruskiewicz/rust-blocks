@@ -20,4 +20,4 @@ Use Ctrl+K or Command+K to open Commands. The terminal understands `ls`, `cat`, 
 - The script in `site/src/bootstrap.js` reads the initial files. `site/src/studio.js` connects the components, keeps drafts keyed by ID and handles commands.
 - Change the appearance in `site/src/studio.css`. The editable registry components are in `site/src/components`.
 
-See the [live example](https://rustblocks.dev/ide) and [library documentation](https://rustblocks.dev/). MIT licensed.
+See the [live example](https://topcoat-blocks.dev/ide) and [library documentation](https://topcoat-blocks.dev/). MIT licensed.

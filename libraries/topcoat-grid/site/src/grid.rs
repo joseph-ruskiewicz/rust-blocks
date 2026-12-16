@@ -94,7 +94,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <html lang="en"><head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
-            <link rel="canonical" href="https://rustblocks.dev/grid">
+            <link rel="canonical" href="https://topcoat-blocks.dev/grid">
             <title>"Topcoat Grid · Rust data tables"</title>
             <link rel="stylesheet" href=(tailwind::stylesheet!())>
             <link rel="stylesheet" href="/grid/docs.css">
@@ -137,7 +137,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                     <p class="tip">"Try sorting by builds, dragging a column divider or selecting teams to total their seats."</p>
                     <article>
                     <h2 id="install">"Installation"</h2>
-                    <p><a href="https://rustblocks.dev/skills/topcoat-blocks.zip">"Topcoat Blocks skill (ZIP)"</a>" · Extract into "<code>".agents/skills/"</code>" in your project."</p>
+                    <p><a href="https://topcoat-blocks.dev/skills/topcoat-blocks.zip">"Topcoat Blocks skill (ZIP)"</a>" · Extract into "<code>".agents/skills/"</code>" in your project."</p>
                     <p>"Use Rust 1.99 or later and Topcoat 0.12 with UI, Tailwind and a theme. Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> ", then run this command in your app directory."</p>
                     <pre><code>(include_str!("install.txt").trim())</code></pre>
                     <p>"The CLI copies the editable component into "<code>"src/components/data_grid.rs"</code>"."</p>

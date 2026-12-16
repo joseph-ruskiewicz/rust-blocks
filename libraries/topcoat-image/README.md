@@ -4,9 +4,9 @@
 
 Crop, rotate, resize and filter images locally.
 
-[Live demo and documentation](https://rustblocks.dev/image)
+[Live demo and documentation](https://topcoat-blocks.dev/image)
 
-[![Topcoat Image demo](../../docs/screenshots/image.jpg)](https://rustblocks.dev/image)
+[![Topcoat Image demo](../../docs/screenshots/image.jpg)](https://topcoat-blocks.dev/image)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p image-demo` from this library’s directory. With th
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/image.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/image.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

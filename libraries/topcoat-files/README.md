@@ -4,9 +4,9 @@
 
 Virtual file explorer with breadcrumbs, previews and drag and drop.
 
-[Live demo and documentation](https://rustblocks.dev/files)
+[Live demo and documentation](https://topcoat-blocks.dev/files)
 
-[![Topcoat Files demo](../../docs/screenshots/files.jpg)](https://rustblocks.dev/files)
+[![Topcoat Files demo](../../docs/screenshots/files.jpg)](https://topcoat-blocks.dev/files)
 
 ## Install
 
@@ -54,4 +54,4 @@ Run `cargo test --locked -p files-demo` from this library’s directory. With th
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/files.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/files.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

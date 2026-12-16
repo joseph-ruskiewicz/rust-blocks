@@ -4,9 +4,9 @@
 
 Toasts, progress updates and a notification center.
 
-[Live demo and documentation](https://rustblocks.dev/notify)
+[Live demo and documentation](https://topcoat-blocks.dev/notify)
 
-[![Topcoat Notify demo](../../docs/screenshots/notify.jpg)](https://rustblocks.dev/notify)
+[![Topcoat Notify demo](../../docs/screenshots/notify.jpg)](https://topcoat-blocks.dev/notify)
 
 ## Install
 
@@ -54,4 +54,4 @@ Run `cargo test --locked -p notify-demo` from this library’s directory. With t
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/notify.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/notify.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

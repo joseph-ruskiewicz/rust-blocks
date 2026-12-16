@@ -4,9 +4,9 @@
 
 Interactive Gantt charts with task dependencies.
 
-[Live demo and documentation](https://rustblocks.dev/timeline)
+[Live demo and documentation](https://topcoat-blocks.dev/timeline)
 
-[![Topcoat Timeline demo](../../docs/screenshots/timeline.jpg)](https://rustblocks.dev/timeline)
+[![Topcoat Timeline demo](../../docs/screenshots/timeline.jpg)](https://topcoat-blocks.dev/timeline)
 
 ## Install
 
@@ -56,4 +56,4 @@ Run `cargo test --locked -p timeline-demo` from this library’s directory. With
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/timeline.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/timeline.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

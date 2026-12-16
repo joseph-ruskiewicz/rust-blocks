@@ -15,7 +15,7 @@ const fs = require("node:fs");
       .filter(file => file.endsWith(".md"))
       .map(file => file.slice(0, -3))
       .filter(name => !process.env.STATIC_ONLY || fs.existsSync("dist/" + name + "-embed.html"));
-    const base = process.argv[2] || "https://rustblocks.dev";
+    const base = process.argv[2] || "https://topcoat-blocks.dev";
     assert(names.length > 0);
     for (const name of ["all", ...names]) {
       const native = ["graph", "prompt"].includes(name);
@@ -26,7 +26,7 @@ const fs = require("node:fs");
       });
       assert(await page.locator('a[href$="/skills/topcoat-blocks.zip"]').count(), name);
       const command = (client) =>
-        "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " +
+        "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- " +
         client;
       if (native) {
         assert(

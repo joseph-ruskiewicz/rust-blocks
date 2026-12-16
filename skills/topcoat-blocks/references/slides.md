@@ -30,4 +30,4 @@ view! {
 
 Check empty and single-slide decks, arrow keys, end controls and note visibility when presenting.
 
-[Documentation and demo](https://rustblocks.dev/slides) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-slides)
+[Documentation and demo](https://topcoat-blocks.dev/slides) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-slides)

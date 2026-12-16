@@ -4,9 +4,9 @@
 
 Project boards with card ordering and work limits.
 
-[Live demo and documentation](https://rustblocks.dev/kanban)
+[Live demo and documentation](https://topcoat-blocks.dev/kanban)
 
-[![Topcoat Kanban demo](../../docs/screenshots/kanban.jpg)](https://rustblocks.dev/kanban)
+[![Topcoat Kanban demo](../../docs/screenshots/kanban.jpg)](https://topcoat-blocks.dev/kanban)
 
 ## Install
 
@@ -60,4 +60,4 @@ Open http://127.0.0.1:39432/kanban. Add ?embed=1 for the demo without navigation
 
 Use drag and drop or Alt plus the arrow keys to move a focused card. Open a card to edit the title, label, owner or column. The dialog also works on touchscreens. The board enforces work limits when adding or moving cards.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/kanban.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/kanban.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

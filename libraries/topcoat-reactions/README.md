@@ -4,9 +4,9 @@
 
 Toggle named reactions and update counts for one viewer.
 
-[Live demo and documentation](https://rustblocks.dev/reactions)
+[Live demo and documentation](https://topcoat-blocks.dev/reactions)
 
-[![Topcoat Reactions demo](../../docs/screenshots/reactions.jpg)](https://rustblocks.dev/reactions)
+[![Topcoat Reactions demo](../../docs/screenshots/reactions.jpg)](https://topcoat-blocks.dev/reactions)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p reactions-demo` from this library’s directory. Wit
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/reactions.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/reactions.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

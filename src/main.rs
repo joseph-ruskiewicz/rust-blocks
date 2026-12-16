@@ -99,7 +99,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         </nav></header>
         <main id="home">
         <section class="hero">
-            <h1>"UI components for Rust"</h1>
+            <h1>"UI components for Topcoat"</h1>
             <p>"Build Topcoat apps with 65 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/topcoat-blocks">"build an install command"</a>"."</p>
             <div class="actions">
                 for (href, glyph, label) in [
@@ -246,9 +246,9 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <summary>"Install the Topcoat Blocks skill"</summary>
             <p>"One installation includes all 65 library guides. Your agent reads the relevant guides on demand."</p>
             <p>"Run from your project directory."</p>
-            <div class="skill-command" data-skill="topcoat-blocks"><code>"curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex"</code></div>
+            <div class="skill-command" data-skill="topcoat-blocks"><code>"curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- codex"</code></div>
             <a href="/install.sh">"Inspect installer"</a>
-            <a href="https://rustblocks.dev/skills/topcoat-blocks.zip">"Download the skill (ZIP)"</a>
+            <a href="https://topcoat-blocks.dev/skills/topcoat-blocks.zip">"Download the skill (ZIP)"</a>
         </details>
         <p>"Start with a working application from the " <a href="/templates">"Topcoat Blocks template gallery"</a>"."</p>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>

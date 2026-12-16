@@ -41,7 +41,7 @@ view! { data_grid(label: String::from("Teams"), grid: grid) }
 
 Sort 2 and 10 numerically. Call Grid::export_csv with the same rows, columns and query. Check all filtered pages and only visible columns. For live updates defer crate::components::topcoat_grid::GRID_JS.
 
-[Documentation and demo](https://rustblocks.dev/grid) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-grid)
+[Documentation and demo](https://topcoat-blocks.dev/grid) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-grid)
 
 ## Compose a report
 

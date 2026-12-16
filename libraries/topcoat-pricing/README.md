@@ -4,9 +4,9 @@
 
 Compare monthly and annual plan prices with a billing toggle.
 
-[Live demo and documentation](https://rustblocks.dev/pricing)
+[Live demo and documentation](https://topcoat-blocks.dev/pricing)
 
-[![Topcoat Pricing demo](../../docs/screenshots/pricing.jpg)](https://rustblocks.dev/pricing)
+[![Topcoat Pricing demo](../../docs/screenshots/pricing.jpg)](https://topcoat-blocks.dev/pricing)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p pricing-demo` from this library’s directory. With 
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/pricing.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/pricing.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

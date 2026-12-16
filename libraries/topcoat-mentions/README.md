@@ -4,9 +4,9 @@
 
 Complete handles inside a message with keyboard suggestions.
 
-[Live demo and documentation](https://rustblocks.dev/mentions)
+[Live demo and documentation](https://topcoat-blocks.dev/mentions)
 
-[![Topcoat Mentions demo](../../docs/screenshots/mentions.jpg)](https://rustblocks.dev/mentions)
+[![Topcoat Mentions demo](../../docs/screenshots/mentions.jpg)](https://topcoat-blocks.dev/mentions)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p mentions-demo` from this library’s directory. With
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/mentions.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/mentions.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

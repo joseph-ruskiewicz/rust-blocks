@@ -29,4 +29,4 @@ view! {
 
 Check links, raw markup, fenced code, heading navigation, original source and download.
 
-[Documentation and demo](https://rustblocks.dev/markdown) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-markdown)
+[Documentation and demo](https://topcoat-blocks.dev/markdown) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-markdown)

@@ -1,6 +1,6 @@
 //! Build a page of display values from typed rows without a web framework.
 //!
-//! [Documentation and live demo](https://rustblocks.dev/grid) · [Rust API](https://rustblocks.dev/grid#api)
+//! [Documentation and live demo](https://topcoat-blocks.dev/grid) · [Rust API](https://topcoat-blocks.dev/grid#api)
 #![forbid(unsafe_code)]
 use std::{
     cmp::Ordering,

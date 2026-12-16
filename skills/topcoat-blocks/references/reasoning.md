@@ -29,4 +29,4 @@ view! {
 
 Filter entries by evidence and restore the entire record.
 
-[Documentation and demo](https://rustblocks.dev/reasoning) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-reasoning)
+[Documentation and demo](https://topcoat-blocks.dev/reasoning) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-reasoning)

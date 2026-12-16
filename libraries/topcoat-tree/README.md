@@ -4,9 +4,9 @@
 
 Searchable, editable trees with drag and drop.
 
-[Live demo and documentation](https://rustblocks.dev/tree)
+[Live demo and documentation](https://topcoat-blocks.dev/tree)
 
-[![Topcoat Tree demo](../../docs/screenshots/tree.jpg)](https://rustblocks.dev/tree)
+[![Topcoat Tree demo](../../docs/screenshots/tree.jpg)](https://topcoat-blocks.dev/tree)
 
 ## Install
 
@@ -54,4 +54,4 @@ Run `cargo test --locked -p tree-demo` from this library’s directory. With the
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/tree.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/tree.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

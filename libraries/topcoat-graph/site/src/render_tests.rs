@@ -1737,7 +1737,7 @@ async fn legacy_links_redirect_permanently_and_keep_the_query() {
         assert_eq!(response.status(), 308, "{path}");
         assert_eq!(
             response.headers()["location"],
-            format!("https://rustblocks.dev{target}")
+            format!("https://topcoat-blocks.dev{target}")
         );
     }
 }

@@ -2,13 +2,13 @@
 
 [Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
-[Documentation and live demo](https://rustblocks.dev/calendar)
+[Documentation and live demo](https://topcoat-blocks.dev/calendar)
 
 A two-month date range picker for Topcoat. Choose two days in either order,
 enter dates directly, or use Last 7 days, Last 30 days, Month to date or Last
 month. The picker submits ordinary GET requests and works without JavaScript.
 
-[![Topcoat Calendar demo](../../docs/screenshots/calendar.jpg)](https://rustblocks.dev/calendar)
+[![Topcoat Calendar demo](../../docs/screenshots/calendar.jpg)](https://topcoat-blocks.dev/calendar)
 
 ## Install
 
@@ -67,4 +67,4 @@ and paging the grid preserve the report dates.
 Run `cargo test --locked -p calendar-demo` from the workspace root for range and
 month calculations.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/calendar.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/calendar.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

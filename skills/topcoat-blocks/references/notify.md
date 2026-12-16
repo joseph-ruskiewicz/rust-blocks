@@ -34,4 +34,4 @@ view! {
 
 Send progress then success with one ID. Check only one notice remains and read and dismiss actions reach the app.
 
-[Documentation and demo](https://rustblocks.dev/notify) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-notify)
+[Documentation and demo](https://topcoat-blocks.dev/notify) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-notify)

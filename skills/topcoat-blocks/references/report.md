@@ -29,4 +29,4 @@ view! {
 
 Check 13 short rows produce two logical pages. Preview long labels in portrait and landscape with browser headers and footers disabled. Use the browser print dialog to save a PDF.
 
-[Documentation and demo](https://rustblocks.dev/report) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-report)
+[Documentation and demo](https://topcoat-blocks.dev/report) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-report)

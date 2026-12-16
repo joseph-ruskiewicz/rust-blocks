@@ -4,9 +4,9 @@
 
 Adjust quantities, remove items and calculate a subtotal.
 
-[Live demo and documentation](https://rustblocks.dev/cart)
+[Live demo and documentation](https://topcoat-blocks.dev/cart)
 
-[![Topcoat Cart demo](../../docs/screenshots/cart.jpg)](https://rustblocks.dev/cart)
+[![Topcoat Cart demo](../../docs/screenshots/cart.jpg)](https://topcoat-blocks.dev/cart)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p cart-demo` from this library’s directory. With the
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/cart.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/cart.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

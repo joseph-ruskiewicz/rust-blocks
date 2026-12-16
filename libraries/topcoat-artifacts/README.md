@@ -4,9 +4,9 @@
 
 Inspect, compare and download versioned text artifacts.
 
-[Live demo and documentation](https://rustblocks.dev/artifacts)
+[Live demo and documentation](https://topcoat-blocks.dev/artifacts)
 
-[![Topcoat Artifacts demo](../../docs/screenshots/artifacts.jpg)](https://rustblocks.dev/artifacts)
+[![Topcoat Artifacts demo](../../docs/screenshots/artifacts.jpg)](https://topcoat-blocks.dev/artifacts)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p artifacts-demo` from this library’s directory. Wit
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/artifacts.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/artifacts.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

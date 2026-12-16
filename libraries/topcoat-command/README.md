@@ -4,9 +4,9 @@
 
 Searchable command palettes with keyboard shortcuts.
 
-[Live demo and documentation](https://rustblocks.dev/command)
+[Live demo and documentation](https://topcoat-blocks.dev/command)
 
-[![Topcoat Command demo](../../docs/screenshots/command.jpg)](https://rustblocks.dev/command)
+[![Topcoat Command demo](../../docs/screenshots/command.jpg)](https://topcoat-blocks.dev/command)
 
 ## Install
 
@@ -55,4 +55,4 @@ Run `cargo test --locked -p command-demo` from this library’s directory. With 
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/command.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/command.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

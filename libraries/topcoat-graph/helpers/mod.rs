@@ -1,6 +1,6 @@
 //! Charts for [Topcoat](https://github.com/tokio-rs/topcoat): line, bar, area and pie.
 //!
-//! [Chart guide](https://rustblocks.dev/graph/docs/introduction) · [Playground](https://rustblocks.dev/graph/docs/bar_chart)
+//! [Chart guide](https://topcoat-blocks.dev/graph/docs/introduction) · [Playground](https://topcoat-blocks.dev/graph/docs/bar_chart)
 //!
 //! Install the editable chart and its geometry helpers in a Topcoat UI app.
 //!

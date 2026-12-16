@@ -125,20 +125,20 @@ pub async fn shell(
                     if wide { "max-w-5xl" } else { "max-w-3xl" },
                 ))
             >
-                <a class="mb-5 inline-block text-sm text-muted-foreground hover:underline" href="https://rustblocks.dev/">"← Back to Topcoat Blocks"</a>
+                <a class="mb-5 inline-block text-sm text-muted-foreground hover:underline" href="https://topcoat-blocks.dev/">"← Back to Topcoat Blocks"</a>
                 (child)
                 <div class="mt-12 border-t border-border pt-6">
-                    <a class="text-sm font-medium hover:underline" href="https://rustblocks.dev/#home">"More from Topcoat Blocks ↗"</a>
+                    <a class="text-sm font-medium hover:underline" href="https://topcoat-blocks.dev/#home">"More from Topcoat Blocks ↗"</a>
                     <div class="mt-4 grid gap-3 sm:grid-cols-3">
-                    <a href="https://rustblocks.dev/graph" class="rounded-xl border border-border p-4 hover:bg-muted">
+                    <a href="https://topcoat-blocks.dev/graph" class="rounded-xl border border-border p-4 hover:bg-muted">
                         <strong class="block font-medium">"topcoat-graph ↗"</strong>
                         <span class="text-sm text-muted-foreground">"Chart an answer"</span>
                     </a>
-                    <a href="https://rustblocks.dev/upload" class="rounded-xl border border-border p-4 hover:bg-muted">
+                    <a href="https://topcoat-blocks.dev/upload" class="rounded-xl border border-border p-4 hover:bg-muted">
                         <strong class="block font-medium">"topcoat-upload ↗"</strong>
                         <span class="text-sm text-muted-foreground">"Attach files to a chat"</span>
                     </a>
-                    <a href="https://rustblocks.dev/command" class="rounded-xl border border-border p-4 hover:bg-muted">
+                    <a href="https://topcoat-blocks.dev/command" class="rounded-xl border border-border p-4 hover:bg-muted">
                         <strong class="block font-medium">"topcoat-command ↗"</strong>
                         <span class="text-sm text-muted-foreground">"Search commands"</span>
                     </a>

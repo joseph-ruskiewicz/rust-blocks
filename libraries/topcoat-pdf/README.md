@@ -4,9 +4,9 @@
 
 Read, search and annotate PDFs in your browser.
 
-[Live demo and documentation](https://rustblocks.dev/pdf)
+[Live demo and documentation](https://topcoat-blocks.dev/pdf)
 
-[![Topcoat PDF demo](../../docs/screenshots/pdf.jpg)](https://rustblocks.dev/pdf)
+[![Topcoat PDF demo](../../docs/screenshots/pdf.jpg)](https://topcoat-blocks.dev/pdf)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p pdf-demo` from this library’s directory. With the 
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/pdf.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/pdf.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

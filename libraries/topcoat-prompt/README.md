@@ -7,18 +7,18 @@ Stream Markdown, show tool calls, and let people switch between answers.
 The Topcoat Blocks CLI copies the components you choose into your app as editable Rust source.
 Your app manages the conversation and calls the model.
 
-[Website](https://rustblocks.dev/prompt) ·
-**[Watch the 40-second demo](https://rustblocks.dev/prompt/showcase)** ·
-[Try the chat without an API key](https://rustblocks.dev/prompt/full/chat-app) ·
-[Installation guide](https://rustblocks.dev/prompt/docs/installation) ·
-[Browse examples](https://rustblocks.dev/prompt/blocks)
+[Website](https://topcoat-blocks.dev/prompt) ·
+**[Watch the 40-second demo](https://topcoat-blocks.dev/prompt/showcase)** ·
+[Try the chat without an API key](https://topcoat-blocks.dev/prompt/full/chat-app) ·
+[Installation guide](https://topcoat-blocks.dev/prompt/docs/installation) ·
+[Browse examples](https://topcoat-blocks.dev/prompt/blocks)
 
-[![A chat streams a Rust cache lookup, then plots API response times with and without caching.](https://raw.githubusercontent.com/joseph-ruskiewicz/topcoat-blocks/main/libraries/topcoat-prompt/media/showcase.gif)](https://rustblocks.dev/prompt/showcase)
+[![A chat streams a Rust cache lookup, then plots API response times with and without caching.](https://raw.githubusercontent.com/joseph-ruskiewicz/topcoat-blocks/main/libraries/topcoat-prompt/media/showcase.gif)](https://topcoat-blocks.dev/prompt/showcase)
 
-The demo uses simulated data. The chart comes from [the charts library](https://rustblocks.dev/graph).
-[See how the chart fits into a reply](https://rustblocks.dev/prompt/blocks#block_chart_answer).
+The demo uses simulated data. The chart comes from [the charts library](https://topcoat-blocks.dev/graph).
+[See how the chart fits into a reply](https://topcoat-blocks.dev/prompt/blocks#block_chart_answer).
 
-[![Topcoat Prompt demo](../../docs/screenshots/prompt.jpg)](https://rustblocks.dev/prompt)
+[![Topcoat Prompt demo](../../docs/screenshots/prompt.jpg)](https://topcoat-blocks.dev/prompt)
 
 ## Install
 
@@ -35,12 +35,12 @@ Each link opens a live example with Rust source, installation steps, and the com
 
 | Use case | Components |
 | --- | --- |
-| Conversation | [`conversation`](https://rustblocks.dev/prompt/docs/conversation), [`message`](https://rustblocks.dev/prompt/docs/message), [`message_edit`](https://rustblocks.dev/prompt/docs/message_edit), [`branch_picker`](https://rustblocks.dev/prompt/docs/branch_picker), [`feedback_bar`](https://rustblocks.dev/prompt/docs/feedback_bar), [`system_message`](https://rustblocks.dev/prompt/docs/system_message) |
-| Composer | [`prompt_input`](https://rustblocks.dev/prompt/docs/prompt_input), [`suggestion`](https://rustblocks.dev/prompt/docs/suggestion), [`model_selector`](https://rustblocks.dev/prompt/docs/model_selector), [`file_upload`](https://rustblocks.dev/prompt/docs/file_upload), [`attachment`](https://rustblocks.dev/prompt/docs/attachment) |
-| Answer content | [`markdown`](https://rustblocks.dev/prompt/docs/markdown), [`code_block`](https://rustblocks.dev/prompt/docs/code_block), [`copy_button`](https://rustblocks.dev/prompt/docs/copy_button), [`image`](https://rustblocks.dev/prompt/docs/image), [`artifact`](https://rustblocks.dev/prompt/docs/artifact), [`diff`](https://rustblocks.dev/prompt/docs/diff), [`sources`](https://rustblocks.dev/prompt/docs/sources) |
-| Reasoning and tools | [`reasoning`](https://rustblocks.dev/prompt/docs/reasoning), [`chain_of_thought`](https://rustblocks.dev/prompt/docs/chain_of_thought), [`steps`](https://rustblocks.dev/prompt/docs/steps), [`tool_call`](https://rustblocks.dev/prompt/docs/tool_call), [`tool_approval`](https://rustblocks.dev/prompt/docs/tool_approval) |
-| Streaming status | [`loader`](https://rustblocks.dev/prompt/docs/loader), [`text_shimmer`](https://rustblocks.dev/prompt/docs/text_shimmer), [`thinking_bar`](https://rustblocks.dev/prompt/docs/thinking_bar) |
-| Token counts | [`token_usage`](https://rustblocks.dev/prompt/docs/token_usage), [`context_meter`](https://rustblocks.dev/prompt/docs/context_meter) |
+| Conversation | [`conversation`](https://topcoat-blocks.dev/prompt/docs/conversation), [`message`](https://topcoat-blocks.dev/prompt/docs/message), [`message_edit`](https://topcoat-blocks.dev/prompt/docs/message_edit), [`branch_picker`](https://topcoat-blocks.dev/prompt/docs/branch_picker), [`feedback_bar`](https://topcoat-blocks.dev/prompt/docs/feedback_bar), [`system_message`](https://topcoat-blocks.dev/prompt/docs/system_message) |
+| Composer | [`prompt_input`](https://topcoat-blocks.dev/prompt/docs/prompt_input), [`suggestion`](https://topcoat-blocks.dev/prompt/docs/suggestion), [`model_selector`](https://topcoat-blocks.dev/prompt/docs/model_selector), [`file_upload`](https://topcoat-blocks.dev/prompt/docs/file_upload), [`attachment`](https://topcoat-blocks.dev/prompt/docs/attachment) |
+| Answer content | [`markdown`](https://topcoat-blocks.dev/prompt/docs/markdown), [`code_block`](https://topcoat-blocks.dev/prompt/docs/code_block), [`copy_button`](https://topcoat-blocks.dev/prompt/docs/copy_button), [`image`](https://topcoat-blocks.dev/prompt/docs/image), [`artifact`](https://topcoat-blocks.dev/prompt/docs/artifact), [`diff`](https://topcoat-blocks.dev/prompt/docs/diff), [`sources`](https://topcoat-blocks.dev/prompt/docs/sources) |
+| Reasoning and tools | [`reasoning`](https://topcoat-blocks.dev/prompt/docs/reasoning), [`chain_of_thought`](https://topcoat-blocks.dev/prompt/docs/chain_of_thought), [`steps`](https://topcoat-blocks.dev/prompt/docs/steps), [`tool_call`](https://topcoat-blocks.dev/prompt/docs/tool_call), [`tool_approval`](https://topcoat-blocks.dev/prompt/docs/tool_approval) |
+| Streaming status | [`loader`](https://topcoat-blocks.dev/prompt/docs/loader), [`text_shimmer`](https://topcoat-blocks.dev/prompt/docs/text_shimmer), [`thinking_bar`](https://topcoat-blocks.dev/prompt/docs/thinking_bar) |
+| Token counts | [`token_usage`](https://topcoat-blocks.dev/prompt/docs/token_usage), [`context_meter`](https://topcoat-blocks.dev/prompt/docs/context_meter) |
 
 ## Render a conversation
 
@@ -93,11 +93,11 @@ view! {
 
 ## Try the demos
 
-The [sample chat](https://rustblocks.dev/prompt/full/chat-app) uses a local fake model.
+The [sample chat](https://topcoat-blocks.dev/prompt/full/chat-app) uses a local fake model.
 A Tokio task streams reasoning, tool calls, Markdown, and sources. Try stopping a reply,
 regenerating it, or reloading while it streams.
 
-The [live model demo](https://rustblocks.dev/prompt/full/live) uses your Anthropic or
+The [live model demo](https://topcoat-blocks.dev/prompt/full/live) uses your Anthropic or
 OpenAI API key. The server holds the key in memory for your session and sends it only
 to the provider you choose. **Your provider bills your account for the requests.**
 
@@ -107,7 +107,7 @@ another message.
 
 ## Development
 
-The [docs site](https://rustblocks.dev/prompt/docs/introduction) installs all 28 components.
+The [docs site](https://topcoat-blocks.dev/prompt/docs/introduction) installs all 28 components.
 Run it locally with the fake API to test both providers without paid requests.
 
 ```sh
@@ -117,7 +117,7 @@ DEMO_FAKE_API=1 topcoat dev
 
 The site renders each example from `site/src/examples/` and displays the same file as
 source. It builds the API tables from the component signatures and doc comments.
-`site/src/catalog.rs` drives navigation and [llms.txt](https://rustblocks.dev/prompt/llms.txt).
+`site/src/catalog.rs` drives navigation and [llms.txt](https://topcoat-blocks.dev/prompt/llms.txt).
 
 Edit the source in `components/`. List new components in
 `registry.toml`. Run the demo tests after editing.
@@ -137,4 +137,4 @@ Build the optional Docker image from `libraries/` with `docker build -f topcoat-
 [MIT](https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-prompt/LICENSE).
 This community project is independent of Topcoat and tokio-rs.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/prompt.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/prompt.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

@@ -31,8 +31,8 @@ use topcoat::{
     view::{View, view},
 };
 
-const PUBLIC_ORIGIN: &str = "https://rustblocks.dev";
-const SOCIAL_IMAGE: &str = "https://rustblocks.dev/graph-social-preview.png";
+const PUBLIC_ORIGIN: &str = "https://topcoat-blocks.dev";
+const SOCIAL_IMAGE: &str = "https://topcoat-blocks.dev/graph-social-preview.png";
 
 /// Where the GitHub links point.
 pub const GITHUB_URL: &str = "https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-graph";

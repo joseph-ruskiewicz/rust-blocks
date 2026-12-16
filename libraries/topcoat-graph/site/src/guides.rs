@@ -239,8 +239,8 @@ pub async fn installation(cx: &Cx) -> Result<impl View> {
             command(text: graph)
             <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli on crates.io ↗"</a>
             <p>"Install the project skill for Codex, or replace codex with claude or gemini."</p>
-            command(text: "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex")
-            <p><a href="https://rustblocks.dev/install.sh">"Inspect installer"</a>" · "<a href="https://rustblocks.dev/skills/topcoat-blocks.zip">"Download skill ZIP"</a></p>
+            command(text: "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- codex")
+            <p><a href="https://topcoat-blocks.dev/install.sh">"Inspect installer"</a>" · "<a href="https://topcoat-blocks.dev/skills/topcoat-blocks.zip">"Download skill ZIP"</a></p>
             <h2>"2. Install a theme"</h2>
             <p>
                 "The charts use the design tokens of a Topcoat theme. If your app doesn't \

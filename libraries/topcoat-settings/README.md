@@ -4,9 +4,9 @@
 
 Edit grouped preferences and review unsaved changes.
 
-[Live demo and documentation](https://rustblocks.dev/settings)
+[Live demo and documentation](https://topcoat-blocks.dev/settings)
 
-[![Topcoat Settings demo](../../docs/screenshots/settings.jpg)](https://rustblocks.dev/settings)
+[![Topcoat Settings demo](../../docs/screenshots/settings.jpg)](https://topcoat-blocks.dev/settings)
 
 ## Install
 
@@ -49,4 +49,4 @@ Run `cargo test --locked -p settings-demo` from this library’s directory. With
 
 MIT licensed.
 
-[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/settings.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/settings.md) · [Download skill ZIP](https://topcoat-blocks.dev/skills/topcoat-blocks.zip)

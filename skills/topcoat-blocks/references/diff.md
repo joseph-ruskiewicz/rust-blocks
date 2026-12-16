@@ -32,4 +32,4 @@ view! {
 
 Compare equivalent CRLF and LF inputs, then insert a line. Check one-based numbers on both sides.
 
-[Documentation and demo](https://rustblocks.dev/diff) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-diff)
+[Documentation and demo](https://topcoat-blocks.dev/diff) · [Source](https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-diff)

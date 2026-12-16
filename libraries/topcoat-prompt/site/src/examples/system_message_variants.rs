@@ -27,7 +27,7 @@ pub async fn example(cx: &Cx) -> Result<impl View> {
                 "You have 3 messages left today."
                 // With an `href`, the action is a link.
                 system_message_cta(
-                    attrs: attributes! { href="https://rustblocks.dev/prompt/docs/system_message" },
+                    attrs: attributes! { href="https://topcoat-blocks.dev/prompt/docs/system_message" },
                     "See plans"
                 )
             )

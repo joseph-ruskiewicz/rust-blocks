@@ -73,9 +73,9 @@ async fn home(cx: &Cx) -> Result<impl View> {
             </head>
             <body>
                 <header class="mast">
-                    <a href="https://rustblocks.dev/">"← Topcoat Blocks"</a>
+                    <a href="https://topcoat-blocks.dev/">"← Topcoat Blocks"</a>
                     <strong>"Account center"</strong>
-                    <a href="https://rustblocks.dev/account-center.zip">
+                    <a href="https://topcoat-blocks.dev/account-center.zip">
                         "Download template ↓"
                     </a>
                 </header>
