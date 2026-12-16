@@ -35,4 +35,4 @@ view! {
 
 Check navigation, search and zoom. Export a note, then reopen the copy and confirm the page count.
 
-[Documentation and demo](https://rustblocks.dev/pdf) · [Source](https://github.com/joseph-ruskiewicz/topcoat-pdf)
+[Documentation and demo](https://rustblocks.dev/pdf) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-pdf)

@@ -36,4 +36,4 @@ view! {
 
 Test filtering by actor and action, duplicate IDs, descending timestamps and exported JSON.
 
-[Documentation and demo](https://rustblocks.dev/activity) · [Source](https://github.com/joseph-ruskiewicz/topcoat-activity)
+[Documentation and demo](https://rustblocks.dev/activity) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-activity)

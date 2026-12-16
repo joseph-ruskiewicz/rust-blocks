@@ -32,7 +32,7 @@ use topcoat::{
 };
 
 const PUBLIC_ORIGIN: &str = "https://rustblocks.dev";
-const SOCIAL_IMAGE: &str = "https://raw.githubusercontent.com/joseph-ruskiewicz/topcoat-graph/main/docs/images/social-preview.png";
+const SOCIAL_IMAGE: &str = "https://raw.githubusercontent.com/joseph-ruskiewicz/rust-blocks/main/libraries/topcoat-graph/docs/images/social-preview.png";
 
 /// Where the GitHub links point.
 pub const GITHUB_URL: &str = "https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-graph";

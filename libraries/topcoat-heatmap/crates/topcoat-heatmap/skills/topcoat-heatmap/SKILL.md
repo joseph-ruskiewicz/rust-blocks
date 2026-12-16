@@ -35,4 +35,4 @@ view! {
 
 Check a uniform scale and malformed dimensions. Tab to a cell, activate it and verify the value and both labels.
 
-[Documentation and demo](https://rustblocks.dev/heatmap) · [Source](https://github.com/joseph-ruskiewicz/topcoat-heatmap)
+[Documentation and demo](https://rustblocks.dev/heatmap) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-heatmap)

@@ -36,4 +36,4 @@ view! {
 
 Try typing, arrow keys, Enter, Escape, removing a chip and replacing options asynchronously.
 
-[Documentation and demo](https://rustblocks.dev/select) · [Source](https://github.com/joseph-ruskiewicz/topcoat-select)
+[Documentation and demo](https://rustblocks.dev/select) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-select)

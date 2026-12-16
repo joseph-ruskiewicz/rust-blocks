@@ -12,5 +12,5 @@ Open http://127.0.0.1:4000/calendar. Start in site/src/calendar.rs.
 
 Replace the sample traffic generator with your own data source. The date range is stored in the query string.
 
-Based on https://github.com/joseph-ruskiewicz/topcoat-calendar/tree/6c13144e2899c8548c1c2c0f93446cfe43420da5.
+Based on [topcoat-calendar](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-calendar) (original revision `6c13144e2899c8548c1c2c0f93446cfe43420da5`).
 See LICENSE for the MIT license.

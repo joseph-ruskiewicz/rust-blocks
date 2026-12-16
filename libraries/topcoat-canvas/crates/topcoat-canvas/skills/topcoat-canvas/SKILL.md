@@ -35,4 +35,4 @@ view! {
 
 Draw at two display sizes, undo and redo a stroke, clear, then confirm PNG dimensions.
 
-[Documentation and demo](https://rustblocks.dev/canvas) · [Source](https://github.com/joseph-ruskiewicz/topcoat-canvas)
+[Documentation and demo](https://rustblocks.dev/canvas) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-canvas)

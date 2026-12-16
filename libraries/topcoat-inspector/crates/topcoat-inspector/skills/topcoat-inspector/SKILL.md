@@ -35,4 +35,4 @@ view! {
 
 Check invalid JSON, escaped paths, arrays, null and a document containing HTML-like strings.
 
-[Documentation and demo](https://rustblocks.dev/inspector) · [Source](https://github.com/joseph-ruskiewicz/topcoat-inspector)
+[Documentation and demo](https://rustblocks.dev/inspector) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-inspector)
