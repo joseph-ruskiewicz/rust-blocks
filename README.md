@@ -36,124 +36,124 @@ To start a local project with the CLI, run `topcoat-blocks template data-lab my-
 
 ## Library demos
 
-Choose a library to read its source and setup guide. The links in the second column open live demos on [rustblocks.dev](https://rustblocks.dev/).
+Select a screenshot to try the live demo on [rustblocks.dev](https://rustblocks.dev/). Each library name links to its source and setup guide.
 
 [Charts and data](#charts-and-data) · [Planning](#planning) · [AI interfaces](#ai-interfaces) · [Collaboration](#collaboration) · [Content and media](#content-and-media) · [Developer tools](#developer-tools) · [App controls](#app-controls) · [Navigation](#navigation) · [Overlays](#overlays) · [Commerce](#commerce)
 
 ### Charts and data
 
-| Library | Live demo |
+| Preview | Library and live demo |
 | --- | --- |
-| [topcoat-databuilder](libraries/topcoat-databuilder) | [Generate sample data with typed columns and export JSON](https://rustblocks.dev/databuilder) |
-| [topcoat-filters](libraries/topcoat-filters) | [Combine AND and OR rules to narrow a table](https://rustblocks.dev/filters) |
-| [topcoat-gauge](libraries/topcoat-gauge) | [Compare a reading with a target and a warning threshold](https://rustblocks.dev/gauge) |
-| [topcoat-graph](libraries/topcoat-graph) | [Explore bar, line, area and pie charts with accessible data tables](https://rustblocks.dev/graph) |
-| [topcoat-grid](libraries/topcoat-grid) | [Sort and filter rows, resize columns and download a CSV](https://rustblocks.dev/grid) |
-| [topcoat-heatmap](libraries/topcoat-heatmap) | [Compare values across rows and columns using a shared color scale](https://rustblocks.dev/heatmap) |
-| [topcoat-inspector](libraries/topcoat-inspector) | [Search nested JSON and copy a value’s JSON Pointer](https://rustblocks.dev/inspector) |
-| [topcoat-map](libraries/topcoat-map) | [Zoom into clusters of map markers](https://rustblocks.dev/map) |
-| [topcoat-metrics](libraries/topcoat-metrics) | [Compare trends and targets across reporting periods](https://rustblocks.dev/metrics) |
-| [topcoat-pivot](libraries/topcoat-pivot) | [Group records, compare subtotals and drill into the underlying rows](https://rustblocks.dev/pivot) |
-| [topcoat-query](libraries/topcoat-query) | [Filter and sort a dataset with a visual query builder](https://rustblocks.dev/query) |
-| [topcoat-report](libraries/topcoat-report) | [Preview a report with page breaks for printing](https://rustblocks.dev/report) |
-| [topcoat-sheet](libraries/topcoat-sheet) | [Edit spreadsheet formulas and exchange data as CSV](https://rustblocks.dev/sheet) |
-| [topcoat-sparkline](libraries/topcoat-sparkline) | [Inspect individual values in compact line and area charts](https://rustblocks.dev/sparkline) |
+| [<img src="docs/screenshots/databuilder.jpg" alt="Topcoat databuilder live demo" width="240">](https://rustblocks.dev/databuilder) | **[topcoat-databuilder](libraries/topcoat-databuilder)**<br>[Generate sample data with typed columns and export JSON](https://rustblocks.dev/databuilder) |
+| [<img src="docs/screenshots/filters.jpg" alt="Topcoat filters live demo" width="240">](https://rustblocks.dev/filters) | **[topcoat-filters](libraries/topcoat-filters)**<br>[Combine AND and OR rules to narrow a table](https://rustblocks.dev/filters) |
+| [<img src="docs/screenshots/gauge.jpg" alt="Topcoat gauge live demo" width="240">](https://rustblocks.dev/gauge) | **[topcoat-gauge](libraries/topcoat-gauge)**<br>[Compare a reading with a target and a warning threshold](https://rustblocks.dev/gauge) |
+| [<img src="docs/screenshots/graph.jpg" alt="Topcoat graph live demo" width="240">](https://rustblocks.dev/graph) | **[topcoat-graph](libraries/topcoat-graph)**<br>[Explore bar, line, area and pie charts with accessible data tables](https://rustblocks.dev/graph) |
+| [<img src="docs/screenshots/grid.jpg" alt="Topcoat grid live demo" width="240">](https://rustblocks.dev/grid) | **[topcoat-grid](libraries/topcoat-grid)**<br>[Sort and filter rows, resize columns and download a CSV](https://rustblocks.dev/grid) |
+| [<img src="docs/screenshots/heatmap.jpg" alt="Topcoat heatmap live demo" width="240">](https://rustblocks.dev/heatmap) | **[topcoat-heatmap](libraries/topcoat-heatmap)**<br>[Compare values across rows and columns using a shared color scale](https://rustblocks.dev/heatmap) |
+| [<img src="docs/screenshots/inspector.jpg" alt="Topcoat inspector live demo" width="240">](https://rustblocks.dev/inspector) | **[topcoat-inspector](libraries/topcoat-inspector)**<br>[Search nested JSON and copy a value’s JSON Pointer](https://rustblocks.dev/inspector) |
+| [<img src="docs/screenshots/map.jpg" alt="Topcoat map live demo" width="240">](https://rustblocks.dev/map) | **[topcoat-map](libraries/topcoat-map)**<br>[Zoom into clusters of map markers](https://rustblocks.dev/map) |
+| [<img src="docs/screenshots/metrics.jpg" alt="Topcoat metrics live demo" width="240">](https://rustblocks.dev/metrics) | **[topcoat-metrics](libraries/topcoat-metrics)**<br>[Compare trends and targets across reporting periods](https://rustblocks.dev/metrics) |
+| [<img src="docs/screenshots/pivot.jpg" alt="Topcoat pivot live demo" width="240">](https://rustblocks.dev/pivot) | **[topcoat-pivot](libraries/topcoat-pivot)**<br>[Group records, compare subtotals and drill into the underlying rows](https://rustblocks.dev/pivot) |
+| [<img src="docs/screenshots/query.jpg" alt="Topcoat query live demo" width="240">](https://rustblocks.dev/query) | **[topcoat-query](libraries/topcoat-query)**<br>[Filter and sort a dataset with a visual query builder](https://rustblocks.dev/query) |
+| [<img src="docs/screenshots/report.jpg" alt="Topcoat report live demo" width="240">](https://rustblocks.dev/report) | **[topcoat-report](libraries/topcoat-report)**<br>[Preview a report with page breaks for printing](https://rustblocks.dev/report) |
+| [<img src="docs/screenshots/sheet.jpg" alt="Topcoat sheet live demo" width="240">](https://rustblocks.dev/sheet) | **[topcoat-sheet](libraries/topcoat-sheet)**<br>[Edit spreadsheet formulas and exchange data as CSV](https://rustblocks.dev/sheet) |
+| [<img src="docs/screenshots/sparkline.jpg" alt="Topcoat sparkline live demo" width="240">](https://rustblocks.dev/sparkline) | **[topcoat-sparkline](libraries/topcoat-sparkline)**<br>[Inspect individual values in compact line and area charts](https://rustblocks.dev/sparkline) |
 
 ### Planning
 
-| Library | Live demo |
+| Preview | Library and live demo |
 | --- | --- |
-| [topcoat-calendar](libraries/topcoat-calendar) | [Compare traffic across two date ranges](https://rustblocks.dev/calendar) |
-| [topcoat-flow](libraries/topcoat-flow) | [Connect nodes and edit a dependency graph](https://rustblocks.dev/flow) |
-| [topcoat-gantt](libraries/topcoat-gantt) | [Plan milestones and track progress across dependent tasks](https://rustblocks.dev/gantt) |
-| [topcoat-kanban](libraries/topcoat-kanban) | [Move cards between columns and test work limits](https://rustblocks.dev/kanban) |
-| [topcoat-timeline](libraries/topcoat-timeline) | [Reschedule linked tasks on a timeline](https://rustblocks.dev/timeline) |
+| [<img src="docs/screenshots/calendar.jpg" alt="Topcoat calendar live demo" width="240">](https://rustblocks.dev/calendar) | **[topcoat-calendar](libraries/topcoat-calendar)**<br>[Compare traffic across two date ranges](https://rustblocks.dev/calendar) |
+| [<img src="docs/screenshots/flow.jpg" alt="Topcoat flow live demo" width="240">](https://rustblocks.dev/flow) | **[topcoat-flow](libraries/topcoat-flow)**<br>[Connect nodes and edit a dependency graph](https://rustblocks.dev/flow) |
+| [<img src="docs/screenshots/gantt.jpg" alt="Topcoat gantt live demo" width="240">](https://rustblocks.dev/gantt) | **[topcoat-gantt](libraries/topcoat-gantt)**<br>[Plan milestones and track progress across dependent tasks](https://rustblocks.dev/gantt) |
+| [<img src="docs/screenshots/kanban.jpg" alt="Topcoat kanban live demo" width="240">](https://rustblocks.dev/kanban) | **[topcoat-kanban](libraries/topcoat-kanban)**<br>[Move cards between columns and test work limits](https://rustblocks.dev/kanban) |
+| [<img src="docs/screenshots/timeline.jpg" alt="Topcoat timeline live demo" width="240">](https://rustblocks.dev/timeline) | **[topcoat-timeline](libraries/topcoat-timeline)**<br>[Reschedule linked tasks on a timeline](https://rustblocks.dev/timeline) |
 
 ### AI interfaces
 
-| Library | Live demo |
+| Preview | Library and live demo |
 | --- | --- |
-| [topcoat-agent](libraries/topcoat-agent) | [Pause, resume or cancel a running task](https://rustblocks.dev/agent) |
-| [topcoat-artifacts](libraries/topcoat-artifacts) | [Compare versions of a text artifact and download a revision](https://rustblocks.dev/artifacts) |
-| [topcoat-reasoning](libraries/topcoat-reasoning) | [Review a decision alongside its evidence and assumptions](https://rustblocks.dev/reasoning) |
+| [<img src="docs/screenshots/agent.jpg" alt="Topcoat agent live demo" width="240">](https://rustblocks.dev/agent) | **[topcoat-agent](libraries/topcoat-agent)**<br>[Pause, resume or cancel a running task](https://rustblocks.dev/agent) |
+| [<img src="docs/screenshots/artifacts.jpg" alt="Topcoat artifacts live demo" width="240">](https://rustblocks.dev/artifacts) | **[topcoat-artifacts](libraries/topcoat-artifacts)**<br>[Compare versions of a text artifact and download a revision](https://rustblocks.dev/artifacts) |
+| [<img src="docs/screenshots/reasoning.jpg" alt="Topcoat reasoning live demo" width="240">](https://rustblocks.dev/reasoning) | **[topcoat-reasoning](libraries/topcoat-reasoning)**<br>[Review a decision alongside its evidence and assumptions](https://rustblocks.dev/reasoning) |
 
 ### Collaboration
 
-| Library | Live demo |
+| Preview | Library and live demo |
 | --- | --- |
-| [topcoat-activity](libraries/topcoat-activity) | [Filter a project’s activity history and export the results](https://rustblocks.dev/activity) |
-| [topcoat-comments](libraries/topcoat-comments) | [Reply to a task discussion, mention a teammate and resolve the thread](https://rustblocks.dev/comments) |
-| [topcoat-inbox](libraries/topcoat-inbox) | [Search messages, filter unread conversations and archive threads](https://rustblocks.dev/inbox) |
-| [topcoat-mentions](libraries/topcoat-mentions) | [Type a handle and choose a suggested teammate](https://rustblocks.dev/mentions) |
-| [topcoat-notify](libraries/topcoat-notify) | [Follow progress updates and review notifications](https://rustblocks.dev/notify) |
-| [topcoat-presence](libraries/topcoat-presence) | [See who’s online and follow teammates’ cursors](https://rustblocks.dev/presence) |
-| [topcoat-prompt](libraries/topcoat-prompt) | [Try a streaming chat with tool calls and alternate replies](https://rustblocks.dev/prompt) |
-| [topcoat-reactions](libraries/topcoat-reactions) | [Toggle reactions and watch the counts change](https://rustblocks.dev/reactions) |
-| [topcoat-whiteboard](libraries/topcoat-whiteboard) | [Sketch and arrange notes on a zoomable canvas](https://rustblocks.dev/whiteboard) |
+| [<img src="docs/screenshots/activity.jpg" alt="Topcoat activity live demo" width="240">](https://rustblocks.dev/activity) | **[topcoat-activity](libraries/topcoat-activity)**<br>[Filter a project’s activity history and export the results](https://rustblocks.dev/activity) |
+| [<img src="docs/screenshots/comments.jpg" alt="Topcoat comments live demo" width="240">](https://rustblocks.dev/comments) | **[topcoat-comments](libraries/topcoat-comments)**<br>[Reply to a task discussion, mention a teammate and resolve the thread](https://rustblocks.dev/comments) |
+| [<img src="docs/screenshots/inbox.jpg" alt="Topcoat inbox live demo" width="240">](https://rustblocks.dev/inbox) | **[topcoat-inbox](libraries/topcoat-inbox)**<br>[Search messages, filter unread conversations and archive threads](https://rustblocks.dev/inbox) |
+| [<img src="docs/screenshots/mentions.jpg" alt="Topcoat mentions live demo" width="240">](https://rustblocks.dev/mentions) | **[topcoat-mentions](libraries/topcoat-mentions)**<br>[Type a handle and choose a suggested teammate](https://rustblocks.dev/mentions) |
+| [<img src="docs/screenshots/notify.jpg" alt="Topcoat notify live demo" width="240">](https://rustblocks.dev/notify) | **[topcoat-notify](libraries/topcoat-notify)**<br>[Follow progress updates and review notifications](https://rustblocks.dev/notify) |
+| [<img src="docs/screenshots/presence.jpg" alt="Topcoat presence live demo" width="240">](https://rustblocks.dev/presence) | **[topcoat-presence](libraries/topcoat-presence)**<br>[See who’s online and follow teammates’ cursors](https://rustblocks.dev/presence) |
+| [<img src="docs/screenshots/prompt.jpg" alt="Topcoat prompt live demo" width="240">](https://rustblocks.dev/prompt) | **[topcoat-prompt](libraries/topcoat-prompt)**<br>[Try a streaming chat with tool calls and alternate replies](https://rustblocks.dev/prompt) |
+| [<img src="docs/screenshots/reactions.jpg" alt="Topcoat reactions live demo" width="240">](https://rustblocks.dev/reactions) | **[topcoat-reactions](libraries/topcoat-reactions)**<br>[Toggle reactions and watch the counts change](https://rustblocks.dev/reactions) |
+| [<img src="docs/screenshots/whiteboard.jpg" alt="Topcoat whiteboard live demo" width="240">](https://rustblocks.dev/whiteboard) | **[topcoat-whiteboard](libraries/topcoat-whiteboard)**<br>[Sketch and arrange notes on a zoomable canvas](https://rustblocks.dev/whiteboard) |
 
 ### Content and media
 
-| Library | Live demo |
+| Preview | Library and live demo |
 | --- | --- |
-| [topcoat-canvas](libraries/topcoat-canvas) | [Draw paths and shapes, undo changes and export a PNG](https://rustblocks.dev/canvas) |
-| [topcoat-editor](libraries/topcoat-editor) | [Edit Markdown and preview the rendered result](https://rustblocks.dev/editor) |
-| [topcoat-files](libraries/topcoat-files) | [Browse folders, move files and preview their contents](https://rustblocks.dev/files) |
-| [topcoat-image](libraries/topcoat-image) | [Crop, rotate, resize and filter an image in the browser](https://rustblocks.dev/image) |
-| [topcoat-markdown](libraries/topcoat-markdown) | [Read a document with a generated outline and download its Markdown](https://rustblocks.dev/markdown) |
-| [topcoat-media](libraries/topcoat-media) | [Browse images, audio and captioned video with the keyboard](https://rustblocks.dev/media) |
-| [topcoat-pdf](libraries/topcoat-pdf) | [Search and annotate a PDF in the browser](https://rustblocks.dev/pdf) |
-| [topcoat-signature](libraries/topcoat-signature) | [Draw or type a signature and export it as SVG or PNG](https://rustblocks.dev/signature) |
-| [topcoat-slides](libraries/topcoat-slides) | [Present slides with keyboard controls and speaker notes](https://rustblocks.dev/slides) |
-| [topcoat-upload](libraries/topcoat-upload) | [Queue files, preview them and track upload progress](https://rustblocks.dev/upload) |
+| [<img src="docs/screenshots/canvas.jpg" alt="Topcoat canvas live demo" width="240">](https://rustblocks.dev/canvas) | **[topcoat-canvas](libraries/topcoat-canvas)**<br>[Draw paths and shapes, undo changes and export a PNG](https://rustblocks.dev/canvas) |
+| [<img src="docs/screenshots/editor.jpg" alt="Topcoat editor live demo" width="240">](https://rustblocks.dev/editor) | **[topcoat-editor](libraries/topcoat-editor)**<br>[Edit Markdown and preview the rendered result](https://rustblocks.dev/editor) |
+| [<img src="docs/screenshots/files.jpg" alt="Topcoat files live demo" width="240">](https://rustblocks.dev/files) | **[topcoat-files](libraries/topcoat-files)**<br>[Browse folders, move files and preview their contents](https://rustblocks.dev/files) |
+| [<img src="docs/screenshots/image.jpg" alt="Topcoat image live demo" width="240">](https://rustblocks.dev/image) | **[topcoat-image](libraries/topcoat-image)**<br>[Crop, rotate, resize and filter an image in the browser](https://rustblocks.dev/image) |
+| [<img src="docs/screenshots/markdown.jpg" alt="Topcoat markdown live demo" width="240">](https://rustblocks.dev/markdown) | **[topcoat-markdown](libraries/topcoat-markdown)**<br>[Read a document with a generated outline and download its Markdown](https://rustblocks.dev/markdown) |
+| [<img src="docs/screenshots/media.jpg" alt="Topcoat media live demo" width="240">](https://rustblocks.dev/media) | **[topcoat-media](libraries/topcoat-media)**<br>[Browse images, audio and captioned video with the keyboard](https://rustblocks.dev/media) |
+| [<img src="docs/screenshots/pdf.jpg" alt="Topcoat pdf live demo" width="240">](https://rustblocks.dev/pdf) | **[topcoat-pdf](libraries/topcoat-pdf)**<br>[Search and annotate a PDF in the browser](https://rustblocks.dev/pdf) |
+| [<img src="docs/screenshots/signature.jpg" alt="Topcoat signature live demo" width="240">](https://rustblocks.dev/signature) | **[topcoat-signature](libraries/topcoat-signature)**<br>[Draw or type a signature and export it as SVG or PNG](https://rustblocks.dev/signature) |
+| [<img src="docs/screenshots/slides.jpg" alt="Topcoat slides live demo" width="240">](https://rustblocks.dev/slides) | **[topcoat-slides](libraries/topcoat-slides)**<br>[Present slides with keyboard controls and speaker notes](https://rustblocks.dev/slides) |
+| [<img src="docs/screenshots/upload.jpg" alt="Topcoat upload live demo" width="240">](https://rustblocks.dev/upload) | **[topcoat-upload](libraries/topcoat-upload)**<br>[Queue files, preview them and track upload progress](https://rustblocks.dev/upload) |
 
 ### Developer tools
 
-| Library | Live demo |
+| Preview | Library and live demo |
 | --- | --- |
-| [topcoat-code](libraries/topcoat-code) | [Edit highlighted source and find and replace text](https://rustblocks.dev/code) |
-| [topcoat-diff](libraries/topcoat-diff) | [Compare code in unified and side-by-side views](https://rustblocks.dev/diff) |
-| [topcoat-terminal](libraries/topcoat-terminal) | [Browse command history and ANSI-colored output](https://rustblocks.dev/terminal) |
+| [<img src="docs/screenshots/code.jpg" alt="Topcoat code live demo" width="240">](https://rustblocks.dev/code) | **[topcoat-code](libraries/topcoat-code)**<br>[Edit highlighted source and find and replace text](https://rustblocks.dev/code) |
+| [<img src="docs/screenshots/diff.jpg" alt="Topcoat diff live demo" width="240">](https://rustblocks.dev/diff) | **[topcoat-diff](libraries/topcoat-diff)**<br>[Compare code in unified and side-by-side views](https://rustblocks.dev/diff) |
+| [<img src="docs/screenshots/terminal.jpg" alt="Topcoat terminal live demo" width="240">](https://rustblocks.dev/terminal) | **[topcoat-terminal](libraries/topcoat-terminal)**<br>[Browse command history and ANSI-colored output](https://rustblocks.dev/terminal) |
 
 ### App controls
 
-| Library | Live demo |
+| Preview | Library and live demo |
 | --- | --- |
-| [topcoat-auth](libraries/topcoat-auth) | [Explore sign-in options and the account menu](https://rustblocks.dev/auth) |
-| [topcoat-color](libraries/topcoat-color) | [Convert colors, build gradients and check text contrast](https://rustblocks.dev/color) |
-| [topcoat-command](libraries/topcoat-command) | [Search for an action and run it from the keyboard](https://rustblocks.dev/command) |
-| [topcoat-datepicker](libraries/topcoat-datepicker) | [Pick a date or range with local times and presets](https://rustblocks.dev/datepicker) |
-| [topcoat-dock](libraries/topcoat-dock) | [Drag tabs between groups and resize the workspace](https://rustblocks.dev/dock) |
-| [topcoat-forms](libraries/topcoat-forms) | [Step through a form and try its validation rules](https://rustblocks.dev/forms) |
-| [topcoat-layout](libraries/topcoat-layout) | [Resize, collapse and reorder split panes](https://rustblocks.dev/layout) |
-| [topcoat-onboarding](libraries/topcoat-onboarding) | [Track setup steps and see which prerequisites remain](https://rustblocks.dev/onboarding) |
-| [topcoat-select](libraries/topcoat-select) | [Search grouped options and select multiple tags](https://rustblocks.dev/select) |
-| [topcoat-settings](libraries/topcoat-settings) | [Edit preferences and review unsaved changes](https://rustblocks.dev/settings) |
-| [topcoat-tour](libraries/topcoat-tour) | [Step through a guided product tour using the keyboard](https://rustblocks.dev/tour) |
-| [topcoat-tree](libraries/topcoat-tree) | [Search, select and reorder files in a tree](https://rustblocks.dev/tree) |
+| [<img src="docs/screenshots/auth.jpg" alt="Topcoat auth live demo" width="240">](https://rustblocks.dev/auth) | **[topcoat-auth](libraries/topcoat-auth)**<br>[Explore sign-in options and the account menu](https://rustblocks.dev/auth) |
+| [<img src="docs/screenshots/color.jpg" alt="Topcoat color live demo" width="240">](https://rustblocks.dev/color) | **[topcoat-color](libraries/topcoat-color)**<br>[Convert colors, build gradients and check text contrast](https://rustblocks.dev/color) |
+| [<img src="docs/screenshots/command.jpg" alt="Topcoat command live demo" width="240">](https://rustblocks.dev/command) | **[topcoat-command](libraries/topcoat-command)**<br>[Search for an action and run it from the keyboard](https://rustblocks.dev/command) |
+| [<img src="docs/screenshots/datepicker.jpg" alt="Topcoat datepicker live demo" width="240">](https://rustblocks.dev/datepicker) | **[topcoat-datepicker](libraries/topcoat-datepicker)**<br>[Pick a date or range with local times and presets](https://rustblocks.dev/datepicker) |
+| [<img src="docs/screenshots/dock.jpg" alt="Topcoat dock live demo" width="240">](https://rustblocks.dev/dock) | **[topcoat-dock](libraries/topcoat-dock)**<br>[Drag tabs between groups and resize the workspace](https://rustblocks.dev/dock) |
+| [<img src="docs/screenshots/forms.jpg" alt="Topcoat forms live demo" width="240">](https://rustblocks.dev/forms) | **[topcoat-forms](libraries/topcoat-forms)**<br>[Step through a form and try its validation rules](https://rustblocks.dev/forms) |
+| [<img src="docs/screenshots/layout.jpg" alt="Topcoat layout live demo" width="240">](https://rustblocks.dev/layout) | **[topcoat-layout](libraries/topcoat-layout)**<br>[Resize, collapse and reorder split panes](https://rustblocks.dev/layout) |
+| [<img src="docs/screenshots/onboarding.jpg" alt="Topcoat onboarding live demo" width="240">](https://rustblocks.dev/onboarding) | **[topcoat-onboarding](libraries/topcoat-onboarding)**<br>[Track setup steps and see which prerequisites remain](https://rustblocks.dev/onboarding) |
+| [<img src="docs/screenshots/select.jpg" alt="Topcoat select live demo" width="240">](https://rustblocks.dev/select) | **[topcoat-select](libraries/topcoat-select)**<br>[Search grouped options and select multiple tags](https://rustblocks.dev/select) |
+| [<img src="docs/screenshots/settings.jpg" alt="Topcoat settings live demo" width="240">](https://rustblocks.dev/settings) | **[topcoat-settings](libraries/topcoat-settings)**<br>[Edit preferences and review unsaved changes](https://rustblocks.dev/settings) |
+| [<img src="docs/screenshots/tour.jpg" alt="Topcoat tour live demo" width="240">](https://rustblocks.dev/tour) | **[topcoat-tour](libraries/topcoat-tour)**<br>[Step through a guided product tour using the keyboard](https://rustblocks.dev/tour) |
+| [<img src="docs/screenshots/tree.jpg" alt="Topcoat tree live demo" width="240">](https://rustblocks.dev/tree) | **[topcoat-tree](libraries/topcoat-tree)**<br>[Search, select and reorder files in a tree](https://rustblocks.dev/tree) |
 
 ### Navigation
 
-| Library | Live demo |
+| Preview | Library and live demo |
 | --- | --- |
-| [topcoat-breadcrumbs](libraries/topcoat-breadcrumbs) | [Expand a shortened path and jump to a parent folder](https://rustblocks.dev/breadcrumbs) |
-| [topcoat-sidebar](libraries/topcoat-sidebar) | [Collapse the sidebar and navigate workspace sections](https://rustblocks.dev/sidebar) |
-| [topcoat-tabs](libraries/topcoat-tabs) | [Switch panels with the arrow, Home and End keys](https://rustblocks.dev/tabs) |
+| [<img src="docs/screenshots/breadcrumbs.jpg" alt="Topcoat breadcrumbs live demo" width="240">](https://rustblocks.dev/breadcrumbs) | **[topcoat-breadcrumbs](libraries/topcoat-breadcrumbs)**<br>[Expand a shortened path and jump to a parent folder](https://rustblocks.dev/breadcrumbs) |
+| [<img src="docs/screenshots/sidebar.jpg" alt="Topcoat sidebar live demo" width="240">](https://rustblocks.dev/sidebar) | **[topcoat-sidebar](libraries/topcoat-sidebar)**<br>[Collapse the sidebar and navigate workspace sections](https://rustblocks.dev/sidebar) |
+| [<img src="docs/screenshots/tabs.jpg" alt="Topcoat tabs live demo" width="240">](https://rustblocks.dev/tabs) | **[topcoat-tabs](libraries/topcoat-tabs)**<br>[Switch panels with the arrow, Home and End keys](https://rustblocks.dev/tabs) |
 
 ### Overlays
 
-| Library | Live demo |
+| Preview | Library and live demo |
 | --- | --- |
-| [topcoat-drawer](libraries/topcoat-drawer) | [Open a side panel to inspect details without leaving the page](https://rustblocks.dev/drawer) |
-| [topcoat-modal](libraries/topcoat-modal) | [Confirm or cancel an action in a native dialog](https://rustblocks.dev/modal) |
-| [topcoat-popover](libraries/topcoat-popover) | [Open contextual actions while keeping the page interactive](https://rustblocks.dev/popover) |
+| [<img src="docs/screenshots/drawer.jpg" alt="Topcoat drawer live demo" width="240">](https://rustblocks.dev/drawer) | **[topcoat-drawer](libraries/topcoat-drawer)**<br>[Open a side panel to inspect details without leaving the page](https://rustblocks.dev/drawer) |
+| [<img src="docs/screenshots/modal.jpg" alt="Topcoat modal live demo" width="240">](https://rustblocks.dev/modal) | **[topcoat-modal](libraries/topcoat-modal)**<br>[Confirm or cancel an action in a native dialog](https://rustblocks.dev/modal) |
+| [<img src="docs/screenshots/popover.jpg" alt="Topcoat popover live demo" width="240">](https://rustblocks.dev/popover) | **[topcoat-popover](libraries/topcoat-popover)**<br>[Open contextual actions while keeping the page interactive](https://rustblocks.dev/popover) |
 
 ### Commerce
 
-| Library | Live demo |
+| Preview | Library and live demo |
 | --- | --- |
-| [topcoat-cart](libraries/topcoat-cart) | [Change item quantities and watch the subtotal update](https://rustblocks.dev/cart) |
-| [topcoat-checkout](libraries/topcoat-checkout) | [Compare delivery options and preview an order total](https://rustblocks.dev/checkout) |
-| [topcoat-pricing](libraries/topcoat-pricing) | [Switch between monthly and annual plan prices](https://rustblocks.dev/pricing) |
+| [<img src="docs/screenshots/cart.jpg" alt="Topcoat cart live demo" width="240">](https://rustblocks.dev/cart) | **[topcoat-cart](libraries/topcoat-cart)**<br>[Change item quantities and watch the subtotal update](https://rustblocks.dev/cart) |
+| [<img src="docs/screenshots/checkout.jpg" alt="Topcoat checkout live demo" width="240">](https://rustblocks.dev/checkout) | **[topcoat-checkout](libraries/topcoat-checkout)**<br>[Compare delivery options and preview an order total](https://rustblocks.dev/checkout) |
+| [<img src="docs/screenshots/pricing.jpg" alt="Topcoat pricing live demo" width="240">](https://rustblocks.dev/pricing) | **[topcoat-pricing](libraries/topcoat-pricing)**<br>[Switch between monthly and annual plan prices](https://rustblocks.dev/pricing) |
 
 ## Command line
 
