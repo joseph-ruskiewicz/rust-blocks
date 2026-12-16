@@ -150,7 +150,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                         <div class="docs">
                             <section id="install">
                                 <h2>"Install"</h2>
-                                <p><a href="https://rustblocks.dev/skills/topcoat-flow.zip">"Install agent skill (ZIP)"</a>" · Extract into "<code>".agents/skills/"</code>" in your project."</p>
+                                <p><a href="https://rustblocks.dev/skills/topcoat-blocks.zip">"Topcoat Blocks skill (ZIP)"</a>" · Extract into "<code>".agents/skills/"</code>" in your project."</p>
                                 <p>
                                     "Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> ", then run this command in your themed Topcoat UI app."
                                 </p>

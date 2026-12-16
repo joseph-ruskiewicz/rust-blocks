@@ -30,7 +30,9 @@ for key, components in catalog.items():
     assert cli in readme and install in readme, key
     commands = re.findall(r"^topcoat-blocks add (.+)$", readme, re.M)
     assert commands and all(set(args.split()) <= set(components) for args in commands), key
-    assert cli in check(folder / "skills" / folder.name / "SKILL.md"), key
+    reference = check(root / "skills/topcoat-blocks/references" / f"{key}.md")
+    assert "topcoat-blocks add " in reference, key
+    assert f"references/{key}.md" in readme, key
     guide = folder / "site/src"
     if key == "graph":
         guide /= "guides.rs"

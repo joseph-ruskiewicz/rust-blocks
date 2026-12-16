@@ -49,6 +49,4 @@ Run `cargo test --locked -p canvas-demo` from this library’s directory. With t
 
 MIT licensed.
 
-Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex canvas`. Use `claude` or `gemini` for those clients.
-
-[Agent skill](skills/topcoat-canvas/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-canvas.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/canvas.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

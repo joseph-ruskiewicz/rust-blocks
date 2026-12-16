@@ -2,6 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 python3 tests/install-docs.py
+python3 tests/skills.py
 port=${PORT:-39765}
 base="http://127.0.0.1:$port"
 log=$(mktemp)
@@ -12,6 +13,7 @@ sleep 1
 kill -0 "$server"
 node tests/book.cjs "$base"
 node tests/installer.cjs "$base/topcoat-blocks"
+STATIC_ONLY=1 node tests/skill-commands.cjs "$base"
 STATIC_ONLY=1 node tests/examples.cjs "$base"
 for test in libraries/topcoat-*/tests/demo.cjs; do
     name=${test#libraries/topcoat-}

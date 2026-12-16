@@ -73,9 +73,9 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 <h2>"Install"</h2>
                                 <p>
                                     <a
-                                        href="https://rustblocks.dev/skills/topcoat-mentions.zip"
+                                        href="https://rustblocks.dev/skills/topcoat-blocks.zip"
                                     >
-                                        "Install agent skill (ZIP)"
+                                        "Topcoat Blocks skill (ZIP)"
                                     </a>
                                     " · Extract into "
                                     <code>".agents/skills/"</code>

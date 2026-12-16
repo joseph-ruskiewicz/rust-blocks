@@ -50,6 +50,4 @@ Run `cargo test --locked -p slides-demo` from this library’s directory. With t
 
 MIT licensed.
 
-Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex slides`. Use `claude` or `gemini` for those clients.
-
-[Agent skill](skills/topcoat-slides/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-slides.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/slides.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

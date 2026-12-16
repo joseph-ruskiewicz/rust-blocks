@@ -49,6 +49,4 @@ Run `cargo test --locked -p settings-demo` from this library’s directory. With
 
 MIT licensed.
 
-Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex settings`. Use `claude` or `gemini` for those clients.
-
-[Agent skill](skills/topcoat-settings/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-settings.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/settings.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

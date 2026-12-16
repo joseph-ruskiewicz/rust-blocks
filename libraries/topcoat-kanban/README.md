@@ -59,3 +59,5 @@ HOST=127.0.0.1 PORT=39432 cargo run --locked
 Open http://127.0.0.1:39432/kanban. Add ?embed=1 for the demo without navigation or docs.
 
 Use drag and drop or Alt plus the arrow keys to move a focused card. Open a card to edit the title, label, owner or column. The dialog also works on touchscreens. The board enforces work limits when adding or moving cards.
+
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/kanban.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

@@ -49,6 +49,4 @@ Run `cargo test --locked -p reasoning-demo` from this library’s directory. Wit
 
 MIT licensed.
 
-Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex reasoning`. Use `claude` or `gemini` for those clients.
-
-[Agent skill](skills/topcoat-reasoning/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-reasoning.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/reasoning.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

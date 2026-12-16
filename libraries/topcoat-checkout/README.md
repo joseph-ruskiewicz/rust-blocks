@@ -49,6 +49,4 @@ Run `cargo test --locked -p checkout-demo` from this library’s directory. With
 
 MIT licensed.
 
-Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex checkout`. Use `claude` or `gemini` for those clients.
-
-[Agent skill](skills/topcoat-checkout/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-checkout.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/checkout.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

@@ -1,6 +1,6 @@
 # Topcoat Blocks
 
-Install editable Rust components into a Topcoat UI project. The CLI includes the component sources, Rust helpers, assets, licenses, templates and agent skills. You don't need to add a Topcoat Blocks crate to your application.
+Install editable Rust components into a Topcoat UI project. The CLI includes the component sources, Rust helpers, assets, licenses, templates and the agent skill. You don't need to add a Topcoat Blocks crate to your application.
 
 ## Start a project
 
@@ -34,8 +34,8 @@ Commit `topcoat-blocks.json` alongside your code. It tracks requests and file ha
 
 Removal keeps shared helpers needed by remaining components. It leaves Cargo dependencies, Topcoat built-ins and your own imports or routes in place. Review those after removal.
 
-## Templates and skills
+## Templates and the agent skill
 
 `topcoat-blocks template dashboard` creates a dashboard directory. Use `topcoat-blocks template data-lab my-lab` to choose another destination. Follow the generated README to run the app. Some templates customize installed components, such as the dashboard grid. The update command protects those edits too. The destination must be new.
 
-Run `topcoat-blocks skills install codex grid graph` from your project directory. Choose `codex`, `claude` or `gemini` for the corresponding skills folder. Omit library names to install the full collection. Existing customized files are preserved.
+Run `topcoat-blocks skills install codex` from your project directory. Choose `codex`, `claude` or `gemini` for the corresponding skills folder. The single `topcoat-blocks` skill includes all 65 library references offline. The agent opens only relevant guides. Older library arguments still install the complete skill. Existing customized files are preserved.

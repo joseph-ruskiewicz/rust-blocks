@@ -49,4 +49,4 @@ Run `cargo test --locked -p signature-demo` from this library’s directory. Wit
 
 MIT licensed.
 
-[Agent skill](skills/topcoat-signature/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-signature.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/signature.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

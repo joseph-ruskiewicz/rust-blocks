@@ -32,7 +32,7 @@ class Assets(HTMLParser):
 
 
 for name, components in registry.items():
-    skill = (dist / "skills" / ("topcoat-" + name) / "SKILL.md").read_text()
+    skill = (dist / "skills" / "topcoat-blocks" / "references" / (name + ".md")).read_text()
     description = re.search(r"^description: (.*)", skill, re.M)[1].strip('"')
     description = (
         re.split(r" in Rust (?:apps|applications) using ", description)[0].rstrip(".")

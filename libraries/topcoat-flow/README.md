@@ -89,3 +89,5 @@ Select a right port, then a left port to add a link. Escape cancels.
 Select a link or step and press Delete to remove it. Arrange recalculates
 positions. Run demo simulates each layer in order. It never executes commands.
 Reset reloads the original graph. Edits stay in memory.
+
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/flow.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

@@ -1,6 +1,6 @@
 # Topcoat Blocks component sources
 
-Each of the 65 libraries lists its editable Rust files in `registry.toml`. The demo in `site/` imports the files in `components/` and any modules in `helpers/` directly. Browser scripts, styles and data live in `assets/`. The CLI bundles these same sources. Each library also includes an agent skill.
+Each of the 65 libraries lists its editable Rust files in `registry.toml`. The demo in `site/` imports the files in `components/` and any modules in `helpers/` directly. Browser scripts, styles and data live in `assets/`. The CLI bundles these same sources. The [Topcoat Blocks skill](../skills/topcoat-blocks/SKILL.md) links to a local reference for each library.
 
 All 65 demos share [Cargo.toml](Cargo.toml) and [Cargo.lock](Cargo.lock). Each `site/Cargo.toml` defines a private demo binary. Cargo discovers new demos through the `topcoat-*/site` workspace pattern.
 

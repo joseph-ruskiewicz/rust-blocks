@@ -49,4 +49,4 @@ Run `cargo test --locked -p whiteboard-demo` from this library’s directory. Wi
 
 MIT licensed.
 
-[Agent skill](skills/topcoat-whiteboard/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-whiteboard.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/whiteboard.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

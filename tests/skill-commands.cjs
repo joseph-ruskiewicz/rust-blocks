@@ -11,23 +11,23 @@ const fs = require("node:fs");
       viewport: { width: 375, height: 840 },
       permissions: ["clipboard-read", "clipboard-write"],
     });
-    const catalog = fs.readFileSync("dist/install.sh", "utf8");
-    const names = [...catalog.matchAll(/topcoat-([a-z]+) [a-f0-9]{64}/g)].map(
-      (m) => m[1],
-    );
-    assert(names.includes("grid"));
+    const names = fs.readdirSync("skills/topcoat-blocks/references")
+      .filter(file => file.endsWith(".md"))
+      .map(file => file.slice(0, -3))
+      .filter(name => !process.env.STATIC_ONLY || fs.existsSync("dist/" + name + "-embed.html"));
+    const base = process.argv[2] || "https://rustblocks.dev";
+    assert(names.length > 0);
     for (const name of ["all", ...names]) {
       const native = ["graph", "prompt"].includes(name);
       const path =
         name === "all" ? "" : name + (native ? "/docs/installation" : "");
-      await page.goto("https://rustblocks.dev/" + path, {
+      await page.goto(base + "/" + path, {
         waitUntil: "domcontentloaded",
       });
+      assert(await page.locator('a[href$="/skills/topcoat-blocks.zip"]').count(), name);
       const command = (client) =>
         "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " +
-        client +
-        " " +
-        name;
+        client;
       if (native) {
         assert(
           (await page.locator("body").textContent()).includes(command("codex")),
@@ -35,7 +35,7 @@ const fs = require("node:fs");
         );
         continue;
       }
-      const row = page.locator('[data-skill="' + name + '"]').first();
+      const row = page.locator('[data-skill="topcoat-blocks"]').first();
       assert(await row.count(), name);
       await row.evaluate((element) => {
         for (let p = element.parentElement; p; p = p.parentElement)

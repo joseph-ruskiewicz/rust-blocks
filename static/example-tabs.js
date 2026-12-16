@@ -366,10 +366,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
   }
   const downloads = document.querySelectorAll('a[href*="/skills/topcoat-"][href$=".zip"]');
   for (const link of downloads) {
-    const match = link.pathname.match(/^\/skills\/topcoat-([a-z]+)\.zip$/);
-    if (!match) continue;
+    if (link.pathname !== "/skills/topcoat-blocks.zip" || link.closest(".skills")) continue;
     const row = document.createElement("div");
-    row.dataset.skill = match[1];
+    row.dataset.skill = "topcoat-blocks";
     link.before(row);
     link.textContent = "Download skill ZIP";
     if (row.parentElement.matches("p")) {
@@ -391,7 +390,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     const code = document.createElement("code"), copy = document.createElement("button");
     copy.type = "button";
     const update = () => {
-      code.textContent = "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " + selector.value + " " + row.dataset.skill;
+      code.textContent = "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " + selector.value;
       copy.textContent = "Copy command";
     };
     selector.onchange = update;
@@ -399,7 +398,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
       try { await navigator.clipboard.writeText(code.textContent); copy.textContent = "Copied"; }
       catch { window.getSelection().selectAllChildren(code); copy.textContent = "Select and copy"; }
     };
-    row.replaceChildren("Install project skill",selector,copy,code);
+    row.replaceChildren("Install Topcoat Blocks skill",selector,copy,code);
     update();
   }
   const name = location.pathname.split("/")[1];

@@ -49,6 +49,4 @@ Run `cargo test --locked -p drawer-demo` from this library’s directory. With t
 
 MIT licensed.
 
-Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex drawer`. Use `claude` or `gemini` for those clients.
-
-[Agent skill](skills/topcoat-drawer/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-drawer.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/drawer.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

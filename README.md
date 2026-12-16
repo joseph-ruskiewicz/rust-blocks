@@ -157,7 +157,7 @@ Select a screenshot to try the live demo on [rustblocks.dev](https://rustblocks.
 
 ## Command line
 
-The [CLI guide](crates/topcoat-blocks) covers project setup, editable components, offline templates and agent skills. To build from this checkout, run `cargo install --path crates/topcoat-blocks --locked`.
+The [CLI guide](crates/topcoat-blocks) covers project setup, editable components, offline templates and the agent skill. To build from this checkout, run `cargo install --path crates/topcoat-blocks --locked`.
 
 Before releasing a CLI update, run `python3 scripts/sync-registry.py`, `python3 package-templates.py`, `python3 package-skills.py` and `python3 scripts/bundle-cli.py` in order. Test with `cargo test --manifest-path crates/topcoat-blocks/Cargo.toml --locked`. Run `sh tests/standalone.sh` to compile a clean Topcoat project with two components, all 99, and finally none.
 
@@ -167,13 +167,15 @@ The [65 libraries](libraries/) share their `components/`, `helpers/` and `assets
 
 ## Website
 
-Install agent skills from your project directory. Replace `codex` with `claude` or `gemini` to choose the client. Replace `all` with names like `grid pdf` for a subset.
+Install the [Topcoat Blocks skill](skills/topcoat-blocks/SKILL.md) from your project directory. One installation includes 65 local references. Agents can read just the guides they need, such as [Prompt](skills/topcoat-blocks/references/prompt.md) for chat. Replace `codex` with `claude` or `gemini` for those clients.
 
 ```sh
-curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex all
+curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex
 ```
 
-[Review the script](https://rustblocks.dev/install.sh) before running it. Pass `--list` to list names. Put `--global` before the client to install for your user account. The installer verifies SHA-256 checksums and stops if an existing skill differs. Back up customizations before using `--force`. [ZIP fallback](https://rustblocks.dev/skills/all.zip).
+[Review the script](https://rustblocks.dev/install.sh) before running it. The script uses `unzip` and checks the ZIP against its SHA-256 digest. Put `--global` before the client to install for your user account. The installer stops if an existing file differs. Back up customizations before using `--force`. [ZIP fallback](https://rustblocks.dev/skills/topcoat-blocks.zip).
+
+Older per-library skills stay in place. After verifying the new installation, move any obsolete skill folders outside the client’s skills directory to avoid duplicate matches. Keep any local edits.
 
 Run `python3 package-skills.py` to regenerate `dist/skills/`. The Vercel build runs this step during assembly.
 

@@ -243,12 +243,12 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <div class="terminal"><button id="copy">"Copy"</button><pre><code>"topcoat-blocks add data_grid bar_chart date_range_picker"</code></pre></div>
         <p>"Open the " <a href="/docs">"component guides"</a> " for setup, examples and asset routes."</p>
         <details class="skills">
-            <summary>"Install agent skills"</summary>
-            <p>"Get Rust examples and setup instructions for all 65 libraries, plus a guide to using them together."</p>
-            <p>"Run from your project directory. Replace all with one or more library names, such as grid pdf."</p>
-            <div class="skill-command" data-skill="all"><code>"curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex all"</code></div>
+            <summary>"Install the Topcoat Blocks skill"</summary>
+            <p>"One installation includes all 65 library guides. Your agent reads the relevant guides on demand."</p>
+            <p>"Run from your project directory."</p>
+            <div class="skill-command" data-skill="topcoat-blocks"><code>"curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex"</code></div>
             <a href="/install.sh">"Inspect installer"</a>
-            <a href="https://rustblocks.dev/skills/all.zip">"Download all 66 skills (ZIP)"</a>
+            <a href="https://rustblocks.dev/skills/topcoat-blocks.zip">"Download the skill (ZIP)"</a>
         </details>
         <p>"Start with a working application from the " <a href="/templates">"Topcoat Blocks template gallery"</a>"."</p>
         <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>

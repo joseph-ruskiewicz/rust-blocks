@@ -261,3 +261,5 @@ The Dockerfile and Fly.io configuration serve only redirects for old links.
 topcoat-graph is an independent community project. The Topcoat and tokio-rs teams don’t maintain it.
 
 MIT
+
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/graph.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

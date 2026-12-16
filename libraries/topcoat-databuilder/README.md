@@ -50,6 +50,4 @@ Run `cargo test --locked -p databuilder-demo` from this library’s directory. W
 
 MIT licensed.
 
-Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex databuilder`. Use `claude` or `gemini` for those clients.
-
-[Agent skill](skills/topcoat-databuilder/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-databuilder.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/databuilder.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

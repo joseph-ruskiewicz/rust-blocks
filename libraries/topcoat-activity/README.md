@@ -50,4 +50,4 @@ Run `cargo test --locked -p activity-demo` from this library’s directory. With
 
 MIT licensed.
 
-[Agent skill](skills/topcoat-activity/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-activity.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/activity.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

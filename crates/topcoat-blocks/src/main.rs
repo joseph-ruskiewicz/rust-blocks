@@ -2,7 +2,6 @@ mod blocks;
 use flate2::read::GzDecoder;
 use serde_json::Value;
 use std::{
-    collections::BTreeSet,
     env, fs,
     io::Write,
     path::{Component, Path},
@@ -15,11 +14,11 @@ const HELP: &str = "Topcoat Blocks
   topcoat-blocks add <component...|all>
   topcoat-blocks update <component...|all>
   topcoat-blocks remove <component...|all>
-  topcoat-blocks skills install <codex|claude|gemini> [library...|all]
+  topcoat-blocks skills install <codex|claude|gemini>
   topcoat-blocks template <name> [directory]
 
 Create an app with topcoat new. Run component commands in a Topcoat UI app.
-Skills install in the current directory.
+Install one project skill with local references for all libraries.
 Use topcoat-<library> for a whole group. Component names accept hyphens or underscores.";
 
 fn run(tool: &str, args: &[&str]) -> Result<()> {
@@ -35,29 +34,6 @@ fn run(tool: &str, args: &[&str]) -> Result<()> {
 
 fn catalog(bytes: &[u8]) -> Result<Value> {
     Ok(serde_json::from_reader(GzDecoder::new(bytes))?)
-}
-
-fn select<'a>(names: &[String], registry: &'a Value, skills: bool) -> Result<BTreeSet<&'a str>> {
-    let map = registry.as_object().unwrap();
-    if names.is_empty() || (names.len() == 1 && names[0] == "all") {
-        return Ok(map.keys().map(String::as_str).collect());
-    }
-    names
-        .iter()
-        .map(|name| {
-            let short = name.strip_prefix("topcoat-").unwrap_or(name);
-            let key = if skills && name == "rust-blocks" {
-                "topcoat-blocks".to_owned()
-            } else if skills {
-                format!("topcoat-{short}")
-            } else {
-                short.to_owned()
-            };
-            map.get_key_value(&key)
-                .map(|(k, _)| k.as_str())
-                .ok_or_else(|| format!("Unknown library {name}. Run the list command.").into())
-        })
-        .collect()
 }
 
 fn directory(path: &Path) -> Result<()> {
@@ -78,18 +54,25 @@ fn install(client: &str, names: &[String], skills: &Value) -> Result<()> {
         "gemini" => ".gemini",
         _ => return Err("Choose codex, claude or gemini".into()),
     });
-    let keys = select(names, skills, true)?;
-    directory(base)?;
-    let dest = base.join("skills");
-    directory(&dest)?;
-    let mut plan = vec![];
-    for key in keys {
-        let dir = dest.join(key);
-        if dir.symlink_metadata().is_ok() {
-            directory(&dir)?
+    // Older clients may supply library names. Every install now includes the full skill.
+    for name in names {
+        let short = name.strip_prefix("topcoat-").unwrap_or(name);
+        if !matches!(
+            name.as_str(),
+            "all" | "blocks" | "topcoat-blocks" | "rust-blocks"
+        ) && skills[format!("references/{short}.md")].is_null()
+        {
+            return Err(format!("Unknown library {name}. Run the list command.").into());
         }
-        let file = dir.join("SKILL.md");
-        let body = skills[key].as_str().unwrap();
+    }
+    let dest = base.join("skills/topcoat-blocks");
+    for path in [base, &base.join("skills"), &dest, &dest.join("references")] {
+        directory(path)?;
+    }
+    let mut plan = vec![];
+    for (key, content) in skills.as_object().ok_or("Invalid skill catalog")? {
+        let file = dest.join(key);
+        let body = content.as_str().ok_or("Invalid skill file")?;
         if let Ok(meta) = file.symlink_metadata() {
             if meta.is_file() && fs::read(&file)? == body.as_bytes() {
                 continue;
@@ -99,10 +82,9 @@ fn install(client: &str, names: &[String], skills: &Value) -> Result<()> {
         plan.push((file, body));
     }
     for (file, body) in plan {
-        directory(file.parent().unwrap())?;
         fs::File::create_new(&file)?.write_all(body.as_bytes())?;
-        println!("Installed {}", file.display());
     }
+    println!("Topcoat Blocks skill ready at {}", dest.display());
     Ok(())
 }
 

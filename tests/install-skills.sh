@@ -28,20 +28,24 @@ SH
 fi
 sh install.sh claude pdf grid
 sh install.sh gemini topcoat-grid
+sh install.sh codex
 sh install.sh codex rust-blocks
-cmp "$base/skills/topcoat-blocks/SKILL.md" .agents/skills/topcoat-blocks/SKILL.md
 sh install.sh codex all
-sh install.sh codex grid
+test "$(sh install.sh --list)" = topcoat-blocks
 for d in .agents .claude .gemini; do
-    cmp "$base/skills/topcoat-grid/SKILL.md" "$d/skills/topcoat-grid/SKILL.md"
+    test "$(find "$d" -name SKILL.md | wc -l)" -eq 1
+    diff -r "$base/skills/topcoat-blocks" "$d/skills/topcoat-blocks"
 done
-test "$(find .agents -name SKILL.md | wc -l)" -eq "$(sh install.sh --list | wc -l)"
-echo custom > .claude/skills/topcoat-grid/SKILL.md
+custom=.claude/skills/topcoat-blocks/references/grid.md
+echo custom > "$custom"
 if sh install.sh claude grid; then exit 1; fi
-grep -qx custom .claude/skills/topcoat-grid/SKILL.md
+grep -qx custom "$custom"
+sh install.sh --force claude
+cmp "$custom" "$base/skills/topcoat-blocks/references/grid.md"
 if sh install.sh codex ../x; then exit 1; fi
 mkdir outside
-ln -s "$tmp/outside" .gemini/skills/topcoat-pdf
-if sh install.sh gemini pdf; then exit 1; fi
-test ! -e outside/SKILL.md
+mv .gemini/skills/topcoat-blocks/references saved
+ln -s "$tmp/outside" .gemini/skills/topcoat-blocks/references
+if sh install.sh --force gemini pdf; then exit 1; fi
+test ! -e outside/pdf.md
 echo 'Installer verified for Claude Code, Codex and Gemini CLI'

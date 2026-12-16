@@ -49,4 +49,4 @@ Run `cargo test --locked -p presence-demo` from this library’s directory. With
 
 MIT licensed.
 
-[Agent skill](skills/topcoat-presence/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-presence.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/presence.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

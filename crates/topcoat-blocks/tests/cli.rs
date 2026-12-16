@@ -22,10 +22,26 @@ fn offline_workflows() {
         ("claude", ".claude"),
         ("gemini", ".gemini"),
     ] {
-        let args = ["skills", "install", client, "topcoat-grid", "pdf"];
+        let args = ["skills", "install", client];
         assert!(cli(&dir, &args));
         assert!(cli(&dir, &args));
-        let path = dir.join(root).join("skills/topcoat-grid/SKILL.md");
+        assert!(cli(
+            &dir,
+            &["skills", "install", client, "topcoat-grid", "pdf"]
+        ));
+        let skills = dir.join(root).join("skills");
+        assert_eq!(fs::read_dir(&skills).unwrap().count(), 1);
+        let skill = skills.join("topcoat-blocks");
+        let guide = fs::read_to_string(skill.join("SKILL.md")).unwrap();
+        assert!(guide.contains("references/prompt.md"));
+        let refs = skill.join("references");
+        assert_eq!(fs::read_dir(&refs).unwrap().count(), 65);
+        assert!(
+            fs::read_to_string(refs.join("prompt.md"))
+                .unwrap()
+                .contains("prompt_input")
+        );
+        let path = refs.join("grid.md");
         fs::write(&path, "custom").unwrap();
         assert!(!cli(&dir, &args));
         assert_eq!(fs::read_to_string(path).unwrap(), "custom");

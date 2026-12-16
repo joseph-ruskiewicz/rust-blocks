@@ -50,4 +50,4 @@ Run `cargo test --locked -p comments-demo` from this library’s directory. With
 
 MIT licensed.
 
-[Agent skill](skills/topcoat-comments/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-comments.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/comments.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

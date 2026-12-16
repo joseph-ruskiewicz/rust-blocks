@@ -66,3 +66,5 @@ and paging the grid preserve the report dates.
 
 Run `cargo test --locked -p calendar-demo` from the workspace root for range and
 month calculations.
+
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/calendar.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

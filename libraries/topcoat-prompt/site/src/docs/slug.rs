@@ -151,8 +151,8 @@ async fn installation(cx: &Cx) -> Result<impl View> {
             <p>"Use these Topcoat features for the theme and icons."</p>
             code_panel(source: CARGO_TOML, language: Some("toml"))
             <p>"Install the project skill for Codex, or replace codex with claude or gemini."</p>
-            command(text: "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex prompt")
-            <p><a href="https://rustblocks.dev/install.sh">"Inspect installer"</a>" · "<a href="https://rustblocks.dev/skills/topcoat-prompt.zip">"Download skill ZIP"</a></p>
+            command(text: "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex")
+            <p><a href="https://rustblocks.dev/install.sh">"Inspect installer"</a>" · "<a href="https://rustblocks.dev/skills/topcoat-blocks.zip">"Download skill ZIP"</a></p>
             <h2>"2. Install a theme"</h2>
             <p>
                 "The components use the design tokens of a Topcoat theme. If your app does \

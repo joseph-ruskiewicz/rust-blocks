@@ -1,23 +1,23 @@
 #!/bin/sh
-# Project-local by default. Run with --help for options.
+# Install the full skill locally. The agent reads individual guides as needed.
 set -eu
 
 die() { printf '%s\n' "$*" >&2; exit 1; }
 usage() {
-    echo 'Usage: sh install.sh [--global] [--force] codex|claude|gemini [all|grid pdf ...]'
+    echo 'Usage: sh install.sh [--global] [--force] codex|claude|gemini'
     echo '       sh install.sh --list'
 }
 checksum() {
     if command -v sha256sum >/dev/null; then sha256sum "$1" | awk '{print $1}'
     else shasum -a 256 "$1" | awk '{print $1}'; fi
 }
-install_skills() {
+install_skill() {
     root=.
     force=no
     while [ "$#" -gt 0 ]; do
         case "$1" in
             --help|-h) usage; return ;;
-            --list) printf '%s\n' "$catalog" | cut -d' ' -f1; return ;;
+            --list) echo topcoat-blocks; return ;;
             --global) root=${HOME:?HOME is unset} ;;
             --force) force=yes ;;
             *) break ;;
@@ -31,45 +31,45 @@ install_skills() {
         *) usage >&2; exit 2 ;;
     esac
     shift
-    dest="$root/$client/skills"
-    [ ! -L "$root/$client" ] && [ ! -L "$dest" ] || die "Refusing linked directory: $dest"
-    if [ "$#" -eq 0 ] || { [ "$#" -eq 1 ] && [ "$1" = all ]; }; then
-        set -- $(printf '%s\n' "$catalog" | cut -d' ' -f1)
-    fi
+    # Previously published commands may still specify a subset.
+    for name in "$@"; do
+        case "$name" in
+            all|blocks|rust-blocks|topcoat-blocks) continue ;;
+            *[!a-z0-9-]*|'') die "Invalid skill name" ;;
+        esac
+        case " @LIBRARIES@ " in
+            *" ${name#topcoat-} "*) ;;
+            *) die "Unknown library: $name" ;;
+        esac
+    done
+    dest="$root/$client/skills/topcoat-blocks"
+    for dir in "$root/$client" "$root/$client/skills" "$dest" "$dest/references"; do
+        [ ! -L "$dir" ] || die "Refusing linked directory: $dir"
+        [ ! -e "$dir" ] || [ -d "$dir" ] || die "Expected directory: $dir"
+    done
     tmp=$(mktemp -d "${TMPDIR:-/tmp}/topcoat-blocks.XXXXXXXX")
     trap 'rm -rf "$tmp"' EXIT
     trap 'exit 1' HUP INT TERM
-    for skill in "$@"; do
-        case "$skill" in
-            *[!a-z0-9-]*|'') die "Invalid skill name" ;;
-            rust-blocks) name=topcoat-blocks ;;
-            topcoat-*) name=$skill ;;
-            *) name=topcoat-$skill ;;
-        esac
-        hash=$(printf '%s\n' "$catalog" | awk -v key="$name" '$1==key {print $2}')
-        [ -n "$hash" ] || die "Unknown skill: $skill. Use --list."
-        target="$dest/$name/SKILL.md"
-        [ ! -L "$dest/$name" ] && [ ! -L "$target" ] || die "Refusing symlink: $target"
+    curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 https://rustblocks.dev/skills/topcoat-blocks.zip -o "$tmp/skill.zip"
+    [ "$(checksum "$tmp/skill.zip")" = '@CHECKSUM@' ] || die "Checksum mismatch. Fetch the latest installer."
+    unzip -q "$tmp/skill.zip" -d "$tmp"
+    for file in "$tmp"/topcoat-blocks/references/*.md "$tmp/topcoat-blocks/SKILL.md"; do
+        path=${file#"$tmp/topcoat-blocks/"}
+        target="$dest/$path"
+        [ ! -L "$target" ] || die "Refusing symlink: $target"
         if [ -e "$target" ]; then
             [ -f "$target" ] || die "Not a regular file: $target"
-            if [ "$(checksum "$target")" = "$hash" ]; then continue; fi
-            [ "$force" = yes ] || die "Existing skill differs: $target. Review it before using --force."
+            if cmp -s "$target" "$file"; then continue; fi
+            [ "$force" = yes ] || die "Existing file differs: $target. Review it before using --force."
         fi
-        printf '%s %s\n' "$name" "$hash" >> "$tmp/plan"
+        echo "$path" >> "$tmp/plan"
     done
-    if [ ! -f "$tmp/plan" ]; then echo 'All selected skills are current.'; return; fi
-    while read -r name hash; do
-        curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 "https://rustblocks.dev/skills/$name/SKILL.md" -o "$tmp/$name"
-        [ "$(checksum "$tmp/$name")" = "$hash" ] || die "Checksum mismatch: $name. Fetch the latest installer."
+    if [ ! -f "$tmp/plan" ]; then echo 'Topcoat Blocks is current.'; return; fi
+    mkdir -p "$dest/references"
+    while read -r path; do
+        mv "$tmp/topcoat-blocks/$path" "$dest/$path"
     done < "$tmp/plan"
-    for source in "$tmp"/topcoat-*; do
-        [ -f "$source" ] || continue
-        name=${source##*/}
-        mkdir -p "$dest/$name"
-        mv "$source" "$dest/$name/SKILL.md"
-        echo "Installed $dest/$name"
-    done
+    echo "Installed $dest"
 }
 
-catalog='@CATALOG@'
-install_skills "$@"
+install_skill "$@"

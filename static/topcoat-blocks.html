@@ -235,9 +235,9 @@
         <aside>
           <select id="format" aria-label="Command format">
             <option value="cli" selected>Topcoat Blocks CLI</option>
-            <option value="codex">Codex skills</option>
-            <option value="claude">Claude Code skills</option>
-            <option value="gemini">Gemini CLI skills</option>
+            <option value="codex">Codex skill</option>
+            <option value="claude">Claude Code skill</option>
+            <option value="gemini">Gemini CLI skill</option>
           </select>
           <div class="shell">
             <div class="controls">
@@ -261,9 +261,9 @@ cargo install topcoat-blocks-cli --locked
 topcoat new my-app --minimal --ui --interaction topcoat --tailwind --icons iconify
 cd my-app
 topcoat-blocks add data_grid date_range_picker form_wizard
-topcoat-blocks skills install codex grid calendar forms
+topcoat-blocks skills install codex
 topcoat dev</code></pre>
-        <p>Run <code>topcoat-blocks list</code> to browse the catalog. Use <code>topcoat-blocks template dashboard</code> in a new location for a working example. Templates and skills work offline. <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/crates/topcoat-blocks">Read the CLI guide</a>.</p>
+        <p>Run <code>topcoat-blocks list</code> to browse the catalog. Use <code>topcoat-blocks template dashboard</code> in a new location for a working example. Templates and the agent skill work offline. <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/crates/topcoat-blocks">Read the CLI guide</a>.</p>
         <h2>Use the Rust API</h2>
         <p>
           After installing <code>gantt_chart</code>, use its local helper module to
@@ -342,21 +342,19 @@ let plan = Schedule::new(vec![
       function update() {
         const selected = fields.filter((e) => e.checked).map((e) => e.value),
           all = selected.length === fields.length;
-        $("count").textContent = selected.length + " selected";
-        $("copy-cmd").disabled = !selected.length;
-        $("copy-cmd").textContent = "Copy commands";
         const format = $("format").value;
         const cli = format === "cli";
-        const args = cli ? selected.flatMap(k => registry[k]) : selected;
-        const prefix = cli
-          ? "topcoat-blocks add "
-          : "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " + format + " ";
-        $("commands").textContent = selected.length
-          ? prefix + (all ? "all" : args.join(" "))
-          : "Select a library to generate commands.";
+        $("count").textContent = cli ? selected.length + " selected" : "All library guides";
+        $("copy-cmd").disabled = cli && !selected.length;
+        $("copy-cmd").textContent = "Copy commands";
+        $("commands").textContent = !cli
+          ? "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " + format
+          : selected.length
+            ? "topcoat-blocks add " + (all ? "all" : selected.flatMap(k => registry[k]).join(" "))
+            : "Select a library to generate commands.";
         $("hint").textContent = cli
           ? "Run in a Topcoat UI app with the Topcoat Blocks CLI installed. This copies the selected components and their dependencies."
-          : "Run in your project directory. Selecting all libraries includes the topcoat-blocks guide.";
+          : "Run once in your project directory. The skill includes all 65 references regardless of component selection.";
         $("modules").replaceChildren();
         for (const name of selected) {
           const row = document.createElement("div"),

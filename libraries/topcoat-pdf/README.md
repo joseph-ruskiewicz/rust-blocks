@@ -49,4 +49,4 @@ Run `cargo test --locked -p pdf-demo` from this library’s directory. With the 
 
 MIT licensed.
 
-[Agent skill](skills/topcoat-pdf/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-pdf.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/pdf.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

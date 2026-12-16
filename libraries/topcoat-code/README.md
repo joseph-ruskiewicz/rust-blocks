@@ -50,3 +50,5 @@ Edit the Rust components in [components/](components/), shared logic in [helpers
 Run `cargo test --locked -p code-demo` from this library’s directory. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
 
 MIT licensed.
+
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/code.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

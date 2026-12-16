@@ -49,6 +49,4 @@ Run `cargo test --locked -p breadcrumbs-demo` from this library’s directory. W
 
 MIT licensed.
 
-Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex breadcrumbs`. Use `claude` or `gemini` for those clients.
-
-[Agent skill](skills/topcoat-breadcrumbs/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-breadcrumbs.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/breadcrumbs.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

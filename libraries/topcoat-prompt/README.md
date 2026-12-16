@@ -136,3 +136,5 @@ Build the optional Docker image from `libraries/` with `docker build -f topcoat-
 
 [MIT](https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-prompt/LICENSE).
 This community project is independent of Topcoat and tokio-rs.
+
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/prompt.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

@@ -82,3 +82,5 @@ HOST=127.0.0.1 PORT=39310 cargo run
 ```
 
 Open http://127.0.0.1:39310/grid?q=pro&sort=-seats to see Pro teams ranked by seat count.
+
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/grid.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

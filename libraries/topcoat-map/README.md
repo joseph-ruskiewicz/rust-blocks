@@ -54,3 +54,5 @@ Run `cargo test --locked -p map-demo` from this library’s directory. With the 
 MIT licensed.
 
 Map outlines adapted from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public domain [land polygons](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson).
+
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/map.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

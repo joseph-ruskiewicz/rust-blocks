@@ -56,3 +56,5 @@ HOST=127.0.0.1 PORT=39433 cargo run --locked
 Open http://127.0.0.1:39433/editor. Add ?embed=1 for the demo without navigation or docs.
 
 The demo sends the draft to /editor/preview for rendering after a pause in typing. It does not store it. The demo limits drafts to 128 KiB. Use a trusted same-origin preview endpoint. Its response is inserted as HTML. Download the Markdown before closing the tab.
+
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/editor.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

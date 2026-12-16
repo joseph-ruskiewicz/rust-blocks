@@ -26,7 +26,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     assert.equal(await $('nav a[href^="https:"]').getAttribute("href"), repo);
     assert.equal(await $("#crate").getAttribute("href"), repo + "/tree/main/libraries/topcoat-gauge");
     await $("#method").selectOption({ label: "Codex skill" });
-    assert.match(await $("#commands").innerText(), /codex gauge$/);
+    assert.match(await $("#commands").innerText(), /codex$/);
     await $("#play").click();
     await $("#editor").waitFor();
     const f = p.frameLocator("#preview");

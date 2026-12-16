@@ -8,8 +8,11 @@ from catalog import helper_files, load_catalog
 root = Path(__file__).resolve().parents[1]
 dist = root / "dist"
 registry, components, manifest = load_catalog()
-skills = {p.parent.name:p.read_text() for p in (dist/"skills").glob("topcoat-*/SKILL.md")}
-assert set(skills) == {"topcoat-blocks"} | {"topcoat-"+key for key in registry}
+skill = root / "skills/topcoat-blocks"
+skills = {"SKILL.md": (skill / "SKILL.md").read_text()}
+for name in registry:
+    path = f"references/{name}.md"
+    skills[path] = (skill / path).read_text()
 templates = {}
 for slug in sorted(["traffic-dashboard","support-inbox","file-workspace","sales-dashboard",
                     "document-review","team-workspace","studio-ide"] +

@@ -52,4 +52,4 @@ Run `cargo test --locked -p gantt-demo` from this library’s directory. With th
 
 MIT licensed.
 
-[Agent skill](skills/topcoat-gantt/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-gantt.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/gantt.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

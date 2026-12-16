@@ -49,6 +49,4 @@ Run `cargo test --locked -p agent-demo` from this library’s directory. With th
 
 MIT licensed.
 
-Install the project skill with `curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex agent`. Use `claude` or `gemini` for those clients.
-
-[Agent skill](skills/topcoat-agent/SKILL.md) · [Download ZIP](https://rustblocks.dev/skills/topcoat-agent.zip)
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/agent.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)

@@ -56,3 +56,5 @@ HOST=127.0.0.1 PORT=39431 cargo run --locked
 Open http://127.0.0.1:39431/forms. Add ?embed=1 for the demo without navigation or docs.
 
 Use sample employee details. Selecting documents only shows their names on the review step. The demo does not transmit file contents or persist entries. The form emits formvalidated after a successful check. Use the cleaned server-side values for storage.
+
+[Topcoat Blocks skill](../../skills/topcoat-blocks/SKILL.md) · [Library reference](../../skills/topcoat-blocks/references/forms.md) · [Download skill ZIP](https://rustblocks.dev/skills/topcoat-blocks.zip)
