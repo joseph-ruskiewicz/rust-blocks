@@ -12,5 +12,5 @@ Open http://127.0.0.1:4000/layout. Start in site/src/layout.rs.
 
 Edit the sample tickets and panel renderer. Drafts and status changes reset on reload.
 
-Based on [topcoat-layout](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-layout) (original revision `45b383ac665d6c0a36c9b6b4318c5cf0bb7f938f`).
+Based on [topcoat-layout](https://rustblocks.dev/code/topcoat-layout.html) (original revision `45b383ac665d6c0a36c9b6b4318c5cf0bb7f938f`).
 See LICENSE for the MIT license.

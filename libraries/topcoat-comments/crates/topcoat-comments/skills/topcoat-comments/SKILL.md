@@ -36,4 +36,4 @@ view! {
 
 Post a mention, reply, react, resolve and reopen. Switch anchors and verify that threads remain separate.
 
-[Documentation and demo](https://rustblocks.dev/comments) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-comments)
+[Documentation and demo](https://rustblocks.dev/comments) · [Source](https://rustblocks.dev/code/topcoat-comments.html)

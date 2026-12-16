@@ -44,6 +44,7 @@ out=$(mktemp -d .vercel/build.XXXXXX)
 mkdir -p "$out/static/_topcoat/assets"
 cp vercel/config.json "$out/config.json"
 cp -R dist/. "$out/static/"
+cp libraries/topcoat-graph/docs/images/social-preview.png "$out/static/graph-social-preview.png"
 for app in $apps dashboard; do
     case "$app" in
         graph|prompt) executable=site ;;

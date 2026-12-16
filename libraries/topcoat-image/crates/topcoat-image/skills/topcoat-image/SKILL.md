@@ -35,4 +35,4 @@ view! {
 
 Crop a local image, rotate it and check the exported PNG dimensions.
 
-[Documentation and demo](https://rustblocks.dev/image) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-image)
+[Documentation and demo](https://rustblocks.dev/image) · [Source](https://rustblocks.dev/code/topcoat-image.html)

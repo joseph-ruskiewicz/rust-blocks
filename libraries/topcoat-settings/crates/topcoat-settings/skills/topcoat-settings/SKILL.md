@@ -35,4 +35,4 @@ view! {
 
 Change groups, discard edits, validate blank names and inspect the save event.
 
-[Documentation and demo](https://rustblocks.dev/settings) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-settings)
+[Documentation and demo](https://rustblocks.dev/settings) · [Source](https://rustblocks.dev/code/topcoat-settings.html)

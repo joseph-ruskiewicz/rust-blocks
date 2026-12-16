@@ -35,4 +35,4 @@ view! {
 
 Complete steps, reverse an earlier step and reset. Verify that later steps lock again.
 
-[Documentation and demo](https://rustblocks.dev/onboarding) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-onboarding)
+[Documentation and demo](https://rustblocks.dev/onboarding) · [Source](https://rustblocks.dev/code/topcoat-onboarding.html)
