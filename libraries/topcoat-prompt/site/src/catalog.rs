@@ -13,7 +13,7 @@ use topcoat::{
 
 /// One component's docs page.
 pub struct ComponentDoc {
-    /// The registry name, used in `topcoat ui add` and in the page URL.
+    /// The registry name, used in `topcoat-blocks add` and in the page URL.
     pub name: &'static str,
     pub title: &'static str,
     pub description: &'static str,
@@ -739,7 +739,7 @@ pub static BLOCKS: &[Block] = &[
             block_chart_answer,
             "Chart in an answer",
             "An answer that calls a tool and draws what it returned. The line chart is from \
-             topcoat-graph, a second `topcoat ui` registry, and sits in the message like any \
+             the chart library, and sits in the message like any \
              other content."
         ),
     },
@@ -845,11 +845,12 @@ pub fn llms_txt() -> String {
     let mut out = String::from(
         "# topcoat-prompt\n\n\
          > Chat interface components for Topcoat, the Rust web framework. Components are \
-         installed into an app as source with `topcoat ui add <name> --registry topcoat-prompt` \
+         installed into an app as source with `topcoat-blocks add <name>` \
          and render on the server; interactive parts use the Topcoat runtime.\n\n\
+         Install with `cargo install topcoat-blocks-cli --locked`.\n\n\
          ## Docs\n\n\
          - [Introduction](/docs/introduction): what topcoat-prompt is and how it works\n\
-         - [Installation](/docs/installation): adding the registry and installing components\n\
+         - [Installation](/docs/installation): installing the CLI and components\n\
          - [Blocks](/blocks): larger composed examples, including a full chat app\n\
          - [Live model demo](/full/live): the chat app on a real model, with your own \
          Anthropic or OpenAI key\n\n\
@@ -857,8 +858,9 @@ pub fn llms_txt() -> String {
     );
     for doc in COMPONENTS {
         out.push_str(&format!(
-            "- [{}](/docs/{}): {} Install: `topcoat ui add {} --registry topcoat-prompt`\n",
-            doc.title, doc.name, doc.description, doc.name
+            "- [{}](/docs/{}): {} Install: `topcoat-blocks add {}`\n",
+            doc.title, doc.name, doc.description,
+            if doc.name == "file_upload" { "prompt_file_upload" } else { doc.name }
         ));
     }
     out

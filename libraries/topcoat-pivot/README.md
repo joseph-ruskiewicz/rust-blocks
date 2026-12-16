@@ -6,9 +6,10 @@ Drag dimensions to group records, aggregate values and inspect subtotals.
 
 ## Install
 
-In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add pivot_table
 ```
 
@@ -38,7 +39,7 @@ Open http://127.0.0.1:39501/pivot. Add ?embed=1 to hide navigation and docs.
 
 ## Development
 
-Edit the registry component in crates/topcoat-pivot/registry/components. From site run `topcoat ui add pivot_table --registry topcoat-pivot --overwrite` to update the demo copy.
+Edit the component source in `crates/topcoat-pivot/registry/components`.
 
 Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
 

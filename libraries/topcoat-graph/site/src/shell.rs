@@ -224,7 +224,7 @@ async fn sidebar_body(cx: &Cx, path: &str, dark: Signal<bool>) -> Result<impl Vi
                 nav_link(
                     href: "/graph/docs/geometry",
                     current: path == "/graph/docs/geometry",
-                    "Geometry crate"
+                    "Geometry module"
                 )
                 nav_link(href: "/graph/llms.txt", plain: true, "llms.txt")
                 nav_link(href: "https://rustblocks.dev", plain: true, "Rust Blocks")
@@ -381,11 +381,13 @@ pub async fn code_panel(
     source: &str,
     #[default] language: Option<&str>,
 ) -> Result<impl View> {
+    // Examples compile against a local package. Snippets use the CLI's module path.
+    let source = source.replace("use topcoat_graph::", "use crate::components::topcoat_graph::");
     Ok(view! {
         <div class="code-panel min-w-0">
             code_block(
                 language: language.unwrap_or("rust"),
-                code: source,
+                code: &source,
                 attrs: attributes! {
                     class="[&_pre]:max-h-[650px] [&_pre]:overflow-y-auto [&_pre]:text-[13px] [&_pre]:leading-[1.75]"
                 }
@@ -588,11 +590,10 @@ pub async fn install_section(cx: &Cx, doc: &'static ComponentDoc) -> Result<impl
                     >
                         <li class="space-y-3 pl-1">
                             <p>
-                                "Add the "
-                                <code class=(INLINE_CODE)>"topcoat-graph"</code>
-                                " crate, which has the geometry the component calls:"
+                                "Use the geometry helpers in "
+                                <code class=(INLINE_CODE)>"crate::components::topcoat_graph"</code>
+                                ". The CLI installs them with each chart."
                             </p>
-                            command(text: "cargo add topcoat-graph")
                         </li>
                         if !parts.is_empty() {
                             <li class="space-y-3 pl-1" data-slot="parts">
@@ -631,6 +632,7 @@ pub async fn install_section(cx: &Cx, doc: &'static ComponentDoc) -> Result<impl
                 },
             ),
             <div class="flex flex-col gap-3">
+                command(text: "cargo install topcoat-blocks-cli --locked")
                 command(text: &add)
                 <p class="text-sm text-muted-foreground" data-slot="needs-crate">
                     "The CLI copies chart geometry into src/components/topcoat_graph. See "

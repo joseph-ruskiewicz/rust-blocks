@@ -20,6 +20,8 @@ template_apps = dict(line.split() for line in Path("templates/apps.txt").read_te
 def publish(slug, title, files):
     panels = []
     for label, code in files:
+        # The demo workspaces use local packages. The CLI installs sibling modules.
+        code = re.sub(r"(?<![\w:])(topcoat_[a-z_]+)::", r"crate::components::\1::", code)
         panels.append(f"""<section>
         <h2>{escape(label)} <button type="button">Copy</button></h2>
         <pre tabindex="0"><code>{escape(code.strip())}</code></pre>
@@ -50,6 +52,8 @@ section{{margin:36px 0}}button{{cursor:pointer;background:white;border:1px solid
 pre{{overflow:auto;padding:20px;background:#192226;color:#edf4ef;border-radius:12px;font:14px/1.6 monospace}}
 </style></head><body>
 <a href="{back}">← Rust Blocks</a><h1>{title}</h1>
+<p>Install components with <a href="https://crates.io/crates/topcoat-blocks-cli">topcoat-blocks-cli</a>.
+<a href="/rust-blocks">Build an install command</a>.</p>
 {''.join(panels)}
 <script>
 for(const button of document.querySelectorAll('button')) button.onclick=async()=>{{

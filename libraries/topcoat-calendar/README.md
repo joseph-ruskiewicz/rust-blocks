@@ -8,9 +8,10 @@ month. The picker submits ordinary GET requests and works without JavaScript.
 
 ## Install
 
-In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add date_range_picker
 ```
 
@@ -45,7 +46,7 @@ inputs. The demo's edited Grid component shows how.
 ## Run the demo
 
 Use Rust 1.99+ and Topcoat CLI 0.12.x.
-The demo reads topcoat-graph and topcoat-grid from crates.io. Neither is required by the picker.
+The demo also uses local chart and grid helpers. The picker works on its own.
 
 ```sh
 cd site

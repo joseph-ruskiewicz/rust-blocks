@@ -6,9 +6,10 @@ Markdown editing with a Rust preview.
 
 ## Install
 
-In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add markdown_editor
 ```
 
@@ -31,7 +32,7 @@ POST plain Markdown to a trusted endpoint that returns render(source) as UTF-8 t
 
 ## Development
 
-Edit the registry source in crates/topcoat-editor/registry/components. In site, sync the demo using `topcoat ui add markdown_editor --registry topcoat-editor --overwrite`.
+Edit the component source in `crates/topcoat-editor/registry/components`.
 
 Run `cargo test --workspace --locked`. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium. Set PLAYWRIGHT_PATH and CHROMIUM if the module or executable lives outside its standard location.
 

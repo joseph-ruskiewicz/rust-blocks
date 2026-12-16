@@ -68,7 +68,7 @@ pub fn series_prop(count: usize) -> String {
 
 /// The source of a chart call: its imports, then the call in a `view!`.
 ///
-/// `graph` names what the call uses from the `topcoat_graph` crate and `uses` what it
+/// `graph` names what the call uses from the `topcoat_graph` module and `uses` what it
 /// uses from the app's components. Each prop may span lines. `children` follow the
 /// props.
 pub fn source(
@@ -87,8 +87,8 @@ pub fn source(
     let mut out = String::new();
     match graph {
         [] => {}
-        [one] => out += &format!("use topcoat_graph::{one};\n\n"),
-        many => out += &format!("use topcoat_graph::{{{}}};\n\n", many.join(", ")),
+        [one] => out += &format!("use crate::components::topcoat_graph::{one};\n\n"),
+        many => out += &format!("use crate::components::topcoat_graph::{{{}}};\n\n", many.join(", ")),
     }
     let mut uses = uses.to_vec();
     uses.sort_unstable();
@@ -209,7 +209,7 @@ mod tests {
                 &props,
                 &children
             ),
-            "use topcoat_graph::Curve;\n\nuse crate::components::pie_chart::{PieSlice, pie_chart};\n\nview! {\n    pie_chart(\n        donut: true,\n        <span>\"32\"</span>\n    )\n}\n"
+            "use crate::components::topcoat_graph::Curve;\n\nuse crate::components::pie_chart::{PieSlice, pie_chart};\n\nview! {\n    pie_chart(\n        donut: true,\n        <span>\"32\"</span>\n    )\n}\n"
         );
         assert!(
             source(
@@ -219,7 +219,7 @@ mod tests {
                 &props,
                 &[]
             )
-            .starts_with("use topcoat_graph::{BarMode, Orientation};\n\n")
+            .starts_with("use crate::components::topcoat_graph::{BarMode, Orientation};\n\n")
         );
     }
 }

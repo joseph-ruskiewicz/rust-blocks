@@ -6,9 +6,10 @@ Multi-step forms with shared browser and Rust validation.
 
 ## Install
 
-In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add form_wizard
 ```
 
@@ -31,7 +32,7 @@ Use .optional(), .repeat(max) and .when(key, value) to configure fields. POST a 
 
 ## Development
 
-Edit the registry source in crates/topcoat-forms/registry/components. In site, sync the demo using `topcoat ui add form_wizard --registry topcoat-forms --overwrite`.
+Edit the component source in `crates/topcoat-forms/registry/components`.
 
 Run `cargo test --workspace --locked`. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium. Set PLAYWRIGHT_PATH and CHROMIUM if the module or executable lives outside its standard location.
 

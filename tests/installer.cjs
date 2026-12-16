@@ -30,13 +30,14 @@ const assert = require("node:assert/strict");
       assert.equal(await $("#commands").innerText(), "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- "+client+" calendar flow gantt grid kanban timeline");
     }
     await $("#category").selectOption("");
-    await $("#format").selectOption("cargo");
+    assert.equal(await $('#format option[value="cargo"]').count(), 0);
+    await $("#format").selectOption("cli");
     await $("#clear").click();
     for (const key of ["upload", "prompt", "graph"])
       await $('[value="' + key + '"]').check();
     assert.match(
       await $("#commands").innerText(),
-      /--features graph,prompt,upload/,
+      /^topcoat-blocks add .*prompt_file_upload .*file_upload$/,
     );
     assert.match(await $("#modules").innerText(), /prompt_file_upload/);
     await $("#clear").click();
@@ -44,7 +45,7 @@ const assert = require("node:assert/strict");
       await $('[value="' + key + '"]').check();
     assert.match(
       await $("#commands").innerText(),
-      /--features image,pdf,signature/,
+      /^topcoat-blocks add image_editor pdf_viewer signature_pad$/,
     );
     for (const component of ["image_editor", "pdf_viewer", "signature_pad"])
       assert((await $("#modules").innerText()).includes(component));
@@ -53,13 +54,13 @@ const assert = require("node:assert/strict");
       await $('[value="' + key + '"]').check();
     assert.match(
       await $("#commands").innerText(),
-      /--features activity,comments,presence/,
+      /^topcoat-blocks add activity_feed comment_thread presence_bar$/,
     );
     for (const component of ["activity_feed", "comment_thread", "presence_bar"])
       assert((await $("#modules").innerText()).includes(component));
     await $("#all").click();
     assert.equal(await $("#features :checked").count(), 65);
-    assert.match(await $("#commands").innerText(), /--features all\n/);
+    assert.match(await $("#commands").innerText(), /^topcoat-blocks add all$/);
     assert.equal(
       (await $("#modules code").allTextContents()).flatMap((x) => x.split(", "))
         .length,

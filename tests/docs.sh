@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
+python3 tests/install-docs.py
 port=${PORT:-39765}
 base="http://127.0.0.1:$port"
 log=$(mktemp)

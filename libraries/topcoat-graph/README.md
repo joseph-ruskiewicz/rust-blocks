@@ -1,47 +1,32 @@
 # topcoat-graph
 
-Install editable components with the [Topcoat Blocks CLI](../../crates/topcoat-blocks). Use `topcoat-blocks add bar_chart` in your app. The crate-based instructions below cover existing projects.
-
-[![Crates.io](https://img.shields.io/crates/v/topcoat-graph.svg)](https://crates.io/crates/topcoat-graph)
-[![Downloads](https://img.shields.io/crates/d/topcoat-graph.svg)](https://crates.io/crates/topcoat-graph)
-[![CI](https://github.com/joseph-ruskiewicz/topcoat-graph/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/joseph-ruskiewicz/topcoat-graph/actions/workflows/ci.yml)
-[![Geometry MSRV](https://img.shields.io/badge/geometry-Rust%201.88%2B-434b55)](https://docs.rs/topcoat-graph)
-[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/joseph-ruskiewicz/topcoat-graph/blob/main/LICENSE)
-
 Build bar, line, area and pie charts in Rust. [Topcoat](https://github.com/tokio-rs/topcoat)
 renders the SVG, HTML labels and accessible data tables on the server. Add its browser
 runtime for tooltips on hover and keyboard focus.
 
-[Website](https://rustblocks.dev/graph) · [Documentation](https://rustblocks.dev/graph/docs/introduction) · [Try the playground](https://rustblocks.dev/graph/docs/bar_chart) · [Browse dashboard examples](https://rustblocks.dev/graph/blocks) · [Read the Rust API](https://docs.rs/topcoat-graph)
+[Website](https://rustblocks.dev/graph) · [Documentation](https://rustblocks.dev/graph/docs/introduction) · [Try the playground](https://rustblocks.dev/graph/docs/bar_chart) · [Browse dashboard examples](https://rustblocks.dev/graph/blocks)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joseph-ruskiewicz/topcoat-graph/main/docs/images/season-dark.png">
-  <img src="https://raw.githubusercontent.com/joseph-ruskiewicz/topcoat-graph/main/docs/images/season-light.png" width="920" alt="A 260-game season shown as weekly wins and losses, a donut of deck choices, a win rate line and a bar chart of card costs.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joseph-ruskiewicz/rust-blocks/main/libraries/topcoat-graph/docs/images/season-dark.png">
+  <img src="https://raw.githubusercontent.com/joseph-ruskiewicz/rust-blocks/main/libraries/topcoat-graph/docs/images/season-light.png" width="920" alt="A 260-game season shown as weekly wins and losses, a donut of deck choices, a win rate line and a bar chart of card costs.">
 </picture>
 
-[Copy the dashboard source](https://github.com/joseph-ruskiewicz/topcoat-graph/blob/main/site/src/examples/block_season.rs)
+[Copy the dashboard source](https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-graph/site/src/examples/block_season.rs)
 
 **Using Topcoat?** Install the components as Rust source in your app. You can edit the
 markup, change the colors and style the charts with your existing theme.
 
-**Drawing your own charts?** The [standalone geometry crate](#using-the-geometry-on-its-own)
+**Drawing your own charts?** The [standalone geometry module](#using-the-geometry-on-its-own)
 has zero dependencies. It calculates scales, ticks, stacks, SVG paths and pie slices
 without Topcoat or a browser.
 
-## Install from crates.io
+## Install
 
-[topcoat-graph on crates.io](https://crates.io/crates/topcoat-graph)
-
-Topcoat 0.12.1 and the docs site require Rust 1.99 or later. The geometry crate works with Rust 1.88 or later.
-
-Your app needs Topcoat's `ui` and `tailwind` features and a theme from `topcoat ui init`.
-The `runtime` feature, which tooltips use, is on by default. Add the crate:
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) and run the component command in a themed Topcoat UI app.
 
 ```sh
-cargo add topcoat --features ui,tailwind
-cargo add topcoat-graph
-topcoat ui init --theme neutral
-topcoat ui add bar_chart --registry topcoat-graph
+cargo install topcoat-blocks-cli --locked
+topcoat-blocks add bar_chart
 ```
 
 ### A bar chart
@@ -72,25 +57,12 @@ chart's data table. Each `ChartSeries` has a name and one value per category.
 
 ### Install or update components
 
-`topcoat ui` only offers registries that are direct dependencies of your app, which is why
-`topcoat-graph` is in `[dependencies]`. Unlike a registry crate with no code, this one adds
-a little to your binary: the geometry the components call.
+For an existing app without a theme, run `cargo add topcoat --features ui,tailwind` and
+`topcoat ui init --theme neutral`. The CLI copies chart geometry into your app.
+Install the full chart library with `topcoat-blocks add topcoat-graph`.
 
-The parts a chart is built from, such as `chart` and `chart_axis`, are installed with it.
-To install everything:
-
-```sh
-topcoat ui add --all --registry topcoat-graph
-```
-
-To pick up a newer version later, update the crate and reinstall the components
-together. `--overwrite` replaces only the components you name, so name them all or use
-`--all`:
-
-```sh
-cargo update -p topcoat-graph
-topcoat ui add --all --registry topcoat-graph --overwrite
-```
+Commit your edits before updating. Run `cargo install topcoat-blocks-cli --locked`
+to get the latest CLI, then `topcoat-blocks update bar_chart` to refresh the chart.
 
 As with any `topcoat ui` app, the installed `styles.css` is your Tailwind input. Render it
 in `build.rs`, with `topcoat` also in `[build-dependencies]` with the `tailwind` feature:
@@ -136,15 +108,6 @@ view! {
 
 Without the runtime, charts still render in full: marks, axes, labels and the data table.
 Only the tooltips and hover highlight are missing.
-
-### Install from a local checkout
-
-If you’re editing the library, clone [topcoat-graph](https://github.com/joseph-ruskiewicz/topcoat-graph) beside your app. From your app directory, use the local crate instead.
-
-```sh
-cargo add --path ../topcoat-graph/crates/topcoat-graph
-topcoat ui add bar_chart --registry topcoat-graph
-```
 
 ## Components
 
@@ -193,7 +156,7 @@ view! {
 - A missing value is `f64::NAN` (any non-finite number). A bar chart leaves a gap, a line
   breaks around it, and the tooltip leaves it out.
 
-`Orientation` and `BarMode` come from the crate: `use topcoat_graph::{BarMode, Orientation};`.
+`Orientation` and `BarMode` come from `crate::components::topcoat_graph`.
 
 ## Accessibility
 
@@ -207,7 +170,7 @@ Words a chart shows or announces all come from props, so an app can pass localiz
 strings. Numbers are formatted by the components with a decimal point and no digit
 grouping. To change that in tooltips and the data table, edit `category_tooltips`,
 `chart_table` and the tooltip row in `pie_chart` in your copy. Axis tick labels come from
-the geometry crate, so your copy can't change them.
+the geometry module in `src/components/topcoat_graph/`.
 
 ## Colors
 
@@ -248,10 +211,10 @@ Text, grid lines and the tooltip surface use the theme's existing tokens, such a
 
 ## Using the geometry on its own
 
-The crate's layouts work without the components, for drawing charts your own way:
+The geometry layouts work without the components, for drawing charts your own way:
 
 ```rust
-use topcoat_graph::{BarOptions, bar_layout};
+use crate::components::topcoat_graph::{BarOptions, bar_layout};
 
 let counts = [2.0, 5.0, 12.0, 9.0, 4.0, 1.0, 0.0];
 let options = BarOptions { integer_ticks: true, ..Default::default() };
@@ -274,7 +237,7 @@ chart still gets an axis. `xy_layout` does the same for line and area charts and
 
 ## Development
 
-- `crates/topcoat-graph/src` is the geometry crate.
+- `crates/topcoat-graph/src` is the geometry module.
 - `crates/topcoat-graph/registry` holds the component sources and `registry.toml`. No crate
   compiles them here.
 - `site` is the docs site. It installs every component, so it is also their compile and
@@ -301,7 +264,7 @@ one, format the sources and reinstall them into the site:
 
 [Rust Blocks](https://rustblocks.dev/graph) serves the interactive documentation
 as a Vercel Rust Function. The [Rust Blocks build script](https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/build-vercel.sh)
-runs `scripts/build-vercel.sh` from a sibling checkout of this repository and
+runs `scripts/build-vercel.sh` in this directory and
 packages the Linux binary, asset manifest and static files together.
 The Dockerfile and Fly.io configuration serve only redirects for old links.
 

@@ -6,9 +6,10 @@ Navigate workspace sections with a collapsible sidebar.
 
 ## Install
 
-In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add side_nav
 ```
 
@@ -38,7 +39,7 @@ Open http://127.0.0.1:39641/sidebar. Add ?embed=1 to hide navigation and docs.
 
 ## Development
 
-Edit the registry component in crates/topcoat-sidebar/registry/components. From site run `topcoat ui add side_nav --registry topcoat-sidebar --overwrite` to update the demo copy.
+Edit the component source in `crates/topcoat-sidebar/registry/components`.
 
 Run `cargo test --workspace --locked` from the libraries workspace. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
 

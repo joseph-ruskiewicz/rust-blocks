@@ -35,7 +35,7 @@
     "topcoat_graph/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
     "topcoat_graph/fmt.rs": "de7660804f54be112fb8b91ad06444f093ae6fe1c4675e05676d1b88036dd6fc",
     "topcoat_graph/layout.rs": "221f4491aed542d10510b8dcfe35f4862be06dff73cdf93eff9908176dcc7da7",
-    "topcoat_graph/mod.rs": "dccdad5195137bf36620ee462b5735453ccf7eb3335ca6d67f648e02f2104cc6",
+    "topcoat_graph/mod.rs": "b0c5ce89fac624ff06d4447b7603c73daea5d089aedaff994e7ef129255b8247",
     "topcoat_graph/path.rs": "5234c1d6f5fe52dd1cfdd8587fea359925af718e5678416a5748446d0f4df534",
     "topcoat_graph/pie.rs": "16d30ae7d6133a1432b311880b8f3040e3d170eec40ca0e5e87de750180195c6",
     "topcoat_graph/scale.rs": "527bcdc03c30a94d0f78b80240342d48c1105c3e6a445f97d4c24f77518790c0",

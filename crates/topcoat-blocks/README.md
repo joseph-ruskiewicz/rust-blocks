@@ -4,7 +4,7 @@ Install editable Rust components into a Topcoat UI project. The CLI includes the
 
 ## Start a project
 
-Install the `topcoat-blocks-cli` package for the `topcoat-blocks` command. Use Topcoat to create and run your app.
+Install the [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) package for the `topcoat-blocks` command. Use Topcoat to create and run your app.
 
 ```sh
 cargo install topcoat-cli --locked

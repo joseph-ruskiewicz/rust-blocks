@@ -54,6 +54,8 @@ for name, modules in registry.items():
         if path.suffix == ".rs":
             text = text.replace("crate::", f"crate::components::topcoat_{name}::")
             text = text.replace("topcoat_editor::", "super::topcoat_editor::")
+            # The local geometry doctest imports its package. Apps use the copied module.
+            text = text.replace("use topcoat_graph::", "use crate::components::topcoat_graph::")
         files["mod.rs" if path.name == "lib.rs" else path.name] = text
     if name == "pdf":
         files["mod.rs"] = files["mod.rs"].replace("../vendor/", "")

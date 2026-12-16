@@ -138,7 +138,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                     <article>
                     <h2 id="install">"Installation"</h2>
                     <p><a href="https://rustblocks.dev/skills/topcoat-grid.zip">"Install agent skill (ZIP)"</a>" · Extract into "<code>".agents/skills/"</code>" in your project."</p>
-                    <p>"Use Rust 1.99 or later and Topcoat 0.12 with UI, Tailwind and a theme. Run these commands from your app directory."</p>
+                    <p>"Use Rust 1.99 or later and Topcoat 0.12 with UI, Tailwind and a theme. Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> ", then run this command in your app directory."</p>
                     <pre><code>(include_str!("install.txt").trim())</code></pre>
                     <p>"The CLI copies the editable component into "<code>"src/components/data_grid.rs"</code>"."</p>
                     <h2 id="columns">"Define columns"</h2>

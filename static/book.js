@@ -64,24 +64,11 @@ function commands() {
   const m = $("method").selectedIndex;
   $("commands").textContent =
     m === 0
-      ? "cargo add topcoat-" +
-        current +
-        "\ntopcoat ui add " +
-        component +
-        " --registry topcoat-" +
-        current
-      : m === 1
-        ? "cargo add rust-blocks --features " +
-          current +
-          "\ntopcoat ui add " +
-          component +
-          " --registry rust-blocks"
-        : m === 2
-          ? "topcoat-blocks add " + component
-          : "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " +
-            ["codex", "claude", "gemini"][m - 3] +
-            " " +
-            current;
+      ? "topcoat-blocks add " + component
+      : "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " +
+        ["codex", "claude", "gemini"][m - 1] +
+        " " +
+        current;
   $("copy").textContent = "Copy commands";
   for (const b of $("modules").children)
     b.setAttribute("aria-pressed", b.textContent === component);

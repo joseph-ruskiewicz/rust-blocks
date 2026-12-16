@@ -8,7 +8,7 @@ Before releasing a CLI update, regenerate the component registry, run `python3 p
 
 ## Component sources
 
-The `topcoat-blocks-cli` package installs the `topcoat-blocks` command. Run `topcoat-blocks add data_grid bar_chart` in a Topcoat UI app. The CLI copies source and supporting files to `src/components`. It records installed files in `topcoat-blocks.json`. Commit both.
+The [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) package installs the `topcoat-blocks` command. Run `topcoat-blocks add data_grid bar_chart` in a Topcoat UI app. The CLI copies source and supporting files to `src/components`. It records installed files in `topcoat-blocks.json`. Commit both.
 
 The local packages in `libraries/` support the demos and tests. Run `python3 scripts/sync-registry.py` after editing those sources. The private `crates/rust-blocks` registry supports the catalog generator and compatibility checks for legacy projects.
 

@@ -80,7 +80,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     " in your project."
                                 </p>
                                 <p>
-                                    "From your Topcoat UI app, run the " <a href="/rust-blocks#cli">"Topcoat Blocks CLI"</a> "."
+                                    "Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> ", then run this command in your Topcoat UI app."
                                 </p>
                                 <pre>
                                     <code>

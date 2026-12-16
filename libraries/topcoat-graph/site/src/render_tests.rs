@@ -676,6 +676,10 @@ fn text(html: &str) -> String {
         .replace("&amp;", "&")
 }
 
+fn installed_source(source: &str) -> String {
+    source.replace("use topcoat_graph::", "use crate::components::topcoat_graph::")
+}
+
 /// The text of each `<pre><code>` block in `html`, in order.
 fn code_blocks(html: &str) -> Vec<String> {
     html.split("<pre")
@@ -736,7 +740,7 @@ async fn every_component_has_a_page_with_its_examples() {
                 example.id
             );
             // The code shown is the example's whole file.
-            assert_eq!(code_blocks(code), [example.source], "{}", example.id);
+            assert_eq!(code_blocks(code), [installed_source(example.source)], "{}", example.id);
             assert!(
                 code.contains("tk-keyword"),
                 "{}: not highlighted",
@@ -764,7 +768,7 @@ async fn every_component_page_shows_how_to_install_it() {
         );
         // Manual: the registry source, as it is, and the parts it needs.
         assert!(
-            code_blocks(manual).iter().any(|code| code == doc.source),
+            code_blocks(manual).contains(&installed_source(doc.source)),
             "{path}: the manual tab lacks the registry source"
         );
         let parts = catalog::dependencies(doc.name);
@@ -918,7 +922,7 @@ async fn llms_txt_lists_every_page() {
     }
     for doc in catalog::COMPONENTS {
         assert!(txt.contains(&format!(
-            "`topcoat ui add {} --registry topcoat-graph`",
+            "`topcoat-blocks add {}`",
             doc.name
         )));
     }
@@ -1033,7 +1037,7 @@ async fn the_blocks_page_shows_each_block_with_its_code() {
     assert_eq!(html.matches("data-example=").count(), catalog::BLOCKS.len());
     for block in catalog::BLOCKS {
         let section = example_section(&html, block.id);
-        assert_eq!(code_blocks(section), [block.source]);
+        assert_eq!(code_blocks(section), [installed_source(block.source)]);
     }
     let chart = figure(&html, "Mana curve of an aggro deck");
     assert_eq!(chart.matches("<rect").count(), 7);

@@ -74,7 +74,7 @@ async fn introduction(cx: &Cx) -> Result<impl View> {
             <p>
                 "It is not a library you depend on. Like Topcoat's built-in components, each \
                 one is a Rust source file that "
-                <code>"topcoat ui add"</code>
+                <code>"topcoat-blocks add"</code>
                 " copies into your app. From then on it is your code: read it, change it, \
                 delete what you don't need."
             </p>
@@ -132,7 +132,6 @@ const BUILD_RS: &str = r#"fn main() {
 /// The dependency sections the Installation page shows.
 const CARGO_TOML: &str = r#"[dependencies]
 topcoat = { version = "0.12", features = ["icon-iconify", "tailwind", "ui"] }
-topcoat-prompt = "0.3"
 
 [build-dependencies]
 topcoat = { version = "0.12", default-features = false, features = ["icon-iconify", "tailwind"] }
@@ -143,38 +142,17 @@ async fn installation(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         page_header(
             title: "Installation",
-            description: "Add the registry, set up a theme, and install components."
+            description: "Install the CLI, set up a theme, and install components."
         )
         prose(
-            <h2>"Install editable components"</h2>
-            <p>"In a themed Topcoat app, use the " <a href="/rust-blocks#cli">"Topcoat Blocks CLI"</a> "."</p>
-            command(text: "topcoat-blocks add message prompt_input")
-            <h2>"1. Install from crates.io"</h2>
-            <p>
-                "Your app needs Topcoat with the "
-                <code>"ui"</code>
-                ", "
-                <code>"tailwind"</code>
-                " and "
-                <code>"icon-iconify"</code>
-                " features, and the "
-                <code>"topcoat-prompt"</code>
-                " crate. The crate has no code of its own: it carries the component sources, \
-                and "
-                <code>"topcoat ui"</code>
-                " only offers registries your app depends on directly."
-            </p>
-            command(text: "cargo add topcoat-prompt")
+            <h2>"1. Install the Topcoat Blocks CLI"</h2>
+            command(text: "cargo install topcoat-blocks-cli --locked")
+            <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli on crates.io ↗"</a>
+            <p>"Use these Topcoat features for the theme and icons."</p>
             code_panel(source: CARGO_TOML, language: Some("toml"))
-            <a href="https://crates.io/crates/topcoat-prompt">"topcoat-prompt on crates.io ↗"</a>
             <p>"Install the project skill for Codex, or replace codex with claude or gemini."</p>
             command(text: "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex prompt")
             <p><a href="https://rustblocks.dev/install.sh">"Inspect installer"</a>" · "<a href="https://rustblocks.dev/skills/topcoat-prompt.zip">"Download skill ZIP"</a></p>
-            <details>
-                <summary class="cursor-pointer">"Install from a local checkout"</summary>
-                <p>"Clone topcoat-prompt beside your app. From the app directory, use the local crate instead."</p>
-                command(text: "cargo add --path ../topcoat-prompt/crates/topcoat-prompt")
-            </details>
             <h2>"2. Install a theme"</h2>
             <p>
                 "The components use the design tokens of a Topcoat theme. If your app does \
@@ -201,10 +179,10 @@ async fn installation(cx: &Cx) -> Result<impl View> {
                 ", are installed with them."
             </p>
             command(
-                text: "topcoat ui add prompt_input conversation message --registry topcoat-prompt"
+                text: "topcoat-blocks add prompt_input conversation message"
             )
             <p>"Or install everything at once:"</p>
-            command(text: "topcoat ui add --all --registry topcoat-prompt")
+            command(text: "topcoat-blocks add topcoat-prompt")
             <p>
                 "The sources land in "
                 <code>"src/components/"</code>

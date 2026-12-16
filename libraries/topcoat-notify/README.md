@@ -6,9 +6,10 @@ Toasts, progress updates and a notification center.
 
 ## Install
 
-In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add notification_center
 ```
 
@@ -43,7 +44,7 @@ Open http://127.0.0.1:39473/notify. Add ?embed=1 to hide navigation and docs.
 
 ## Development
 
-Edit the registry component in crates/topcoat-notify/registry/components. From site run `topcoat ui add notification_center --registry topcoat-notify --overwrite` to update the demo copy.
+Edit the component source in `crates/topcoat-notify/registry/components`.
 
 Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
 

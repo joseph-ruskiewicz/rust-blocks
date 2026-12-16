@@ -229,12 +229,11 @@
             <input type="search" id="search" aria-label="Search libraries and components" placeholder="Find a library or component" />
             <select id="category" aria-label="Library category"><option value="">All categories</option></select>
           </div>
-          <div id="features" role="group" aria-label="Cargo features"></div>
+          <div id="features" role="group" aria-label="Libraries"></div>
           <p id="empty" hidden>No matches. Try a different name or category.</p>
         </div>
         <aside>
           <select id="format" aria-label="Command format">
-            <option value="cargo">Legacy Cargo registry</option>
             <option value="cli" selected>Topcoat Blocks CLI</option>
             <option value="codex">Codex skills</option>
             <option value="claude">Claude Code skills</option>
@@ -256,7 +255,7 @@
       </div>
       <div class="notes">
         <h2 id="cli">Start a project with the CLI</h2>
-        <p>Install both tools once. Run the remaining commands in a directory where you want to create a project.</p>
+        <p>Install Topcoat and <a href="https://crates.io/crates/topcoat-blocks-cli">topcoat-blocks-cli</a> once. Run the remaining commands in a directory where you want to create a project.</p>
         <pre><code>cargo install topcoat-cli --version 0.12.1 --locked
 cargo install topcoat-blocks-cli --locked
 topcoat new my-app --minimal --ui --interaction topcoat --tailwind --icons iconify
@@ -343,32 +342,21 @@ let plan = Schedule::new(vec![
       function update() {
         const selected = fields.filter((e) => e.checked).map((e) => e.value),
           all = selected.length === fields.length;
-        const names = selected.map(
-          (k) =>
-            ({ graph: "line_chart", prompt: "message" })[k] || registry[k][0],
-        );
         $("count").textContent = selected.length + " selected";
         $("copy-cmd").disabled = !selected.length;
         $("copy-cmd").textContent = "Copy commands";
-        $("commands").textContent = !selected.length
-          ? "Select a library to generate commands."
-          : "cargo add rust-blocks --features " +
-            (all ? "all" : selected.join(",")) +
-            "\n" +
-            "topcoat ui add " +
-            names.join(" ") +
-            " --registry rust-blocks";
-        $("hint").textContent =
-          "Cargo enables the libraries. The second command copies one starter component per library and its dependencies. Choose other components from the list below.";
         const format = $("format").value;
-        const args = all ? "all" : selected.join(" ");
-        if (format === "cli") {
-          $("hint").textContent = "Run in a Topcoat UI app with the Topcoat Blocks CLI installed. This copies the selected components and their dependencies.";
-          if (selected.length) $("commands").textContent = "topcoat-blocks add " + (all ? "all" : selected.flatMap(k => registry[k]).join(" "));
-        } else if (format !== "cargo") {
-          $("hint").textContent = "Run in your project directory. Selecting all libraries includes the rust-blocks guide.";
-          if (selected.length) $("commands").textContent = "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " + format + " " + args;
-        }
+        const cli = format === "cli";
+        const args = cli ? selected.flatMap(k => registry[k]) : selected;
+        const prefix = cli
+          ? "topcoat-blocks add "
+          : "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- " + format + " ";
+        $("commands").textContent = selected.length
+          ? prefix + (all ? "all" : args.join(" "))
+          : "Select a library to generate commands.";
+        $("hint").textContent = cli
+          ? "Run in a Topcoat UI app with the Topcoat Blocks CLI installed. This copies the selected components and their dependencies."
+          : "Run in your project directory. Selecting all libraries includes the rust-blocks guide.";
         $("modules").replaceChildren();
         for (const name of selected) {
           const row = document.createElement("div"),

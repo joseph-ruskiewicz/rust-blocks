@@ -23,7 +23,7 @@ pub enum Group {
 
 /// One component's docs page.
 pub struct ComponentDoc {
-    /// The registry name, used in `topcoat ui add` and in the page URL.
+    /// The registry name, used in `topcoat-blocks add` and in the page URL.
     pub name: &'static str,
     pub title: &'static str,
     pub description: &'static str,
@@ -419,7 +419,7 @@ pub static BLOCKS: &[Example] = &[
 const REGISTRY: &str = include_str!("../../crates/topcoat-graph/registry/registry.toml");
 
 /// The topcoat-graph components that `registry.toml` lists as dependencies of `name`.
-/// `topcoat ui add` installs them along with it.
+/// `topcoat-blocks add` installs them along with it.
 pub fn dependencies(name: &str) -> Vec<&'static str> {
     let header = format!("[components.{name}]");
     let Some(start) = REGISTRY.find(&header) else {
@@ -461,7 +461,7 @@ pub fn pages() -> Vec<Page> {
             .map(|doc| page(doc.title, &format!("/graph/docs/{}", doc.name))),
     );
     pages.push(page("Blocks", "/graph/blocks"));
-    pages.push(page("Geometry crate", "/graph/docs/geometry"));
+    pages.push(page("Geometry module", "/graph/docs/geometry"));
     pages
 }
 
@@ -472,16 +472,17 @@ pub fn llms_txt() -> String {
          > Bar, line, area and pie charts for Topcoat, the Rust web framework. Charts render \
          on the server as SVG with HTML labels and work without script; with the Topcoat \
          runtime they show tooltips on hover and focus. Components are copied into an app as \
-         source with `topcoat ui add <name> --registry topcoat-graph`, and call the chart \
-         geometry in the `topcoat-graph` crate.\n\n\
+         source with `topcoat-blocks add <name>`, and call the chart \
+         geometry in `crate::components::topcoat_graph`.\n\n\
+         Install with `cargo install topcoat-blocks-cli --locked`.\n\n\
          ## Docs\n\n\
          - [Introduction](/graph/docs/introduction): what topcoat-graph is and how it works\n\
-         - [Installation](/graph/docs/installation): adding the crate, installing components, \
+         - [Installation](/graph/docs/installation): installing the CLI and components, \
          runtime setup for tooltips, and updating\n\
          - [Theming](/graph/docs/theming): the chart color tokens, per-series colors, sizes and \
          dark mode\n\
          - [Blocks](/graph/blocks): charts composed into larger pieces\n\
-         - [Geometry crate](/graph/docs/geometry): using the layouts without the components\n\n\
+         - [Geometry module](/graph/docs/geometry): using the layouts without the components\n\n\
          ## Charts\n\n",
     );
     list(&mut out, Group::Chart);
@@ -494,7 +495,7 @@ pub fn llms_txt() -> String {
 fn list(out: &mut String, group: Group) {
     for doc in COMPONENTS.iter().filter(|doc| doc.group == group) {
         out.push_str(&format!(
-            "- [{}](/graph/docs/{}): {} Install: `topcoat ui add {} --registry topcoat-graph`\n",
+            "- [{}](/graph/docs/{}): {} Install: `topcoat-blocks add {}`\n",
             doc.title, doc.name, doc.description, doc.name
         ));
     }

@@ -1215,7 +1215,7 @@ async fn showcase_renders_without_a_model_request() {
         "data-slot=\"tool-call\"",
         "data-slot=\"code-block\"",
         "data-chart=\"line\"",
-        "cargo add topcoat-prompt",
+        "cargo install topcoat-blocks-cli --locked",
     ] {
         assert!(page.contains(feature), "{feature}");
     }

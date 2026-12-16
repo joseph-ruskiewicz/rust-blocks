@@ -8,9 +8,10 @@ The included browser script handles pan, zoom, selection, editing and layout.
 
 ## Install
 
-In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add flow_canvas
 ```
 
@@ -61,8 +62,7 @@ With the demo running, run `node tests/editor.cjs 39411` with playwright-core
 and Chromium installed. Set PLAYWRIGHT_PATH to the module directory and
 CHROMIUM to the browser executable if they live outside the default locations.
 
-Edit the component in crates/topcoat-flow/registry/components. From site,
-run `topcoat ui add flow_canvas --registry topcoat-flow --overwrite` to sync the demo.
+Edit the component source in `crates/topcoat-flow/registry/components`.
 
 MIT licensed.
 

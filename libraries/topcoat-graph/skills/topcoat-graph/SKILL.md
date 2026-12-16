@@ -9,9 +9,10 @@ Use bars for categories, lines for trends, areas for magnitude over time and pie
 
 ## Add the component
 
-In a Topcoat UI app with Tailwind, run the Topcoat Blocks CLI from the app directory.
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then run the component command in a Topcoat UI app with Tailwind.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add bar_chart
 ```
 
@@ -42,6 +43,6 @@ view! {
 
 ## Check the integration
 
-Compare plotted values with the accessible table. Check label, category_header, keyboard tooltips and theme contrast. For custom SVG alone use the geometry crate without copying components.
+Compare plotted values with the accessible table. Check label, category_header, keyboard tooltips and theme contrast. For custom SVG, use the installed geometry helpers in `crate::components::topcoat_graph`.
 
 [Documentation and demo](https://rustblocks.dev/graph) · [Source](https://github.com/joseph-ruskiewicz/rust-blocks/tree/main/libraries/topcoat-graph)

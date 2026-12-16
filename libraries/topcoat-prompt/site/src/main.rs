@@ -1,6 +1,6 @@
 //! The topcoat-prompt docs site, built with Topcoat and the topcoat-prompt components.
 
-// Installed with `topcoat ui add --all --registry topcoat-prompt`, which also pulled in
+// Installed with `topcoat-blocks add topcoat-prompt`, which also pulled in
 // the built-in components they use, plus the built-in sheet for the mobile menu. Like
 // any vendored library, not every item is used by this app.
 #[allow(dead_code)]

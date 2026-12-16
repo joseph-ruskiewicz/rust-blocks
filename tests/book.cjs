@@ -19,6 +19,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await $("#catalog a").first().click();
     await $("#modules button").filter({ hasText: "radial_gauge" }).waitFor();
     assert.equal(await $("#commands").innerText(), "topcoat-blocks add radial_gauge");
+    assert.deepEqual(await $("#method option").allTextContents(), [
+      "Topcoat Blocks CLI", "Codex skill", "Claude Code skill", "Gemini CLI skill",
+    ]);
     await $("#method").selectOption({ label: "Codex skill" });
     assert.match(await $("#commands").innerText(), /codex gauge$/);
     await $("#play").click();

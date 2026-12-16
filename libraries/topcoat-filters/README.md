@@ -6,9 +6,10 @@ Nested AND and OR conditions for filtering records.
 
 ## Install
 
-In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add filter_builder
 ```
 
@@ -45,7 +46,7 @@ Open http://127.0.0.1:39482/filters. Add ?embed=1 to hide navigation and docs.
 
 ## Development
 
-Edit the registry component in crates/topcoat-filters/registry/components. From site run `topcoat ui add filter_builder --registry topcoat-filters --overwrite` to update the demo copy.
+Edit the component source in `crates/topcoat-filters/registry/components`.
 
 Run `cargo test --workspace --locked` from the checkout. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
 

@@ -1,15 +1,8 @@
 # topcoat-prompt
 
-Install editable components with the [Topcoat Blocks CLI](../../crates/topcoat-blocks). Use `topcoat-blocks add message prompt_input` in your app. The crate-based instructions below cover existing projects.
-
-[![crates.io](https://img.shields.io/crates/v/topcoat-prompt.svg)](https://crates.io/crates/topcoat-prompt)
-[![Documentation](https://img.shields.io/badge/docs-live_examples-087e75.svg)](https://rustblocks.dev/prompt/docs/introduction)
-[![CI](https://github.com/joseph-ruskiewicz/topcoat-prompt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/joseph-ruskiewicz/topcoat-prompt/actions/workflows/ci.yml)
-[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/joseph-ruskiewicz/topcoat-prompt/blob/main/LICENSE)
-
 **28 AI chat components for [Topcoat](https://github.com/tokio-rs/topcoat), written in Rust.**
 Stream Markdown, show tool calls, and let people switch between answers.
-The Topcoat CLI copies the components you choose into your app as editable Rust source.
+The Topcoat Blocks CLI copies the components you choose into your app as editable Rust source.
 Your app manages the conversation and calls the model.
 
 [Website](https://rustblocks.dev/prompt) ·
@@ -18,71 +11,18 @@ Your app manages the conversation and calls the model.
 [Installation guide](https://rustblocks.dev/prompt/docs/installation) ·
 [Browse examples](https://rustblocks.dev/prompt/blocks)
 
-[![A chat streams a Rust cache lookup, then plots API response times with and without caching.](https://raw.githubusercontent.com/joseph-ruskiewicz/topcoat-prompt/main/media/showcase.gif)](https://rustblocks.dev/prompt/showcase)
+[![A chat streams a Rust cache lookup, then plots API response times with and without caching.](https://raw.githubusercontent.com/joseph-ruskiewicz/rust-blocks/main/libraries/topcoat-prompt/media/showcase.gif)](https://rustblocks.dev/prompt/showcase)
 
-The demo uses simulated data. The chart comes from [topcoat-graph](https://crates.io/crates/topcoat-graph).
+The demo uses simulated data. The chart comes from [the charts library](https://rustblocks.dev/graph).
 [See how the chart fits into a reply](https://rustblocks.dev/prompt/blocks#block_chart_answer).
 
-## Install from crates.io
+## Install
 
-[topcoat-prompt on crates.io](https://crates.io/crates/topcoat-prompt)
-
-In a Topcoat app with a theme, Tailwind, and Lucide icons already set up, run these commands.
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) and run the component command in a themed Topcoat UI app.
 
 ```sh
-cargo add topcoat-prompt
-topcoat ui add conversation message prompt_input --registry topcoat-prompt
-```
-
-The CLI installs the components and their built-in dependencies under `src/components/`.
-They use your theme’s light and dark colors. Keep `topcoat-prompt` as a direct dependency
-so the CLI can find the registry. The registry itself adds no runtime code.
-
-[See a working conversation with a prompt input](https://rustblocks.dev/prompt/blocks#block_conversation_prompt_input).
-
-### Setting up a new app
-
-The examples use Rust 1.99 or later and Topcoat 0.12.1. From your app’s root, install
-the CLI if needed, then add the dependencies and initialize the neutral theme.
-
-```sh
-cargo install topcoat-cli --version 0.12.1 --locked
-cargo add topcoat --features ui,tailwind,icon-iconify
-cargo add topcoat --build --no-default-features --features tailwind,icon-iconify
-topcoat ui init --theme neutral
-```
-
-Build the stylesheet and stage the Lucide icons in `build.rs`.
-
-```rust
-fn main() {
-    topcoat::tailwind::BuildConfig::new()
-        .input("styles.css")
-        .render()
-        .unwrap();
-    topcoat::icon::iconify::BuildConfig::new()
-        .icon_set("lucide")
-        .stage()
-        .unwrap();
-}
-```
-
-Run the [quick start](#quick-start) commands to install the three chat components.
-To install all 28 instead, include the Markdown renderer.
-
-```sh
-cargo add topcoat-prompt
-cargo add pulldown-cmark --no-default-features --features html
-topcoat ui add --all --registry topcoat-prompt
-```
-
-### Install from a local checkout
-
-If you’re editing the library, clone [topcoat-prompt](https://github.com/joseph-ruskiewicz/topcoat-prompt) beside your app. From your app directory, use the local crate instead.
-
-```sh
-cargo add --path ../topcoat-prompt/crates/topcoat-prompt
-topcoat ui add conversation message prompt_input --registry topcoat-prompt
+cargo install topcoat-blocks-cli --locked
+topcoat-blocks add conversation message prompt_input
 ```
 
 ## Components
@@ -104,8 +44,7 @@ This example uses the three quick-start components plus `markdown`. If you insta
 only the quick-start components, add Markdown first.
 
 ```sh
-cargo add pulldown-cmark --no-default-features --features html
-topcoat ui add markdown --registry topcoat-prompt
+topcoat-blocks add markdown
 ```
 
 Your app supplies `messages`, a `draft` signal, the current prompt `status`, and a
@@ -177,11 +116,9 @@ source. It builds the API tables from the component signatures and doc comments.
 `site/src/catalog.rs` drives navigation and [llms.txt](https://rustblocks.dev/prompt/llms.txt).
 
 Edit the source in `crates/topcoat-prompt/src/components/`. List new components in
-`crates/topcoat-prompt/registry.toml`. After editing, reinstall the component in the site.
-This example refreshes `message` from the workspace root.
+`crates/topcoat-prompt/registry.toml`. Run the workspace tests after editing.
 
 ```sh
-(cd site && topcoat ui add message --registry topcoat-prompt --overwrite)
 cargo test --workspace
 ```
 
@@ -198,5 +135,5 @@ rustfmt --edition 2024 crates/topcoat-prompt/src/components/*.rs
 
 ## License
 
-[MIT](https://github.com/joseph-ruskiewicz/topcoat-prompt/blob/main/LICENSE).
+[MIT](https://github.com/joseph-ruskiewicz/rust-blocks/blob/main/libraries/topcoat-prompt/LICENSE).
 This community project is independent of Topcoat and tokio-rs.

@@ -9,9 +9,10 @@ Use one thread per anchor. Set data-author on the section to a display name. Lis
 
 ## Add the component
 
-In a Topcoat UI app with Tailwind, run the Topcoat Blocks CLI from the app directory.
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then run the component command in a Topcoat UI app with Tailwind.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add comment_thread
 ```
 

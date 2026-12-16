@@ -628,6 +628,7 @@ pub async fn install_section(cx: &Cx, doc: &'static ComponentDoc) -> Result<impl
                     </ol>
                 },
             ),
+            command(text: "cargo install topcoat-blocks-cli --locked")
             command(text: &add)
         )
     })

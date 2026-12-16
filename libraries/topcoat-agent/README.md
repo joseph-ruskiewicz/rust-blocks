@@ -6,9 +6,10 @@ Track task progress with pause, resume and cancellation controls.
 
 ## Install
 
-In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add agent_run
 ```
 
@@ -38,7 +39,7 @@ Open http://127.0.0.1:39644/agent. Add ?embed=1 to hide navigation and docs.
 
 ## Development
 
-Edit the registry component in crates/topcoat-agent/registry/components. From site run `topcoat ui add agent_run --registry topcoat-agent --overwrite` to update the demo copy.
+Edit the component source in `crates/topcoat-agent/registry/components`.
 
 Run `cargo test --workspace --locked` from the libraries workspace. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for a custom module directory or browser executable.
 

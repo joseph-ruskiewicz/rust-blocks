@@ -195,7 +195,7 @@ mod tests {
             dots: true,
             legend: false,
         });
-        assert!(code.starts_with("use topcoat_graph::Curve;\n\n"), "{code}");
+        assert!(code.starts_with("use crate::components::topcoat_graph::Curve;\n\n"), "{code}");
         assert!(code.contains(
             "        curve: Curve::Smooth,\n        dots: true,\n        integer_ticks: true\n    )"
         ));

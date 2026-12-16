@@ -6,9 +6,10 @@ Project boards with card ordering and work limits.
 
 ## Install
 
-In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add kanban_board
 ```
 
@@ -34,7 +35,7 @@ Listen for boardchange on the board. event.detail.columns contains ordered cards
 
 ## Development
 
-Edit the registry source in crates/topcoat-kanban/registry/components. In site, sync the demo using `topcoat ui add kanban_board --registry topcoat-kanban --overwrite`.
+Edit the component source in `crates/topcoat-kanban/registry/components`.
 
 Run `cargo test --workspace --locked`. With the demo running, use `node tests/demo.cjs` with playwright-core and Chromium. Set PLAYWRIGHT_PATH and CHROMIUM if the module or executable lives outside its standard location.
 

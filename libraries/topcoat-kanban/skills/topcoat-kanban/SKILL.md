@@ -9,9 +9,10 @@ Map boardchange detail.columns string IDs back to model IDs. Apply move_card wit
 
 ## Add the component
 
-In a Topcoat UI app with Tailwind, run the Topcoat Blocks CLI from the app directory.
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then run the component command in a Topcoat UI app with Tailwind.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add kanban_board
 ```
 

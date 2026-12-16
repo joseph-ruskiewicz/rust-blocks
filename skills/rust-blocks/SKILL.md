@@ -9,7 +9,7 @@ Choose the libraries the feature needs. For a single component, use the correspo
 
 ## Install a set of components
 
-Use `topcoat-blocks list` to find component names. In a themed Topcoat UI app, run `topcoat-blocks add gantt_chart media_gallery`. Use `topcoat-blocks add all` for the full set. Preserve the registry used by older apps and check local edits before switching installers.
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) with `cargo install topcoat-blocks-cli --locked`. Use `topcoat-blocks list` to find component names. In a themed Topcoat UI app, run `topcoat-blocks add gantt_chart media_gallery`. Use `topcoat-blocks add all` for the full set. Commit local edits before updating components.
 
 Import `crate::components::topcoat_gantt::Schedule` from the installed helper module. Choose `prompt_file_upload` for Prompt or `file_upload` for Upload.
 
@@ -69,7 +69,7 @@ Use the [document review template](https://rustblocks.dev/review) for a working 
 
 ## Collaborate on a board
 
-Use the [workspace example](https://rustblocks.dev/workspace) to combine comments, presence, activity, kanban and notify. Enable the five matching Cargo features and install `comment_thread presence_bar activity_feed kanban_board notification_center` from the rust-blocks registry.
+Use the [workspace example](https://rustblocks.dev/workspace) to combine comments, presence, activity, kanban and notify. Run `topcoat-blocks add comment_thread presence_bar activity_feed kanban_board notification_center`.
 
 1. Anchor conversations to stable card IDs. Dispatch `commentselect` on selection. Persist `commentchange` operations by unique ID and replay with `commentapply`.
 2. Use Presence with the default same-browser transport for tabs. For multiple browsers, set data-remote on the presence section before loading JS and forward `presencechange` to other sessions via `presenceapply`. Send editing state without draft text.
@@ -80,7 +80,7 @@ Use the [workspace example](https://rustblocks.dev/workspace) to combine comment
 
 [Open the template](https://rustblocks.dev/brand-studio). Pick a typeface and palette, preview a scheduled theme and export CSS or JSON.
 
-Enable select, datepicker, color and install `topcoat-blocks add search_select date_picker color_picker`.
+Run `topcoat-blocks add search_select date_picker color_picker`.
 
 - select. Set multiple to false for a single selection. Handle selectsearch with the query string and dispatch selectoptions with an array of group and label objects for remote results. selectionchange returns the labels. Labels serve as unique keys.
 - datepicker. Dates use ISO calendar strings and times use local wall time. Use block for blackout dates. A blocked day invalidates the whole range. Listen for datechange with start, end, time and valid. Resolve time zones in your app.
@@ -90,7 +90,7 @@ Enable select, datepicker, color and install `topcoat-blocks add search_select d
 
 [Open the template](https://rustblocks.dev/account-center). Preview provider sign-in, edit preferences and walk through setup. This demo does not authenticate users.
 
-Enable auth, settings, onboarding and install `topcoat-blocks add auth_panel settings_panel onboarding_checklist`.
+Run `topcoat-blocks add auth_panel settings_panel onboarding_checklist`.
 
 - auth. This is presentation only. It collects no passwords and grants no access. Handle authrequest to start your provider flow and authlogout to end the server session. Dispatch authstate with a display name only after your backend confirms a session. Preview mode simulates a local account.
 - settings. Listen for settingssave with name, theme and digest. settingsreset restores the current saved draft. The demo keeps preferences in memory. Store only validated values in your application.
@@ -100,7 +100,7 @@ Enable auth, settings, onboarding and install `topcoat-blocks add auth_panel set
 
 [Open the template](https://rustblocks.dev/traffic-monitor). Select a traffic reading to see capacity and the weekly trend for that time of day.
 
-Enable heatmap, gauge, sparkline and install `topcoat-blocks add heat_map radial_gauge spark_line`.
+Run `topcoat-blocks add heat_map radial_gauge spark_line`.
 
 - heatmap. Construct a rectangular matrix with row and column labels. Cells are keyboard buttons. Listen for heatselect with row, column and value. Values can be negative or constant.
 - gauge. Use a finite minimum and maximum. Set a target within the range. Dispatch gaugeupdate with a number to change the reading. gaugechange reports the reading and whether it reached the threshold.
@@ -110,7 +110,7 @@ Enable heatmap, gauge, sparkline and install `topcoat-blocks add heat_map radial
 
 [Open the template](https://rustblocks.dev/data-lab). Generate typed sample data, filter and sort the records and inspect the resulting JSON.
 
-Enable databuilder, query, inspector and install `topcoat-blocks add data_builder query_builder json_inspector`.
+Run `topcoat-blocks add data_builder query_builder json_inspector`.
 
 - databuilder. Use text, number and boolean columns with unique names. The seed determines the sample values. Listen for datasetready with an array of objects. The demo limits output to 500 rows and 12 columns.
 - query. Dispatch querydata with a nonempty array of flat records. Listen for queryresult with the filtered records. Numeric comparisons ignore blank and nonnumeric cells. This component never executes SQL.
@@ -120,7 +120,7 @@ Enable databuilder, query, inspector and install `topcoat-blocks add data_builde
 
 [Open the template](https://rustblocks.dev/publishing-desk). Read an article, walk through a presentation and sketch a visual for the selected slide.
 
-Enable markdown, slides, canvas and install `topcoat-blocks add markdown_reader slide_deck drawing_canvas`.
+Run `topcoat-blocks add markdown_reader slide_deck drawing_canvas`.
 
 - markdown. Pass raw Markdown to Article. The Rust renderer uses topcoat-editor to escape raw HTML and retain image alt text. Never substitute an unfiltered HTML string. Heading navigation and source download use the deferred script.
 - slides. Use Deck and add a title, body and private presenter reminder for each slide. Notes are part of the delivered page and are visible to anyone with access. Dispatch slidego with a zero-based index and listen for slidechange.

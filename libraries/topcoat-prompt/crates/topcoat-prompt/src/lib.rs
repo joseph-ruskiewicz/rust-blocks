@@ -3,14 +3,15 @@
 //!
 //! [Component guide](https://rustblocks.dev/prompt/docs/introduction) · [Examples](https://rustblocks.dev/prompt/blocks)
 //!
-//! Add this crate as a dependency, then install components into your app:
+//! Install editable components in a Topcoat UI app:
 //!
 //! ```sh
-//! topcoat ui add message --registry topcoat-prompt
+//! cargo install topcoat-blocks-cli --locked
+//! topcoat-blocks add message
 //! ```
 //!
 //! The crate itself has no runtime code. `registry.toml` names the component sources
-//! under `src/components/`, which `topcoat ui add` copies into your project together
+//! under `src/components/`, which `topcoat-blocks add` copies into your project together
 //! with the built-in Topcoat components they use (`button`, `tooltip`, `badge`, ...).
 //!
 //! The sources refer to those built-ins as sibling modules (`super::button`), so they

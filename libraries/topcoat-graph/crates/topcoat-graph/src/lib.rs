@@ -2,18 +2,14 @@
 //!
 //! [Chart guide](https://rustblocks.dev/graph/docs/introduction) · [Playground](https://rustblocks.dev/graph/docs/bar_chart)
 //!
-//! This crate is two things:
+//! Install the editable chart and its geometry helpers in a Topcoat UI app.
 //!
-//! - A `topcoat ui` component registry. Add the crate as a dependency, then copy the
-//!   chart components into your app:
+//! ```sh
+//! cargo install topcoat-blocks-cli --locked
+//! topcoat-blocks add bar_chart
+//! ```
 //!
-//!   ```sh
-//!   topcoat ui add bar_chart --registry topcoat-graph
-//!   ```
-//!
-//! - The chart geometry those components call: scales, ticks, stacking, paths and
-//!   slices. It is plain Rust with no dependencies and knows nothing about HTML, so it
-//!   can be used without the components.
+//! The geometry helpers calculate scales, ticks, stacking, paths and slices.
 //!
 //! # Coordinates
 //!

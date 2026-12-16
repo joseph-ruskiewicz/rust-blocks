@@ -1,5 +1,5 @@
 //! The guide pages under `/graph/docs/`: Introduction, Installation, Theming and the
-//! geometry crate. Component pages are in `graph/docs/slug.rs`.
+//! geometry module. Component pages are in `graph/docs/slug.rs`.
 
 use topcoat::{
     Result,
@@ -49,21 +49,7 @@ pub async fn introduction(cx: &Cx) -> Result<impl View> {
             </p>
             <h2>"Two parts"</h2>
             <p>
-                "The first part is a "
-                <code>"topcoat ui"</code>
-                " component registry. "
-                <code>"topcoat ui add"</code>
-                " copies a chart into your app as a Rust source file, the same way it \
-                 installs Topcoat's built-in components. From then on it's your code: \
-                 restyle it, rearrange it, or delete what you don't use."
-            </p>
-            <p>
-                "The second part is a small crate of chart geometry: scales, ticks, \
-                 stacking, line and area paths, and pie slices. The components call it to \
-                 work out where everything goes. It's plain Rust with no dependencies, and \
-                 fixes to it arrive with "
-                <code>"cargo update"</code>
-                ". You can also "
+                "Topcoat Blocks copies the chart and its geometry helpers into your app as editable Rust source. You can also "
                 <a href="/graph/docs/geometry">"use it on its own"</a>
                 " to draw charts your own way."
             </p>
@@ -116,8 +102,7 @@ pub async fn introduction(cx: &Cx) -> Result<impl View> {
                     <code>"chart_table"</code>
                     " and the tooltip row in "
                     <code>"pie_chart"</code>
-                    " in your copy. Axis tick labels come from the geometry crate, so \
-                     your copy can't change them."
+                    " in your copy. For axis tick labels, edit the geometry module in src/components/topcoat_graph/."
                 </li>
             </ul>
             <h2>"What's here"</h2>
@@ -161,12 +146,11 @@ pub async fn introduction(cx: &Cx) -> Result<impl View> {
 /// shows each of them too.
 pub const INSTALL_COMMANDS: &[&str] = &[
     "cargo add topcoat --features ui,tailwind",
-    "cargo add topcoat-graph",
+    "cargo install topcoat-blocks-cli --locked",
     "topcoat ui init --theme neutral",
-    "topcoat ui add bar_chart --registry topcoat-graph",
-    "topcoat ui add --all --registry topcoat-graph",
-    "cargo update -p topcoat-graph",
-    "topcoat ui add --all --registry topcoat-graph --overwrite",
+    "topcoat-blocks add bar_chart",
+    "topcoat-blocks add topcoat-graph",
+    "topcoat-blocks update bar_chart",
 ];
 
 /// The `build.rs` the Installation page shows.
@@ -231,20 +215,17 @@ const LOOP: &str = r#"view! {
 
 #[component]
 pub async fn installation(cx: &Cx) -> Result<impl View> {
-    let [topcoat, graph, init, add, add_all, update, reinstall] = INSTALL_COMMANDS else {
+    let [topcoat, graph, init, add, add_all, update] = INSTALL_COMMANDS else {
         unreachable!("the commands are listed above")
     };
 
     Ok(view! {
         page_header(
             title: "Installation",
-            description: "Add the crate, set up a theme, install charts, and turn on tooltips."
+            description: "Install the CLI, set up a theme, install charts, and turn on tooltips."
         )
         prose(
-            <h2>"Install editable components"</h2>
-            <p>"In a themed Topcoat app, use the " <a href="/rust-blocks#cli">"Topcoat Blocks CLI"</a> "."</p>
-            command(text: "topcoat-blocks add bar_chart")
-            <h2>"1. Install from crates.io"</h2>
+            <h2>"1. Install the Topcoat Blocks CLI"</h2>
             <p>
                 "Your app needs Topcoat with the "
                 <code>"ui"</code>
@@ -255,25 +236,11 @@ pub async fn installation(cx: &Cx) -> Result<impl View> {
                 " feature, which tooltips use, is on by default."
             </p>
             command(text: topcoat)
-            <p>"Then add topcoat-graph:"</p>
             command(text: graph)
-            <a href="https://crates.io/crates/topcoat-graph">"topcoat-graph on crates.io ↗"</a>
+            <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli on crates.io ↗"</a>
             <p>"Install the project skill for Codex, or replace codex with claude or gemini."</p>
             command(text: "curl -fsSL https://rustblocks.dev/install.sh | sh -s -- codex graph")
             <p><a href="https://rustblocks.dev/install.sh">"Inspect installer"</a>" · "<a href="https://rustblocks.dev/skills/topcoat-graph.zip">"Download skill ZIP"</a></p>
-            <details>
-                <summary class="cursor-pointer">"Install from a local checkout"</summary>
-                <p>"Clone topcoat-graph beside your app. From the app directory, use the local crate instead."</p>
-                command(text: "cargo add --path ../topcoat-graph/crates/topcoat-graph")
-            </details>
-            <p>
-                <code>"topcoat ui"</code>
-                " only offers registries that are direct dependencies of your app, which \
-                 is why the crate goes in "
-                <code>"[dependencies]"</code>
-                ". Unlike a registry crate with no code, this one adds a little to your \
-                 binary: the geometry the components call."
-            </p>
             <h2>"2. Install a theme"</h2>
             <p>
                 "The charts use the design tokens of a Topcoat theme. If your app doesn't \
@@ -350,19 +317,9 @@ pub async fn installation(cx: &Cx) -> Result<impl View> {
             </p>
             code_panel(source: LOOP)
             <h2>"Updating"</h2>
-            <p>
-                "To pick up a newer version, update the crate and reinstall the components \
-                 together, so the geometry and the components match:"
-            </p>
+            <p>"Commit local edits, install the latest CLI, then refresh the chart."</p>
+            command(text: graph)
             command(text: update)
-            command(text: reinstall)
-            <p>
-                <code>"--overwrite"</code>
-                " replaces only the components you name, so name them all or use "
-                <code>"--all"</code>
-                ". It also replaces any changes you made to them. Commit first and \
-                 reapply your changes from the diff."
-            </p>
         )
     })
 }
@@ -465,7 +422,7 @@ pub async fn theming(cx: &Cx) -> Result<impl View> {
 }
 
 /// The bar layout code the Geometry page shows.
-const BAR_LAYOUT: &str = r#"use topcoat_graph::{BarOptions, bar_layout};
+const BAR_LAYOUT: &str = r#"use crate::components::topcoat_graph::{BarOptions, bar_layout};
 
 let counts = [2.0, 5.0, 12.0, 9.0, 4.0, 1.0, 0.0];
 let options = BarOptions { integer_ticks: true, ..Default::default() };
@@ -480,7 +437,7 @@ for tick in &layout.ticks {
 "#;
 
 /// The line layout code the Geometry page shows.
-const XY_LAYOUT: &str = r#"use topcoat_graph::{Curve, XyOptions, xy_layout};
+const XY_LAYOUT: &str = r#"use crate::components::topcoat_graph::{Curve, XyOptions, xy_layout};
 
 let wins = [3.0, 5.0, f64::NAN, 4.0, 6.0];
 let options = XyOptions { curve: Curve::Smooth, include_zero: true, ..Default::default() };
@@ -491,7 +448,7 @@ let area = &layout.series[0].area; // the same, closed down to layout.zero
 "#;
 
 /// The pie layout code the Geometry page shows.
-const PIE_LAYOUT: &str = r#"use topcoat_graph::{PieOptions, pie_layout};
+const PIE_LAYOUT: &str = r#"use crate::components::topcoat_graph::{PieOptions, pie_layout};
 
 let games = [18.0, 12.0, 2.0];
 let options = PieOptions { inner_radius: 0.6, ..Default::default() };
@@ -501,7 +458,7 @@ for slice in pie_layout(&games, &options) {
 }
 "#;
 
-/// The geometry crate's sources whose types the Geometry page lists.
+/// The geometry module's sources whose types the Geometry page lists.
 const LAYOUT_SOURCE: &str = include_str!("../../crates/topcoat-graph/src/layout.rs");
 const PIE_SOURCE: &str = include_str!("../../crates/topcoat-graph/src/pie.rs");
 const PATH_SOURCE: &str = include_str!("../../crates/topcoat-graph/src/path.rs");
@@ -521,14 +478,14 @@ pub async fn geometry(cx: &Cx) -> Result<impl View> {
 
     Ok(view! {
         page_header(
-            title: "Geometry crate",
+            title: "Geometry module",
             description: "Use the layouts directly, to draw charts your own way."
         )
         prose(
             <p>
                 "The "
-                <code>"topcoat-graph"</code>
-                " crate is what the components call to place things: scales, ticks, \
+                <code>"crate::components::topcoat_graph"</code>
+                " module is what the components call to place things: scales, ticks, \
                  stacking, line and area paths, and pie slices. It's plain Rust with no \
                  dependencies and knows nothing about HTML, so you can use it without the \
                  components."
@@ -601,7 +558,7 @@ pub async fn geometry(cx: &Cx) -> Result<impl View> {
             </p>
             <h2>"Reference"</h2>
             <p>
-                "The layouts' settings and results, read from the crate's source. "
+                "The layouts' settings and results, read from the module source. "
                 <code>"Orientation"</code>
                 " is "
                 <code>"Vertical"</code>

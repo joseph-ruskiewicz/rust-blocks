@@ -180,7 +180,7 @@ async fn page(cx: &Cx) -> Result<impl View> {
             </div>
             <div class="outro" hidden="">
                 <h2>"Build your own chat."</h2>
-                <code>"cargo add topcoat-prompt"</code>
+                <code>"cargo install topcoat-blocks-cli --locked"</code>
                 <a href=(crate::hosting::url("/docs/installation"))>
                     "rustblocks.dev/prompt"
                 </a>

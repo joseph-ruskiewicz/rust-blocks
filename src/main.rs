@@ -238,7 +238,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         examples::gallery()
         <section id="start">
         <h2>"Get started"</h2>
-        <p>"Install the Topcoat Blocks CLI once. In a Topcoat UI app, choose from 99 editable components across 65 libraries. " <a href="/rust-blocks">"Build your install command"</a>"."</p>
+        <p>"Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> " once. In a Topcoat UI app, choose from 99 editable components across 65 libraries. " <a href="/rust-blocks">"Build your install command"</a>"."</p>
         <div class="terminal"><pre><code>"cargo install topcoat-blocks-cli --locked"</code></pre></div>
         <div class="terminal"><button id="copy">"Copy"</button><pre><code>"topcoat-blocks add data_grid bar_chart date_range_picker"</code></pre></div>
         <p>"Open the " <a href="/docs">"component guides"</a> " for setup, examples and asset routes."</p>

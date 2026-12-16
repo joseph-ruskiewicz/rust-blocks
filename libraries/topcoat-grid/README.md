@@ -7,9 +7,10 @@ Rust fields and page through results using ordinary GET forms. No JavaScript req
 
 ## Install
 
-In a Topcoat UI app, run the [Topcoat Blocks CLI](../../crates/topcoat-blocks).
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add data_grid
 ```
 
@@ -41,13 +42,11 @@ Try `/?filter_plan=Pro&sort=-seats&pick_Atlas=1`. Query keys include
 
 ## Scope
 
-The dependency-free crate works with an in-memory slice. Filter rows for access
+The grid works with an in-memory slice. Filter rows for access
 before building the grid. Recheck permissions before any action on selected IDs. Search formats values across the dataset on each request.
 Cells render escaped text by default. This first version supports one grid per page.
 
-Run `cargo test -p topcoat-grid` for the core tests. After editing the registry
-source, run `topcoat ui add data_grid --registry topcoat-grid --overwrite` from
-site to refresh the demo copy.
+Run `cargo test -p topcoat-grid` for the core tests.
 
 ## Live updates and resizing
 

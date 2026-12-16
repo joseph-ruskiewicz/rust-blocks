@@ -1,8 +1,6 @@
 //! The topcoat-graph docs site, built with Topcoat and the topcoat-graph components.
 
-// The chart components were installed with `topcoat ui add --all --registry
-// topcoat-graph`, and the built-in button, card, sheet and tooltip, which the site uses,
-// with `topcoat ui add`. Like any vendored library, not every item is used by this app.
+// The site includes all chart components and the Topcoat UI controls they use.
 #[allow(dead_code)]
 mod components;
 

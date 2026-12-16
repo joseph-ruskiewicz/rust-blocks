@@ -5,13 +5,14 @@ description: Build or debug AI conversations, streamed Markdown, tool calls and 
 
 # topcoat-prompt
 
-Use conversation and message for history, prompt_input for drafts, tool_call for tool state and branch_picker for alternatives. Install optional parts by registry name. Keep model calls and stream state in the app. Update the active answer as chunks arrive.
+Use conversation and message for history, prompt_input for drafts, tool_call for tool state and branch_picker for alternatives. Install optional parts by component name. Keep model calls and stream state in the app. Update the active answer as chunks arrive.
 
 ## Add the component
 
-In a Topcoat UI app with Tailwind, run the Topcoat Blocks CLI from the app directory.
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then run the component command in a Topcoat UI app with Tailwind.
 
 ```sh
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add conversation message prompt_input
 topcoat-blocks add markdown
 ```

@@ -214,7 +214,7 @@ view! {
             legend: false,
         });
         assert!(
-            all.starts_with("use topcoat_graph::{BarMode, Orientation};\n\n"),
+            all.starts_with("use crate::components::topcoat_graph::{BarMode, Orientation};\n\n"),
             "{all}"
         );
         assert!(all.contains("        orientation: Orientation::Horizontal,\n        mode: BarMode::Stacked,\n        integer_ticks: true\n    )"));
@@ -225,7 +225,7 @@ view! {
             ..Options::default()
         });
         assert!(
-            stacked.starts_with("use topcoat_graph::BarMode;\n\n"),
+            stacked.starts_with("use crate::components::topcoat_graph::BarMode;\n\n"),
             "{stacked}"
         );
     }
