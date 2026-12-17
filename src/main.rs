@@ -4,6 +4,7 @@ mod data;
 mod examples;
 mod grid;
 mod repositories;
+mod site_controls;
 use components::{
     area_chart::area_chart,
     bar_chart::bar_chart,
@@ -284,5 +285,19 @@ async fn logo(cx: &Cx) -> Result<Response> {
 async fn example_tabs(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "text/javascript")
-        .body(Body::from(include_str!("../static/example-tabs.js")))?)
+        .body(Body::from(site_controls::examples(cx).await?))?)
+}
+
+#[route(GET "./docs")]
+async fn docs(cx: &Cx) -> Result<Response> {
+    Ok(Response::builder()
+        .header("Content-Type", "text/html; charset=utf-8")
+        .body(Body::from(site_controls::docs(cx).await?))?)
+}
+
+#[route(GET "./topcoat-blocks")]
+async fn installer(cx: &Cx) -> Result<Response> {
+    Ok(Response::builder()
+        .header("Content-Type", "text/html; charset=utf-8")
+        .body(Body::from(site_controls::installer(cx).await?))?)
 }

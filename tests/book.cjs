@@ -19,6 +19,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await $("#catalog a").first().click();
     await $("#modules button").filter({ hasText: "radial_gauge" }).waitFor();
     assert.equal(await $("#commands").innerText(), "topcoat-blocks add radial_gauge");
+    assert.equal(await $(".tb-native-select #method, .tb-native-select #preset").count(), 2);
     assert.deepEqual(await $("#method option").allTextContents(), [
       "Topcoat Blocks CLI", "Shared global skill", "Codex skill", "Claude Code skill", "Antigravity CLI (agy) skill",
     ]);
@@ -62,13 +63,16 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await f.locator(".rbgauge").waitFor();
     await $("#preset").selectOption("Midnight");
     assert.match(await $("#tokens").textContent(), /#16202e/);
-    for (const [key, ext] of [
-      ["json", "json"],
-      ["save", "css"],
-      ["download", "html"],
-    ]) {
+    const trigger = $("#palette .tb-action-dropdown summary");
+    await trigger.press("ArrowDown");
+    assert.equal(await p.evaluate(() => document.activeElement.dataset.action), "css");
+    await p.keyboard.press("Escape");
+    assert(await trigger.evaluate(el => document.activeElement === el));
+    for (const ext of ["json", "css", "html"]) {
+      await trigger.click();
       const ev = p.waitForEvent("download");
-      await $("#" + key).click();
+      await $('#palette [data-action="' + ext + '"]').click();
+      assert.equal(await $("#palette details").evaluate(el => el.open), false);
       const file = await ev;
       assert(file.suggestedFilename().endsWith(ext));
       assert(

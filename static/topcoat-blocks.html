@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Install · Topcoat Blocks</title>
     <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/select/select.css" />
     <link rel="stylesheet" href="/style.css" />
     <style>
       main:before {
@@ -76,7 +77,9 @@
         border-radius:8px;
       }
       .filters input {flex:2 1 190px}
-      .filters select {flex:1 1 140px}
+      .filters .tb-native-select {flex:1 1 160px;min-width:0}
+      .filters .tb-native-select span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+      .filters select {width:100%}
       #format {width:100%;margin-bottom:12px}
       #features label[hidden] {display:none}
       #features {
@@ -227,19 +230,13 @@
           </div>
           <div class="filters">
             <input type="search" id="search" aria-label="Search libraries and components" placeholder="Find a library or component" />
-            <select id="category" aria-label="Library category"><option value="">All categories</option></select>
+            <!-- category -->
           </div>
           <div id="features" role="group" aria-label="Libraries"></div>
           <p id="empty" hidden>No matches. Try a different name or category.</p>
         </div>
         <aside>
-          <select id="format" aria-label="Command format">
-            <option value="cli" selected>Topcoat Blocks CLI</option>
-            <option value="--global">Shared global skill</option>
-            <option value="codex">Codex skill</option>
-            <option value="claude">Claude Code skill</option>
-            <option value="agy">Antigravity CLI (agy) skill</option>
-          </select>
+          <!-- format -->
           <div class="shell">
             <div class="controls">
               <output id="count" aria-live="polite">2 selected</output
@@ -300,6 +297,7 @@ let plan = Schedule::new(vec![
     </main>
     <script src="/registry.js"></script>
     <script>
+      for (const field of document.querySelectorAll(".tb-native-select select")) field.id = field.name;
       const $ = (id) => document.getElementById(id),
         fields = [];
       for (const key of Object.keys(registry)) {

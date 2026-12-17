@@ -32,7 +32,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
 .rb-code{background:#172126;color:#eef4f2;border-radius:12px;overflow:hidden;min-width:0;margin:12px 0}
 .rb-code .rb-file{padding:8px 16px;border-bottom:1px solid #ffffff30}
 .rb-file select{min-width:0;max-width:100%;background:#25363e;color:white;padding:6px 9px;border:1px solid #ffffff40;border-radius:6px;font:inherit}
-.rb-file select:first-child{flex:1 1 14rem}
+.rb-file .tb-native-select{flex:1 1 14rem;min-width:0}
+.rb-file select{width:100%}
+.rb-file .tb-native-select span,.skill-command .tb-native-select span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .rb-file button{margin-left:auto;padding:6px}
 .rb-code pre{margin:0;padding:18px;background:transparent;color:inherit;white-space:pre;overflow:auto;max-height:min(65vh,680px);font:13px/1.65 ui-monospace,monospace;tab-size:4;text-align:left}
 .rb-code[hidden],.rb-away{display:none!important}
@@ -59,7 +61,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     panel.id = id + "-code";
     panel.setAttribute("role", "tabpanel");
     panel.innerHTML =
-      '<div class="rb-file"><select aria-label="Source file"></select><button type="button">Copy</button></div><pre tabindex="0"><code></code></pre>';
+      `<div class="rb-file"><!-- source --><button type="button">Copy</button></div><pre tabindex="0"><code></code></pre>`;
     const file = panel.querySelector("select"),
       copy = panel.querySelector("button"),
       code = panel.querySelector("code");
@@ -97,7 +99,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
         }
         const titles = docs.map(([title]) => title);
         if (syntax?.filePicker) {
-          file.replaceWith(syntax.filePicker(titles, showFile));
+          file.closest("label").replaceWith(syntax.filePicker(titles, showFile));
         } else {
           titles.forEach((title, i) => file.add(new Option(title, i)));
           file.onchange = () => showFile(file.selectedIndex);
@@ -383,10 +385,9 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
   }
   for (const row of document.querySelectorAll("[data-skill]")) {
     row.classList.add("skill-command");
-    const selector = document.createElement("select");
-    selector.setAttribute("aria-label", "Skill client");
-    for (const [label, value] of [["All clients (global)","--global"],["Codex","codex"],["Claude Code","claude"],["Antigravity CLI (agy)","agy"]])
-      selector.add(new Option(label,value));
+    row.innerHTML = `<!-- client -->`;
+    const field = row.querySelector("label");
+    const selector = field.querySelector("select");
     const code = document.createElement("code"), copy = document.createElement("button");
     copy.type = "button";
     const update = () => {
@@ -398,7 +399,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
       try { await navigator.clipboard.writeText(code.textContent); copy.textContent = "Copied"; }
       catch { window.getSelection().selectAllChildren(code); copy.textContent = "Select and copy"; }
     };
-    row.replaceChildren("Install Topcoat Blocks skill",selector,copy,code);
+    row.replaceChildren("Install Topcoat Blocks skill",field,copy,code);
     update();
   }
   const name = location.pathname.split("/")[1];

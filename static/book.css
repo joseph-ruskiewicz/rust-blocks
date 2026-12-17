@@ -190,6 +190,11 @@ textarea {
   margin: 18px 0;
   gap: 14px;
 }
+#palette .tb-action-dropdown { margin-inline-start: auto; }
+#palette .tb-action-dropdown summary { background: #202327; }
+#palette .tb-action-dropdown > div { inset-inline: auto 0; }
+#palette .tb-action-dropdown button:hover { background: #f0f2f4; color: #191c20; }
+#guide .tb-native-select span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 #palette label,
 .foot label {
   display: flex;

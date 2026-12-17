@@ -43,3 +43,8 @@ pub mod topcoat_graph;
 #[allow(dead_code, unused_imports)]
 #[path = "../libraries/topcoat-grid/helpers/mod.rs"]
 pub mod topcoat_grid;
+
+#[path = "../libraries/topcoat-select/components/select.rs"]
+pub mod select;
+#[path = "../libraries/topcoat-select/components/dropdown.rs"]
+pub mod dropdown;

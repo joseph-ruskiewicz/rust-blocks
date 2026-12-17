@@ -1,4 +1,5 @@
 "use strict";
+for (const field of document.querySelectorAll(".tb-native-select select")) field.id = field.name;
 const $ = (id) => document.getElementById(id);
 const mode = location.pathname.split("/")[1].split(".")[0],
   docs = mode === "docs";
@@ -61,12 +62,10 @@ function filter() {
     $("catalog").textContent = "No matches. Try another name.";
 }
 function commands() {
-  const m = $("method").selectedIndex;
-  $("commands").textContent =
-    m === 0
-      ? "topcoat-blocks add " + component
-      : "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- " +
-        ["--global", "codex", "claude", "agy"][m - 1];
+  const method = $("method").value;
+  $("commands").textContent = method === "cli"
+    ? "topcoat-blocks add " + component
+    : "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- " + method;
   $("copy").textContent = "Copy commands";
   for (const b of $("modules").children)
     b.setAttribute("aria-pressed", b.textContent === component);
@@ -335,9 +334,11 @@ $("reset").onclick = () => {
 $("run").onclick = render;
 $("preset").onchange = preset;
 for (const key of ["accent", "surface", "radius"]) $(key).oninput = render;
-$("save").onclick = () => save(stylesheet(), "css");
-$("json").onclick = () => save(JSON.stringify(theme(), null, 2), "json");
-$("download").onclick = () => save(page(), "html");
+$("palette").addEventListener("dropdownaction", ({ detail }) => {
+  if (detail === "css") save(stylesheet(), "css");
+  if (detail === "json") save(JSON.stringify(theme(), null, 2), "json");
+  if (detail === "html") save(page(), "html");
+});
 window.onpopstate = () => load().catch(fail);
 preset();
 try {

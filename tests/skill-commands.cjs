@@ -43,7 +43,7 @@ const fs = require("node:fs");
           if (p.tagName === "DETAILS") p.open = true;
       });
       for (const client of ["--global", "codex", "claude", "agy"]) {
-        await row.locator("select").selectOption(client);
+        await row.locator(".tb-native-select select").selectOption(client);
         assert.equal(await row.locator("code").textContent(), command(client));
         await row.locator("button").click();
         await row

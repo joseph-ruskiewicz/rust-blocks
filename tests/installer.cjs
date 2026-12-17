@@ -11,6 +11,7 @@ const assert = require("node:assert/strict");
     p.on("pageerror", (e) => errors.push(e.message));
     const $ = (s) => p.locator(s);
     await p.goto(process.argv[2] || "https://topcoat-blocks.dev/topcoat-blocks");
+    assert.equal(await $(".tb-native-select #category, .tb-native-select #format").count(), 2);
     assert.equal(await $("#features input").count(), 65);
     assert.equal(await $("#commands").innerText(), "topcoat-blocks add gantt_chart media_gallery");
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
