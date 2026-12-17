@@ -9,7 +9,7 @@ use super::topcoat_inbox::*;
 pub async fn message_inbox(cx: &Cx, data: Inbox) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbinbox">
+            <section class="tb-inbox">
                 <div class="tools">
                     <input
                         type="search"

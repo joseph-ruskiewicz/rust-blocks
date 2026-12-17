@@ -3,10 +3,10 @@
     all = (s) => [...document.querySelectorAll(s)],
     fire = (el, type, detail) =>
       el.dispatchEvent(new CustomEvent(type, { detail }));
-  const thread = $(".rbcomments"),
-    presence = $(".rbpresence"),
+  const thread = $(".tb-comments"),
+    presence = $(".tb-presence"),
     board = $(".tkb"),
-    feed = $(".rbactivity"),
+    feed = $(".tb-activity"),
     inbox = $(".tn"),
     stage = $("#stage"),
     lanes = all(".tkb-lane"),
@@ -208,9 +208,9 @@
     select(cards.get(anchor));
   };
   thread.addEventListener("commentchange", (e) => apply(e.detail));
-  $(".rbcomments textarea").onfocus = () =>
+  $(".tb-comments textarea").onfocus = () =>
     fire(presence, "presenceedit", true);
-  $(".rbcomments textarea").onblur = () =>
+  $(".tb-comments textarea").onblur = () =>
     fire(presence, "presenceedit", false);
 
   // A random URL fragment opts the session into sharing. Never send draft text.

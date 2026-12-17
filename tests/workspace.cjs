@@ -33,11 +33,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await $(".people .tools input").fill("Maya");
     if (process.env.SHOT)
       await p.screenshot({ path: process.env.SHOT, quality: 92 });
-    if (await $(".rb-tabs").count()) {
-      await $(".rb-tabs [role=tab]").last().click();
-      await $(".rb-code button:enabled").waitFor();
-      assert((await $(".rb-code option").count()) >= 5);
-      await $(".rb-tabs [role=tab]").first().click();
+    if (await $(".tb-example-tabs").count()) {
+      await $(".tb-example-tabs [role=tab]").last().click();
+      await $(".tb-code button:enabled").waitFor();
+      assert((await $(".tb-code option").count()) >= 5);
+      await $(".tb-example-tabs [role=tab]").first().click();
     }
     assert.equal(requests, 0);
     await $("#invite").click();
@@ -48,12 +48,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await other(".people .tools input").fill("Leo");
     await $(".roster output").getByText("2 online").waitFor();
     await other("#board").hover();
-    await $(".rb-peer").getByText("Leo").waitFor();
-    await $(".rbcomments textarea").fill("never sent");
+    await $(".tb-peer").getByText("Leo").waitFor();
+    await $(".tb-comments textarea").fill("never sent");
     await other(".editing")
       .getByText(/Maya is editing/)
       .waitFor();
-    await $(".rbcomments textarea").fill("@Leo Please review the proof");
+    await $(".tb-comments textarea").fill("@Leo Please review the proof");
     await $("[data-post]").click();
     await other(".posts")
       .getByText(/Please review/)
@@ -65,14 +65,14 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
       .waitFor();
     await other('[aria-controls="discussion"]').click();
     await other("[data-resolve]").click();
-    await $(".rbcomments textarea:disabled").waitFor();
+    await $(".tb-comments textarea:disabled").waitFor();
     await $("#stage").selectOption("Done");
     await other('.tkb-lane[data-name="Done"] [data-id="21"]').waitFor();
     await $("[data-create]").click();
     await $('dialog input[name="title"]').fill("Print approval");
     await $('dialog [type="submit"]').click();
     await other(".tkb-card").filter({ hasText: "Print approval" }).click();
-    await other(".rbcomments textarea").fill("Approved");
+    await other(".tb-comments textarea").fill("Approved");
     await other("[data-post]").click();
     await $(".posts").getByText("Approved").waitFor();
     await $('[aria-controls="history"]').click();

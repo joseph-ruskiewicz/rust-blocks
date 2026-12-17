@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbreasoning").forEach((root) => {
+document.querySelectorAll(".tb-reasoning").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

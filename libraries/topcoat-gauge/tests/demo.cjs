@@ -20,12 +20,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await $(".rbgauge").evaluate((n) =>
+    await $(".tb-gauge").evaluate((n) =>
       n.dispatchEvent(new CustomEvent("gaugeupdate", { detail: 80 })),
     );
-    assert.match(await $(".rbgauge output").innerText(), /above/);
-    await $(".rbgauge input").last().fill("90");
-    assert.match(await $(".rbgauge output").innerText(), /Below/);
+    assert.match(await $(".tb-gauge output").innerText(), /above/);
+    await $(".tb-gauge input").last().fill("90");
+    assert.match(await $(".tb-gauge output").innerText(), /Below/);
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

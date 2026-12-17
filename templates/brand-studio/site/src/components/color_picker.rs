@@ -7,7 +7,7 @@ use super::topcoat_color::*;
 #[component]
 pub async fn color_picker(cx: &Cx, data: Palette) -> Result<impl View> {
     Ok(view! {
-        <section class="rbcolor">
+        <section class="tb-color">
             <div class="tools">
                 <strong>"Palette"</strong>
                 <label>

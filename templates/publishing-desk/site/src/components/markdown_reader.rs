@@ -7,7 +7,7 @@ use super::topcoat_markdown::*;
 #[component]
 pub async fn markdown_reader(cx: &Cx, data: Article) -> Result<impl View> {
     Ok(view! {
-        <section class="rbmarkdown">
+        <section class="tb-markdown">
             <div class="tools">
                 <strong>"Article"</strong>
                 <button type="button" data-source="">"View source"</button>

@@ -1,4 +1,4 @@
-.rbgantt {
+.tb-gantt {
   color: #162f34;
   font: 15px/1.45 system-ui;
   font-variant-numeric: tabular-nums;
@@ -8,10 +8,10 @@
   overflow: hidden;
   min-width: 0;
 }
-.rbgantt [hidden] {
+.tb-gantt [hidden] {
   display: none !important;
 }
-.rbgantt .tools {
+.tb-gantt .tools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -19,11 +19,11 @@
   padding: 16px;
   background: #eaf3f1;
 }
-.rbgantt .tools strong {
+.tb-gantt .tools strong {
   margin-right: auto;
 }
-.rbgantt button,
-.rbgantt select {
+.tb-gantt button,
+.tb-gantt select {
   font: inherit;
   background: white;
   padding: 6px 11px;
@@ -32,32 +32,32 @@
   color: #123e40;
   cursor: pointer;
 }
-.rbgantt button:hover {
+.tb-gantt button:hover {
   background: #dcf5ee;
 }
-.rbgantt button.primary {
+.tb-gantt button.primary {
   background: #07574f;
   color: white;
 }
-.rbgantt table {
+.tb-gantt table {
   width: 100%;
   border-collapse: collapse;
 }
-.rbgantt :is(th, td) {
+.tb-gantt :is(th, td) {
   text-align: right;
   padding: 10px;
   border-bottom: 1px solid #dde8e4;
 }
-.rbgantt tr > :first-child {
+.tb-gantt tr > :first-child {
   text-align: left;
 }
-.rbgantt th {
+.tb-gantt th {
   font-weight: 600;
 }
-.rbgantt .scroll {
+.tb-gantt .scroll {
   overflow: auto;
 }
-.rbgantt .plot {
+.tb-gantt .plot {
   position: relative;
   min-width: 100%;
   background: repeating-linear-gradient(
@@ -67,12 +67,12 @@
     )
     164px 0;
 }
-.rbgantt .plot div {
+.tb-gantt .plot div {
   height: 46px;
   position: relative;
   border-bottom: 1px solid #dfe8e7;
 }
-.rbgantt .plot strong {
+.tb-gantt .plot strong {
   position: sticky;
   left: 0;
   display: block;
@@ -85,13 +85,13 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.rbgantt .plot span {
+.tb-gantt .plot span {
   position: absolute;
   top: 12px;
   width: var(--unit);
   text-align: center;
 }
-.rbgantt .plot button {
+.tb-gantt .plot button {
   position: absolute;
   top: 9px;
   height: 28px;
@@ -104,18 +104,18 @@
   cursor: grab;
   overflow: hidden;
 }
-.rbgantt .plot button[aria-pressed="true"] {
+.tb-gantt .plot button[aria-pressed="true"] {
   outline: 2px solid #b65719;
   outline-offset: 2px;
 }
-.rbgantt .plot .diamond {
+.tb-gantt .plot .diamond {
   background: #b65719;
   transform: rotate(45deg);
   height: 17px;
   top: 14px;
   border-radius: 2px;
 }
-.rbgantt svg {
+.tb-gantt svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -125,13 +125,13 @@
   stroke-width: 1.6;
   pointer-events: none;
 }
-.rbgantt input {
+.tb-gantt input {
   width: 74px;
   border: 1px solid #bcc;
   background: white;
   padding: 5px;
 }
-.rbgantt output {
+.tb-gantt output {
   display: block;
   padding: 10px 16px;
 }

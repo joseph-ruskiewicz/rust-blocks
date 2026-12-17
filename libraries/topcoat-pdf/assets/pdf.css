@@ -1,4 +1,4 @@
-.rbpdf {
+.tb-pdf {
   color: #162f34;
   font: 15px/1.45 system-ui;
   font-variant-numeric: tabular-nums;
@@ -8,10 +8,10 @@
   overflow: hidden;
   min-width: 0;
 }
-.rbpdf [hidden] {
+.tb-pdf [hidden] {
   display: none !important;
 }
-.rbpdf .tools {
+.tb-pdf .tools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -19,11 +19,11 @@
   padding: 16px;
   background: #eaf3f1;
 }
-.rbpdf .tools strong {
+.tb-pdf .tools strong {
   margin-right: auto;
 }
-.rbpdf button,
-.rbpdf select {
+.tb-pdf button,
+.tb-pdf select {
   font: inherit;
   background: white;
   padding: 6px 11px;
@@ -32,76 +32,76 @@
   color: #123e40;
   cursor: pointer;
 }
-.rbpdf button:hover {
+.tb-pdf button:hover {
   background: #dcf5ee;
 }
-.rbpdf button.primary {
+.tb-pdf button.primary {
   background: #07574f;
   color: white;
 }
-.rbpdf table {
+.tb-pdf table {
   width: 100%;
   border-collapse: collapse;
 }
-.rbpdf :is(th, td) {
+.tb-pdf :is(th, td) {
   text-align: right;
   padding: 10px;
   border-bottom: 1px solid #dde8e4;
 }
-.rbpdf tr > :first-child {
+.tb-pdf tr > :first-child {
   text-align: left;
 }
-.rbpdf th {
+.tb-pdf th {
   font-weight: 600;
 }
-.rbpdf .scroll {
+.tb-pdf .scroll {
   overflow: auto;
 }
-.rbpdf .tools {
+.tb-pdf .tools {
   gap: 8px;
   padding: 10px 15px;
 }
-.rbpdf .tools strong {
+.tb-pdf .tools strong {
   overflow-wrap: anywhere;
 }
-.rbpdf .open {
+.tb-pdf .open {
   cursor: pointer;
   text-decoration: underline;
   position: relative;
 }
-.rbpdf .open input {
+.tb-pdf .open input {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
 }
-.rbpdf .open:focus-within {
+.tb-pdf .open:focus-within {
   outline: 2px solid;
 }
-.rbpdf input[type="search"] {
+.tb-pdf input[type="search"] {
   background: white;
   border: 1px solid #baccc9;
   padding: 6px 9px;
   width: 150px;
   border-radius: 6px;
 }
-.rbpdf button:disabled {
+.tb-pdf button:disabled {
   opacity: 0.45;
 }
-.rbpdf .sheet {
+.tb-pdf .sheet {
   background: #dce5e6;
   overflow: auto;
   height: 470px;
   padding: 18px;
 }
-.rbpdf canvas {
+.tb-pdf canvas {
   margin: auto;
   display: block;
   max-width: none;
   box-shadow: 0 3px 15px #162f3420;
   background: white;
 }
-.rbpdf .status {
+.tb-pdf .status {
   padding: 12px;
   font-size: 14px;
 }

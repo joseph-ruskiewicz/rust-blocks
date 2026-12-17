@@ -20,15 +20,15 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    const s = $(".rbquery select");
+    const s = $(".tb-query select");
     await s.first().selectOption("Visits");
     await s.nth(1).selectOption("Greater than");
-    await $(".rbquery input").fill("500");
-    assert.equal(await $(".rbquery tbody tr").count(), 2);
+    await $(".tb-query input").fill("500");
+    assert.equal(await $(".tb-query tbody tr").count(), 2);
     await s.last().selectOption("Descending");
-    assert.match(await $(".rbquery tbody tr").first().innerText(), /Oak/);
-    await click(".rbquery button");
-    assert.equal(await $(".rbquery tbody tr").count(), 4);
+    assert.match(await $(".tb-query tbody tr").first().innerText(), /Oak/);
+    await click(".tb-query button");
+    assert.equal(await $(".tb-query tbody tr").count(), 4);
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

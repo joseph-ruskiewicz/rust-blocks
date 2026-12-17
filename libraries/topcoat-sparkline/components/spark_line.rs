@@ -8,7 +8,7 @@ use super::topcoat_sparkline::*;
 pub async fn spark_line(cx: &Cx, data: Series) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbsparkline">
+            <section class="tb-sparkline">
                 <div class="tools">
                     <strong>(data.label)</strong>
                     <label>

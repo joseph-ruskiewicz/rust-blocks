@@ -8,7 +8,7 @@ use super::topcoat_sidebar::*;
 pub async fn side_nav(cx: &Cx, data: Sidebar) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbsidebar">
+            <section class="tb-sidebar">
                 <div class="tools">
                     <strong>"Workspace"</strong>
                     <button type="button" aria-expanded="true">"Collapse"</button>

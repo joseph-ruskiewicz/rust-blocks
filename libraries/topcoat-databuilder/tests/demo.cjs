@@ -20,13 +20,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await click(".rbdatabuilder [data-add]");
+    await click(".tb-databuilder [data-add]");
     assert.equal(await $(".schema div").count(), 4);
     await $(".schema input").last().fill("Team");
-    assert(await $(".rbdatabuilder .primary").isDisabled());
+    assert(await $(".tb-databuilder .primary").isDisabled());
     await $(".schema button").last().click();
     const d = p.waitForEvent("download");
-    await click(".rbdatabuilder .primary");
+    await click(".tb-databuilder .primary");
     const records = JSON.parse(
       require("node:fs").readFileSync(await (await d).path(), "utf8"),
     );

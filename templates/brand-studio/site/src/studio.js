@@ -5,9 +5,9 @@
   const preview = $("#proof"),
     size = $("#size"),
     reverse = $("#reverse"),
-    color = $(".rbcolor"),
-    picker = $(".rbdatepicker"),
-    select = $(".rbselect");
+    color = $(".tb-color"),
+    picker = $(".tb-datepicker"),
+    select = $(".tb-select");
   let font = "Georgia",
     palette,
     date,

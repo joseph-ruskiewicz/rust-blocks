@@ -1,4 +1,4 @@
-.rbcanvas {
+.tb-canvas {
   color: #162f34;
   font: 15px/1.45 system-ui;
   font-variant-numeric: tabular-nums;
@@ -8,10 +8,10 @@
   overflow: hidden;
   min-width: 0;
 }
-.rbcanvas [hidden] {
+.tb-canvas [hidden] {
   display: none !important;
 }
-.rbcanvas .tools {
+.tb-canvas .tools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -19,11 +19,11 @@
   padding: 16px;
   background: #eaf3f1;
 }
-.rbcanvas .tools strong {
+.tb-canvas .tools strong {
   margin-right: auto;
 }
-.rbcanvas button,
-.rbcanvas select {
+.tb-canvas button,
+.tb-canvas select {
   font: inherit;
   background: white;
   padding: 6px 11px;
@@ -32,36 +32,36 @@
   color: #123e40;
   cursor: pointer;
 }
-.rbcanvas button:hover {
+.tb-canvas button:hover {
   background: #dcf5ee;
 }
-.rbcanvas button.primary {
+.tb-canvas button.primary {
   background: #07574f;
   color: white;
 }
-.rbcanvas table {
+.tb-canvas table {
   width: 100%;
   border-collapse: collapse;
 }
-.rbcanvas :is(th, td) {
+.tb-canvas :is(th, td) {
   text-align: right;
   padding: 10px;
   border-bottom: 1px solid #dde8e4;
 }
-.rbcanvas tr > :first-child {
+.tb-canvas tr > :first-child {
   text-align: left;
 }
-.rbcanvas th {
+.tb-canvas th {
   font-weight: 600;
 }
-.rbcanvas .scroll {
+.tb-canvas .scroll {
   overflow: auto;
 }
-.rbcanvas .paper {
+.tb-canvas .paper {
   padding: 14px;
   background: #e0ebeb;
 }
-.rbcanvas canvas {
+.tb-canvas canvas {
   display: block;
   touch-action: none;
   cursor: crosshair;
@@ -70,14 +70,14 @@
   margin: auto;
   box-shadow: 0 1px 6px #143e4718;
 }
-.rbcanvas input[type="color"] {
+.tb-canvas input[type="color"] {
   height: 34px;
   width: 42px;
 }
-.rbcanvas button:disabled {
+.tb-canvas button:disabled {
   opacity: 0.4;
 }
-.rbcanvas output {
+.tb-canvas output {
   display: block;
   padding: 10px 16px;
   font-size: 13px;

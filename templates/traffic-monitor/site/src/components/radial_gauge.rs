@@ -7,7 +7,7 @@ use super::topcoat_gauge::*;
 #[component]
 pub async fn radial_gauge(cx: &Cx, data: Gauge) -> Result<impl View> {
     Ok(view! {
-        <section class="rbgauge">
+        <section class="tb-gauge">
             <div class="tools">
                 <strong>"Reading"</strong>
                 <output aria-live="polite"></output>

@@ -153,7 +153,7 @@ body {
 #studio .tfm-path,
 #studio .tfm-bottom,
 #studio .tfm-content {
-  background: #171d30;
+  background-color: #171d30;
   color: inherit;
   border: none;
 }
@@ -183,7 +183,7 @@ body {
 }
 #studio .tfm-bottom select,
 #studio .tfm-bottom button {
-  background: #2c3750;
+  background-color: #2c3750;
 }
 #studio .tfm-list button {
   padding: 8px 10px;

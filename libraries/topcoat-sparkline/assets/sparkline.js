@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbsparkline").forEach((root) => {
+document.querySelectorAll(".tb-sparkline").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);
@@ -28,7 +28,8 @@ document.querySelectorAll(".rbsparkline").forEach((root) => {
         max === min ? h / 2 : h - 10 - ((v - min) * (h - 20)) / (max - min);
     ctx.beginPath();
     values.forEach((v, i) => ctx.lineTo(x(i), y(v)));
-    ctx.strokeStyle = "#07766a";
+    const palette = getComputedStyle(root);
+    ctx.strokeStyle = palette.getPropertyValue("--topcoat-accent").trim() || "#07766a";
     ctx.lineWidth = 2.5;
     ctx.stroke();
     if (area.checked) {
@@ -40,7 +41,7 @@ document.querySelectorAll(".rbsparkline").forEach((root) => {
     }
     ctx.beginPath();
     ctx.arc(x(index), y(values[index]), 5, 0, Math.PI * 2);
-    ctx.fillStyle = "#143c57";
+    ctx.fillStyle = palette.getPropertyValue("--topcoat-ink").trim() || "#143c57";
     ctx.fill();
     chart.setAttribute("aria-valuemax", values.length);
     chart.setAttribute("aria-valuenow", index + 1);

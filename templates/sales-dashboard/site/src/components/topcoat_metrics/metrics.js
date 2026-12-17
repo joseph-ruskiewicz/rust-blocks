@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbmetrics").forEach((root) => {
+document.querySelectorAll(".tb-metrics").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

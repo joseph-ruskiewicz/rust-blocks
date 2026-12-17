@@ -84,12 +84,13 @@ def publish(slug, title, files):
     (out / f"{slug}.html").write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/dropdowns.css">
 <title>{title} source · Topcoat Blocks</title>
 <style>
 body{{font:16px/1.5 system-ui;margin:32px auto;max-width:960px;padding:0 16px;color:#202224}}
 a{{color:#ac3505}}h1{{letter-spacing:-.04em}}h2{{font-size:16px;display:flex;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere;align-items:center}}
 section{{margin:36px 0}}button,select{{cursor:pointer;background:white;border:1px solid #ccd1d4;border-radius:7px;padding:6px 12px}}
-h2 .rb-language, h2 button:only-child{{margin-left:auto}}
+h2 .tb-language, h2 button:only-child{{margin-left:auto}}
 pre{{overflow:auto;padding:20px;background:#192226;color:#edf4ef;border-radius:12px;font:14px/1.6 monospace}}
 </style></head><body>
 <a href="{back}">← Topcoat Blocks</a><h1>{title}</h1>
@@ -98,8 +99,10 @@ pre{{overflow:auto;padding:20px;background:#192226;color:#edf4ef;border-radius:1
 {''.join(panels)}
 <script type="module">
 import {{ languagePicker }} from "/language-picker.js";
-for (const code of document.querySelectorAll("code[data-language]"))
-  code.closest("section").querySelector("button").before(languagePicker(code));
+for (const code of document.querySelectorAll("code[data-language]")) {{
+  const picker = languagePicker(code);
+  if (picker) code.closest("section").querySelector("button").before(picker);
+}}
 </script>
 <script>
 for(const button of document.querySelectorAll('button')) button.onclick=async()=>{{
@@ -143,11 +146,11 @@ publish("calendar-example", "Date ranges", [
 ])
 
 # Public demo routes. Include only files that implement the example.
-libraries = "grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity sidebar tabs breadcrumbs agent artifacts reasoning pricing cart checkout inbox mentions reactions modal drawer popover markdown slides canvas databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding"
+libraries = "foundations grid calendar flow forms kanban editor tree timeline command layout upload diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity sidebar tabs breadcrumbs agent artifacts reasoning pricing cart checkout inbox mentions reactions modal drawer popover markdown slides canvas databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding"
 for name in libraries.split():
     local = Path("libraries") / ("topcoat-" + name)
     root = local / "site/src"
-    paths = [name + ".rs", "demo.js", "project.js"]
+    paths = [name + ".rs", "demo.js", "demo.css", "project.js"]
     files = [(path, read(root / path)) for path in paths if (root / path).is_file()]
     assert files and files[0][0] == name + ".rs"
     if local.is_dir():

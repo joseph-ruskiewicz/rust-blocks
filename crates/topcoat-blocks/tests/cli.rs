@@ -34,7 +34,7 @@ fn offline_workflows() {
         let guide = fs::read_to_string(skill.join("SKILL.md")).unwrap();
         assert!(guide.contains("references/prompt.md"));
         let refs = skill.join("references");
-        assert_eq!(fs::read_dir(&refs).unwrap().count(), 65);
+        assert_eq!(fs::read_dir(&refs).unwrap().count(), 66);
         assert!(
             fs::read_to_string(refs.join("prompt.md"))
                 .unwrap()

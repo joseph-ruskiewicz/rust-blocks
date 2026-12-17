@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbcart").forEach((root) => {
+document.querySelectorAll(".tb-cart").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

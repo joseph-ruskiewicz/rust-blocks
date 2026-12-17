@@ -9,7 +9,7 @@ use super::topcoat_image::*;
 pub async fn image_editor(cx: &Cx, data: Picture) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbimage">
+            <section class="tb-image">
                 <div class="tools">
                     <strong data-source=(data.source)>(data.title)</strong>
                     <label class="open">

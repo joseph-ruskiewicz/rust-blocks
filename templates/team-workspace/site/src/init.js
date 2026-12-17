@@ -1,4 +1,4 @@
-const teamPresence = document.querySelector(".rbpresence");
+const teamPresence = document.querySelector(".tb-presence");
 teamPresence.dataset.remote = "";
 teamPresence.dataset.surface = "board";
 teamPresence.addEventListener("presencechange", (e) => {

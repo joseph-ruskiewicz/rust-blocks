@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbpricing").forEach((root) => {
+document.querySelectorAll(".tb-pricing").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

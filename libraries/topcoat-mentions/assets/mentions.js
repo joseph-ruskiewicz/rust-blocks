@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbmentions").forEach((root) => {
+document.querySelectorAll(".tb-mentions").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

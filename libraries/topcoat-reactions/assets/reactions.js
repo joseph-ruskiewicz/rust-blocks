@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbreactions").forEach((root) => {
+document.querySelectorAll(".tb-reactions").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

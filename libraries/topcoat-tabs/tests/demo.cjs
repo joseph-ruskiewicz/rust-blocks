@@ -20,10 +20,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await $(".rbtabs button").first().press("ArrowLeft");
-    assert.match(await $(".rbtabs article:visible").innerText(), /Tuesday/);
+    await $(".tb-tabs button").first().press("ArrowLeft");
+    assert.match(await $(".tb-tabs article:visible").innerText(), /Tuesday/);
     await p.keyboard.press("Home");
-    assert.match(await $(".rbtabs article:visible").innerText(), /Launch/);
+    assert.match(await $(".tb-tabs article:visible").innerText(), /Launch/);
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

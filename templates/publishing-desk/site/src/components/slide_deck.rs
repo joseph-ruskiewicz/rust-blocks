@@ -7,7 +7,7 @@ use super::topcoat_slides::*;
 #[component]
 pub async fn slide_deck(cx: &Cx, data: Deck) -> Result<impl View> {
     Ok(view! {
-        <section class="rbslides">
+        <section class="tb-slides">
             <div class="tools">
                 <button type="button" data-prev="">"Previous"</button>
                 <button type="button" data-next="">"Next"</button>

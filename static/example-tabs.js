@@ -2,49 +2,50 @@
 (() => {
   const style = document.createElement("style");
   style.textContent = `
+@import url("/dropdowns.css");
 
 .skill-command{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font:500 14px/1.5 system-ui;margin:14px 0}
 .skill-command :is(button,select){background:transparent;color:inherit;font:inherit;border:1px solid #87929880;border-radius:6px;padding:6px;cursor:pointer}
 .skill-command code{display:block;width:100%;padding:12px;border-radius:7px;background:#152332;color:#eef6ff;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 monospace}
-.rb-local{margin:16px 0}.rb-local summary{cursor:pointer;font-weight:600}
-.rb-home,.rb-related{font:500 14px/1.5 system-ui,sans-serif;letter-spacing:normal}
-.rb-home{display:inline-block;color:inherit;text-decoration:none;margin:0 0 20px}
-.rb-related{margin:40px 0 10px;padding-top:22px;border-top:1px solid #7774}
-.rb-related a{color:inherit;text-decoration:none}
-.rb-related>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin-top:14px}
-.rb-related>div a{display:grid;gap:4px;border:1px solid #8885;border-radius:12px;padding:18px}
-.rb-related span{font-weight:400;opacity:.8}
-.rb-home:hover,.rb-related>a:hover{text-decoration:underline}
-.rb-related>div a:hover{border-color:currentColor}
-main.h-dvh>.rb-tabs{padding:0 16px;margin:0;position:relative;z-index:45;flex-shrink:0}
-main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
-.rb-tabs summary{cursor:pointer}
-.rb-tabs .rb-related{position:absolute;right:12px;top:100%;background:Canvas;color:CanvasText;border:1px solid #8885;border-radius:12px;padding:15px;margin:0;max-width:92vw}
-@media(max-width:550px){main.h-dvh>.rb-tabs{gap:5px 12px}main.h-dvh>.rb-tabs .rb-home{width:100%;padding-top:6px}}
-.rb-tabs,.rb-file{display:flex;align-items:center;gap:12px;font:500 14px/1.4 system-ui,sans-serif;flex-wrap:wrap}
-.rb-tabs{color:inherit;border-bottom:1px solid #85858542;margin-bottom:14px}
-.demo>.rb-tabs,.example>.rb-tabs{margin:0;padding:0 16px}
-.rb-tabs button,.rb-file button{cursor:pointer;border:0;color:inherit;background:transparent;font:inherit;padding:11px 4px;border-bottom:2px solid transparent}
-.rb-tabs button[aria-selected=true]{border-color:currentColor;font-weight:650}
-.rb-tabs button[aria-selected=false]{opacity:.68}
-.rb-tabs a{margin-left:auto;color:inherit;font-size:13px;text-decoration:none}
-.rb-tabs a:hover{text-decoration:underline}
-.rb-code{background:#172126;color:#eef4f2;border-radius:12px;overflow:hidden;min-width:0;margin:12px 0}
-.rb-code .rb-file{padding:8px 16px;border-bottom:1px solid #ffffff30}
-.rb-file select{min-width:0;max-width:100%;background:#25363e;color:white;padding:6px 9px;border:1px solid #ffffff40;border-radius:6px;font:inherit}
-.rb-file .tb-native-select{flex:1 1 14rem;min-width:0}
-.rb-file select{width:100%}
-.rb-file .tb-native-select span,.skill-command .tb-native-select span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.rb-file button{margin-left:auto;padding:6px}
-.rb-code pre{margin:0;padding:18px;background:transparent;color:inherit;white-space:pre;overflow:auto;max-height:min(65vh,680px);font:13px/1.65 ui-monospace,monospace;tab-size:4;text-align:left}
-.rb-code[hidden],.rb-away{display:none!important}
+.tb-local{margin:16px 0}.tb-local summary{cursor:pointer;font-weight:600}
+.tb-home,.tb-related{font:500 14px/1.5 system-ui,sans-serif;letter-spacing:normal}
+.tb-home{display:inline-block;color:inherit;text-decoration:none;margin:0 0 20px}
+.tb-related{margin:40px 0 10px;padding-top:22px;border-top:1px solid #7774}
+.tb-related a{color:inherit;text-decoration:none}
+.tb-related>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin-top:14px}
+.tb-related>div a{display:grid;gap:4px;border:1px solid #8885;border-radius:12px;padding:18px}
+.tb-related span{font-weight:400;opacity:.8}
+.tb-home:hover,.tb-related>a:hover{text-decoration:underline}
+.tb-related>div a:hover{border-color:currentColor}
+main.h-dvh>.tb-example-tabs{padding:0 16px;margin:0;position:relative;z-index:45;flex-shrink:0}
+main.h-dvh>.tb-example-tabs .tb-home{margin:0 auto 0 0}
+.tb-example-tabs summary{cursor:pointer}
+.tb-example-tabs .tb-related{position:absolute;right:12px;top:100%;background:Canvas;color:CanvasText;border:1px solid #8885;border-radius:12px;padding:15px;margin:0;max-width:92vw}
+@media(max-width:550px){main.h-dvh>.tb-example-tabs{gap:5px 12px}main.h-dvh>.tb-example-tabs .tb-home{width:100%;padding-top:6px}}
+.tb-example-tabs,.tb-file{display:flex;align-items:center;gap:12px;font:500 14px/1.4 system-ui,sans-serif;flex-wrap:wrap}
+.tb-example-tabs{color:inherit;border-bottom:1px solid #85858542;margin-bottom:14px}
+.demo>.tb-example-tabs,.example>.tb-example-tabs{margin:0;padding:0 16px}
+.tb-example-tabs button,.tb-file button{cursor:pointer;border:0;color:inherit;background:transparent;font:inherit;padding:11px 4px;border-bottom:2px solid transparent}
+.tb-example-tabs button[aria-selected=true]{border-color:currentColor;font-weight:650}
+.tb-example-tabs button[aria-selected=false]{opacity:.68}
+.tb-example-tabs a{margin-left:auto;color:inherit;font-size:13px;text-decoration:none}
+.tb-example-tabs a:hover{text-decoration:underline}
+.tb-code{background:#172126;color:#eef4f2;border-radius:12px;overflow:hidden;min-width:0;margin:12px 0}
+.tb-code .tb-file{padding:8px 16px;border-bottom:1px solid #ffffff30}
+.tb-file select{min-width:0;max-width:100%;background:#25363e;color:white;padding:6px 9px;border:1px solid #ffffff40;border-radius:6px;font:inherit}
+.tb-file .tb-native-select{flex:1 1 14rem;min-width:0}
+.tb-file select{width:100%}
+.tb-file .tb-native-select span,.skill-command .tb-native-select span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.tb-file button{margin-left:auto;padding:6px}
+.tb-code pre{margin:0;padding:18px;background:transparent;color:inherit;white-space:pre;overflow:auto;max-height:min(65vh,680px);font:13px/1.65 ui-monospace,monospace;tab-size:4;text-align:left}
+.tb-code[hidden],.tb-away{display:none!important}
 `;
   document.head.append(style);
   function mount(slug, preview, github, label, extra) {
     if (!preview.length) return;
-    const id = "rb-" + slug;
+    const id = "tb-" + slug;
     const bar = document.createElement("div");
-    bar.className = "rb-tabs";
+    bar.className = "tb-example-tabs";
     bar.innerHTML =
       '<div role="tablist"><button type="button" role="tab">Preview</button> <button type="button" role="tab">Code</button></div>';
     bar.firstChild.setAttribute("aria-label", label);
@@ -57,11 +58,11 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
       bar.append(a);
     }
     const panel = document.createElement("div");
-    panel.className = "rb-code";
+    panel.className = "tb-code";
     panel.id = id + "-code";
     panel.setAttribute("role", "tabpanel");
     panel.innerHTML =
-      `<div class="rb-file"><!-- source --><button type="button">Copy</button></div><pre tabindex="0"><code></code></pre>`;
+      `<div class="tb-file"><!-- source --><button type="button">Copy</button></div><pre tabindex="0"><code></code></pre>`;
     const file = panel.querySelector("select"),
       copy = panel.querySelector("button"),
       code = panel.querySelector("code");
@@ -92,7 +93,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
           if (syntax) {
             picker?.remove();
             picker = syntax.languagePicker(code, source);
-            copy.before(picker);
+            if (picker) copy.before(picker);
           } else code.textContent = source.textContent;
           code.parentElement.scrollTo(0, 0);
           copy.textContent = "Copy";
@@ -131,7 +132,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
         tab.tabIndex = index === i ? 0 : -1;
       });
       for (const el of [...preview, ...extra])
-        el.classList.toggle("rb-away", index === 1);
+        el.classList.toggle("tb-away", index === 1);
       panel.hidden = index === 0;
       if (index) load();
     }
@@ -290,11 +291,11 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
   };
   function promote(main, name) {
     const back = document.createElement("a");
-    back.className = "rb-home";
+    back.className = "tb-home";
     back.href = "/";
     back.textContent = "← Back to Topcoat Blocks";
     const related = document.createElement("div");
-    related.className = "rb-related";
+    related.className = "tb-related";
     related.innerHTML =
       '<a href="/docs?library=' + name + '">Browse docs ↗</a> · <a href="/#home">More from Topcoat Blocks ↗</a><div></div>';
     for (const app of pairings[name]) {
@@ -355,7 +356,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
       }
     }
     if (name === "prompt") {
-      const bar = main.querySelector(".rb-tabs");
+      const bar = main.querySelector(".tb-example-tabs");
       bar.prepend(back);
       const more = document.createElement("details");
       more.innerHTML = "<summary>Libraries</summary>";
@@ -403,6 +404,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     update();
   }
   const name = location.pathname.split("/")[1];
+  if (name === "foundations") return; // The gallery has its own preview and source navigation.
   const template = document.querySelector("#demo > .work");
   if (template) {
     mount(name, [template], null, document.title.split(" · ")[0], []);

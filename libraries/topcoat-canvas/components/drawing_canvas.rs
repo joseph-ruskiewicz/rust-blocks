@@ -9,7 +9,7 @@ use super::topcoat_canvas::*;
 pub async fn drawing_canvas(cx: &Cx, data: Surface) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbcanvas">
+            <section class="tb-canvas">
                 <div class="tools">
                     select(attrs: attributes! { aria-label="Tool" },
                         for tool in ["Pen", "Line", "Rectangle", "Ellipse", "Eraser"] {

@@ -9,7 +9,7 @@ use super::topcoat_query::*;
 pub async fn query_builder(cx: &Cx, data: Table) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbquery">
+            <section class="tb-query">
                 <div class="tools">
                     select(attrs: attributes! { aria-label="Column" })
                     select(attrs: attributes! { aria-label="Operator" },

@@ -91,9 +91,9 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     " in your project."
                                 </p>
                                 <p>
-                                    "For Select and Dropdown, install the GitHub build of " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> ", then add the blocks you need."
+                                    "Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> " 0.1.5 or later, then add the blocks you need."
                                 </p>
-                                <pre><code>"cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked"</code></pre>
+                                <pre><code>"cargo install topcoat-blocks-cli --locked"</code></pre>
                                 <pre>
                                     <code>
                                         "topcoat-blocks add select dropdown search_select"

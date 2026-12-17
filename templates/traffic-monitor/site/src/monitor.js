@@ -2,9 +2,9 @@
   const $ = (s) => document.querySelector(s),
     fire = (el, type, detail) =>
       el.dispatchEvent(new CustomEvent(type, { detail }));
-  const heat = $(".rbheatmap"),
-    gauge = $(".rbgauge"),
-    line = $(".rbsparkline");
+  const heat = $(".tb-heatmap"),
+    gauge = $(".tb-gauge"),
+    line = $(".tb-sparkline");
   gauge.addEventListener("gaugechange", (e) => {
     const { value, high } = e.detail;
     $("#decision").textContent =

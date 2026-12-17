@@ -49,7 +49,7 @@ body {
   cursor: pointer;
 }
 .people,
-.people .rbpresence,
+.people .tb-presence,
 .sharing,
 .task {
   display: flex;
@@ -57,7 +57,7 @@ body {
   gap: 12px;
   flex-wrap: wrap;
 }
-.people .rbpresence {
+.people .tb-presence {
   flex: 1;
   border: 0;
   background: none;
@@ -83,7 +83,7 @@ body {
 #invite,
 .tkb [data-create],
 .tkb button[type="submit"],
-.desk .rbcomments button.primary {
+.desk .tb-comments button.primary {
   background: #254eaa;
   color: white;
   border: 0;
@@ -92,7 +92,7 @@ body {
   font-size: 14px;
 }
 #invite:hover,
-.desk .rbcomments button.primary:hover,
+.desk .tb-comments button.primary:hover,
 .tkb [data-create]:hover {
   background: #183978;
 }
@@ -226,37 +226,37 @@ body {
   padding: 5px;
   border-radius: 5px;
 }
-.desk aside :is(.rbcomments, .rbactivity, .tn) {
+.desk aside :is(.tb-comments, .tb-activity, .tn) {
   border: none;
   border-radius: 0;
   color: #1b2b48;
 }
-.desk .rbcomments .tools {
+.desk .tb-comments .tools {
   padding: 6px 18px;
   background: white;
   font-size: 13px;
   color: #65748c;
 }
-.desk .rbcomments .tools strong:before {
+.desk .tb-comments .tools strong:before {
   content: "Task #";
 }
-.desk .rbcomments .tools button {
+.desk .tb-comments .tools button {
   font-size: 13px;
 }
-.desk .rbcomments button:disabled {
+.desk .tb-comments button:disabled {
   opacity: 0.6;
   cursor: default;
 }
-.desk .rbcomments .posts {
+.desk .tb-comments .posts {
   font-size: 14px;
   max-height: 300px;
 }
-.desk .rbactivity .tools {
+.desk .tb-activity .tools {
   background: #f6f7fb;
   gap: 7px;
   font-size: 14px;
 }
-.desk .rbactivity .tools strong {
+.desk .tb-activity .tools strong {
   display: none;
 }
 #count {
@@ -307,7 +307,7 @@ body {
   .mast a:last-child {
     padding: 6px;
   }
-  .people .rbpresence {
+  .people .tb-presence {
     flex-basis: 100%;
   }
   .people .tools {

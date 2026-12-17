@@ -8,7 +8,7 @@ use super::topcoat_comments::*;
 pub async fn comment_thread(cx: &Cx, data: Thread) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbcomments">
+            <section class="tb-comments">
                 <div class="tools" data-closed=(data.resolved.to_string())>
                     <strong>(&data.anchor)</strong>
                     <button type="button" data-resolve="">"Resolve"</button>

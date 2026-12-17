@@ -25,7 +25,7 @@ class Assets(HTMLParser):
         for key, path in [("css", attrs.get("href", "")), ("js", attrs.get("src", ""))]:
             if (
                 tag in ("link", "script")
-                and path.startswith("/" + name + "/")
+                and (path.startswith("/" + name + "/") or path == "/dropdowns.css")
                 and path.endswith("." + key)
             ):
                 self.files[key].append((dist / path[1:]).read_text())
@@ -44,6 +44,9 @@ for name, components in registry.items():
     # PDF needs a module worker and network access. Keep its full demo separate.
     editable = page.is_file() and name != "pdf"
     index[name] = {"summary": description, "source": code, "editable": editable}
+    if name == "foundations":
+        manifest = Path("libraries/topcoat-foundations/site/components.toml").read_text()
+        index[name]["builtins"] = re.findall(r"\[registries\.topcoat\.components\.(\w+)\]", manifest)
     if not editable:
         continue
     text = page.read_text()

@@ -68,6 +68,23 @@ const registry = {
   "forms": [
     "form_wizard"
   ],
+  "foundations": [
+    "toast",
+    "slider",
+    "input_otp",
+    "input_group",
+    "button_group",
+    "empty",
+    "item",
+    "collapsible",
+    "scroll_area",
+    "aspect_ratio",
+    "direction",
+    "typography",
+    "carousel",
+    "context_menu",
+    "menubar"
+  ],
   "gantt": [
     "gantt_chart"
   ],

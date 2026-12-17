@@ -20,11 +20,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await click(".rbagent .primary");
-    await click(".rbagent .primary");
-    assert.match(await $(".rbagent output").innerText(), /Paused/);
-    await click(".rbagent .stop");
-    assert.match(await $(".rbagent output").innerText(), /Canceled/);
+    await click(".tb-agent .primary");
+    await click(".tb-agent .primary");
+    assert.match(await $(".tb-agent output").innerText(), /Paused/);
+    await click(".tb-agent .stop");
+    assert.match(await $(".tb-agent output").innerText(), /Canceled/);
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

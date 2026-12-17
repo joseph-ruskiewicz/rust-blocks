@@ -91,6 +91,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <header><nav>
             <a class="brand" href="#home"><img src="/mark.svg" width="33" alt="">"Topcoat Blocks"</a>
             <a href="/docs">"Docs"</a>
+            <a href="/foundations">"Foundations"</a>
             <a href="/playground">"Playground"</a>
             <a href="/templates">"Templates"</a>
             <a href="#examples">"Examples"</a>
@@ -101,9 +102,10 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <main id="home">
         <section class="hero">
             <h1>"UI components for Topcoat"</h1>
-            <p>"Build Topcoat apps with 65 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/topcoat-blocks">"build an install command"</a>"."</p>
+            <p>"Build Topcoat apps with 66 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/topcoat-blocks">"build an install command"</a>"."</p>
             <div class="actions">
                 for (href, glyph, label) in [
+                    ("/foundations", iconify_icon!("lucide:layers"), "Foundations"),
                     ("/prompt", iconify_icon!("lucide:message-square"), "topcoat-prompt"),
                     ("/graph", iconify_icon!("lucide:chart-column"), "topcoat-graph"),
                     ("/grid", iconify_icon!("lucide:table-2"), "topcoat-grid"),
@@ -239,13 +241,13 @@ async fn home(cx: &Cx) -> Result<impl View> {
         examples::gallery()
         <section id="start">
         <h2>"Get started"</h2>
-        <p>"Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> " once. In a Topcoat UI app, choose from 101 editable components across 65 libraries. " <a href="/topcoat-blocks">"Build your install command"</a>"."</p>
+        <p>"Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> " once. In a Topcoat UI app, choose from 116 editable components across 66 libraries. " <a href="/topcoat-blocks">"Build your install command"</a>"."</p>
         <div class="terminal"><pre><code>"cargo install topcoat-blocks-cli --locked"</code></pre></div>
         <div class="terminal"><button id="copy">"Copy"</button><pre><code>"topcoat-blocks add data_grid bar_chart date_range_picker"</code></pre></div>
-        <p>"Open the " <a href="/docs">"component guides"</a> " for setup, examples and asset routes. Select and Dropdown require the " <a href="/topcoat-blocks">"GitHub build"</a> "."</p>
+        <p>"Open the " <a href="/docs">"component guides"</a> " for setup, examples and asset routes. Foundations requires the " <a href="/topcoat-blocks">"GitHub build"</a> "."</p>
         <details class="skills">
             <summary>"Install the Topcoat Blocks skill"</summary>
-            <p>"Install all 65 guides once for Codex, Claude Code and Antigravity CLI (agy)."</p>
+            <p>"Install all 66 guides once for Codex, Claude Code and Antigravity CLI (agy)."</p>
             <p>"The global installer links Claude Code to the shared skill. Choose a single client to install only in the current project."</p>
             <div class="skill-command" data-skill="topcoat-blocks"><code>"curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- --global"</code></div>
             <a href="/install.sh">"Inspect installer"</a>
@@ -272,6 +274,13 @@ async fn style(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "text/css")
         .body(Body::from(include_str!("../static/style.css")))?)
+}
+
+#[route(GET "./dropdowns.css")]
+async fn dropdowns(cx: &Cx) -> Result<Response> {
+    Ok(Response::builder()
+        .header("Content-Type", "text/css")
+        .body(Body::from(include_str!("../static/dropdowns.css")))?)
 }
 
 #[route(GET "./mark.svg")]

@@ -20,10 +20,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await $(".rbcart input").first().fill("2");
-    assert.match(await $(".rbcart output").innerText(), /49.00/);
-    await $(".rbcart button").first().click();
-    assert.match(await $(".rbcart output").innerText(), /13.00/);
+    await $(".tb-cart input").first().fill("2");
+    assert.match(await $(".tb-cart output").innerText(), /49.00/);
+    await $(".tb-cart button").first().click();
+    assert.match(await $(".tb-cart output").innerText(), /13.00/);
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

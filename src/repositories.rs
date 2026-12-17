@@ -23,6 +23,7 @@ pub const LINKS: &[(&str, &str)] = &[
     ("topcoat-filters", "https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-filters"),
     ("topcoat-flow", "https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-flow"),
     ("topcoat-forms", "https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-forms"),
+    ("topcoat-foundations", "https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-foundations"),
     ("topcoat-gantt", "https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-gantt"),
     ("topcoat-gauge", "https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-gauge"),
     ("topcoat-graph", "https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/libraries/topcoat-graph"),

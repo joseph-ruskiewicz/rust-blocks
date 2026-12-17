@@ -1,0 +1,19 @@
+/* Leave list boxes and forced-colors controls to the browser. */
+@media (forced-colors: none) {
+  html select:not([multiple]):is(:not([size]), [size="0"], [size="1"]),
+  html .tb-picker input {
+    appearance: none;
+    line-height: 1.4;
+    padding-inline: 12px 34px;
+    background-image:
+      linear-gradient(45deg, transparent 40%, currentColor 40% 60%, transparent 60%),
+      linear-gradient(-45deg, transparent 40%, currentColor 40% 60%, transparent 60%);
+    background-size: 6px 6px;
+    background-position: right 17px center, right 12px center;
+    background-repeat: no-repeat;
+  }
+  html select:not([multiple]):is(:not([size]), [size="0"], [size="1"]):dir(rtl),
+  html .tb-picker input:dir(rtl) {
+    background-position: left 12px center, left 17px center;
+  }
+}

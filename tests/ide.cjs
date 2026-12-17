@@ -24,11 +24,11 @@ const assert = require("node:assert/strict");
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
     assert.match(await editor.inputValue(), /remaining/);
     await editor.fill("fn main() {}");
-    if (await $(".rb-tabs").count()) {
-      await $(".rb-tabs button").filter({ hasText: "Code" }).click();
-      await $(".rb-code button:enabled").waitFor();
-      assert((await $(".rb-code code").innerText()).length > 80);
-      await $(".rb-tabs button").filter({ hasText: "Preview" }).click();
+    if (await $(".tb-example-tabs").count()) {
+      await $(".tb-example-tabs button").filter({ hasText: "Code" }).click();
+      await $(".tb-code button:enabled").waitFor();
+      assert((await $(".tb-code code").innerText()).length > 80);
+      await $(".tb-example-tabs button").filter({ hasText: "Preview" }).click();
       assert.equal(await editor.inputValue(), "fn main() {}");
     }
     await tab("changes");

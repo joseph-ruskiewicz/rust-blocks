@@ -25,18 +25,18 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     if (process.env.SHOT)
       await p.screenshot({ path: process.env.SHOT, quality: 90 });
     await click("[data-type]");
-    await $(".rbsignature input").fill("Morgan Hill");
-    if (await $(".rb-tabs").count()) {
-      await $(".rb-tabs [role=tab]").last().click();
-      await $(".rb-code button:enabled").waitFor();
-      assert.equal(await $(".rb-code option").count(), 5);
-      await $(".rb-tabs [role=tab]").first().click();
-      assert.equal(await $(".rbsignature input").inputValue(), "Morgan Hill");
+    await $(".tb-signature input").fill("Morgan Hill");
+    if (await $(".tb-example-tabs").count()) {
+      await $(".tb-example-tabs [role=tab]").last().click();
+      await $(".tb-code button:enabled").waitFor();
+      assert.equal(await $(".tb-code option").count(), 5);
+      await $(".tb-example-tabs [role=tab]").first().click();
+      assert.equal(await $(".tb-signature input").inputValue(), "Morgan Hill");
       await $('canvas[data-page="1"]').waitFor();
     }
     // Compare both stamped regions against the unmarked original after reopening.
     const pixels = () =>
-      $(".rbpdf canvas").evaluate((c) => {
+      $(".tb-pdf canvas").evaluate((c) => {
         const scale = c.width / c.getBoundingClientRect().width;
         return [105, 220].map((y) =>
           Array.from(
@@ -50,10 +50,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const original = await pixels();
     async function place(kind, y, count) {
       await click("#place-" + kind);
-      await $(".rbpdf .status")
+      await $(".tb-pdf .status")
         .getByText(/Click the page to place/)
         .waitFor();
-      await $(".rbpdf canvas").click({ position: { x: 70, y } });
+      await $(".tb-pdf canvas").click({ position: { x: 70, y } });
       await $("#tip")
         .getByText(new RegExp(count + " in document"))
         .waitFor();
@@ -61,22 +61,22 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await place("sign", 105, 1);
     await tab("photo");
     await click("[data-turn]");
-    const c = $(".rbimage canvas");
+    const c = $(".tb-image canvas");
     await c.scrollIntoViewIfNeeded();
     const b = await c.boundingBox();
     await p.mouse.move(b.x + b.width * 0.1, b.y + b.height * 0.1);
     await p.mouse.down();
     await p.mouse.move(b.x + b.width * 0.8, b.y + b.height * 0.7, { steps: 6 });
     await p.mouse.up();
-    await $(".rbimage [data-back]:enabled").waitFor();
+    await $(".tb-image [data-back]:enabled").waitFor();
     await place("photo", 220, 2);
-    await click(".rbpdf [data-undo]");
+    await click(".tb-pdf [data-undo]");
     await $("#tip")
       .getByText(/1 in document/)
       .waitFor();
     await place("photo", 220, 2);
     const download = p.waitForEvent("download");
-    await click(".rbpdf [data-save]");
+    await click(".tb-pdf [data-save]");
     const bytes = fs.readFileSync(await (await download).path());
     assert.equal(bytes.subarray(0, 4).toString(), "%PDF");
     assert(bytes.length > 5000);
@@ -95,7 +95,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await $(".tn").getByText("Saved PDF").first().waitFor();
     await tab("local");
     p.once("dialog", (d) => d.accept());
-    await $(".rbpdf").evaluate((el) =>
+    await $(".tb-pdf").evaluate((el) =>
       el.addEventListener(
         "pdfopenend",
         () => {
@@ -109,10 +109,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
       mimeType: "application/pdf",
       buffer: bytes,
     });
-    await $(".rbpdf strong").getByText("copy.pdf").waitFor();
-    await $(".rbpdf [data-undo]:disabled").waitFor();
+    await $(".tb-pdf strong").getByText("copy.pdf").waitFor();
+    await $(".tb-pdf [data-undo]:disabled").waitFor();
     await p.waitForFunction(
-      () => document.querySelector(".rbpdf").dataset.reopened === "true",
+      () => document.querySelector(".tb-pdf").dataset.reopened === "true",
     );
     const saved = await pixels();
     for (const [index, area] of saved.entries()) {

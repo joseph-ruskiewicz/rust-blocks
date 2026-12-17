@@ -8,7 +8,7 @@ use super::topcoat_popover::*;
 pub async fn action_popover(cx: &Cx, data: Popover) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbpopover">
+            <section class="tb-popover">
                 <div class="tools">
                     <strong>(data.title.clone())</strong>
                     <button type="button" class="launch" aria-expanded="false">(data.trigger)</button>

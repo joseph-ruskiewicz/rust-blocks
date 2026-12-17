@@ -20,10 +20,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await $(".rbreasoning input").fill("booking");
-    assert.equal(await $(".rbreasoning details:visible").count(), 1);
-    await click(".rbreasoning button");
-    assert(await $(".rbreasoning p").nth(1).isVisible());
+    await $(".tb-reasoning input").fill("booking");
+    assert.equal(await $(".tb-reasoning details:visible").count(), 1);
+    await click(".tb-reasoning button");
+    assert(await $(".tb-reasoning p").nth(1).isVisible());
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

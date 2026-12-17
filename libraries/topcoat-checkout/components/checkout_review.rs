@@ -9,7 +9,7 @@ use super::topcoat_checkout::*;
 pub async fn checkout_review(cx: &Cx, data: Order) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbcheckout">
+            <section class="tb-checkout">
                 <div class="tools">
                     <strong>"Sample order"</strong>
                     <output data-total=(data.subtotal.to_string())></output>

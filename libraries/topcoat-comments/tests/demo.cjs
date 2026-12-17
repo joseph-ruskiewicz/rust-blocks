@@ -17,8 +17,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await $(".rbcomments article button").nth(1).click();
-    await $(".rbcomments textarea").fill("@Lee <img>");
+    await $(".tb-comments article button").nth(1).click();
+    await $(".tb-comments textarea").fill("@Lee <img>");
     await click("[data-post]");
     assert.equal(await $(".posts article").count(), 3);
     assert.equal(await $(".posts img").count(), 0);
@@ -26,9 +26,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await $(".posts button").first().click();
     assert.match(await $(".posts button").first().innerText(), /1/);
     await click("[data-resolve]");
-    assert(await $(".rbcomments textarea").isDisabled());
+    assert(await $(".tb-comments textarea").isDisabled());
     await click("[data-resolve]");
-    await $(".rbcomments").evaluate((n) =>
+    await $(".tb-comments").evaluate((n) =>
       n.dispatchEvent(new CustomEvent("commentselect", { detail: "Other" })),
     );
     assert.equal(await $(".posts article").count(), 0);

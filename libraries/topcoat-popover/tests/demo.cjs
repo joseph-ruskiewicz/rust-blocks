@@ -20,17 +20,17 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    const launch = $(".rbpopover .launch"),
-      panel = $(".rbpopover .panel");
+    const launch = $(".tb-popover .launch"),
+      panel = $(".tb-popover .panel");
     await launch.click();
     await panel.waitFor();
     await p.keyboard.press("Escape");
     await panel.waitFor({ state: "hidden" });
     await launch.click();
-    await click(".rbpopover .primary");
+    await click(".tb-popover .primary");
     await p.waitForFunction(
       () =>
-        document.querySelector(".rbpopover output").textContent ===
+        document.querySelector(".tb-popover output").textContent ===
         "View seats",
     );
     assert.equal(await launch.getAttribute("aria-expanded"), "false");

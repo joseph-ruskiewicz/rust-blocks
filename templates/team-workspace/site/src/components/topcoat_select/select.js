@@ -151,7 +151,7 @@ function mountSearchSelect(root, compact = false) {
 // The deferred block script mounts the server-rendered controls.
 // The code viewer imports this file as a module and mounts controls on demand.
 if (document.currentScript)
-  document.querySelectorAll(".rbselect").forEach(root => mountSearchSelect(root));
+  document.querySelectorAll(".tb-select").forEach(root => mountSearchSelect(root));
 
 function mountDropdown(root) {
   const summary = root.querySelector("summary");

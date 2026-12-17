@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="/book.css" />
     <script defer src="/registry.js"></script>
     <script defer src="/book.js"></script>
+    <link rel="stylesheet" href="/dropdowns.css" />
   </head>
   <body>
     <header>
@@ -24,6 +25,7 @@
     </header>
     <main>
       <aside>
+        <a href="/foundations" class="foundation-link">Foundations</a>
         <label for="search">Library index</label
         ><input
           type="search"
@@ -48,7 +50,7 @@
             ><a href="/topcoat-blocks">Install builder ↗</a>
           </div>
           <h2>Install</h2>
-          <p>Install <a href="https://crates.io/crates/topcoat-blocks-cli">topcoat-blocks-cli</a> once with <code>cargo install topcoat-blocks-cli --locked</code>. For Select and Dropdown, use the <a href="/topcoat-blocks">GitHub build</a>.</p>
+          <p>Install <a href="https://crates.io/crates/topcoat-blocks-cli">topcoat-blocks-cli</a> once with <code>cargo install topcoat-blocks-cli --locked</code>. For Foundations, use the <a href="/topcoat-blocks">GitHub build</a>.</p>
           <div class="row">
             <!-- method --><button id="copy">Copy commands</button>
           </div>
@@ -118,8 +120,8 @@
             <p>
               Load the exported stylesheet after your component CSS. It defines
               shared color and radius variables and styles common controls
-              inside a wrapper with class <code>rb-theme</code>. Charts and
-              custom graphics can use <code>var(--rb-accent)</code> directly.
+              inside a wrapper with class <code>topcoat-theme</code>. Charts and
+              custom graphics can use <code>var(--topcoat-accent)</code> directly.
             </p>
             <pre id="tokens"></pre>
           </details>

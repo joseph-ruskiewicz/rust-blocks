@@ -1,4 +1,4 @@
-.rbreport {
+.tb-report {
   color: #162f34;
   font: 15px/1.45 system-ui;
   font-variant-numeric: tabular-nums;
@@ -8,10 +8,10 @@
   overflow: hidden;
   min-width: 0;
 }
-.rbreport [hidden] {
+.tb-report [hidden] {
   display: none !important;
 }
-.rbreport .tools {
+.tb-report .tools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -19,11 +19,11 @@
   padding: 16px;
   background: #eaf3f1;
 }
-.rbreport .tools strong {
+.tb-report .tools strong {
   margin-right: auto;
 }
-.rbreport button,
-.rbreport select {
+.tb-report button,
+.tb-report select {
   font: inherit;
   background: white;
   padding: 6px 11px;
@@ -32,44 +32,44 @@
   color: #123e40;
   cursor: pointer;
 }
-.rbreport button:hover {
+.tb-report button:hover {
   background: #dcf5ee;
 }
-.rbreport button.primary {
+.tb-report button.primary {
   background: #07574f;
   color: white;
 }
-.rbreport table {
+.tb-report table {
   width: 100%;
   border-collapse: collapse;
 }
-.rbreport :is(th, td) {
+.tb-report :is(th, td) {
   text-align: right;
   padding: 10px;
   border-bottom: 1px solid #dde8e4;
 }
-.rbreport tr > :first-child {
+.tb-report tr > :first-child {
   text-align: left;
 }
-.rbreport th {
+.tb-report th {
   font-weight: 600;
 }
-.rbreport .scroll {
+.tb-report .scroll {
   overflow: auto;
 }
-.rbreport input {
+.tb-report input {
   width: 54px;
   border: 1px solid #b3c8c5;
   background: white;
   padding: 5px;
 }
-.rbreport .sheets {
+.tb-report .sheets {
   padding: 20px;
   background: #dde5e5;
   max-height: 460px;
   overflow: auto;
 }
-.rbreport .sheet {
+.tb-report .sheet {
   box-sizing: border-box;
   margin: 0 auto 18px;
   padding: 5%;
@@ -81,27 +81,27 @@
   box-shadow: 0 3px 12px #112f361c;
   overflow-wrap: anywhere;
 }
-.rbreport .letter .sheet {
+.tb-report .letter .sheet {
   aspect-ratio: 8.5/11;
 }
-.rbreport .wide .sheet {
+.tb-report .wide .sheet {
   width: min(100%, 730px);
   aspect-ratio: 297/210;
 }
-.rbreport .wide.letter .sheet {
+.tb-report .wide.letter .sheet {
   aspect-ratio: 11/8.5;
 }
-.rbreport .sheet h3 {
+.tb-report .sheet h3 {
   font: 600 27px Georgia;
   margin: 0 0 20px;
   padding-bottom: 12px;
   border-bottom: 3px solid #06756a;
 }
-.rbreport .sheet > div {
+.tb-report .sheet > div {
   margin-top: auto;
   padding-top: 25px;
   font-size: 13px;
 }
-.rbreport .sheet span {
+.tb-report .sheet span {
   float: right;
 }

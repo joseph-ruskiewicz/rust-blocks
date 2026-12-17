@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbsignature").forEach((root) => {
+document.querySelectorAll(".tb-signature").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

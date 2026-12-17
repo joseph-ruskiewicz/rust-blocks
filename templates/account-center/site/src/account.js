@@ -4,8 +4,8 @@
       el.dispatchEvent(new CustomEvent(type, { detail }));
   const prefs = $("#prefs"),
     label = $("#saved"),
-    account = $(".rbauth"),
-    check = $(".rbonboarding"),
+    account = $(".tb-auth"),
+    check = $(".tb-onboarding"),
     steps = check.querySelectorAll("input");
   const lock = () => {
     const locked = account.querySelector("[data-logout]").hidden;
@@ -14,11 +14,11 @@
     label.textContent = locked
       ? "Settings are locked. Nothing leaves this tab."
       : "Preview active. Save preferences to update the workspace.";
-    if (locked) fire($(".rbsettings"), "settingsreset");
+    if (locked) fire($(".tb-settings"), "settingsreset");
   };
   account.addEventListener("click", lock);
   lock();
-  $(".rbsettings").addEventListener("settingssave", (e) => {
+  $(".tb-settings").addEventListener("settingssave", (e) => {
     const { name, digest, theme } = e.detail;
     $("#name").textContent = $("#team").textContent = name;
     $("#initial").textContent = name.slice(0, 1).toUpperCase();

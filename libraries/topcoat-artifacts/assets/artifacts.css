@@ -1,4 +1,4 @@
-.rbartifacts {
+.tb-artifacts {
   color: #162f34;
   font: 15px/1.45 system-ui;
   font-variant-numeric: tabular-nums;
@@ -8,10 +8,10 @@
   overflow: hidden;
   min-width: 0;
 }
-.rbartifacts [hidden] {
+.tb-artifacts [hidden] {
   display: none !important;
 }
-.rbartifacts .tools {
+.tb-artifacts .tools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -19,11 +19,11 @@
   padding: 16px;
   background: #eaf3f1;
 }
-.rbartifacts .tools strong {
+.tb-artifacts .tools strong {
   margin-right: auto;
 }
-.rbartifacts button,
-.rbartifacts select {
+.tb-artifacts button,
+.tb-artifacts select {
   font: inherit;
   background: white;
   padding: 6px 11px;
@@ -32,41 +32,41 @@
   color: #123e40;
   cursor: pointer;
 }
-.rbartifacts button:hover {
+.tb-artifacts button:hover {
   background: #dcf5ee;
 }
-.rbartifacts button.primary {
+.tb-artifacts button.primary {
   background: #07574f;
   color: white;
 }
-.rbartifacts table {
+.tb-artifacts table {
   width: 100%;
   border-collapse: collapse;
 }
-.rbartifacts :is(th, td) {
+.tb-artifacts :is(th, td) {
   text-align: right;
   padding: 10px;
   border-bottom: 1px solid #dde8e4;
 }
-.rbartifacts tr > :first-child {
+.tb-artifacts tr > :first-child {
   text-align: left;
 }
-.rbartifacts th {
+.tb-artifacts th {
   font-weight: 600;
 }
-.rbartifacts .scroll {
+.tb-artifacts .scroll {
   overflow: auto;
 }
-.rbartifacts .sheets {
+.tb-artifacts .sheets {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
 }
-.rbartifacts pre {
+.tb-artifacts pre {
   padding: 18px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.rbartifacts pre.old {
+.tb-artifacts pre.old {
   border-left: 4px solid #cf7b34;
   opacity: 0.8;
 }

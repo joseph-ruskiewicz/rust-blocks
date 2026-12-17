@@ -9,7 +9,7 @@ use super::topcoat_databuilder::*;
 pub async fn data_builder(cx: &Cx, data: Dataset) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbdatabuilder">
+            <section class="tb-databuilder">
                 <div class="tools">
                     <label>
                         "Rows "

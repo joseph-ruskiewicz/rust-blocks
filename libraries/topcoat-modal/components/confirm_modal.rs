@@ -8,7 +8,7 @@ use super::topcoat_modal::*;
 pub async fn confirm_modal(cx: &Cx, data: Modal) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbmodal">
+            <section class="tb-modal">
                 <div class="tools">
                     <strong>(data.title.clone())</strong>
                     <button type="button" class="launch" aria-expanded="false">(data.trigger)</button>

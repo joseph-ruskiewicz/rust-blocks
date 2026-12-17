@@ -5,20 +5,20 @@
     "spark_line"
   ],
   "hashes": {
-    "heat_map.rs": "0c22f6288cc0daa918cb19ab50665c9c2fa8796b7f5fc8b08f476920a6859e21",
-    "radial_gauge.rs": "c643b2ba8e110c542281d52886abc3723515776e3b0be9b5c0724094538ae779",
-    "spark_line.rs": "703dcd688965aa8e717c1b03391436ec89b51acb1cefe06c74277156bd6d8f88",
+    "heat_map.rs": "3cc84c3df1a4129d5e71480722272ca467736b028446f6ade18de5d965760437",
+    "radial_gauge.rs": "ed3d8bef959156e51380abc6d553b987b2f1f0fb0ad6fd84568e9beea8569dbe",
+    "spark_line.rs": "552677c196e742466373faa20f47104e3855c4207b43dbfa78d2622619e0cfa2",
     "topcoat_gauge/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
-    "topcoat_gauge/gauge.css": "486dd84efef7c57d50a107f77c06e705ddc5cb414dbf58cf3a175c9bc8b084aa",
-    "topcoat_gauge/gauge.js": "c8e110f86ea6cdbb045f83feae5b09601d750f2f49d5832a6f4c304cafc808ef",
+    "topcoat_gauge/gauge.css": "804d1a25b528469aa9d4333a22bd8982f52b972920bba2fd85b1615943b0fbfe",
+    "topcoat_gauge/gauge.js": "6fd3466ed3ee403a878abd5747333dbdc51f62d3626f0a76404cee6247222b84",
     "topcoat_gauge/mod.rs": "1142be492f981a55b2ef3ca99dc2b6e6e36220d52c6af98bb62a910c0e8e6fc7",
     "topcoat_heatmap/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
-    "topcoat_heatmap/heatmap.css": "a38f183cf37aac73eb516d232813af75a6cec62bd7f01f0879e91624f6d0c3ad",
-    "topcoat_heatmap/heatmap.js": "d4a82d97fe6a91a39b06c97d7443f24a1c4c8168b8dd7e9e3473762fc12de4a6",
+    "topcoat_heatmap/heatmap.css": "65440452b86acb10c3e996f0b05059ccdfc0dab2d84ffbd72e4b803b77382e94",
+    "topcoat_heatmap/heatmap.js": "ff37c75c76022792b6cd1c149db0022086827ebad9e380a0418b764b3ad88378",
     "topcoat_heatmap/mod.rs": "f417c8405675b6d472d851184decb3634c9d69d29b31ef655bd6210390fdb350",
     "topcoat_sparkline/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
     "topcoat_sparkline/mod.rs": "7b3c6b42159f96b956f2fec3295d0205c6f3f5e199f8218d5f7c9f5800832c0d",
-    "topcoat_sparkline/sparkline.css": "5d39705176f433aef1145af8a29d83c7da93f96cd2585e558141ad24fc2afc4f",
-    "topcoat_sparkline/sparkline.js": "0da198281e6c5c64d9fdd5a49bc385a79958bead3402d867e655cc2df77f8ac9"
+    "topcoat_sparkline/sparkline.css": "090423d120d36d724d48a3d23b899204661c8436d6462a86bd6e4f615ca378f0",
+    "topcoat_sparkline/sparkline.js": "083b46b5a83cb9199d2449d9e535fea19d30c930f27cef6ddfdc2ac4965b56b0"
   }
 }

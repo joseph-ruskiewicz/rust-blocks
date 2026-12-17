@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbpresence").forEach((root) => {
+document.querySelectorAll(".tb-presence").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);
@@ -17,7 +17,7 @@ document.querySelectorAll(".rbpresence").forEach((root) => {
     room = $(".tools").dataset.room;
   const channel =
     !root.hasAttribute("data-remote") && typeof BroadcastChannel !== "undefined"
-      ? new BroadcastChannel("rb-presence:" + room)
+      ? new BroadcastChannel("tb-presence:" + room)
       : null;
   let online = true,
     x = null,
@@ -73,7 +73,7 @@ document.querySelectorAll(".rbpresence").forEach((root) => {
     const old = peers.get(p.id);
     if (!old && peers.size >= 48) return;
     const cursor = old?.cursor || el(surface, "div");
-    cursor.className = "rb-peer";
+    cursor.className = "tb-peer";
     cursor.textContent = p.name;
     cursor.style.backgroundColor = color(p.id);
     cursor.hidden = ![p.x, p.y].every(

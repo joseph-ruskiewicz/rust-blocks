@@ -21,9 +21,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
     assert.equal(await $(".events article").count(), 4);
-    await $(".rbactivity select").first().selectOption("Maya");
+    await $(".tb-activity select").first().selectOption("Maya");
     assert.equal(await $(".events article").count(), 2);
-    await $(".rbactivity select").last().selectOption("Moved");
+    await $(".tb-activity select").last().selectOption("Moved");
     assert(await $("[data-export]").isDisabled());
     const event = {
       id: "new",
@@ -32,7 +32,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
       target: "<b>Cover</b>",
       time: Date.now(),
     };
-    await $(".rbactivity").evaluate((n, detail) => {
+    await $(".tb-activity").evaluate((n, detail) => {
       for (let i = 0; i < 2; i++)
         n.dispatchEvent(new CustomEvent("activityadd", { detail }));
     }, event);

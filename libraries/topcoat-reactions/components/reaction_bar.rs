@@ -8,7 +8,7 @@ use super::topcoat_reactions::*;
 pub async fn reaction_bar(cx: &Cx, data: Reactions) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbreactions">
+            <section class="tb-reactions">
                 <div class="tools" role="group" aria-label="Reactions">
                     for (label, count, on) in data.counts.iter() {
                         <button type="button" aria-pressed=(on.to_string())>

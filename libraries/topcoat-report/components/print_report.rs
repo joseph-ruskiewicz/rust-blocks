@@ -9,7 +9,7 @@ use super::topcoat_report::*;
 pub async fn print_report(cx: &Cx, data: Report) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbreport">
+            <section class="tb-report">
                 <div class="tools">
                     <strong>"Print layout"</strong>
                     select(attrs: attributes! { aria-label="Paper size" },

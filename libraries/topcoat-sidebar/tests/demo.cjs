@@ -20,10 +20,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await click(".rbsidebar nav button:nth-child(2)");
-    await click(".rbsidebar .tools button");
-    assert.equal(await $(".rbsidebar h2").innerText(), "Inbox");
-    assert(!(await $(".rbsidebar nav span").first().isVisible()));
+    await click(".tb-sidebar nav button:nth-child(2)");
+    await click(".tb-sidebar .tools button");
+    assert.equal(await $(".tb-sidebar h2").innerText(), "Inbox");
+    assert(!(await $(".tb-sidebar nav span").first().isVisible()));
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

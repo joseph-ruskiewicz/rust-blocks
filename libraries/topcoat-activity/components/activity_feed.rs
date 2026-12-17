@@ -9,7 +9,7 @@ use super::topcoat_activity::*;
 pub async fn activity_feed(cx: &Cx, data: Feed) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbactivity">
+            <section class="tb-activity">
                 <div class="tools">
                     <strong>"Activity"</strong>
                     select(attrs: attributes! { aria-label="Person" },

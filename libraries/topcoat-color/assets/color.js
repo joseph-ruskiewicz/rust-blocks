@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbcolor").forEach((root) => {
+document.querySelectorAll(".tb-color").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

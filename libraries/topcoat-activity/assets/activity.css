@@ -1,4 +1,4 @@
-.rbactivity {
+.tb-activity {
   color: #162f34;
   font: 15px/1.45 system-ui;
   font-variant-numeric: tabular-nums;
@@ -8,10 +8,10 @@
   overflow: hidden;
   min-width: 0;
 }
-.rbactivity [hidden] {
+.tb-activity [hidden] {
   display: none !important;
 }
-.rbactivity .tools {
+.tb-activity .tools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -19,11 +19,11 @@
   padding: 16px;
   background: #eaf3f1;
 }
-.rbactivity .tools strong {
+.tb-activity .tools strong {
   margin-right: auto;
 }
-.rbactivity button,
-.rbactivity select {
+.tb-activity button,
+.tb-activity select {
   font: inherit;
   background: white;
   padding: 6px 11px;
@@ -32,53 +32,53 @@
   color: #123e40;
   cursor: pointer;
 }
-.rbactivity button:hover {
+.tb-activity button:hover {
   background: #dcf5ee;
 }
-.rbactivity button.primary {
+.tb-activity button.primary {
   background: #07574f;
   color: white;
 }
-.rbactivity table {
+.tb-activity table {
   width: 100%;
   border-collapse: collapse;
 }
-.rbactivity :is(th, td) {
+.tb-activity :is(th, td) {
   text-align: right;
   padding: 10px;
   border-bottom: 1px solid #dde8e4;
 }
-.rbactivity tr > :first-child {
+.tb-activity tr > :first-child {
   text-align: left;
 }
-.rbactivity th {
+.tb-activity th {
   font-weight: 600;
 }
-.rbactivity .scroll {
+.tb-activity .scroll {
   overflow: auto;
 }
-.rbactivity select {
+.tb-activity select {
   max-width: 100%;
 }
-.rbactivity .events {
+.tb-activity .events {
   padding: 0 20px;
   max-height: 430px;
   overflow: auto;
 }
-.rbactivity article {
+.tb-activity article {
   display: flex;
   gap: 12px;
   align-items: center;
   padding: 13px 0;
   border-bottom: 1px solid #e7eeec;
 }
-.rbactivity h3 {
+.tb-activity h3 {
   font-size: 13px;
   color: #476766;
   margin: 18px 0 0;
   font-weight: 600;
 }
-.rbactivity article span {
+.tb-activity article span {
   background: #daeee9;
   color: #12594d;
   width: 34px;
@@ -90,23 +90,23 @@
   border-radius: 50%;
   flex: none;
 }
-.rbactivity article div {
+.tb-activity article div {
   overflow-wrap: anywhere;
 }
-.rbactivity time {
+.tb-activity time {
   margin-left: auto;
   font-size: 12px;
   color: #557373;
   white-space: nowrap;
 }
-.rbactivity output {
+.tb-activity output {
   display: block;
   padding: 15px 20px;
   font-size: 13px;
 }
-.rbactivity p {
+.tb-activity p {
   padding: 15px 0;
 }
-.rbactivity article strong {
+.tb-activity article strong {
   font-weight: 550;
 }

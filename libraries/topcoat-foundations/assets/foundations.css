@@ -1,0 +1,60 @@
+:where(.tf-toast,.tf-button_group,.tf-context_menu,.tf-menubar,.tf-carousel,.tf-item,.tf-empty,.tf-input_group,.tf-input_otp,.tf-scroll_area,.tf-collapsible,.tf-typography) {
+  --tf-line:color-mix(in srgb,currentColor 22%,transparent);
+  --tf-soft:color-mix(in srgb,currentColor 7%,transparent);
+  --tf-bg:var(--background,Canvas);
+  box-sizing:border-box;
+}
+:is(.tf-toast,.tf-button_group,.tf-menubar,.tf-context_menu,.tf-carousel [data-controls],.tf-input_group) button {
+  font:inherit; color:inherit; cursor:pointer; background:transparent;
+  border:1px solid var(--tf-line); border-radius:.5rem; padding:.45rem .8rem;
+}
+:is(.tf-toast,.tf-button_group,.tf-menubar,.tf-context_menu,.tf-carousel [data-controls],.tf-input_group) button:is(:hover,:focus-visible,[aria-pressed=true],[aria-expanded=true]) {background:var(--tf-soft)}
+.tf-toast [role=status]>div:not([hidden]) {
+  position:fixed; inset:auto 1rem 1rem auto; z-index:100;
+  background:var(--tf-bg); border:1px solid var(--tf-line); border-radius:.75rem;
+  padding:.8rem; display:flex; align-items:center; gap:1rem; box-shadow:0 6px 30px #0002;
+  max-width:calc(100vw - 2rem);
+}
+.tf-slider {display:grid; grid-template-columns:1fr auto; gap:.6rem; width:100%}
+.tf-range {grid-column:1/-1; width:100%; margin:0; accent-color:currentColor}
+.tf-input_otp {
+  max-width:100%; font:1.2rem monospace; letter-spacing:.5em; text-align:center;
+  border:1px solid var(--tf-line); padding:.6rem; border-radius:.5rem; background:transparent; color:inherit;
+}
+.tf-button_group,.tf-input_group,.tf-menubar {
+  display:inline-flex; align-items:stretch; border:1px solid var(--tf-line); border-radius:.55rem;
+  max-width:100%;
+}
+:is(.tf-button_group,.tf-input_group,.tf-menubar) button {border:0; border-radius:0}
+.tf-button_group > button+button {border-inline-start:1px solid var(--tf-line)}
+.tf-input_group > span {padding:.55rem; background:var(--tf-soft)}
+.tf-input_group > input {width:100%; min-width:0; padding-inline:.55rem; border:0; background:transparent; color:inherit}
+.tf-input_group:focus-within {outline:2px solid currentColor}
+.tf-empty,.tf-item,.tf-scroll_area {width:100%; padding:1rem; border:1px solid var(--tf-line); border-radius:.7rem}
+.tf-empty {text-align:center; border-style:dashed}
+.tf-item {display:flex; justify-content:space-between; align-items:center; gap:1rem}
+:is(.tf-empty,.tf-item) p {margin:.2rem 0; font-size:.92em; opacity:.8}
+.tf-scroll_area {max-height:var(--scroll-height,10rem); overflow:auto; scrollbar-width:thin; scrollbar-color:currentColor transparent}
+.tf-collapsible {width:100%; border-block-end:1px solid var(--tf-line); padding-block:.6rem}
+.tf-collapsible summary {cursor:pointer; font-weight:600}
+.tf-collapsible[open] summary {margin-block-end:.75rem}
+.tf-aspect_ratio {width:100%; overflow:hidden}
+.tf-aspect_ratio > :is(img,video,iframe) {width:100%; height:100%; object-fit:cover}
+.tf-direction {width:100%; text-align:start}
+.tf-typography {line-height:1.65; max-width:65ch}
+.tf-typography :is(h1,h2,h3,h4) {font-weight:650; line-height:1.2; margin-block:0 .5em; letter-spacing:-.025em}
+.tf-typography h1 {font-size:2em}
+.tf-typography h2 {font-size:1.6em}
+.tf-typography h3 {font-size:1.25em}
+.tf-typography code {background:var(--tf-soft); padding:.15em .35em; border-radius:.25em}
+.tf-typography a {text-decoration:underline}
+.tf-typography blockquote {padding-inline-start:1em; border-inline-start:3px solid var(--tf-line)}
+.tf-carousel {width:100%}
+.tf-carousel [data-slides] > [hidden] {display:none!important}
+.tf-carousel [data-controls]:not([hidden]) {display:flex; align-items:center; justify-content:space-between; margin-top:.75rem}
+:is(.tf-menubar,.tf-context_menu) [role=menu] {
+  position:fixed; inset:auto; margin:0; color:inherit; background:var(--tf-bg);
+  max-height:min(70vh,25rem); overflow:auto; min-width:9rem; padding:.25rem;
+  border:1px solid var(--tf-line); border-radius:.6rem; box-shadow:0 5px 24px #0002;
+}
+:is(.tf-menubar,.tf-context_menu) [role=menu] button {display:block; width:100%; text-align:start; border:0; border-radius:.35rem}

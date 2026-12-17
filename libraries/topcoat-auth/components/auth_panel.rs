@@ -8,7 +8,7 @@ use super::topcoat_auth::*;
 pub async fn auth_panel(cx: &Cx, data: Providers) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbauth">
+            <section class="tb-auth">
                 <div class="tools" data-preview=(data.preview.to_string())>
                     <strong>"Account"</strong>
                     if data.preview {

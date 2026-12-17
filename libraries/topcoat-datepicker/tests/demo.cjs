@@ -21,15 +21,15 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
     await $(".presets button").last().click();
-    const d = $(".rbdatepicker input");
+    const d = $(".tb-datepicker input");
     await d.nth(0).fill("2026-12-31");
     await d.nth(1).fill("2027-01-03");
-    assert.match(await $(".rbdatepicker output").innerText(), /Unavailable/);
+    assert.match(await $(".tb-datepicker output").innerText(), /Unavailable/);
     await d.nth(0).fill("2027-01-04");
-    assert.match(await $(".rbdatepicker output").innerText(), /End/);
+    assert.match(await $(".tb-datepicker output").innerText(), /End/);
     await d.nth(1).fill("2027-01-05");
-    await $(".rbdatepicker select").last().selectOption("fr-FR");
-    assert.match(await $(".rbdatepicker output").innerText(), /janvier/);
+    await $(".tb-datepicker select").last().selectOption("fr-FR");
+    assert.match(await $(".tb-datepicker output").innerText(), /janvier/);
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

@@ -20,13 +20,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await $(".rbsparkline .chart").press("Home");
-    assert.match(await $(".rbsparkline output").innerText(), /32/);
-    await $(".rbsparkline").evaluate((n) =>
+    await $(".tb-sparkline .chart").press("Home");
+    assert.match(await $(".tb-sparkline output").innerText(), /32/);
+    await $(".tb-sparkline").evaluate((n) =>
       n.dispatchEvent(new CustomEvent("sparkdata", { detail: [-4, -4] })),
     );
     assert.match(await $(".limits").innerText(), /Change 0/);
-    await $(".rbsparkline input").uncheck();
+    await $(".tb-sparkline input").uncheck();
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

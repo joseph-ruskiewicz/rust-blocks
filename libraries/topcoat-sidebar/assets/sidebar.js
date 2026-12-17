@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbsidebar").forEach((root) => {
+document.querySelectorAll(".tb-sidebar").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

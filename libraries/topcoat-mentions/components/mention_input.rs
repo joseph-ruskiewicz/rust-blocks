@@ -8,7 +8,7 @@ use super::topcoat_mentions::*;
 pub async fn mention_input(cx: &Cx, data: Directory) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbmentions">
+            <section class="tb-mentions">
                 <div class="tools">
                     <strong>"New comment"</strong>
                     <span>"Type @ to mention a teammate"</span>

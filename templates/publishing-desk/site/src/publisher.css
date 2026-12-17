@@ -107,14 +107,14 @@ body {
 .mast {
   background: #1a3244;
 }
-.work .rbslides .stage {
+.work .tb-slides .stage {
   padding: 26px;
   min-height: 225px;
 }
-.work .rbslides .stage h2 {
+.work .tb-slides .stage h2 {
   font-size: 33px;
 }
-.work .rbslides img {
+.work .tb-slides img {
   margin: 12px auto 0;
   display: block;
   max-width: 100%;
@@ -123,22 +123,22 @@ body {
 .work .bar b {
   margin-right: auto;
 }
-.work .rbcanvas canvas {
+.work .tb-canvas canvas {
   max-height: 195px;
 }
-.work .rbmarkdown .reading {
+.work .tb-markdown .reading {
   display: block;
 }
-.work .rbmarkdown nav {
+.work .tb-markdown nav {
   flex-direction: row;
   flex-wrap: wrap;
 }
-.work .rbmarkdown article {
+.work .tb-markdown article {
   max-height: 530px;
 }
-.work .rbslides:fullscreen .stage {
+.work .tb-slides:fullscreen .stage {
   min-height: 80vh;
 }
-.work .rbslides:fullscreen img {
+.work .tb-slides:fullscreen img {
   max-height: 45vh;
 }

@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbheatmap").forEach((root) => {
+document.querySelectorAll(".tb-heatmap").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);
@@ -18,8 +18,10 @@ document.querySelectorAll(".rbheatmap").forEach((root) => {
       column = $("thead tr").children[b.parentElement.cellIndex].textContent,
       value = values[i],
       t = low === high ? 0.5 : (value - low) / (high - low);
-    b.style.background = "hsl(171,55%," + (95 - t * 74) + "%)";
-    b.style.color = t > 0.58 ? "white" : "#092f2c";
+    const lightness = 95 - t * 74;
+    b.style.background = "hsl(171,55%," + lightness + "%)";
+    // At this hue and saturation, black reaches 4.5:1 at 33% lightness.
+    b.style.color = lightness < 33 ? "white" : "black";
     b.setAttribute("aria-label", [row, column, value].join(" "));
     b.setAttribute("aria-pressed", "false");
     b.onclick = () => {

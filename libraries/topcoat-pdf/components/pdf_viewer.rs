@@ -9,7 +9,7 @@ use super::topcoat_pdf::*;
 pub async fn pdf_viewer(cx: &Cx, data: Document) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbpdf">
+            <section class="tb-pdf">
                 <div class="tools">
                     <strong data-source=(data.url)>(data.title)</strong>
                     <label class="open">

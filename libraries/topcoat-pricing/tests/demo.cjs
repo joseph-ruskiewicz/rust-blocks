@@ -20,9 +20,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await $(".rbpricing input").check();
-    await $(".rbpricing button").nth(1).click();
-    assert.match(await $(".rbpricing output").innerText(), /240.00/);
+    await $(".tb-pricing input").check();
+    await $(".tb-pricing button").nth(1).click();
+    assert.match(await $(".tb-pricing output").innerText(), /240.00/);
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

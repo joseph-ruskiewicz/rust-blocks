@@ -7,7 +7,7 @@ use super::topcoat_presence::*;
 #[component]
 pub async fn presence_bar(cx: &Cx, data: Room) -> Result<impl View> {
     Ok(view! {
-        <section class="rbpresence">
+        <section class="tb-presence">
             <div class="tools" data-room=(&data.name)>
                 <strong>(&data.name)</strong>
                 <label>

@@ -20,7 +20,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    const field = $(".rbmentions textarea");
+    const field = $(".tb-mentions textarea");
     await field.fill("Hi @al");
     await field.press("ArrowDown");
     await field.press("Enter");

@@ -121,7 +121,7 @@ body {
 .summary p {
   margin-top: 6px;
 }
-.work .rbgauge .dial {
+.work .tb-gauge .dial {
   width: 190px;
 }
 .work h1 {

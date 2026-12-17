@@ -13,6 +13,13 @@ const base = process.argv[2] || "https://topcoat-blocks.dev";
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     p.setDefaultTimeout(10000);
+    async function checkChevron(input) {
+      const inset = await input.evaluate(el => {
+        const css = getComputedStyle(el);
+        return [css.paddingInlineEnd, css.backgroundPosition.includes("12px"), css.backgroundImage !== "none"];
+      });
+      assert.deepEqual(inset, ["34px", true, true]);
+    }
     async function choose(input, query) {
       await input.click();
       await input.fill(query);
@@ -20,16 +27,18 @@ const base = process.argv[2] || "https://topcoat-blocks.dev";
       assert.equal(await input.getAttribute("aria-expanded"), "false", query);
     }
     async function verify(root, label) {
-      const tabs = root.locator(".rb-tabs [role=tab]");
+      const tabs = root.locator(".tb-example-tabs [role=tab]");
       assert.equal(await tabs.count(), 2, label);
       await tabs.first().press("ArrowRight");
-      const code = root.locator(".rb-code code");
-      const copy = root.locator(".rb-code button");
-      await root.locator(".rb-code button:enabled").waitFor();
+      const code = root.locator(".tb-code code");
+      const copy = root.locator(".tb-code button");
+      await root.locator(".tb-code button:enabled").waitFor();
       const file = root.getByLabel("Source file", { exact: true });
       const language = root.getByLabel("Highlight language", { exact: true });
+      await checkChevron(file);
       await file.click();
-      const titles = await root.locator(".rb-source").getByRole("option").allTextContents();
+      await checkChevron(file);
+      const titles = await root.locator(".tb-source").getByRole("option").allTextContents();
       assert(titles.length > 0, label);
       await file.press("Escape");
       for (const title of titles) {
@@ -40,12 +49,19 @@ const base = process.argv[2] || "https://topcoat-blocks.dev";
           assert.equal(await language.inputValue(), "Auto (Plain text)");
           assert.equal(await code.locator("span").count(), 0);
           const original = await code.textContent();
+          await language.click();
+          const bounds = await root.getByRole("listbox").boundingBox();
+          assert(bounds.x >= 0 && bounds.x + bounds.width <= p.viewportSize().width);
+          await language.fill(".ts");
+          await language.press("Enter");
+          assert.equal(await language.inputValue(), "TypeScript");
           await choose(language, "js");
           assert.equal(await code.textContent(), original);
-          assert(await code.locator(".rb-number").count() > 0);
+          assert(await code.locator(".tb-number").count() > 0);
           await choose(language, "auto");
           continue;
         }
+        assert.equal(await language.count(), 0, title);
         assert(await code.evaluate(el => {
           const base = getComputedStyle(el).color;
           return Array.from(el.querySelectorAll("span")).some(
@@ -61,18 +77,11 @@ const base = process.argv[2] || "https://topcoat-blocks.dev";
         await file.press("ArrowDown");
         await file.press("Enter");
         assert.equal(await file.inputValue(), "assets/sheet.js");
-        await language.click();
-        const bounds = await root.getByRole("listbox").boundingBox();
-        assert(bounds.x >= 0 && bounds.x + bounds.width <= p.viewportSize().width);
-        await language.fill(".ts");
-        await language.press("Enter");
-        assert.equal(await language.inputValue(), "TypeScript");
+        assert.equal(await language.count(), 0);
       }
       if (label === "prompt") {
         assert.equal(await code.textContent(), promptSource.at(-1));
-        assert.equal(await language.inputValue(), "Auto (Rust)");
-        await choose(language, "plain");
-        assert.equal(await code.locator("span").count(), 0);
+        assert.equal(await language.count(), 0);
         await file.click();
         await file.fill("missing-file");
         await root.getByText("No matches", { exact: true }).waitFor();
@@ -80,35 +89,38 @@ const base = process.argv[2] || "https://topcoat-blocks.dev";
         assert.equal(await file.inputValue(), "src/data.rs");
         await choose(file, "CHART CONTROLS");
         assert.equal(await code.textContent(), promptSource[2]);
-        assert.equal(await language.inputValue(), "Auto (JavaScript)");
+        assert.equal(await language.count(), 0);
         await file.click();
         await file.fill("data");
         await root.getByRole("option", { name: "src/data.rs" }).click();
-        assert.equal(await language.inputValue(), "Plain text");
-        await choose(language, "PYt");
-        assert.equal(await language.inputValue(), "Python");
+        assert.equal(await language.count(), 0);
         assert.equal(await code.textContent(), promptSource.at(-1));
         await copy.click();
         assert.equal(
           await p.evaluate(() => navigator.clipboard.readText()),
           await code.textContent(),
         );
-        await choose(language, "auto");
-        assert(await code.locator(".rb-keyword").count() > 0);
+        assert(await code.locator(".tb-keyword").count() > 0);
       }
       await tabs.last().press("ArrowLeft");
       assert(await code.isHidden(), label);
       console.log("Passed", label);
     }
     await p.goto(base + "/code/prompt.html");
-    await p.locator("code .rb-string").first().waitFor();
+    await p.locator("code .tb-string").first().waitFor();
     const promptSource = await p.locator("pre code").allTextContents();
-    const picker = p.getByLabel("Highlight language").first();
+    assert.equal(await p.getByLabel("Highlight language").count(), 0);
+    await p.goto(base + "/code/topcoat-map.html");
+    const picker = p.getByLabel("Highlight language");
+    await picker.waitFor();
+    await checkChevron(picker);
+    assert.equal(await picker.count(), 1);
+    const mapSource = await p.locator("pre code").allTextContents();
     await picker.click();
     await picker.fill("no such language");
     await p.getByText("No matches", { exact: true }).waitFor();
     await picker.press("Escape");
-    assert.equal(await picker.inputValue(), "Auto (Rust)");
+    assert.equal(await picker.inputValue(), "Auto (Plain text)");
     await picker.click();
     await picker.fill("java");
     await picker.press("ArrowDown");
@@ -118,11 +130,16 @@ const base = process.argv[2] || "https://topcoat-blocks.dev";
     await picker.fill("htm");
     await p.getByRole("option", { name: "HTML", exact: true }).click();
     assert.equal(await picker.inputValue(), "HTML");
-    assert(await p.locator("pre code").first().locator(".rb-tag").count() > 0);
-    assert.deepEqual(await p.locator("pre code").allTextContents(), promptSource);
-    await picker.evaluate(async input => {
+    assert.deepEqual(await p.locator("pre code").allTextContents(), mapSource);
+    // Exercise every grammar on a short sample instead of the full map dataset.
+    await p.evaluate(async () => {
+      const { languagePicker } = await import("/language-picker.js");
+      const code = document.createElement("code");
+      code.textContent = '<span class="test">42</span>';
+      const picker = languagePicker(code);
+      document.body.append(picker, code);
+      const input = picker.querySelector("input");
       const { default: prism } = await import("/prism.js");
-      const code = input.closest("section").querySelector("code");
       const original = code.textContent;
       const list = document.getElementById(input.getAttribute("aria-controls"));
       input.click();
@@ -159,8 +176,8 @@ const base = process.argv[2] || "https://topcoat-blocks.dev";
       await p.goto(base + "/" + name);
       if (name === "map") await p.locator(".tm-list button").first().click();
       await verify(p.locator("main"), name);
-      assert.equal(await p.locator(".rb-home").count(), 1, name);
-      assert.equal(await p.locator(".rb-related div a").count(), 3, name);
+      assert.equal(await p.locator(".tb-home").count(), 1, name);
+      assert.equal(await p.locator(".tb-related div a").count(), 3, name);
       if (name === "map")
         assert.match(await p.locator("output").innerText(), /San Francisco/);
       assert(

@@ -8,7 +8,7 @@ use super::topcoat_tabs::*;
 pub async fn tab_group(cx: &Cx, data: Tabs) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbtabs">
+            <section class="tb-tabs">
                 <div class="tools" role="tablist" aria-label="Details">
                     for (i, (label, _)) in data.items.iter().enumerate() {
                         <button type="button"

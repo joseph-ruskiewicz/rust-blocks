@@ -20,13 +20,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    const src = $(".rbinspector textarea");
+    const src = $(".tb-inspector textarea");
     await src.fill("{");
-    assert.match(await $(".rbinspector output").innerText(), /Invalid/);
+    assert.match(await $(".tb-inspector output").innerText(), /Invalid/);
     await src.fill('{"a/b":{"~":"<b>"}}');
-    await $(".rbinspector input").fill("<b>");
+    await $(".tb-inspector input").fill("<b>");
     await $(".nodes button").last().click();
-    assert.match(await $(".rbinspector output").innerText(), /a~1b\/~0/);
+    assert.match(await $(".tb-inspector output").innerText(), /a~1b\/~0/);
     assert.equal(await $(".nodes b").count(), 0);
 
     await p.setViewportSize({ width: 375, height: 850 });

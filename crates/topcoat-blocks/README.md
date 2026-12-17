@@ -40,7 +40,7 @@ Removal keeps shared helpers needed by remaining components. It leaves Cargo dep
 
 Install one Topcoat Blocks skill for Codex, Claude Code and Antigravity CLI (`agy`). Codex and Antigravity read `~/.agents/skills/topcoat-blocks/` directly. The installer links `~/.claude/skills/topcoat-blocks` to that directory. If Claude Code already has a separate copy, move it aside and save any edits first.
 
-Version 0.1.5 includes Select, Dropdown and the offline shared skill installer.
+Version 0.1.5 includes Select, Dropdown and the offline shared skill installer. Foundations still requires the GitHub build.
 
 ```sh
 cargo install topcoat-blocks-cli --locked
@@ -52,4 +52,4 @@ Use `topcoat-blocks add topcoat-select` for all three controls, including `searc
 
 For Antigravity CLI (`agy`), run `topcoat-blocks skills install agy` from your project directory. Both `agy` and `codex` install to `.agents/skills/topcoat-blocks/`. Use `claude` for Claude Code’s `.claude/skills/topcoat-blocks/`.
 
-The single `topcoat-blocks` skill includes all 65 library references offline. The agent opens only relevant guides. Older library arguments still install the complete skill. Existing customized files are preserved.
+The single `topcoat-blocks` skill includes all 66 library references offline. The agent opens only relevant guides. Older library arguments still install the complete skill. Existing customized files are preserved.

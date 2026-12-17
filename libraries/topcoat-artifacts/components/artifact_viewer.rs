@@ -9,7 +9,7 @@ use super::topcoat_artifacts::*;
 pub async fn artifact_viewer(cx: &Cx, data: Artifacts) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbartifacts">
+            <section class="tb-artifacts">
                 <div class="tools">
                     <strong>"Revisions"</strong>
                     select(attrs: attributes! { aria-label="Revision" },

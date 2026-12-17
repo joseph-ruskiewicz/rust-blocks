@@ -1,4 +1,4 @@
-.rbinbox {
+.tb-inbox {
   color: #162f34;
   font: 15px/1.45 system-ui;
   font-variant-numeric: tabular-nums;
@@ -8,10 +8,10 @@
   overflow: hidden;
   min-width: 0;
 }
-.rbinbox [hidden] {
+.tb-inbox [hidden] {
   display: none !important;
 }
-.rbinbox .tools {
+.tb-inbox .tools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -19,11 +19,11 @@
   padding: 16px;
   background: #eaf3f1;
 }
-.rbinbox .tools strong {
+.tb-inbox .tools strong {
   margin-right: auto;
 }
-.rbinbox button,
-.rbinbox select {
+.tb-inbox button,
+.tb-inbox select {
   font: inherit;
   background: white;
   padding: 6px 11px;
@@ -32,50 +32,50 @@
   color: #123e40;
   cursor: pointer;
 }
-.rbinbox button:hover {
+.tb-inbox button:hover {
   background: #dcf5ee;
 }
-.rbinbox button.primary {
+.tb-inbox button.primary {
   background: #07574f;
   color: white;
 }
-.rbinbox table {
+.tb-inbox table {
   width: 100%;
   border-collapse: collapse;
 }
-.rbinbox :is(th, td) {
+.tb-inbox :is(th, td) {
   text-align: right;
   padding: 10px;
   border-bottom: 1px solid #dde8e4;
 }
-.rbinbox tr > :first-child {
+.tb-inbox tr > :first-child {
   text-align: left;
 }
-.rbinbox th {
+.tb-inbox th {
   font-weight: 600;
 }
-.rbinbox .scroll {
+.tb-inbox .scroll {
   overflow: auto;
 }
-.rbinbox article {
+.tb-inbox article {
   padding: 16px;
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 8px;
   border-bottom: 1px solid #ddd;
 }
-.rbinbox .subject {
+.tb-inbox .subject {
   text-align: left;
   border: none;
 }
-.rbinbox [data-new="true"] .subject {
+.tb-inbox [data-new="true"] .subject {
   font-weight: 700;
   border-left: 4px solid #166b63;
 }
-.rbinbox p {
+.tb-inbox p {
   grid-column: 1/-1;
 }
-.rbinbox input {
+.tb-inbox input {
   max-width: 100%;
   padding: 8px;
   border: 1px solid #aaa;

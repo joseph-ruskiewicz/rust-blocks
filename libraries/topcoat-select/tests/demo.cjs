@@ -23,6 +23,36 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const menu = $(".tb-action-dropdown");
     const trigger = menu.locator("summary");
     const preview = $(".tb-type-demo > p");
+    // Installed components don't load the gallery's dropdowns.css.
+    const standalone = await context.newPage();
+    await standalone.setContent(`
+      <style>select { font: 15px system-ui; padding: 8px; border: 2px solid #0666cc; border-radius: 8px }</style>
+      <select data-slot="select"><option>Seasonal difference</option></select>
+      <select data-slot="select" multiple><option>Multiple</option></select>
+    `);
+    await standalone.addStyleTag({ path: require("node:path").join(__dirname, "../assets/select.css") });
+    const field = standalone.locator("select").first();
+    for (const control of [weight, field]) {
+      await control.focus();
+      const style = await control.evaluate(el => {
+        const css = getComputedStyle(el);
+        return [css.appearance, css.paddingInlineEnd, css.backgroundPosition];
+      });
+      assert.equal(style[0], "none");
+      assert.equal(style[1], "34px");
+      assert.match(style[2], /12px/);
+    }
+    assert(await field.evaluate(el => {
+      const css = getComputedStyle(el);
+      const ctx = document.createElement("canvas").getContext("2d");
+      ctx.font = css.font;
+      const available = el.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+      return ctx.measureText(el.value).width <= available + 0.5;
+    }), "Long option fits without entering the chevron area");
+    assert.equal(await standalone.locator("select").last().evaluate(el => getComputedStyle(el).backgroundImage), "none");
+    await standalone.emulateMedia({ forcedColors: "active" });
+    assert.equal(await field.evaluate(el => getComputedStyle(el).appearance), "auto");
+    await standalone.close();
     assert.equal(await weight.inputValue(), "400");
     await weight.selectOption("700");
     assert.equal(await preview.evaluate(n => getComputedStyle(n).fontWeight), "700");
@@ -45,7 +75,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     assert.equal(await preview.evaluate(n => n.style.textTransform), "");
     await p.setViewportSize({ width: 1360, height: 940 });
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    const input = $(".rbselect input");
+    const input = $(".tb-select input");
     await input.fill("geo");
     await input.press("Enter");
     assert.match(await $(".tags").innerText(), /Georgia/);
@@ -53,7 +83,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await input.press("Enter");
     assert.equal(await $(".tags button").count(), 2);
     await click("[data-clear]");
-    await $(".rbselect").evaluate((n) =>
+    await $(".tb-select").evaluate((n) =>
       n.dispatchEvent(
         new CustomEvent("selectoptions", {
           detail: [{ group: "New", label: "Test" }],

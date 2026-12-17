@@ -8,7 +8,7 @@ use super::topcoat_select::*;
 pub async fn search_select(cx: &Cx, data: Choices) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbselect">
+            <section class="tb-select">
                 <div class="tools" data-many=(data.multiple.to_string())>
                     <strong>"Selection"</strong>
                     <button type="button" data-clear="">"Clear"</button>

@@ -8,7 +8,7 @@ use super::topcoat_media::*;
 pub async fn media_gallery(cx: &Cx, data: Gallery) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbmedia">
+            <section class="tb-media">
                 <div class="stage" data-index=(data.index().to_string())></div>
                 <div class="tools">
                     <strong aria-live="polite"></strong>

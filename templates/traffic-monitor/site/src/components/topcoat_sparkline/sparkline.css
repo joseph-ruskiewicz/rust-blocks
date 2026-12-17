@@ -1,4 +1,4 @@
-.rbsparkline {
+.tb-sparkline {
   color: #162f34;
   font: 15px/1.45 system-ui;
   font-variant-numeric: tabular-nums;
@@ -8,10 +8,10 @@
   overflow: hidden;
   min-width: 0;
 }
-.rbsparkline [hidden] {
+.tb-sparkline [hidden] {
   display: none !important;
 }
-.rbsparkline .tools {
+.tb-sparkline .tools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -19,11 +19,11 @@
   padding: 16px;
   background: #eaf3f1;
 }
-.rbsparkline .tools strong {
+.tb-sparkline .tools strong {
   margin-right: auto;
 }
-.rbsparkline button,
-.rbsparkline select {
+.tb-sparkline button,
+.tb-sparkline select {
   font: inherit;
   background: white;
   padding: 6px 11px;
@@ -32,42 +32,42 @@
   color: #123e40;
   cursor: pointer;
 }
-.rbsparkline button:hover {
+.tb-sparkline button:hover {
   background: #dcf5ee;
 }
-.rbsparkline button.primary {
+.tb-sparkline button.primary {
   background: #07574f;
   color: white;
 }
-.rbsparkline table {
+.tb-sparkline table {
   width: 100%;
   border-collapse: collapse;
 }
-.rbsparkline :is(th, td) {
+.tb-sparkline :is(th, td) {
   text-align: right;
   padding: 10px;
   border-bottom: 1px solid #dde8e4;
 }
-.rbsparkline tr > :first-child {
+.tb-sparkline tr > :first-child {
   text-align: left;
 }
-.rbsparkline th {
+.tb-sparkline th {
   font-weight: 600;
 }
-.rbsparkline .scroll {
+.tb-sparkline .scroll {
   overflow: auto;
 }
-.rbsparkline .chart {
+.tb-sparkline .chart {
   height: 145px;
   margin: 24px;
   cursor: crosshair;
 }
-.rbsparkline canvas {
+.tb-sparkline canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
-.rbsparkline .limits {
+.tb-sparkline .limits {
   padding: 0 22px 16px;
   font-size: 14px;
 }

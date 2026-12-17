@@ -9,7 +9,7 @@ use super::topcoat_pivot::*;
 pub async fn pivot_table(cx: &Cx, data: Pivot) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbpivot">
+            <section class="tb-pivot">
                 <div class="tools">
                     <strong>"Sales breakdown"</strong>
                     <label>

@@ -1,4 +1,4 @@
-.rbinspector {
+.tb-inspector {
   color: #162f34;
   font: 15px/1.45 system-ui;
   font-variant-numeric: tabular-nums;
@@ -8,10 +8,10 @@
   overflow: hidden;
   min-width: 0;
 }
-.rbinspector [hidden] {
+.tb-inspector [hidden] {
   display: none !important;
 }
-.rbinspector .tools {
+.tb-inspector .tools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -19,11 +19,11 @@
   padding: 16px;
   background: #eaf3f1;
 }
-.rbinspector .tools strong {
+.tb-inspector .tools strong {
   margin-right: auto;
 }
-.rbinspector button,
-.rbinspector select {
+.tb-inspector button,
+.tb-inspector select {
   font: inherit;
   background: white;
   padding: 6px 11px;
@@ -32,39 +32,39 @@
   color: #123e40;
   cursor: pointer;
 }
-.rbinspector button:hover {
+.tb-inspector button:hover {
   background: #dcf5ee;
 }
-.rbinspector button.primary {
+.tb-inspector button.primary {
   background: #07574f;
   color: white;
 }
-.rbinspector table {
+.tb-inspector table {
   width: 100%;
   border-collapse: collapse;
 }
-.rbinspector :is(th, td) {
+.tb-inspector :is(th, td) {
   text-align: right;
   padding: 10px;
   border-bottom: 1px solid #dde8e4;
 }
-.rbinspector tr > :first-child {
+.tb-inspector tr > :first-child {
   text-align: left;
 }
-.rbinspector th {
+.tb-inspector th {
   font-weight: 600;
 }
-.rbinspector .scroll {
+.tb-inspector .scroll {
   overflow: auto;
 }
-.rbinspector .panes {
+.tb-inspector .panes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
   gap: 12px;
   padding: 16px;
 }
-.rbinspector textarea,
-.rbinspector .nodes {
+.tb-inspector textarea,
+.tb-inspector .nodes {
   min-width: 0;
   height: 280px;
   padding: 10px;
@@ -73,13 +73,13 @@
   border-radius: 8px;
   font: 14px/1.6 monospace;
 }
-.rbinspector details {
+.tb-inspector details {
   padding-left: 12px;
 }
-.rbinspector summary {
+.tb-inspector summary {
   cursor: pointer;
 }
-.rbinspector .nodes button {
+.tb-inspector .nodes button {
   font: inherit;
   padding: 3px 6px;
   border: 0;
@@ -87,17 +87,17 @@
   text-align: left;
   overflow-wrap: anywhere;
 }
-.rbinspector .nodes button:hover {
+.tb-inspector .nodes button:hover {
   background: #d3e7ed;
 }
-.rbinspector input {
+.tb-inspector input {
   font: inherit;
   padding: 7px;
   border-radius: 6px;
   background: white;
   max-width: 100%;
 }
-.rbinspector output {
+.tb-inspector output {
   display: block;
   padding: 0 16px 16px;
   overflow-wrap: anywhere;

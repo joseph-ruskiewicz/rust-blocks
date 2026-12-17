@@ -21,17 +21,17 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 
-    if (await $(".rb-tabs").count()) {
-      await $(".rb-tabs [role=tab]").last().click();
-      await $(".rb-code button:enabled").waitFor();
-      assert.equal(await $(".rb-code option").count(), 4);
-      await $(".rb-tabs [role=tab]").first().click();
+    if (await $(".tb-example-tabs").count()) {
+      await $(".tb-example-tabs [role=tab]").last().click();
+      await $(".tb-code button:enabled").waitFor();
+      assert.equal(await $(".tb-code option").count(), 4);
+      await $(".tb-example-tabs [role=tab]").first().click();
     }
     assert(await $("#prefs input").first().isDisabled());
     await $(".providers button").first().click();
     assert(await $("#prefs input").first().isEnabled());
-    await $(".rbsettings input").first().fill("Seaboard");
-    await click(".rbsettings .primary");
+    await $(".tb-settings input").first().fill("Seaboard");
+    await click(".tb-settings .primary");
     assert.equal(await $("#team").innerText(), "Seaboard");
     assert.equal(await $(".steps input:checked").count(), 2);
     await click("[data-logout]");

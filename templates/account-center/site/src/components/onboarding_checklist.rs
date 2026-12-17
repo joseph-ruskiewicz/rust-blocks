@@ -7,7 +7,7 @@ use super::topcoat_onboarding::*;
 #[component]
 pub async fn onboarding_checklist(cx: &Cx, data: Checklist) -> Result<impl View> {
     Ok(view! {
-        <section class="rbonboarding">
+        <section class="tb-onboarding">
             <div class="tools">
                 <strong>"Getting started"</strong>
                 <button type="button" data-reset="">"Reset"</button>

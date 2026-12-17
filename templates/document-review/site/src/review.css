@@ -55,8 +55,11 @@ body {
   gap: 6px;
   padding: 12px;
 }
-#review .controls :is(button, select) {
+#review .controls button {
   padding: 6px 8px;
+}
+#review .controls select {
+  padding-block: 6px;
 }
 #review .controls input {
   flex: 1;
@@ -144,10 +147,10 @@ body {
   min-height: 0;
   max-height: 200px;
 }
-#review .rbimage .preview {
+#review .tb-image .preview {
   height: 240px;
 }
-#review .rbimage canvas {
+#review .tb-image canvas {
   max-height: 220px;
 }
 @media (max-width: 1020px) {

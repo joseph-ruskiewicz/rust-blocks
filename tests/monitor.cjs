@@ -21,19 +21,19 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 
-    if (await $(".rb-tabs").count()) {
-      await $(".rb-tabs [role=tab]").last().click();
-      await $(".rb-code button:enabled").waitFor();
-      assert.equal(await $(".rb-code option").count(), 4);
-      await $(".rb-tabs [role=tab]").first().click();
+    if (await $(".tb-example-tabs").count()) {
+      await $(".tb-example-tabs [role=tab]").last().click();
+      await $(".tb-code button:enabled").waitFor();
+      assert.equal(await $(".tb-code option").count(), 4);
+      await $(".tb-example-tabs [role=tab]").first().click();
     }
     assert.match(await $("#slot").innerText(), /Wed/);
     assert.match(await $("#decision").innerText(), /staffing/);
-    await $(".rbheatmap td button").first().click();
-    assert.equal(await $(".rbgauge .dial b").innerText(), "12");
+    await $(".tb-heatmap td button").first().click();
+    assert.equal(await $(".tb-gauge .dial b").innerText(), "12");
     assert.match(await $("#decision").innerText(), /88/);
-    await $(".rbsparkline .chart").press("End");
-    assert.match(await $(".rbsparkline output").innerText(), /Point 7/);
+    await $(".tb-sparkline .chart").press("End");
+    assert.match(await $(".tb-sparkline output").innerText(), /Point 7/);
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= 375));

@@ -24,7 +24,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     assert.match(await $(".account h2").innerText(), /Alex/);
     await click("[data-logout]");
     assert(await $(".providers").isVisible());
-    await $(".rbauth").evaluate((n) =>
+    await $(".tb-auth").evaluate((n) =>
       n.dispatchEvent(
         new CustomEvent("authstate", { detail: { error: "Cancelled" } }),
       ),

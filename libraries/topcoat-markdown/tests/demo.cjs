@@ -20,17 +20,17 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await $(".rbmarkdown nav button").last().click();
+    await $(".tb-markdown nav button").last().click();
     assert.equal(
-      await $(".rbmarkdown article h2")
+      await $(".tb-markdown article h2")
         .last()
         .evaluate((n) => document.activeElement === n),
       true,
     );
-    await click(".rbmarkdown [data-source]");
+    await click(".tb-markdown [data-source]");
     assert.match(await $(".original").innerText(), /## Evening/);
     const d = p.waitForEvent("download");
-    await click(".rbmarkdown [data-save]");
+    await click(".tb-markdown [data-save]");
     assert.equal((await d).suggestedFilename(), "article.md");
 
     await p.setViewportSize({ width: 375, height: 850 });

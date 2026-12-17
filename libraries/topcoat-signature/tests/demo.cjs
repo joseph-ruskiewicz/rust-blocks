@@ -27,7 +27,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await click("[data-undo]");
     assert(await $("[data-action=png]").isDisabled());
     await click("[data-type]");
-    await $(".rbsignature input").fill("Test & Co");
+    await $(".tb-signature input").fill("Test & Co");
     for (const ext of ["svg", "png"]) {
       const ev = p.waitForEvent("download");
       await click(".tb-action-dropdown summary");

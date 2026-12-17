@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbagent").forEach((root) => {
+document.querySelectorAll(".tb-agent").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

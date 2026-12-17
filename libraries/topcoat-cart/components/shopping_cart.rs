@@ -8,7 +8,7 @@ use super::topcoat_cart::*;
 pub async fn shopping_cart(cx: &Cx, data: Cart) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbcart">
+            <section class="tb-cart">
                 <div class="tools">
                     <strong>"Your cart"</strong>
                     <output aria-live="polite"></output>

@@ -20,11 +20,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await $(".rbcheckout select").selectOption("500");
-    assert.match(await $(".rbcheckout output").innerText(), /36.00/);
-    await click(".rbcheckout .primary");
-    await click(".rbcheckout .primary");
-    assert.match(await $(".rbcheckout p").innerText(), /complete/);
+    await $(".tb-checkout select").selectOption("500");
+    assert.match(await $(".tb-checkout output").innerText(), /36.00/);
+    await click(".tb-checkout .primary");
+    await click(".tb-checkout .primary");
+    assert.match(await $(".tb-checkout p").innerText(), /complete/);
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

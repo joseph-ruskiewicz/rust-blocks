@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbartifacts").forEach((root) => {
+document.querySelectorAll(".tb-artifacts").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

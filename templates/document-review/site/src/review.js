@@ -1,9 +1,9 @@
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
-  const pdf = $(".rbpdf"),
-    image = $(".rbimage"),
-    pad = $(".rbsignature");
+  const pdf = $(".tb-pdf"),
+    image = $(".tb-image"),
+    pad = $(".tb-signature");
   const notes = $(".ted textarea"),
     initial = notes.value;
   const say = (text) => ($("#tip").textContent = text);
@@ -42,7 +42,7 @@
     say(
       "Click the page to place the mark. Choose a different annotation mode to cancel.",
     );
-    $(".rbpdf .sheet").scrollIntoView({ block: "nearest" });
+    $(".tb-pdf .sheet").scrollIntoView({ block: "nearest" });
   }
   pad.addEventListener(
     "signaturechange",
@@ -61,9 +61,9 @@
     fire(pad, "signaturerequest");
   };
   $("#place-photo").onclick = () => {
-    if ($(".rbimage [data-export]").disabled)
+    if ($(".tb-image [data-export]").disabled)
       return say("Choose a valid image and size first.");
-    stamp($(".rbimage canvas").toDataURL());
+    stamp($(".tb-image canvas").toDataURL());
   };
   pdf.addEventListener("pdfopenend", (e) => {
     marks = 0;
@@ -102,7 +102,7 @@
       fire(image, "imageopen", file);
     } else say("Choose a PDF, PNG or JPEG.");
   }
-  for (const picker of [input, $(".rbpdf input[type=file]")]) {
+  for (const picker of [input, $(".tb-pdf input[type=file]")]) {
     picker.onchange = () => {
       open(picker.files[0]);
       picker.value = "";

@@ -23,15 +23,15 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 
-    if (await $(".rb-tabs").count()) {
-      await $(".rb-tabs [role=tab]").last().click();
-      await $(".rb-code button:enabled").waitFor();
-      assert.equal(await $(".rb-code option").count(), 4);
-      await $(".rb-tabs [role=tab]").first().click();
+    if (await $(".tb-example-tabs").count()) {
+      await $(".tb-example-tabs [role=tab]").last().click();
+      await $(".tb-code button:enabled").waitFor();
+      assert.equal(await $(".tb-code option").count(), 4);
+      await $(".tb-example-tabs [role=tab]").first().click();
     }
     await $("#reverse").check();
-    await $(".rbselect input").fill("Arial");
-    await $(".rbselect input").press("Enter");
+    await $(".tb-select input").fill("Arial");
+    await $(".tb-select input").press("Enter");
     assert.match(
       await $("#proof").evaluate((n) => getComputedStyle(n).fontFamily),
       /Arial/,
@@ -48,7 +48,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     }
     await click("#schedule");
     assert.match(await $("#status").innerText(), /future/);
-    await $(".rbdatepicker .presets button").nth(1).click();
+    await $(".tb-datepicker .presets button").nth(1).click();
     await click("#schedule");
     assert.match(await $("#status").innerText(), /Scheduled/);
     await click("#cancel");

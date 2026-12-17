@@ -8,7 +8,7 @@ use super::topcoat_pricing::*;
 pub async fn plan_picker(cx: &Cx, data: Pricing) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbpricing">
+            <section class="tb-pricing">
                 <div class="tools">
                     <strong>"Workspace plans"</strong>
                     <label>

@@ -9,7 +9,7 @@ use super::topcoat_metrics::*;
 pub async fn metric_strip(cx: &Cx, data: Metrics) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbmetrics">
+            <section class="tb-metrics">
                 <div class="tools">
                     <strong>"Performance"</strong>
                     <label>

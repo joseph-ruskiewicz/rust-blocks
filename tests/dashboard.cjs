@@ -12,26 +12,26 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const base = process.argv[2] || "http://127.0.0.1:39504/dashboard";
     await p.goto(base + "?preset=7d");
     const $ = (s) => p.locator(s);
-    await $(".rbmetrics svg").first().waitFor();
+    await $(".tb-metrics svg").first().waitFor();
     if (process.env.SHOT)
       await p.screenshot({ path: process.env.SHOT, quality: 92 });
     const sales = await $(
-      ".rbpivot tr:last-child td:last-child button",
+      ".tb-pivot tr:last-child td:last-child button",
     ).innerText();
     assert.equal(
       sales.replaceAll(",", ""),
       (
-        await $(".rbreport tr:last-child td:last-child").last().innerText()
+        await $(".tb-report tr:last-child td:last-child").last().innerText()
       ).replace("$", ""),
     );
-    await $(".rbmetrics select").selectOption("3");
-    await $(".rbpivot .tools button").click();
-    assert.equal(await $(".rbpivot th").first().innerText(), "Channel");
-    if (await $(".rb-tabs").count()) {
-      await $(".rb-tabs button").last().click();
-      await $(".rb-code button:enabled").waitFor();
-      await $(".rb-tabs button").first().click();
-      assert.equal(await $(".rbpivot th").first().innerText(), "Channel");
+    await $(".tb-metrics select").selectOption("3");
+    await $(".tb-pivot .tools button").click();
+    assert.equal(await $(".tb-pivot th").first().innerText(), "Channel");
+    if (await $(".tb-example-tabs").count()) {
+      await $(".tb-example-tabs button").last().click();
+      await $(".tb-code button:enabled").waitFor();
+      await $(".tb-example-tabs button").first().click();
+      assert.equal(await $(".tb-pivot th").first().innerText(), "Channel");
     }
     for (const name of [
       "Explore segments",
@@ -46,7 +46,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await $("#dates summary").click();
     await $("#dates [value='30d']").first().click();
     await p.waitForURL(/preset=30d/);
-    assert.equal(await $(".rbreport tr").count(), 31);
+    assert.equal(await $(".tb-report tr").count(), 31);
     await p.setViewportSize({ width: 375, height: 850 });
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= 375));
     assert.deepEqual(errors, []);

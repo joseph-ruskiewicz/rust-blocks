@@ -20,10 +20,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await $(".rbartifacts input").check();
-    assert.equal(await $(".rbartifacts pre:visible").count(), 2);
+    await $(".tb-artifacts input").check();
+    assert.equal(await $(".tb-artifacts pre:visible").count(), 2);
     const download = p.waitForEvent("download");
-    await click(".rbartifacts button");
+    await click(".tb-artifacts button");
     assert.equal((await download).suggestedFilename(), "revision-2.txt");
 
     await p.setViewportSize({ width: 375, height: 850 });

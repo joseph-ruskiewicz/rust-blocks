@@ -17,6 +17,8 @@ The examples assume a Topcoat handler with `cx` and the `view!` macro in scope. 
 
 ## Library references
 
+- **Foundations** [Controls, layout and feedback](references/foundations.md)
+
 - **Chat and AI** [Prompt · chat, streaming, tool calls and branches](references/prompt.md), [Agent · agent run](references/agent.md), [Artifacts · artifact viewer](references/artifacts.md), [Reasoning · decision log](references/reasoning.md)
 - **Tables, charts and reports** [Grid · data grid](references/grid.md), [Graph · bar, line, area and pie charts](references/graph.md), [Gauge · radial gauge](references/gauge.md), [Heatmap · heat map](references/heatmap.md), [Sparkline · spark line](references/sparkline.md), [Metrics · metric strip](references/metrics.md), [Pivot · pivot table](references/pivot.md), [Report · print report](references/report.md), [Sheet · spreadsheet](references/sheet.md)
 - **Inputs and forms** [Forms · form wizard](references/forms.md), [Select · native select, dropdown actions and search select](references/select.md), [Calendar · date range picker](references/calendar.md), [Datepicker · single date](references/datepicker.md), [Color · color picker](references/color.md), [Upload · file upload](references/upload.md), [Filters · filter builder](references/filters.md)

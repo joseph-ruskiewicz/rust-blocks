@@ -143,12 +143,12 @@ body {
 #prefs:disabled {
   opacity: 0.65;
 }
-.work .rbauth .account {
+.work .tb-auth .account {
   padding: 18px;
 }
-.work .rbauth h2 {
+.work .tb-auth h2 {
   margin: 0 0 10px;
 }
-.work .rbauth .providers button:first-child {
+.work .tb-auth .providers button:first-child {
   background: #443479;
 }

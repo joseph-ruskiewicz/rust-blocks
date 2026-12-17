@@ -9,7 +9,7 @@ use super::topcoat_datepicker::*;
 pub async fn date_picker(cx: &Cx, data: Picker) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbdatepicker">
+            <section class="tb-datepicker">
                 <div class="tools" data-blocked=(data.blocked.join(","))>
                     <strong>(data.label)</strong>
                     select(attrs: attributes! { aria-label="Mode" },

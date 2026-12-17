@@ -1,4 +1,4 @@
-.rbcart {
+.tb-cart {
   color: #162f34;
   font: 15px/1.45 system-ui;
   font-variant-numeric: tabular-nums;
@@ -8,10 +8,10 @@
   overflow: hidden;
   min-width: 0;
 }
-.rbcart [hidden] {
+.tb-cart [hidden] {
   display: none !important;
 }
-.rbcart .tools {
+.tb-cart .tools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -19,11 +19,11 @@
   padding: 16px;
   background: #eaf3f1;
 }
-.rbcart .tools strong {
+.tb-cart .tools strong {
   margin-right: auto;
 }
-.rbcart button,
-.rbcart select {
+.tb-cart button,
+.tb-cart select {
   font: inherit;
   background: white;
   padding: 6px 11px;
@@ -32,32 +32,32 @@
   color: #123e40;
   cursor: pointer;
 }
-.rbcart button:hover {
+.tb-cart button:hover {
   background: #dcf5ee;
 }
-.rbcart button.primary {
+.tb-cart button.primary {
   background: #07574f;
   color: white;
 }
-.rbcart table {
+.tb-cart table {
   width: 100%;
   border-collapse: collapse;
 }
-.rbcart :is(th, td) {
+.tb-cart :is(th, td) {
   text-align: right;
   padding: 10px;
   border-bottom: 1px solid #dde8e4;
 }
-.rbcart tr > :first-child {
+.tb-cart tr > :first-child {
   text-align: left;
 }
-.rbcart th {
+.tb-cart th {
   font-weight: 600;
 }
-.rbcart .scroll {
+.tb-cart .scroll {
   overflow: auto;
 }
-.rbcart .item {
+.tb-cart .item {
   display: flex;
   gap: 14px;
   align-items: center;
@@ -65,10 +65,10 @@
   flex-wrap: wrap;
   border-bottom: 1px solid #ddd;
 }
-.rbcart .item strong {
+.tb-cart .item strong {
   margin-right: auto;
 }
-.rbcart input {
+.tb-cart input {
   width: 62px;
   padding: 6px;
   border: 1px solid #aaa;

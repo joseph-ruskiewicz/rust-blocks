@@ -2,15 +2,15 @@ import Prism from "./prism.js";
 
 const style = document.createElement("style");
 style.textContent = `
-.rb-syntax .rb-operator,.rb-syntax .rb-punctuation {color:#b2c6d2}
-.rb-syntax .rb-inserted,.rb-syntax .rb-value,.rb-syntax .rb-symbol {color:#ade6ac}
-.rb-syntax .rb-deleted,.rb-syntax .rb-important,.rb-syntax .rb-regex {color:#ff99ae}
-.rb-syntax .rb-comment,.rb-syntax .rb-doctype {color:#a1b2bc}
-.rb-syntax .rb-keyword,.rb-syntax .rb-atrule,.rb-syntax .rb-tag,.rb-syntax .rb-title {color:#ff99ae}
-.rb-syntax .rb-string,.rb-syntax .rb-char,.rb-syntax .rb-attr-value,.rb-syntax .rb-selector {color:#ade6ac}
-.rb-syntax .rb-function,.rb-syntax .rb-macro,.rb-syntax .rb-attr-name {color:#cbb4ff}
-.rb-syntax .rb-number,.rb-syntax .rb-boolean,.rb-syntax .rb-constant {color:#ffbf85}
-.rb-syntax .rb-class-name,.rb-syntax .rb-builtin,.rb-syntax .rb-property,.rb-syntax .rb-key,.rb-syntax .rb-variable,.rb-syntax .rb-url {color:#85dbff}
+.tb-syntax .tb-operator,.tb-syntax .tb-punctuation {color:#b2c6d2}
+.tb-syntax .tb-inserted,.tb-syntax .tb-value,.tb-syntax .tb-symbol {color:#ade6ac}
+.tb-syntax .tb-deleted,.tb-syntax .tb-important,.tb-syntax .tb-regex {color:#ff99ae}
+.tb-syntax .tb-comment,.tb-syntax .tb-doctype {color:#a1b2bc}
+.tb-syntax .tb-keyword,.tb-syntax .tb-atrule,.tb-syntax .tb-tag,.tb-syntax .tb-title {color:#ff99ae}
+.tb-syntax .tb-string,.tb-syntax .tb-char,.tb-syntax .tb-attr-value,.tb-syntax .tb-selector {color:#ade6ac}
+.tb-syntax .tb-function,.tb-syntax .tb-macro,.tb-syntax .tb-attr-name {color:#cbb4ff}
+.tb-syntax .tb-number,.tb-syntax .tb-boolean,.tb-syntax .tb-constant {color:#ffbf85}
+.tb-syntax .tb-class-name,.tb-syntax .tb-builtin,.tb-syntax .tb-property,.tb-syntax .tb-key,.tb-syntax .tb-variable,.tb-syntax .tb-url {color:#85dbff}
 `;
 document.head.append(style);
 
@@ -21,7 +21,7 @@ function append(parent, tokens) {
       parent.append(token);
     } else {
       const span = document.createElement("span");
-      span.className = [token.type].concat(token.alias || []).map(name => "rb-" + name).join(" ");
+      span.className = [token.type].concat(token.alias || []).map(name => "tb-" + name).join(" ");
       if (typeof token.content === "string") span.textContent = token.content;
       else append(span, token.content);
       parent.append(span);
@@ -42,6 +42,6 @@ export function highlight(element, source, language) {
   env.tokens = Prism.tokenize(env.code, env.grammar);
   Prism.hooks.run("after-tokenize", env);
   append(fragment, env.tokens);
-  element.classList.add("rb-syntax");
+  element.classList.add("tb-syntax");
   element.replaceChildren(fragment);
 }

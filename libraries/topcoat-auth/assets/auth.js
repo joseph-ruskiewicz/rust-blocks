@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbauth").forEach((root) => {
+document.querySelectorAll(".tb-auth").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

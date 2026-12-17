@@ -21,19 +21,19 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 
-    if (await $(".rb-tabs").count()) {
-      await $(".rb-tabs [role=tab]").last().click();
-      await $(".rb-code button:enabled").waitFor();
-      assert.equal(await $(".rb-code option").count(), 4);
-      await $(".rb-tabs [role=tab]").first().click();
+    if (await $(".tb-example-tabs").count()) {
+      await $(".tb-example-tabs [role=tab]").last().click();
+      await $(".tb-code button:enabled").waitFor();
+      assert.equal(await $(".tb-code option").count(), 4);
+      await $(".tb-example-tabs [role=tab]").first().click();
     }
-    await $(".rbdatabuilder input").first().fill("3");
-    assert.equal(await $(".rbquery tbody tr").count(), 3);
-    await $(".rbquery select").first().selectOption("Visits");
-    await $(".rbquery select").nth(1).selectOption("Greater than");
-    await $(".rbquery input").fill("600");
+    await $(".tb-databuilder input").first().fill("3");
+    assert.equal(await $(".tb-query tbody tr").count(), 3);
+    await $(".tb-query select").first().selectOption("Visits");
+    await $(".tb-query select").nth(1).selectOption("Greater than");
+    await $(".tb-query input").fill("600");
     assert.equal(
-      JSON.parse(await $(".rbinspector textarea").inputValue()).length,
+      JSON.parse(await $(".tb-inspector textarea").inputValue()).length,
       1,
     );
     const d = p.waitForEvent("download");

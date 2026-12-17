@@ -8,7 +8,7 @@ use super::topcoat_agent::*;
 pub async fn agent_run(cx: &Cx, data: AgentRun) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbagent">
+            <section class="tb-agent">
                 <div class="tools">
                     <strong>"Demo run"</strong>
                     <button type="button" class="primary">"Start"</button>

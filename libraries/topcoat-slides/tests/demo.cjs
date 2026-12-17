@@ -20,13 +20,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await click(".rbslides [data-next]");
-    await click(".rbslides [data-notes]");
-    assert.match(await $(".rbslides aside:visible").innerText(), /contact/);
-    await $(".rbslides .stage").press("End");
-    assert(await $(".rbslides [data-next]").isDisabled());
-    await $(".rbslides .stage").press("Home");
-    assert(await $(".rbslides [data-prev]").isDisabled());
+    await click(".tb-slides [data-next]");
+    await click(".tb-slides [data-notes]");
+    assert.match(await $(".tb-slides aside:visible").innerText(), /contact/);
+    await $(".tb-slides .stage").press("End");
+    assert(await $(".tb-slides [data-next]").isDisabled());
+    await $(".tb-slides .stage").press("Home");
+    assert(await $(".tb-slides [data-prev]").isDisabled());
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

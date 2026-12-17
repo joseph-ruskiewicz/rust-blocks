@@ -2,10 +2,10 @@
   const $ = (s) => document.querySelector(s),
     fire = (el, type, detail) =>
       el.dispatchEvent(new CustomEvent(type, { detail }));
-  const slides = $(".rbslides"),
-    reader = $(".rbmarkdown"),
+  const slides = $(".tb-slides"),
+    reader = $(".tb-markdown"),
     cards = [...slides.querySelectorAll("article")],
-    canvas = $(".rbcanvas canvas");
+    canvas = $(".tb-canvas canvas");
   let index = 0;
   function refresh() {
     $("#caption").textContent = "Slide " + (index + 1) + " artwork";

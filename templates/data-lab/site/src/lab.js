@@ -2,9 +2,9 @@
   const $ = (s) => document.querySelector(s),
     fire = (el, type, detail) =>
       el.dispatchEvent(new CustomEvent(type, { detail }));
-  const builder = $(".rbdatabuilder"),
-    query = $(".rbquery"),
-    inspector = $(".rbinspector");
+  const builder = $(".tb-databuilder"),
+    query = $(".tb-query"),
+    inspector = $(".tb-inspector");
   let results = [];
   builder.addEventListener("datasetready", (e) => {
     fire(query, "querydata", e.detail);

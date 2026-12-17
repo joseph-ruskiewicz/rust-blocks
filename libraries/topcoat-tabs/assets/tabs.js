@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbtabs").forEach((root) => {
+document.querySelectorAll(".tb-tabs").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

@@ -20,15 +20,15 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    const name = $(".rbsettings input").first();
+    const name = $(".tb-settings input").first();
     await name.fill(" ");
-    assert(await $(".rbsettings .primary").isDisabled());
+    assert(await $(".tb-settings .primary").isDisabled());
     await click("[data-discard]");
     assert.equal(await name.inputValue(), "Beacon Studio");
     await $(".sections button").nth(1).click();
-    await $(".rbsettings select").selectOption("Dark");
-    await click(".rbsettings .primary");
-    assert.equal(await $(".rbsettings output").innerText(), "Saved");
+    await $(".tb-settings select").selectOption("Dark");
+    await click(".tb-settings .primary");
+    assert.equal(await $(".tb-settings output").innerText(), "Saved");
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

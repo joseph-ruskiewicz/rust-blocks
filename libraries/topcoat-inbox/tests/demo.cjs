@@ -20,12 +20,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await $(".rbinbox input").fill("Artwork");
-    await click(".rbinbox article:visible .archive");
-    await $(".rbinbox select").selectOption("Archived");
-    assert.equal(await $(".rbinbox article:visible").count(), 1);
-    await click(".rbinbox article:visible .subject");
-    assert.match(await $(".rbinbox p:visible").innerText(), /prints/);
+    await $(".tb-inbox input").fill("Artwork");
+    await click(".tb-inbox article:visible .archive");
+    await $(".tb-inbox select").selectOption("Archived");
+    assert.equal(await $(".tb-inbox article:visible").count(), 1);
+    await click(".tb-inbox article:visible .subject");
+    assert.match(await $(".tb-inbox p:visible").innerText(), /prints/);
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

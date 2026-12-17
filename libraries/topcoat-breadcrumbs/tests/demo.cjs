@@ -20,9 +20,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await click(".rbbreadcrumbs [aria-label='Show full path']");
-    await click(".rbbreadcrumbs nav button:nth-child(3)");
-    assert.equal(await $(".rbbreadcrumbs p").innerText(), "Home / Studio");
+    await click(".tb-breadcrumbs [aria-label='Show full path']");
+    await click(".tb-breadcrumbs nav button:nth-child(3)");
+    assert.equal(await $(".tb-breadcrumbs p").innerText(), "Home / Studio");
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

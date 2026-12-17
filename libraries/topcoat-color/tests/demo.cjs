@@ -20,14 +20,14 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    await $(".rbcolor input[aria-label]").fill("#000000");
-    await $(".rbcolor input").nth(1).fill("#ffffff");
-    assert.match(await $(".rbcolor output").innerText(), /21.00/);
-    await $(".rbcolor .tools button").click();
+    await $(".tb-color input[aria-label]").fill("#000000");
+    await $(".tb-color input").nth(1).fill("#ffffff");
+    assert.match(await $(".tb-color output").innerText(), /21.00/);
+    await $(".tb-color .tools button").click();
     assert.equal(await $(".swatches button").count(), 6);
     await $(".swatches button").first().click();
     assert.match(
-      await $(".rbcolor code").innerText(),
+      await $(".tb-color code").innerText(),
       /hsl\(.*\)[\s\S]*linear-gradient/,
     );
 

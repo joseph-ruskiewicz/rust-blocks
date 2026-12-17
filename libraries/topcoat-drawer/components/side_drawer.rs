@@ -8,7 +8,7 @@ use super::topcoat_drawer::*;
 pub async fn side_drawer(cx: &Cx, data: Drawer) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbdrawer">
+            <section class="tb-drawer">
                 <div class="tools">
                     <strong>(data.title.clone())</strong>
                     <button type="button" class="launch" aria-expanded="false">(data.trigger)</button>

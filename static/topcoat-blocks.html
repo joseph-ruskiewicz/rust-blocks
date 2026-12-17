@@ -65,7 +65,7 @@
         gap:8px;
         margin-bottom:14px;
       }
-      .filters :is(input,select), #format {
+      .filters :is(input,select), :where(#format) {
         min-width:0;
         max-width:100%;
         padding:10px;
@@ -201,6 +201,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="/dropdowns.css" />
   </head>
   <body>
     <header>
@@ -311,6 +312,7 @@ let plan = Schedule::new(vec![
         $("features").append(label);
       }
       const groups = {
+        "Foundations": "foundations",
         "Navigation": "sidebar tabs breadcrumbs",
         "AI interfaces": "agent artifacts reasoning",
         "Commerce": "pricing cart checkout",
@@ -351,12 +353,12 @@ let plan = Schedule::new(vec![
             ? "topcoat-blocks add " + (all ? "all" : selected.flatMap(k => registry[k]).join(" "))
             : "Select a library to generate commands.";
         $("hint").textContent = cli
-          ? selected.includes("select")
-            ? "Select and Dropdown require the CLI from GitHub. Run the install command below first."
+          ? selected.includes("foundations")
+            ? "Foundations requires the CLI from GitHub. Run the install command below first."
             : "Run in a Topcoat UI app with the Topcoat Blocks CLI installed. This copies the selected components and their dependencies."
           : format === "--global"
-            ? "Install all 65 guides once for Codex, Claude Code and Antigravity CLI (agy). Claude Code links to the shared copy."
-            : "Run once in your project directory. The skill includes all 65 references regardless of component selection.";
+            ? "Install all 66 guides once for Codex, Claude Code and Antigravity CLI (agy). Claude Code links to the shared copy."
+            : "Run once in your project directory. The skill includes all 66 references regardless of component selection.";
         $("modules").replaceChildren();
         for (const name of selected) {
           const row = document.createElement("div"),

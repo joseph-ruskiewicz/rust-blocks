@@ -21,21 +21,21 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 
-    if (await $(".rb-tabs").count()) {
-      await $(".rb-tabs [role=tab]").last().click();
-      await $(".rb-code button:enabled").waitFor();
-      assert.equal(await $(".rb-code option").count(), 4);
-      await $(".rb-tabs [role=tab]").first().click();
+    if (await $(".tb-example-tabs").count()) {
+      await $(".tb-example-tabs [role=tab]").last().click();
+      await $(".tb-code button:enabled").waitFor();
+      assert.equal(await $(".tb-code option").count(), 4);
+      await $(".tb-example-tabs [role=tab]").first().click();
     }
-    await $(".rbmarkdown nav button").nth(1).click();
+    await $(".tb-markdown nav button").nth(1).click();
     assert.match(await $("#caption").innerText(), /2/);
     await click("#attach");
-    assert.equal(await $(".rbslides article:visible img").count(), 1);
-    await click(".rbslides [data-next]");
-    assert.equal(await $(".rbslides article:visible img").count(), 0);
-    await click(".rbslides [data-prev]");
+    assert.equal(await $(".tb-slides article:visible img").count(), 1);
+    await click(".tb-slides [data-next]");
+    assert.equal(await $(".tb-slides article:visible img").count(), 0);
+    await click(".tb-slides [data-prev]");
     await click("#remove");
-    assert.equal(await $(".rbslides img").count(), 0);
+    assert.equal(await $(".tb-slides img").count(), 0);
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= 375));

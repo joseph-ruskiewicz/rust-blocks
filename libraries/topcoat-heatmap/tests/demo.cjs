@@ -20,9 +20,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    assert.equal(await $(".rbheatmap td button").count(), 28);
-    await $(".rbheatmap td button").nth(9).press("Enter");
-    assert.match(await $(".rbheatmap output").innerText(), /Noon.*Wed.*97/);
+    assert.equal(await $(".tb-heatmap td button").count(), 28);
+    await $(".tb-heatmap td button").nth(9).press("Enter");
+    assert.match(await $(".tb-heatmap output").innerText(), /Noon.*Wed.*97/);
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

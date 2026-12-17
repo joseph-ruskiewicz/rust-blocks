@@ -1,4 +1,4 @@
-.rbpivot {
+.tb-pivot {
   color: #162f34;
   font: 15px/1.45 system-ui;
   font-variant-numeric: tabular-nums;
@@ -8,10 +8,10 @@
   overflow: hidden;
   min-width: 0;
 }
-.rbpivot [hidden] {
+.tb-pivot [hidden] {
   display: none !important;
 }
-.rbpivot .tools {
+.tb-pivot .tools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -19,11 +19,11 @@
   padding: 16px;
   background: #eaf3f1;
 }
-.rbpivot .tools strong {
+.tb-pivot .tools strong {
   margin-right: auto;
 }
-.rbpivot button,
-.rbpivot select {
+.tb-pivot button,
+.tb-pivot select {
   font: inherit;
   background: white;
   padding: 6px 11px;
@@ -32,32 +32,32 @@
   color: #123e40;
   cursor: pointer;
 }
-.rbpivot button:hover {
+.tb-pivot button:hover {
   background: #dcf5ee;
 }
-.rbpivot button.primary {
+.tb-pivot button.primary {
   background: #07574f;
   color: white;
 }
-.rbpivot table {
+.tb-pivot table {
   width: 100%;
   border-collapse: collapse;
 }
-.rbpivot :is(th, td) {
+.tb-pivot :is(th, td) {
   text-align: right;
   padding: 10px;
   border-bottom: 1px solid #dde8e4;
 }
-.rbpivot tr > :first-child {
+.tb-pivot tr > :first-child {
   text-align: left;
 }
-.rbpivot th {
+.tb-pivot th {
   font-weight: 600;
 }
-.rbpivot .scroll {
+.tb-pivot .scroll {
   overflow: auto;
 }
-.rbpivot .tools span {
+.tb-pivot .tools span {
   cursor: grab;
   display: inline-block;
   padding: 5px 10px;
@@ -65,21 +65,21 @@
   border-radius: 5px;
   font-weight: 600;
 }
-.rbpivot td button {
+.tb-pivot td button {
   border: 0;
   background: none;
   color: #00695a;
 }
-.rbpivot tr:last-child,
-.rbpivot td:last-child {
+.tb-pivot tr:last-child,
+.tb-pivot td:last-child {
   background: #eff6f5;
   font-weight: 650;
 }
-.rbpivot .detail {
+.tb-pivot .detail {
   padding: 18px;
   max-height: 165px;
   overflow: auto;
 }
-.rbpivot th {
+.tb-pivot th {
   white-space: nowrap;
 }

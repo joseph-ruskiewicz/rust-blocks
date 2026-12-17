@@ -20,7 +20,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    const b = $(".rbreactions button").first();
+    const b = $(".tb-reactions button").first();
     await b.click();
     assert.equal(await b.locator("b").innerText(), "9");
     await b.click();

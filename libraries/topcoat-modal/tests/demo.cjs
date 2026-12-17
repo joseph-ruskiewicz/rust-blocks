@@ -20,16 +20,16 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    const launch = $(".rbmodal .launch"),
-      panel = $(".rbmodal .panel");
+    const launch = $(".tb-modal .launch"),
+      panel = $(".tb-modal .panel");
     await launch.click();
     await panel.waitFor();
     await p.keyboard.press("Escape");
     await panel.waitFor({ state: "hidden" });
     await launch.click();
-    await click(".rbmodal .primary");
+    await click(".tb-modal .primary");
     await p.waitForFunction(
-      () => document.querySelector(".rbmodal output").textContent === "Publish",
+      () => document.querySelector(".tb-modal output").textContent === "Publish",
     );
     assert.equal(await launch.getAttribute("aria-expanded"), "false");
 

@@ -8,7 +8,7 @@ use super::topcoat_reasoning::*;
 pub async fn decision_log(cx: &Cx, data: DecisionLog) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbreasoning">
+            <section class="tb-reasoning">
                 <div class="tools">
                     <strong>"Decision summary"</strong>
                     <input

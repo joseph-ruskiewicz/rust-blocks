@@ -360,3 +360,10 @@ body.themes .foot {
     padding: 7px 9px;
   }
 }
+.foundation-link {
+  display: block;
+  margin-bottom: 1rem;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}

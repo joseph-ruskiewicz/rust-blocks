@@ -39,8 +39,12 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <link rel="stylesheet" href=(tailwind::stylesheet!())>
                 <link rel="stylesheet" href="/forms/forms.css">
                 <script defer=(true) src="/forms/forms.js"></script>
-                if !embedded && (std::env::var_os("RUST_BLOCKS_EXPORT").is_some() || std::env::var_os("VERCEL_IPC_PATH").is_some() || std::env::var_os("VERCEL_DEV_PORT").is_some()) {
-                    <script defer=(true) src="/example-tabs.js"></script>
+                if std::env::var_os("RUST_BLOCKS_EXPORT").is_some() || std::env::var_os("VERCEL_IPC_PATH").is_some() || std::env::var_os("VERCEL_DEV_PORT").is_some() {
+                    if embedded {
+                        <link rel="stylesheet" href="/dropdowns.css">
+                    } else {
+                        <script defer=(true) src="/example-tabs.js"></script>
+                    }
                 }
             </head>
             <body class=(if embedded { "embed" } else { "" })>

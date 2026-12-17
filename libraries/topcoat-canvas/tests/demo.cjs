@@ -20,18 +20,18 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    const c = $(".rbcanvas canvas"),
+    const c = $(".tb-canvas canvas"),
       b = await c.boundingBox();
-    await $(".rbcanvas select").selectOption("Rectangle");
+    await $(".tb-canvas select").selectOption("Rectangle");
     await p.mouse.move(b.x + 40, b.y + 44);
     await p.mouse.down();
     await p.mouse.move(b.x + 150, b.y + 120, { steps: 6 });
     await p.mouse.up();
-    const buttons = $(".rbcanvas button");
+    const buttons = $(".tb-canvas button");
     await buttons.nth(0).click();
-    assert.match(await $(".rbcanvas output").innerText(), /0 strokes/);
+    assert.match(await $(".tb-canvas output").innerText(), /0 strokes/);
     await buttons.nth(1).click();
-    assert.match(await $(".rbcanvas output").innerText(), /1 strokes/);
+    assert.match(await $(".tb-canvas output").innerText(), /1 strokes/);
     const d = p.waitForEvent("download");
     await buttons.last().click();
     assert.equal(

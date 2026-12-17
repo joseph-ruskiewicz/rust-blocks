@@ -17,9 +17,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     const $ = (s) => p.locator(s),
       click = (s) => $(s).click();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-    const cv = $(".rbimage canvas");
+    const cv = $(".tb-image canvas");
     await p.waitForFunction(
-      () => document.querySelector(".rbimage canvas").width === 800,
+      () => document.querySelector(".tb-image canvas").width === 800,
     );
     const b = await cv.boundingBox();
     await p.mouse.move(b.x + 20, b.y + 20);
@@ -29,20 +29,20 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     assert(await cv.evaluate((e) => e.width < 800));
     await click("[data-back]");
     await click("[data-turn]");
-    await $(".rbimage select").selectOption({ label: "Mono" });
-    await $(".rbimage [type=number]").fill("225");
-    assert.equal(await $(".rbimage output").innerText(), "225 × 400 px");
+    await $(".tb-image select").selectOption({ label: "Mono" });
+    await $(".tb-image [type=number]").fill("225");
+    assert.equal(await $(".tb-image output").innerText(), "225 × 400 px");
     const ev = p.waitForEvent("download");
-    await click(".rbimage [data-export]");
+    await click(".tb-image [data-export]");
     const bytes = require("node:fs").readFileSync(await (await ev).path());
     assert.equal(bytes.readUInt32BE(16), 225);
     assert.equal(bytes.readUInt32BE(20), 400);
-    await $(".rbimage [type=file]").setInputFiles({
+    await $(".tb-image [type=file]").setInputFiles({
       name: "again.png",
       mimeType: "image/png",
       buffer: bytes,
     });
-    await $(".rbimage strong").filter({ hasText: "again.png" }).waitFor();
+    await $(".tb-image strong").filter({ hasText: "again.png" }).waitFor();
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

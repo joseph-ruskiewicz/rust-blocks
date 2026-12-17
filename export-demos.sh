@@ -4,13 +4,14 @@ set -eu
 cd "$(dirname "$0")"
 out="$PWD/dist"
 mkdir -p "$out/_topcoat/assets"
+cp static/dropdowns.css "$out/"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target/static-demos}"
 # Pass library names and template slugs for an incremental local export.
 selected() {
     case " $wanted " in "  "|*" $1 "*) return 0 ;; *) return 1 ;; esac
 }
 wanted="$*"
-for app in layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity sidebar tabs breadcrumbs agent artifacts reasoning pricing cart checkout inbox mentions reactions modal drawer popover markdown slides canvas databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding timeline; do
+for app in foundations layout diff sheet map notify dock filters tour terminal code files pivot metrics report gantt whiteboard media pdf image signature comments presence activity sidebar tabs breadcrumbs agent artifacts reasoning pricing cart checkout inbox mentions reactions modal drawer popover markdown slides canvas databuilder query inspector heatmap gauge sparkline select datepicker color auth settings onboarding timeline; do
     selected "$app" || continue
     (
         cd "libraries/topcoat-$app/site"
@@ -25,11 +26,15 @@ for app in layout diff sheet map notify dock filters tour terminal code files pi
         url="http://127.0.0.1:39284/$app"
         mkdir -p "$out/$app"
         curl --retry 6 --retry-connrefused --retry-delay 1 -fsS "$url" -o "$out/$app.html"
-        curl -fsS "$url?embed=1" -o "$out/$app-embed.html"
+        curl -fsS "$url?embed=1" -o "$CARGO_TARGET_DIR/$app-embed.html"
+        sed 's|</head>|<link rel="stylesheet" href="/dropdowns.css"></head>|' "$CARGO_TARGET_DIR/$app-embed.html" > "$out/$app-embed.html"
         for asset in "$app.css" "$app.js"; do
             curl -fsS "$url/$asset" -o "$out/$app/$asset"
         done
-        if [ "$app" = layout ] || [ "$app" = notify ] || [ "$app" = terminal ]; then
+        if [ "$app" = foundations ]; then
+            cp "src/demo.css" "$out/$app/demo.css"
+        fi
+        if [ "$app" = foundations ] || [ "$app" = layout ] || [ "$app" = notify ] || [ "$app" = terminal ]; then
             curl -fsS "$url/demo.js" -o "$out/$app/demo.js"
         fi
         if [ "$app" = media ]; then

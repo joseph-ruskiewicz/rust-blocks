@@ -10,7 +10,7 @@ use super::topcoat_signature::*;
 pub async fn signature_pad(cx: &Cx, data: Signature) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbsignature">
+            <section class="tb-signature">
                 <div class="tools">
                     <strong>(data.label)</strong>
                     <button type="button" data-draw="">"Draw"</button>

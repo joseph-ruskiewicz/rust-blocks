@@ -19,31 +19,31 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await $('canvas[data-page="1"]').waitFor();
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
     await $('canvas[data-page="1"]').waitFor();
-    await $(".rbpdf [type=search]").fill("budget");
+    await $(".tb-pdf [type=search]").fill("budget");
     await click("[data-find]");
     await $('canvas[data-page="2"]').waitFor();
     await $(".controls button").nth(3).click();
-    assert.match(await $(".rbpdf output").innerText(), /125%/);
-    await $(".rbpdf select").selectOption({ label: "Note" });
+    assert.match(await $(".tb-pdf output").innerText(), /125%/);
+    await $(".tb-pdf select").selectOption({ label: "Note" });
     p.once("dialog", (d) => d.accept("Confirm quote"));
-    await $(".rbpdf canvas").click({ position: { x: 120, y: 115 } });
+    await $(".tb-pdf canvas").click({ position: { x: 120, y: 115 } });
     await $("[data-undo]:enabled").waitFor();
     const download = p.waitForEvent("download");
     await click("[data-save]");
     const path = await (await download).path();
     assert(require("node:fs").statSync(path).size > 5000);
-    await $(".rbpdf [type=file]").setInputFiles({
+    await $(".tb-pdf [type=file]").setInputFiles({
       name: "copy.pdf",
       mimeType: "application/pdf",
       buffer: require("node:fs").readFileSync(path),
     });
     await $('canvas[data-page="1"]').waitFor();
-    assert.match(await $(".rbpdf output").innerText(), /1 \/ 3/);
+    assert.match(await $(".tb-pdf output").innerText(), /1 \/ 3/);
 
     await $(".controls button").nth(1).click();
     await $('canvas[data-page="2"]').waitFor();
     assert(
-      await $(".rbpdf canvas").evaluate((c) => {
+      await $(".tb-pdf canvas").evaluate((c) => {
         const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
         for (let i = 0; i < d.length; i += 4)
           if (

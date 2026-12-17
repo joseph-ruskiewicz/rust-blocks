@@ -1,4 +1,4 @@
-document.querySelectorAll(".rbwhiteboard").forEach((root) => {
+document.querySelectorAll(".tb-whiteboard").forEach((root) => {
   const $ = (s) => root.querySelector(s),
     el = (parent, tag, text = "") => {
       const n = document.createElement(tag);

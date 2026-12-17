@@ -1,0 +1,46 @@
+version = 1
+
+[components.toast]
+source = "components/toast.rs"
+
+[components.slider]
+source = "components/slider.rs"
+
+[components.input_otp]
+source = "components/input_otp.rs"
+
+[components.input_group]
+source = "components/input_group.rs"
+
+[components.button_group]
+source = "components/button_group.rs"
+
+[components.empty]
+source = "components/empty.rs"
+
+[components.item]
+source = "components/item.rs"
+
+[components.collapsible]
+source = "components/collapsible.rs"
+
+[components.scroll_area]
+source = "components/scroll_area.rs"
+
+[components.aspect_ratio]
+source = "components/aspect_ratio.rs"
+
+[components.direction]
+source = "components/direction.rs"
+
+[components.typography]
+source = "components/typography.rs"
+
+[components.carousel]
+source = "components/carousel.rs"
+
+[components.context_menu]
+source = "components/context_menu.rs"
+
+[components.menubar]
+source = "components/menubar.rs"

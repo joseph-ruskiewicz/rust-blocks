@@ -87,21 +87,20 @@ for (const [ext, id] of Object.entries(extensions))
 
 const style = document.createElement("style");
 style.textContent = `
-.rb-picker {position:relative;display:inline-block;max-width:100%;color:#243039;font:400 14px/1.4 system-ui,sans-serif}
-.rb-picker.rb-source {flex:1 1 14rem;min-width:0}
-.rb-picker.rb-source input {width:100%}
-.rb-picker input {box-sizing:border-box;width:12rem;max-width:100%;padding:6px 28px 6px 10px;border:1px solid #ccd1d4;border-radius:6px;font:inherit;color:inherit;background:white;text-overflow:ellipsis}
-.rb-picker::after {content:"";position:absolute;right:12px;top:40%;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
-.rb-picker:focus-within::after {display:none}
-.rb-picker input:focus {outline:2px solid #60abe5;outline-offset:1px;padding-right:8px}
-.rb-picker input::placeholder {color:inherit;opacity:.75}
-.rb-picker .options {box-sizing:border-box;position:fixed;inset:auto;margin:0;overflow:auto;overscroll-behavior:contain;background:white;color:inherit;border:1px solid #ccd1d4;border-radius:8px;padding:4px;box-shadow:0 6px 22px #0003;text-align:left;font:inherit}
-.rb-picker [role=option],.rb-picker .options p {overflow-wrap:anywhere;padding:7px 10px;border-radius:5px;cursor:pointer;margin:0}
-.rb-picker [aria-selected=true] {font-weight:700}
-.rb-picker .current,.rb-picker [role=option]:hover {background:#e2eff5}
-.rb-file .rb-picker {color:#eef4f2}
-.rb-file .rb-picker :is(input,.options) {background:#25363e;border-color:#ffffff40}
-.rb-file .rb-picker :is(.current,[role=option]:hover) {background:#405967}
+.tb-picker {position:relative;display:inline-block;max-width:100%;color:#243039;font:400 14px/1.4 system-ui,sans-serif}
+.tb-picker.tb-source {flex:1 1 14rem;min-width:0}
+.tb-picker.tb-source input {width:100%}
+.tb-picker input {box-sizing:border-box;width:12rem;max-width:100%;padding:6px 34px 6px 12px;border:1px solid #ccd1d4;border-radius:6px;font:inherit;color:inherit;background-color:white;text-overflow:ellipsis}
+@media (forced-colors: active) { .tb-picker::after {content:"";position:absolute;inset-inline-end:12px;top:40%;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none} }
+.tb-picker input:focus {outline:2px solid #60abe5;outline-offset:1px}
+.tb-picker input::placeholder {color:inherit;opacity:.75}
+.tb-picker .options {box-sizing:border-box;position:fixed;inset:auto;margin:0;overflow:auto;overscroll-behavior:contain;background:white;color:inherit;border:1px solid #ccd1d4;border-radius:8px;padding:4px;box-shadow:0 6px 22px #0003;text-align:left;font:inherit}
+.tb-picker [role=option],.tb-picker .options p {overflow-wrap:anywhere;padding:7px 10px;border-radius:5px;cursor:pointer;margin:0}
+.tb-picker [aria-selected=true] {font-weight:700}
+.tb-picker .current,.tb-picker [role=option]:hover {background:#e2eff5}
+.tb-file .tb-picker {color:#eef4f2}
+.tb-file .tb-picker :is(input,.options) {background-color:#25363e;border-color:#ffffff40}
+.tb-file .tb-picker :is(.current,[role=option]:hover) {background:#405967}
 `;
 document.head.append(style);
 
@@ -121,7 +120,7 @@ function positionList(input, list) {
 
 function searchPicker({ label, placeholder, choices, value, onChange, aliases }) {
   const root = document.createElement("span");
-  root.className = "rb-picker";
+  root.className = "tb-picker";
   root.innerHTML = `<input role="combobox"
     aria-autocomplete="list" aria-expanded="false"
     autocomplete="off" spellcheck="false">
@@ -165,7 +164,7 @@ export function filePicker(titles, onChange) {
     value: 0,
     onChange,
   });
-  root.classList.add("rb-source");
+  root.classList.add("tb-source");
   return root;
 }
 
@@ -173,6 +172,10 @@ export function filePicker(titles, onChange) {
 export function languagePicker(code, source = code) {
   const detected = source.dataset.language || "plain";
   const text = source.textContent;
+  if (detected !== "plain") {
+    highlight(code, text, detected);
+    return null;
+  }
   const choices = new Map([["Auto (" + languages[detected] + ")", ""]]);
   for (const [id, name] of Object.entries(languages)) choices.set(name, id);
   const value = source.dataset.override || "";
@@ -188,6 +191,6 @@ export function languagePicker(code, source = code) {
       highlight(code, text, id || detected);
     },
   });
-  root.classList.add("rb-language");
+  root.classList.add("tb-language");
   return root;
 }

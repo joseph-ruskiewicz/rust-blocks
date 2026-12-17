@@ -110,24 +110,24 @@ body {
 .work .bar h1 {
   margin-right: auto;
 }
-.work .rbquery .scroll {
+.work .tb-query .scroll {
   max-height: 176px;
 }
-.work .rbinspector :is(textarea, .nodes) {
+.work .tb-inspector :is(textarea, .nodes) {
   height: 200px;
 }
-.work .rbquery .tools,
-.work .rbdatabuilder .tools {
+.work .tb-query .tools,
+.work .tb-databuilder .tools {
   gap: 7px;
 }
-.work .rbquery input {
+.work .tb-query input {
   width: 125px;
 }
-.work .rbinspector .tools {
+.work .tb-inspector .tools {
   background: #202e47;
   color: #fff;
 }
-.work .rbinspector input {
+.work .tb-inspector input {
   color: #12243d;
 }
 .mast {

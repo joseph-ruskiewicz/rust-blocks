@@ -9,7 +9,7 @@ use super::topcoat_gantt::*;
 pub async fn gantt_chart(cx: &Cx, data: Schedule) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbgantt">
+            <section class="tb-gantt">
                 <div class="tools">
                     <strong>"Project plan"</strong>
                     select(attrs: attributes! { aria-label="Zoom" },

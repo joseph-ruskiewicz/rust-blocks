@@ -8,7 +8,7 @@ use super::topcoat_whiteboard::*;
 pub async fn drawing_board(cx: &Cx, data: Board) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbwhiteboard">
+            <section class="tb-whiteboard">
                 <div class="tools">
                     for name in ["Move", "Pan", "Pen", "Box", "Note", "Erase"] {
                         <button type="button" data-tool=(name)>(name)</button>

@@ -9,7 +9,7 @@ use super::topcoat_settings::*;
 pub async fn settings_panel(cx: &Cx, data: Preferences) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbsettings">
+            <section class="tb-settings">
                 <div class="tools">
                     <strong>"Preferences"</strong>
                     <output aria-live="polite"></output>

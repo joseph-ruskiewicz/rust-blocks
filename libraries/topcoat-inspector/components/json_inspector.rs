@@ -8,7 +8,7 @@ use super::topcoat_inspector::*;
 pub async fn json_inspector(cx: &Cx, data: Document) -> Result<impl View> {
     Ok(
         view! {
-            <section class="rbinspector">
+            <section class="tb-inspector">
                 <div class="tools">
                     <strong>"JSON"</strong>
                     <input
