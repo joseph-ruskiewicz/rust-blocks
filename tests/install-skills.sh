@@ -26,6 +26,25 @@ SH
     BAD=yes sh install.sh codex grid && exit 1
     test ! -d .agents
 fi
+(
+    export HOME="$tmp/shared"
+    mkdir "$HOME"
+    dest="$HOME/.agents/skills/topcoat-blocks"
+    link="$HOME/.claude/skills/topcoat-blocks"
+    sh install.sh --global
+    sh install.sh --global
+    test "$(readlink "$link")" = "$dest"
+    diff -r "$base/skills/topcoat-blocks" "$link"
+    unlink "$link"
+    sh install.sh --global
+    unlink "$link"
+    ln -s "$tmp/other" "$link"
+    if sh install.sh --global --force; then exit 1; fi
+    unlink "$link"
+    mkdir "$link"
+    if sh install.sh --global --force; then exit 1; fi
+    test -d "$link" && test ! -L "$link"
+)
 sh install.sh claude pdf grid
 sh install.sh agy topcoat-grid
 diff -r "$base/skills/topcoat-blocks" .agents/skills/topcoat-blocks

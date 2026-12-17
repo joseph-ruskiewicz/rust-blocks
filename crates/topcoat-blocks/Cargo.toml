@@ -1,6 +1,6 @@
 [package]
 name = "topcoat-blocks-cli"
-version = "0.1.4"
+version = "0.1.5-dev"
 edition = "2024"
 license = "MIT"
 description = "Install Topcoat Blocks components, templates and the agent skill"

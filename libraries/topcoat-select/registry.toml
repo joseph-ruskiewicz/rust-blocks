@@ -2,3 +2,9 @@ version = 1
 
 [components.search_select]
 source = "components/search_select.rs"
+
+[components.select]
+source = "components/select.rs"
+
+[components.dropdown]
+source = "components/dropdown.rs"

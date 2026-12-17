@@ -238,15 +238,15 @@ async fn home(cx: &Cx) -> Result<impl View> {
         examples::gallery()
         <section id="start">
         <h2>"Get started"</h2>
-        <p>"Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> " once. In a Topcoat UI app, choose from 99 editable components across 65 libraries. " <a href="/topcoat-blocks">"Build your install command"</a>"."</p>
+        <p>"Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> " once. In a Topcoat UI app, choose from 101 editable components across 65 libraries. " <a href="/topcoat-blocks">"Build your install command"</a>"."</p>
         <div class="terminal"><pre><code>"cargo install topcoat-blocks-cli --locked"</code></pre></div>
         <div class="terminal"><button id="copy">"Copy"</button><pre><code>"topcoat-blocks add data_grid bar_chart date_range_picker"</code></pre></div>
-        <p>"Open the " <a href="/docs">"component guides"</a> " for setup, examples and asset routes."</p>
+        <p>"Open the " <a href="/docs">"component guides"</a> " for setup, examples and asset routes. Select and Dropdown require the " <a href="/topcoat-blocks">"GitHub build"</a> "."</p>
         <details class="skills">
             <summary>"Install the Topcoat Blocks skill"</summary>
-            <p>"One installation includes all 65 library guides. Your agent reads the relevant guides on demand."</p>
-            <p>"Run from your project directory."</p>
-            <div class="skill-command" data-skill="topcoat-blocks"><code>"curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- codex"</code></div>
+            <p>"Install all 65 guides once for Codex, Claude Code and Antigravity CLI (agy)."</p>
+            <p>"The global installer links Claude Code to the shared skill. Choose a single client to install only in the current project."</p>
+            <div class="skill-command" data-skill="topcoat-blocks"><code>"curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- --global"</code></div>
             <a href="/install.sh">"Inspect installer"</a>
             <a href="https://topcoat-blocks.dev/skills/topcoat-blocks.zip">"Download the skill (ZIP)"</a>
         </details>

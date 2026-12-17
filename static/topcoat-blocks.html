@@ -235,6 +235,7 @@
         <aside>
           <select id="format" aria-label="Command format">
             <option value="cli" selected>Topcoat Blocks CLI</option>
+            <option value="--global">Shared global skill</option>
             <option value="codex">Codex skill</option>
             <option value="claude">Claude Code skill</option>
             <option value="agy">Antigravity CLI (agy) skill</option>
@@ -257,11 +258,10 @@
         <h2 id="cli">Start a project with the CLI</h2>
         <p>Install Topcoat and <a href="https://crates.io/crates/topcoat-blocks-cli">topcoat-blocks-cli</a> once. Run the remaining commands in a directory where you want to create a project.</p>
         <pre><code>cargo install topcoat-cli --version 0.12.1 --locked
-cargo install topcoat-blocks-cli --locked
+cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked
 topcoat new my-app --minimal --ui --interaction topcoat --tailwind --icons iconify
 cd my-app
 topcoat-blocks add data_grid date_range_picker form_wizard
-topcoat-blocks skills install codex
 topcoat dev</code></pre>
         <p>Run <code>topcoat-blocks list</code> to browse the catalog. Use <code>topcoat-blocks template dashboard</code> in a new location for a working example. Templates and the agent skill work offline. <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/crates/topcoat-blocks">Read the CLI guide</a>.</p>
         <h2>Use the Rust API</h2>
@@ -353,8 +353,12 @@ let plan = Schedule::new(vec![
             ? "topcoat-blocks add " + (all ? "all" : selected.flatMap(k => registry[k]).join(" "))
             : "Select a library to generate commands.";
         $("hint").textContent = cli
-          ? "Run in a Topcoat UI app with the Topcoat Blocks CLI installed. This copies the selected components and their dependencies."
-          : "Run once in your project directory. The skill includes all 65 references regardless of component selection.";
+          ? selected.includes("select")
+            ? "Select and Dropdown require the CLI from GitHub. Run the install command below first."
+            : "Run in a Topcoat UI app with the Topcoat Blocks CLI installed. This copies the selected components and their dependencies."
+          : format === "--global"
+            ? "Install all 65 guides once for Codex, Claude Code and Antigravity CLI (agy). Claude Code links to the shared copy."
+            : "Run once in your project directory. The skill includes all 65 references regardless of component selection.";
         $("modules").replaceChildren();
         for (const name of selected) {
           const row = document.createElement("div"),

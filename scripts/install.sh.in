@@ -4,9 +4,10 @@ set -eu
 
 die() { printf '%s\n' "$*" >&2; exit 1; }
 usage() {
-    echo 'Usage: sh install.sh [--global] [--force] codex|claude|agy'
+    echo 'Usage: sh install.sh --global [--force]'
+    echo '       sh install.sh [--global] [--force] codex|claude|agy'
     echo '       sh install.sh --list'
-    echo 'Antigravity CLI (agy) and Codex share .agents/skills. Claude Code uses .claude/skills.'
+    echo 'Use --global alone to share one skill across Codex, Claude Code and Antigravity CLI (agy).'
 }
 checksum() {
     if command -v sha256sum >/dev/null; then sha256sum "$1" | awk '{print $1}'
@@ -15,6 +16,7 @@ checksum() {
 install_skill() {
     root=.
     force=no
+    shared=no
     while [ "$#" -gt 0 ]; do
         case "$1" in
             --help|-h) usage; return ;;
@@ -25,12 +27,20 @@ install_skill() {
         esac
         shift
     done
-    case "${1:-}" in
-        codex|agy) client=.agents ;;
-        claude) client=.claude ;;
-        *) usage >&2; exit 2 ;;
-    esac
-    shift
+    if [ "$root" != . ]; then
+        case "$root" in /*) test -d "$root" || die "Missing home directory" ;; *) die "Expected an absolute home directory" ;; esac
+    fi
+    if [ "$#" -eq 0 ] && [ "$root" != . ]; then
+        client=.agents
+        shared=yes
+    else
+        case "${1:-}" in
+            codex|agy) client=.agents ;;
+            claude) client=.claude ;;
+            *) usage >&2; exit 2 ;;
+        esac
+        shift
+    fi
     # Previously published commands may still specify a subset.
     for name in "$@"; do
         case "$name" in
@@ -47,6 +57,18 @@ install_skill() {
         [ ! -L "$dir" ] || die "Refusing linked directory: $dir"
         [ ! -e "$dir" ] || [ -d "$dir" ] || die "Expected directory: $dir"
     done
+    if [ "$shared" = yes ]; then
+        link="$root/.claude/skills/topcoat-blocks"
+        for dir in "$root/.claude" "$root/.claude/skills"; do
+            [ ! -L "$dir" ] || die "Refusing linked directory: $dir"
+            [ ! -e "$dir" ] || [ -d "$dir" ] || die "Expected directory: $dir"
+        done
+        if [ -L "$link" ]; then
+            [ "$(readlink "$link")" = "$dest" ] || die "Unexpected link: $link"
+        elif [ -e "$link" ]; then
+            die "Move $link aside before installing the shared skill. Your files were preserved."
+        fi
+    fi
     tmp=$(mktemp -d "${TMPDIR:-/tmp}/topcoat-blocks.XXXXXXXX")
     trap 'rm -rf "$tmp"' EXIT
     trap 'exit 1' HUP INT TERM
@@ -64,12 +86,16 @@ install_skill() {
         fi
         echo "$path" >> "$tmp/plan"
     done
-    if [ ! -f "$tmp/plan" ]; then echo 'Topcoat Blocks is current.'; return; fi
+    touch "$tmp/plan"
     mkdir -p "$dest/references"
     while read -r path; do
         mv "$tmp/topcoat-blocks/$path" "$dest/$path"
     done < "$tmp/plan"
-    echo "Installed $dest"
+    if [ "$shared" = yes ] && [ ! -L "$link" ]; then
+        mkdir -p "$root/.claude/skills"
+        ln -s "$dest" "$link"
+    fi
+    echo "Topcoat Blocks skill ready at $dest"
 }
 
 install_skill "$@"

@@ -124,3 +124,38 @@ fn editable_components_share_helpers_and_protect_changes() {
     );
     fs::remove_dir_all(dir).unwrap();
 }
+
+#[cfg(unix)]
+#[test]
+fn shared_global_skill() {
+    let home = env::temp_dir().join(format!("shared-topcoat-{}", std::process::id()));
+    fs::create_dir(&home).unwrap();
+    let install = || {
+        Command::new(env!("CARGO_BIN_EXE_topcoat-blocks"))
+            .current_dir(&home)
+            .env("HOME", &home)
+            .args(["skills", "install", "--global"])
+            .output()
+            .unwrap()
+            .status
+            .success()
+    };
+    let dest = home.join(".agents/skills/topcoat-blocks");
+    let link = home.join(".claude/skills/topcoat-blocks");
+    assert!(install() && install());
+    assert_eq!(link.read_link().unwrap(), dest);
+    assert!(link.join("references/select.md").is_file());
+    fs::remove_file(&link).unwrap();
+    assert!(install());
+    fs::remove_file(&link).unwrap();
+    std::os::unix::fs::symlink(home.join("other"), &link).unwrap();
+    assert!(!install());
+    fs::remove_file(&link).unwrap();
+    fs::create_dir(&link).unwrap();
+    assert!(!install());
+    fs::remove_dir(&link).unwrap();
+    fs::write(dest.join("SKILL.md"), "custom").unwrap();
+    assert!(!install());
+    assert_eq!(fs::read_to_string(dest.join("SKILL.md")).unwrap(), "custom");
+    fs::remove_dir_all(home).unwrap();
+}

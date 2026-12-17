@@ -1,5 +1,13 @@
+use crate::components::{dropdown::dropdown, select::select, search_select::search_select};
 use crate::components::topcoat_select::Choices;
-let mut choices=Choices::new(true);
-choices.add("Serif","Georgia");
-// Inside view!
-search_select(data: choices)
+
+let mut choices = Choices::new(true);
+choices.add("Serif", "Georgia");
+view! {
+    select(label: "Weight".to_string(), name: "weight".to_string(),
+        selected: "400".to_string(),
+        options: vec![("400".into(), "Regular".into()), ("700".into(), "Bold".into())])
+    dropdown(label: "Actions".to_string(),
+        actions: vec![("reset".into(), "Reset weight".into())])
+    search_select(data: choices)
+}

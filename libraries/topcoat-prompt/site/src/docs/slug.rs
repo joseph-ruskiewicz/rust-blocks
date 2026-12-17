@@ -150,8 +150,8 @@ async fn installation(cx: &Cx) -> Result<impl View> {
             <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli on crates.io ↗"</a>
             <p>"Use these Topcoat features for the theme and icons."</p>
             code_panel(source: CARGO_TOML, language: Some("toml"))
-            <p>"Use codex for Codex, claude for Claude Code, or agy for Antigravity CLI."</p>
-            command(text: "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- codex")
+            <p>"Install one global skill for Codex, Claude Code and Antigravity CLI (agy). For this project only, replace --global with codex, claude or agy."</p>
+            command(text: "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- --global")
             <p><a href="https://topcoat-blocks.dev/install.sh">"Inspect installer"</a>" · "<a href="https://topcoat-blocks.dev/skills/topcoat-blocks.zip">"Download skill ZIP"</a></p>
             <h2>"2. Install a theme"</h2>
             <p>

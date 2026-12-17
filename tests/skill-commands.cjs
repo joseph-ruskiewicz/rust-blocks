@@ -29,9 +29,9 @@ const fs = require("node:fs");
         "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- " +
         client;
       if (native) {
-        assert.match(await page.locator("body").innerText(), /agy for Antigravity CLI/);
+        assert.match(await page.locator("body").innerText(), /Antigravity CLI/);
         assert(
-          (await page.locator("body").textContent()).includes(command("codex")),
+          (await page.locator("body").textContent()).includes(command("--global")),
           name,
         );
         continue;
@@ -42,7 +42,7 @@ const fs = require("node:fs");
         for (let p = element.parentElement; p; p = p.parentElement)
           if (p.tagName === "DETAILS") p.open = true;
       });
-      for (const client of ["codex", "claude", "agy"]) {
+      for (const client of ["--global", "codex", "claude", "agy"]) {
         await row.locator("select").selectOption(client);
         assert.equal(await row.locator("code").textContent(), command(client));
         await row.locator("button").click();

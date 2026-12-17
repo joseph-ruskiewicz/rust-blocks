@@ -248,7 +248,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     auth: "Build a sign-in and account menu around your identity provider",
     settings: "Edit grouped preferences and review unsaved changes",
     onboarding: "Track setup steps, prerequisites and completion progress",
-    select: "Search grouped options and select one or more tags",
+    select: "Select a value, open an action dropdown or search grouped options",
     datepicker: "Pick a single date or range with local times and presets",
     color: "Convert colors, build gradients and measure text contrast",
     comments: "Discuss tasks in threads",
@@ -385,7 +385,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     row.classList.add("skill-command");
     const selector = document.createElement("select");
     selector.setAttribute("aria-label", "Skill client");
-    for (const [label, value] of [["Codex","codex"],["Claude Code","claude"],["Antigravity CLI (agy)","agy"]])
+    for (const [label, value] of [["All clients (global)","--global"],["Codex","codex"],["Claude Code","claude"],["Antigravity CLI (agy)","agy"]])
       selector.add(new Option(label,value));
     const code = document.createElement("code"), copy = document.createElement("button");
     copy.type = "button";

@@ -1,3 +1,4 @@
+use crate::components::{dropdown::dropdown, select::select};
 use crate::components::search_select::search_select;
 use topcoat::{
     Result,
@@ -34,7 +35,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width,initial-scale=1">
                 <title>
-                    "Topcoat Select · Search grouped options and select one or more tags"
+                    "Topcoat Select · Choose a value, run an action or search grouped options"
                 </title>
                 <link rel="stylesheet" href=(tailwind::stylesheet!())>
                 <link rel="stylesheet" href="/select/select.css">
@@ -66,6 +67,16 @@ async fn home(cx: &Cx) -> Result<impl View> {
                 }
                 <main>
                     <h1>"Choose typefaces"</h1>
+                    <div class="tb-type-demo">
+                        <div class="tb-type-controls">
+                            select(label: "Font weight".to_string(), name: "weight".to_string(),
+                                selected: "400".to_string(),
+                                options: vec![("400".into(), "Regular".into()), ("500".into(), "Medium".into()), ("700".into(), "Bold".into())])
+                            dropdown(label: "Actions".to_string(),
+                                actions: vec![("uppercase".into(), "Toggle uppercase".into()), ("reset".into(), "Reset preview".into())])
+                        </div>
+                        <p aria-live="polite">"The quick brown fox jumps over the lazy dog."</p>
+                    </div>
                     search_select(data: sample())
                     if !embedded {
                         <article class="guide">
@@ -80,11 +91,12 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     " in your project."
                                 </p>
                                 <p>
-                                    "Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> ", then run this command in your Topcoat UI app."
+                                    "For Select and Dropdown, install the GitHub build of " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> ", then add the blocks you need."
                                 </p>
+                                <pre><code>"cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked"</code></pre>
                                 <pre>
                                     <code>
-                                        "topcoat-blocks add search_select"
+                                        "topcoat-blocks add select dropdown search_select"
                                     </code>
                                 </pre>
                                 <p>
@@ -99,7 +111,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                             <section id="api">
                                 <h2>"Use the component"</h2>
                                 <p>
-                                    "Search grouped options and select one or more tags."
+                                    "Choose a value, run an action or search grouped options."
                                 </p>
                                 <pre><code>(include_str!("usage.txt"))</code></pre>
                                 <p>(include_str!("notes.txt"))</p>

@@ -436,7 +436,7 @@ pub async fn gallery(cx: &Cx) -> Result<impl View> {
             </div>
             <div class="example" id="select-example" hidden=(true)>
                 <div class="caption">
-                    <p>"Search grouped options and select one or more tags."</p>
+                    <p>"Select a value, open an action dropdown or search grouped options."</p>
                     <a href="/select">"Select docs"</a>
                     <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-select/site/src/select.rs" target="_blank" rel="noopener">"View code ↗"</a>
                 </div>

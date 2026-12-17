@@ -20,11 +20,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await $("#modules button").filter({ hasText: "radial_gauge" }).waitFor();
     assert.equal(await $("#commands").innerText(), "topcoat-blocks add radial_gauge");
     assert.deepEqual(await $("#method option").allTextContents(), [
-      "Topcoat Blocks CLI", "Codex skill", "Claude Code skill", "Antigravity CLI (agy) skill",
+      "Topcoat Blocks CLI", "Shared global skill", "Codex skill", "Claude Code skill", "Antigravity CLI (agy) skill",
     ]);
     const repo = "https://github.com/joseph-ruskiewicz/topcoat-blocks";
     assert.equal(await $('nav a[href^="https:"]').getAttribute("href"), repo);
     assert.equal(await $("#crate").getAttribute("href"), repo + "/tree/main/libraries/topcoat-gauge");
+    await $("#method").selectOption({ label: "Shared global skill" });
+    assert.match(await $("#commands").innerText(), /-- --global$/);
     await $("#method").selectOption({ label: "Codex skill" });
     assert.match(await $("#commands").innerText(), /codex$/);
     await $("#method").selectOption({ label: "Antigravity CLI (agy) skill" });

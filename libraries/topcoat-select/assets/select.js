@@ -152,3 +152,68 @@ function mountSearchSelect(root, compact = false) {
 // The code viewer imports this file as a module and mounts controls on demand.
 if (document.currentScript)
   document.querySelectorAll(".rbselect").forEach(root => mountSearchSelect(root));
+
+function mountDropdown(root) {
+  const summary = root.querySelector("summary");
+  function close() {
+    root.open = false;
+    summary.focus();
+  }
+  function dismiss(event) {
+    if (!root.contains(event.target)) root.open = false;
+  }
+  root.addEventListener("toggle", () => {
+    for (const type of ["click", "focusin"]) {
+      if (root.open) document.addEventListener(type, dismiss);
+      else document.removeEventListener(type, dismiss);
+    }
+  });
+  root.addEventListener("click", event => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+    close();
+    root.dispatchEvent(new CustomEvent("dropdownaction", {
+      bubbles: true, detail: button.dataset.action,
+    }));
+  });
+  root.addEventListener("keydown", event => {
+    if (event.key === "Escape" && root.open) {
+      event.preventDefault();
+      close();
+      return;
+    }
+    const buttons = [...root.querySelectorAll("button:not(:disabled)")];
+    const index = buttons.indexOf(event.target);
+    const count = buttons.length;
+    if (!count) return;
+    let next;
+    switch (event.key) {
+      case "ArrowDown": next = (index + 1) % count; break;
+      case "ArrowUp": next = index <= 0 ? count - 1 : index - 1; break;
+      case "Home": if (!root.open) return; next = 0; break;
+      case "End": if (!root.open) return; next = count - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    root.open = true;
+    buttons[next].focus();
+  });
+}
+
+if (document.currentScript) {
+  document.querySelectorAll(".tb-action-dropdown").forEach(mountDropdown);
+  document.querySelectorAll(".tb-type-demo").forEach(demo => {
+    const weight = demo.querySelector("select");
+    const preview = demo.querySelector("p");
+    weight.addEventListener("change", () => preview.style.fontWeight = weight.value);
+    demo.addEventListener("dropdownaction", event => {
+      if (event.detail === "uppercase") {
+        preview.style.textTransform = preview.style.textTransform ? "" : "uppercase";
+      } else if (event.detail === "reset") {
+        weight.value = "400";
+        preview.style.fontWeight = "";
+        preview.style.textTransform = "";
+      }
+    });
+  });
+}

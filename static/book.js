@@ -66,7 +66,7 @@ function commands() {
     m === 0
       ? "topcoat-blocks add " + component
       : "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- " +
-        ["codex", "claude", "agy"][m - 1];
+        ["--global", "codex", "claude", "agy"][m - 1];
   $("copy").textContent = "Copy commands";
   for (const b of $("modules").children)
     b.setAttribute("aria-pressed", b.textContent === component);

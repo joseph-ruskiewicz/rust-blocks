@@ -187,7 +187,9 @@ const registry = {
     "print_report"
   ],
   "select": [
-    "search_select"
+    "search_select",
+    "select",
+    "dropdown"
   ],
   "settings": [
     "settings_panel"

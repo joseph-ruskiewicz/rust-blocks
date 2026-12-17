@@ -38,6 +38,18 @@ Removal keeps shared helpers needed by remaining components. It leaves Cargo dep
 
 `topcoat-blocks template dashboard` creates a dashboard directory. Use `topcoat-blocks template data-lab my-lab` to choose another destination. Follow the generated README to run the app. Some templates customize installed components, such as the dashboard grid. The update command protects those edits too. The destination must be new.
 
+Install one Topcoat Blocks skill for Codex, Claude Code and Antigravity CLI (`agy`). Codex and Antigravity read `~/.agents/skills/topcoat-blocks/` directly. The installer links `~/.claude/skills/topcoat-blocks` to that directory. If Claude Code already has a separate copy, move it aside and save any edits first.
+
+The new Select and Dropdown blocks and the offline shared installer require the GitHub build.
+
+```sh
+cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked
+topcoat-blocks skills install --global
+topcoat-blocks add select dropdown
+```
+
+Use `topcoat-blocks add topcoat-select` for all three controls, including `search_select`.
+
 For Antigravity CLI (`agy`), run `topcoat-blocks skills install agy` from your project directory. Both `agy` and `codex` install to `.agents/skills/topcoat-blocks/`. Use `claude` for Claude Code’s `.claude/skills/topcoat-blocks/`.
 
 The single `topcoat-blocks` skill includes all 65 library references offline. The agent opens only relevant guides. Older library arguments still install the complete skill. Existing customized files are preserved.

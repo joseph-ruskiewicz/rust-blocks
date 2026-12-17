@@ -25,7 +25,7 @@ const assert = require("node:assert/strict");
     await $("#all").click();
     await $("#format").selectOption("cli");
     assert.equal(await $("#commands").innerText(), "topcoat-blocks add date_range_picker flow_canvas gantt_chart data_grid kanban_board project_timeline");
-    for (const client of ["codex","agy","claude"]) {
+    for (const client of ["--global","codex","agy","claude"]) {
       await $("#format").selectOption(client);
       assert.equal(await $("#commands").innerText(), "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- "+client);
     }
@@ -64,7 +64,7 @@ const assert = require("node:assert/strict");
     assert.equal(
       (await $("#modules code").allTextContents()).flatMap((x) => x.split(", "))
         .length,
-      99,
+      101,
     );
     await $("#copy-cmd").click();
     assert.equal(

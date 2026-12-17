@@ -2,7 +2,7 @@
 
 [Topcoat Blocks on GitHub](https://github.com/joseph-ruskiewicz/topcoat-blocks)
 
-Search grouped options and select one or more tags.
+Choose a form value with Select, run actions with Dropdown or search grouped options with Search Select.
 
 [Live demo and documentation](https://topcoat-blocks.dev/select)
 
@@ -10,7 +10,16 @@ Search grouped options and select one or more tags.
 
 ## Install
 
-Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
+The new Select and Dropdown blocks and the offline shared installer require the GitHub build.
+
+```sh
+cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked
+topcoat-blocks add select dropdown
+```
+
+Use `topcoat-blocks add topcoat-select` for all three controls, including `search_select`.
+
+For Search Select alone, install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
 
 ```sh
 cargo install topcoat-blocks-cli --locked
@@ -20,14 +29,23 @@ topcoat-blocks add search_select
 Import `crate::components::search_select::search_select`. Serve `crate::components::topcoat_select::CSS` as a stylesheet and `crate::components::topcoat_select::JS` as a deferred script. See the [demo routes](site/src/select.rs).
 
 ```rust
+use crate::components::{dropdown::dropdown, select::select, search_select::search_select};
 use crate::components::topcoat_select::Choices;
-let mut choices=Choices::new(true);
-choices.add("Serif","Georgia");
-// Inside view!
-search_select(data: choices)
+
+let mut choices = Choices::new(true);
+choices.add("Serif", "Georgia");
+view! {
+    select(label: "Weight".to_string(), name: "weight".to_string(),
+        selected: "400".to_string(),
+        options: vec![("400".into(), "Regular".into()), ("700".into(), "Bold".into())])
+    dropdown(label: "Actions".to_string(),
+        actions: vec![("reset".into(), "Reset weight".into())])
+    search_select(data: choices)
+}
 ```
 
-Set multiple to false for a single selection. Handle selectsearch with the query string and dispatch selectoptions with an array of group and label objects for remote results. selectionchange returns the labels. Labels serve as unique keys.
+Select submits the chosen value under its name and emits the native change event. Dropdown emits dropdownaction with the action ID in event.detail. Use the arrow keys to navigate and Escape to close. For search_select, set multiple to false for a single selection. Handle selectsearch with the query string and dispatch selectoptions with an array of group and label objects for remote results. selectionchange returns the labels. Labels serve as unique keys.
+
 
 
 ## Run the demo

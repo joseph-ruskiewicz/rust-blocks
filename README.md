@@ -1,6 +1,6 @@
 # Topcoat Blocks
 
-Build [Topcoat](https://github.com/tokio-rs/topcoat) apps with **99 editable Rust components across 65 libraries**. Explore [12 app templates](#template-demos), try the [library demos](#library-demos) or [browse the guides](https://topcoat-blocks.dev/docs).
+Build [Topcoat](https://github.com/tokio-rs/topcoat) apps with **101 editable Rust components across 65 libraries**. Explore [12 app templates](#template-demos), try the [library demos](#library-demos) or [browse the guides](https://topcoat-blocks.dev/docs).
 
 ## Quick start
 
@@ -126,7 +126,7 @@ Select a screenshot to try the live demo on [topcoat-blocks.dev](https://topcoat
 | [<img src="docs/screenshots/forms.jpg" alt="Topcoat forms live demo" width="240">](https://topcoat-blocks.dev/forms) | **[topcoat-forms](libraries/topcoat-forms)**<br>[Step through a form and try its validation rules](https://topcoat-blocks.dev/forms) |
 | [<img src="docs/screenshots/layout.jpg" alt="Topcoat layout live demo" width="240">](https://topcoat-blocks.dev/layout) | **[topcoat-layout](libraries/topcoat-layout)**<br>[Resize, collapse and reorder split panes](https://topcoat-blocks.dev/layout) |
 | [<img src="docs/screenshots/onboarding.jpg" alt="Topcoat onboarding live demo" width="240">](https://topcoat-blocks.dev/onboarding) | **[topcoat-onboarding](libraries/topcoat-onboarding)**<br>[Track setup steps and see which prerequisites remain](https://topcoat-blocks.dev/onboarding) |
-| [<img src="docs/screenshots/select.jpg" alt="Topcoat select live demo" width="240">](https://topcoat-blocks.dev/select) | **[topcoat-select](libraries/topcoat-select)**<br>[Search grouped options and select multiple tags](https://topcoat-blocks.dev/select) |
+| [<img src="docs/screenshots/select.jpg" alt="Topcoat select live demo" width="240">](https://topcoat-blocks.dev/select) | **[topcoat-select](libraries/topcoat-select)**<br>[Select a value, open an action dropdown or search grouped options](https://topcoat-blocks.dev/select) |
 | [<img src="docs/screenshots/settings.jpg" alt="Topcoat settings live demo" width="240">](https://topcoat-blocks.dev/settings) | **[topcoat-settings](libraries/topcoat-settings)**<br>[Edit preferences and review unsaved changes](https://topcoat-blocks.dev/settings) |
 | [<img src="docs/screenshots/tour.jpg" alt="Topcoat tour live demo" width="240">](https://topcoat-blocks.dev/tour) | **[topcoat-tour](libraries/topcoat-tour)**<br>[Step through a guided product tour using the keyboard](https://topcoat-blocks.dev/tour) |
 | [<img src="docs/screenshots/tree.jpg" alt="Topcoat tree live demo" width="240">](https://topcoat-blocks.dev/tree) | **[topcoat-tree](libraries/topcoat-tree)**<br>[Search, select and reorder files in a tree](https://topcoat-blocks.dev/tree) |
@@ -159,7 +159,7 @@ Select a screenshot to try the live demo on [topcoat-blocks.dev](https://topcoat
 
 The [CLI guide](crates/topcoat-blocks) covers project setup, editable components, offline templates and the agent skill. To build from this checkout, run `cargo install --path crates/topcoat-blocks --locked`.
 
-Before releasing a CLI update, run `python3 scripts/sync-registry.py`, `python3 package-templates.py`, `python3 package-skills.py` and `python3 scripts/bundle-cli.py` in order. Test with `cargo test --manifest-path crates/topcoat-blocks/Cargo.toml --locked`. Run `sh tests/standalone.sh` to compile a clean Topcoat project with two components, all 99, and finally none.
+Before releasing a CLI update, run `python3 scripts/sync-registry.py`, `python3 package-templates.py`, `python3 package-skills.py` and `python3 scripts/bundle-cli.py` in order. Test with `cargo test --manifest-path crates/topcoat-blocks/Cargo.toml --locked`. Run `sh tests/standalone.sh` to compile a clean Topcoat project with two components, all 101, and finally none.
 
 ## Component sources
 
@@ -167,13 +167,23 @@ The [65 libraries](libraries/) share their `components/`, `helpers/` and `assets
 
 ## Website
 
-Install the [Topcoat Blocks skill](skills/topcoat-blocks/SKILL.md) from your project directory. One installation includes 65 local references. Agents can read just the guides they need, such as [Prompt](skills/topcoat-blocks/references/prompt.md) for chat. Use `agy` for Antigravity CLI, `claude` for Claude Code, or `codex` for Codex. Antigravity CLI and Codex share `.agents/skills/topcoat-blocks/`, so one installation covers both.
+Install one [Topcoat Blocks skill](skills/topcoat-blocks/SKILL.md) for Codex, Claude Code and Antigravity CLI (`agy`). Codex and Antigravity read `~/.agents/skills/topcoat-blocks/` directly. The installer links `~/.claude/skills/topcoat-blocks` to that directory. If Claude Code already has a separate copy, move it aside and save any edits first.
 
 ```sh
-curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- agy
+curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- --global
 ```
 
-[Review the script](https://topcoat-blocks.dev/install.sh) before running it. The script uses `unzip` and checks the ZIP against its SHA-256 digest. Put `--global` before the client to install for your user account. The installer stops if an existing file differs. Back up customizations before using `--force`. [ZIP fallback](https://topcoat-blocks.dev/skills/topcoat-blocks.zip).
+[Review the script](https://topcoat-blocks.dev/install.sh) before running it. The script uses `unzip` and checks the ZIP against its SHA-256 digest. For a project install, replace `--global` with `codex`, `agy` or `claude`. The installer stops if an existing file differs. Back up customizations before using `--force`. [ZIP fallback](https://topcoat-blocks.dev/skills/topcoat-blocks.zip).
+
+The new Select and Dropdown blocks and the offline shared installer require the GitHub build.
+
+```sh
+cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked
+topcoat-blocks skills install --global
+topcoat-blocks add select dropdown
+```
+
+Use `topcoat-blocks add topcoat-select` for all three controls, including `search_select`.
 
 Older per-library skills stay in place. After verifying the new installation, move any obsolete skill folders outside the client’s skills directory to avoid duplicate matches. Keep any local edits.
 

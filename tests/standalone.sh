@@ -16,12 +16,22 @@ test -f src/components/topcoat_grid/grid.js
 test -f src/components/chart_axis.rs
 test ! -f src/components/line_chart.rs
 cargo check --quiet
+topcoat-blocks add select
+test -f src/components/select.rs
+test ! -f src/components/dropdown.rs
+topcoat-blocks add dropdown
+topcoat-blocks remove select
+test -f src/components/dropdown.rs
+test ! -f src/components/select.rs
+topcoat-blocks add topcoat-select
+test -f src/components/search_select.rs
+test -f src/components/select.rs
 topcoat-blocks add all
 python3 - <<'PY'
 import json
 from pathlib import Path
 state = json.loads(Path('topcoat-blocks.json').read_text())
-assert len(state["requested"]) == 99
+assert len(state["requested"]) == 101
 for name in state["hashes"]:
     assert (Path("src/components") / name).is_file(), name
 manifest = Path("Cargo.toml").read_text()

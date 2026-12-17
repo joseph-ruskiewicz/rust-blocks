@@ -14,11 +14,13 @@ const HELP: &str = "Topcoat Blocks
   topcoat-blocks add <component...|all>
   topcoat-blocks update <component...|all>
   topcoat-blocks remove <component...|all>
+  topcoat-blocks skills install --global
   topcoat-blocks skills install <codex|claude|agy>
   topcoat-blocks template <name> [directory]
 
 Create an app with topcoat new. Run component commands in a Topcoat UI app.
-Antigravity CLI (agy) and Codex share .agents/skills. Claude Code uses .claude/skills.
+Use --global once for Codex, Claude Code and Antigravity CLI (agy).
+A client name installs only in this project.
 Use topcoat-<library> for a whole group. Component names accept hyphens or underscores.";
 
 fn run(tool: &str, args: &[&str]) -> Result<()> {
@@ -47,6 +49,46 @@ fn directory(path: &Path) -> Result<()> {
     Ok(())
 }
 
+#[cfg(unix)]
+use std::os::unix::fs::symlink as link_dir;
+#[cfg(windows)]
+use std::os::windows::fs::symlink_dir as link_dir;
+
+fn install_global(skills: &Value) -> Result<()> {
+    let home = env::home_dir()
+        .filter(|p| p.is_absolute() && p.is_dir())
+        .ok_or("Expected an absolute home directory")?;
+    let agents = home.join(".agents");
+    let dest = agents.join("skills/topcoat-blocks");
+    let claude = home.join(".claude");
+    let links = claude.join("skills");
+    let link = links.join("topcoat-blocks");
+    directory(&claude)?;
+    directory(&links)?;
+    let create_link = match link.symlink_metadata() {
+        Ok(meta) if meta.is_symlink() && link.read_link()? == dest => false,
+        Ok(_) => {
+            return Err(format!(
+                "Move {} aside before installing the shared skill. Your files were preserved.",
+                link.display()
+            )
+            .into());
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => true,
+        Err(e) => return Err(e.into()),
+    };
+    write_skill(&agents, skills)?;
+    if create_link {
+        link_dir(&dest, &link)
+            .map_err(|e| format!("Cannot link {} to {}: {e}", link.display(), dest.display()))?;
+    }
+    println!(
+        "Codex, Claude Code and Antigravity CLI share {}",
+        dest.display()
+    );
+    Ok(())
+}
+
 fn install(client: &str, names: &[String], skills: &Value) -> Result<()> {
     let base = Path::new(match client {
         "codex" | "agy" => ".agents",
@@ -64,6 +106,10 @@ fn install(client: &str, names: &[String], skills: &Value) -> Result<()> {
             return Err(format!("Unknown library {name}. Run the list command.").into());
         }
     }
+    write_skill(base, skills)
+}
+
+fn write_skill(base: &Path, skills: &Value) -> Result<()> {
     let dest = base.join("skills/topcoat-blocks");
     for path in [base, &base.join("skills"), &dest, &dest.join("references")] {
         directory(path)?;
@@ -166,6 +212,7 @@ fn execute(args: &[String]) -> Result<()> {
                     .join(", ")
             );
         }
+        ["skills", "install", "--global"] => install_global(&data["skills"])?,
         ["skills", "install", client, ..] => install(client, &args[3..], &data["skills"])?,
         [action @ ("add" | "update" | "remove"), _, ..] => {
             blocks::apply(action, &args[1..], &data)?
