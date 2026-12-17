@@ -40,10 +40,10 @@ Removal keeps shared helpers needed by remaining components. It leaves Cargo dep
 
 Install one Topcoat Blocks skill for Codex, Claude Code and Antigravity CLI (`agy`). Codex and Antigravity read `~/.agents/skills/topcoat-blocks/` directly. The installer links `~/.claude/skills/topcoat-blocks` to that directory. If Claude Code already has a separate copy, move it aside and save any edits first.
 
-The new Select and Dropdown blocks and the offline shared installer require the GitHub build.
+Version 0.1.5 includes Select, Dropdown and the offline shared skill installer.
 
 ```sh
-cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks skills install --global
 topcoat-blocks add select dropdown
 ```

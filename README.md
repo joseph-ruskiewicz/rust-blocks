@@ -175,10 +175,10 @@ curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- --global
 
 [Review the script](https://topcoat-blocks.dev/install.sh) before running it. The script uses `unzip` and checks the ZIP against its SHA-256 digest. For a project install, replace `--global` with `codex`, `agy` or `claude`. The installer stops if an existing file differs. Back up customizations before using `--force`. [ZIP fallback](https://topcoat-blocks.dev/skills/topcoat-blocks.zip).
 
-The new Select and Dropdown blocks and the offline shared installer require the GitHub build.
+Version 0.1.5 includes Select, Dropdown and the offline shared skill installer.
 
 ```sh
-cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks skills install --global
 topcoat-blocks add select dropdown
 ```

@@ -9,8 +9,7 @@ Use select for a native form field, dropdown for actions and search_select for s
 ## Add the component
 
 ```sh
-# Select and Dropdown require the GitHub build.
-cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add select dropdown search_select
 ```
 

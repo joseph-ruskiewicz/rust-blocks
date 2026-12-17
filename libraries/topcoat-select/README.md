@@ -10,21 +10,14 @@ Choose a form value with Select, run actions with Dropdown or search grouped opt
 
 ## Install
 
-The new Select and Dropdown blocks and the offline shared installer require the GitHub build.
-
-```sh
-cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked
-topcoat-blocks add select dropdown
-```
-
-Use `topcoat-blocks add topcoat-select` for all three controls, including `search_select`.
-
-For Search Select alone, install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) once, then add the component in your Topcoat UI app.
+Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) 0.1.5 or later, then add the controls you need.
 
 ```sh
 cargo install topcoat-blocks-cli --locked
-topcoat-blocks add search_select
+topcoat-blocks add select dropdown
 ```
+
+Use `topcoat-blocks add topcoat-select` for all three controls or `topcoat-blocks add search_select` for Search Select alone.
 
 Import `crate::components::search_select::search_select`. Serve `crate::components::topcoat_select::CSS` as a stylesheet and `crate::components::topcoat_select::JS` as a deferred script. See the [demo routes](site/src/select.rs).
 
