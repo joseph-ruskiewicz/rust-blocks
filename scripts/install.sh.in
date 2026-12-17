@@ -4,8 +4,9 @@ set -eu
 
 die() { printf '%s\n' "$*" >&2; exit 1; }
 usage() {
-    echo 'Usage: sh install.sh [--global] [--force] codex|claude|gemini'
+    echo 'Usage: sh install.sh [--global] [--force] codex|claude|agy'
     echo '       sh install.sh --list'
+    echo 'Antigravity CLI (agy) and Codex share .agents/skills. Claude Code uses .claude/skills.'
 }
 checksum() {
     if command -v sha256sum >/dev/null; then sha256sum "$1" | awk '{print $1}'
@@ -25,9 +26,8 @@ install_skill() {
         shift
     done
     case "${1:-}" in
-        codex) client=.agents ;;
+        codex|agy) client=.agents ;;
         claude) client=.claude ;;
-        gemini) client=.gemini ;;
         *) usage >&2; exit 2 ;;
     esac
     shift

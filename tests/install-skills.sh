@@ -27,12 +27,13 @@ SH
     test ! -d .agents
 fi
 sh install.sh claude pdf grid
-sh install.sh gemini topcoat-grid
+sh install.sh agy topcoat-grid
+diff -r "$base/skills/topcoat-blocks" .agents/skills/topcoat-blocks
 sh install.sh codex
 sh install.sh codex rust-blocks
 sh install.sh codex all
 test "$(sh install.sh --list)" = topcoat-blocks
-for d in .agents .claude .gemini; do
+for d in .agents .claude; do
     test "$(find "$d" -name SKILL.md | wc -l)" -eq 1
     diff -r "$base/skills/topcoat-blocks" "$d/skills/topcoat-blocks"
 done
@@ -44,8 +45,8 @@ sh install.sh --force claude
 cmp "$custom" "$base/skills/topcoat-blocks/references/grid.md"
 if sh install.sh codex ../x; then exit 1; fi
 mkdir outside
-mv .gemini/skills/topcoat-blocks/references saved
-ln -s "$tmp/outside" .gemini/skills/topcoat-blocks/references
-if sh install.sh --force gemini pdf; then exit 1; fi
+mv .agents/skills/topcoat-blocks/references saved
+ln -s "$tmp/outside" .agents/skills/topcoat-blocks/references
+if sh install.sh --force agy pdf; then exit 1; fi
 test ! -e outside/pdf.md
-echo 'Installer verified for Claude Code, Codex and Gemini CLI'
+echo 'Installer verified for Claude Code, Codex and Antigravity CLI (agy)'

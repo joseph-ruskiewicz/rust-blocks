@@ -167,10 +167,10 @@ The [65 libraries](libraries/) share their `components/`, `helpers/` and `assets
 
 ## Website
 
-Install the [Topcoat Blocks skill](skills/topcoat-blocks/SKILL.md) from your project directory. One installation includes 65 local references. Agents can read just the guides they need, such as [Prompt](skills/topcoat-blocks/references/prompt.md) for chat. Replace `codex` with `claude` or `gemini` for those clients.
+Install the [Topcoat Blocks skill](skills/topcoat-blocks/SKILL.md) from your project directory. One installation includes 65 local references. Agents can read just the guides they need, such as [Prompt](skills/topcoat-blocks/references/prompt.md) for chat. Use `agy` for Antigravity CLI, `claude` for Claude Code, or `codex` for Codex. Antigravity CLI and Codex share `.agents/skills/topcoat-blocks/`, so one installation covers both.
 
 ```sh
-curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- codex
+curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- agy
 ```
 
 [Review the script](https://topcoat-blocks.dev/install.sh) before running it. The script uses `unzip` and checks the ZIP against its SHA-256 digest. Put `--global` before the client to install for your user account. The installer stops if an existing file differs. Back up customizations before using `--force`. [ZIP fallback](https://topcoat-blocks.dev/skills/topcoat-blocks.zip).

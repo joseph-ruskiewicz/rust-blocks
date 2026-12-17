@@ -17,11 +17,7 @@ fn offline_workflows() {
         &["skills", "install", "codex", "grid", "../bad"]
     ));
     assert!(!dir.join(".agents").exists());
-    for (client, root) in [
-        ("codex", ".agents"),
-        ("claude", ".claude"),
-        ("gemini", ".gemini"),
-    ] {
+    for (client, root) in [("agy", ".agents"), ("claude", ".claude")] {
         let args = ["skills", "install", client];
         assert!(cli(&dir, &args));
         assert!(cli(&dir, &args));
@@ -29,6 +25,9 @@ fn offline_workflows() {
             &dir,
             &["skills", "install", client, "topcoat-grid", "pdf"]
         ));
+        if client == "agy" {
+            assert!(cli(&dir, &["skills", "install", "codex"]));
+        }
         let skills = dir.join(root).join("skills");
         assert_eq!(fs::read_dir(&skills).unwrap().count(), 1);
         let skill = skills.join("topcoat-blocks");
@@ -70,6 +69,7 @@ fn standalone_commands() {
     assert!(help.status.success());
     let usage = String::from_utf8(help.stdout).unwrap();
     assert!(usage.contains("topcoat-blocks add"));
+    assert!(usage.contains("Antigravity CLI (agy)"));
     assert!(!usage.contains("init"));
     let list = run(&["list"]);
     assert!(list.status.success());

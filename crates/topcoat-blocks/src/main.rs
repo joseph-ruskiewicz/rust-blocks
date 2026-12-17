@@ -14,11 +14,11 @@ const HELP: &str = "Topcoat Blocks
   topcoat-blocks add <component...|all>
   topcoat-blocks update <component...|all>
   topcoat-blocks remove <component...|all>
-  topcoat-blocks skills install <codex|claude|gemini>
+  topcoat-blocks skills install <codex|claude|agy>
   topcoat-blocks template <name> [directory]
 
 Create an app with topcoat new. Run component commands in a Topcoat UI app.
-Install one project skill with local references for all libraries.
+Antigravity CLI (agy) and Codex share .agents/skills. Claude Code uses .claude/skills.
 Use topcoat-<library> for a whole group. Component names accept hyphens or underscores.";
 
 fn run(tool: &str, args: &[&str]) -> Result<()> {
@@ -49,10 +49,9 @@ fn directory(path: &Path) -> Result<()> {
 
 fn install(client: &str, names: &[String], skills: &Value) -> Result<()> {
     let base = Path::new(match client {
-        "codex" => ".agents",
+        "codex" | "agy" => ".agents",
         "claude" => ".claude",
-        "gemini" => ".gemini",
-        _ => return Err("Choose codex, claude or gemini".into()),
+        _ => return Err("Choose codex, claude or agy".into()),
     });
     // Older clients may supply library names. Every install now includes the full skill.
     for name in names {

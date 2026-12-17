@@ -385,7 +385,7 @@ main.h-dvh>.rb-tabs .rb-home{margin:0 auto 0 0}
     row.classList.add("skill-command");
     const selector = document.createElement("select");
     selector.setAttribute("aria-label", "Skill client");
-    for (const [label, value] of [["Codex","codex"],["Claude Code","claude"],["Gemini CLI","gemini"]])
+    for (const [label, value] of [["Codex","codex"],["Claude Code","claude"],["Antigravity CLI (agy)","agy"]])
       selector.add(new Option(label,value));
     const code = document.createElement("code"), copy = document.createElement("button");
     copy.type = "button";
