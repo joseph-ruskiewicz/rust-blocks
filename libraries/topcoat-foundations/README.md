@@ -5,9 +5,8 @@
 Install [topcoat-blocks-cli](https://crates.io/crates/topcoat-blocks-cli) and choose any of the following components in your Topcoat UI app.
 
 ```sh
-# Foundations requires the GitHub build until the next release.
-cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked
-# After release: cargo install topcoat-blocks-cli --locked
+# Foundations requires version 0.1.6 or later.
+cargo install topcoat-blocks-cli --locked
 topcoat-blocks add toast slider input_otp input_group button_group
 topcoat-blocks add empty item collapsible scroll_area aspect_ratio direction typography
 topcoat-blocks add carousel context_menu menubar

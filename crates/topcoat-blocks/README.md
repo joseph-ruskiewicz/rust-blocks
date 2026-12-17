@@ -40,7 +40,7 @@ Removal keeps shared helpers needed by remaining components. It leaves Cargo dep
 
 Install one Topcoat Blocks skill for Codex, Claude Code and Antigravity CLI (`agy`). Codex and Antigravity read `~/.agents/skills/topcoat-blocks/` directly. The installer links `~/.claude/skills/topcoat-blocks` to that directory. If Claude Code already has a separate copy, move it aside and save any edits first.
 
-Version 0.1.5 includes Select, Dropdown and the offline shared skill installer. Foundations still requires the GitHub build.
+Version 0.1.6 adds 15 [Foundations blocks](https://topcoat-blocks.dev/#category/foundations), improves toast dismissal and updates the styling of 41 blocks. Run `topcoat-blocks add topcoat-foundations` for the full set or choose individual blocks such as `toast` and `slider`.
 
 ```sh
 cargo install topcoat-blocks-cli --locked

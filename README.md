@@ -179,7 +179,7 @@ curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- --global
 
 [Review the script](https://topcoat-blocks.dev/install.sh) before running it. The script uses `unzip` and checks the ZIP against its SHA-256 digest. For a project install, replace `--global` with `codex`, `agy` or `claude`. The installer stops if an existing file differs. Back up customizations before using `--force`. [ZIP fallback](https://topcoat-blocks.dev/skills/topcoat-blocks.zip).
 
-Version 0.1.5 includes Select, Dropdown and the offline shared skill installer. Foundations still requires the GitHub build.
+Version 0.1.6 adds 15 [Foundations blocks](https://topcoat-blocks.dev/#category/foundations), improves toast dismissal and updates the styling of 41 blocks. Run `topcoat-blocks add topcoat-foundations` for the full set or choose individual blocks such as `toast` and `slider`.
 
 ```sh
 cargo install topcoat-blocks-cli --locked

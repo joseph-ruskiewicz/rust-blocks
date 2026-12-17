@@ -4,7 +4,7 @@ description: "Browse Topcoat UI controls and add grouped inputs, menus, a slider
 
 # Foundations
 
-For the 15 extensions, install the GitHub build with `cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked`. The 0.1.5 release predates Foundations.
+For the 15 extensions, install version 0.1.6 or later with `cargo install topcoat-blocks-cli --locked`. Run `topcoat-blocks add topcoat-foundations` to install all 15.
 
 Use `topcoat ui add button` for built-in Topcoat UI components. Use `topcoat-blocks add slider toast` for extensions. Serve `crate::components::topcoat_foundations::CSS` as a stylesheet and `crate::components::topcoat_foundations::JS` as a deferred script once per page.
 
