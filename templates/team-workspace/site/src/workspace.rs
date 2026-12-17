@@ -1,3 +1,4 @@
+use crate::components::select::select;
 use crate::components::activity_feed::activity_feed;
 use crate::components::comment_thread::comment_thread;
 use crate::components::kanban_board::kanban_board;
@@ -8,7 +9,7 @@ use topcoat::{
     context::Cx,
     router::{Body, page, response::Response, route},
     tailwind,
-    view::{View, view},
+    view::{View, attributes, view},
 };
 #[route(GET "./workspace.js")]
 async fn workspace_js(cx: &Cx) -> Result<Response> {
@@ -159,11 +160,11 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                         <h2 id="subject"></h2>
                                         <label>
                                             "Move to "
-                                            <select id="stage">
+                                            select(attrs: attributes! { id="stage" },
                                                 <option>"To do"</option>
                                                 <option>"In progress"</option>
                                                 <option>"Done"</option>
-                                            </select>
+                                            )
                                         </label>
                                     </div>
                                     comment_thread(data: thread)

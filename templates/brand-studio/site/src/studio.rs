@@ -1,4 +1,5 @@
 use crate::components::color_picker::color_picker;
+use crate::components::dropdown::dropdown;
 use crate::components::date_picker::date_picker;
 use crate::components::search_select::search_select;
 use topcoat::{
@@ -93,8 +94,10 @@ async fn home(cx: &Cx) -> Result<impl View> {
                         <div class="stack">
                             <div class="bar">
                                 <h1>"Brand studio"</h1>
-                                <button id="css">"Export CSS"</button>
-                                <button id="json">"Export JSON"</button>
+                                dropdown(
+                                    label: "Export".to_string(),
+                                    actions: vec![("css".into(), "Export CSS".into()), ("json".into(), "Export JSON".into())],
+                                )
                             </div>
                             <div id="proof">
                                 <div class="wordmark">"Folio / 01"</div>
@@ -131,7 +134,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 <summary>"Typography"</summary>
                                 search_select(data: demo_select())
                             </details>
-                            <details>
+                            <details id="publication">
                                 <summary>"Publication schedule"</summary>
                                 date_picker(data: demo_datepicker())
                             </details>

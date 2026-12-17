@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{View, component, view},
+    view::{View, attributes, component, view},
 };
 use super::topcoat_kanban::Board;
 #[component]
@@ -78,11 +79,11 @@ pub async fn kanban_board(cx: &Cx, title: String, board: Board) -> Result<impl V
                     </label>
                     <label>
                         "Column"
-                        <select name="lane">
+                        select(attrs: attributes! { name="lane" },
                             for col in board.columns() {
                                 <option>(&col.name)</option>
                             }
-                        </select>
+                        )
                     </label>
                     <small role="alert"></small>
                     <div>

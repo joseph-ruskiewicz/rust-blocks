@@ -14,3 +14,6 @@ pub mod topcoat_notify;
 pub mod topcoat_pdf;
 pub mod topcoat_signature;
 pub mod topcoat_upload;
+pub mod select;
+pub mod dropdown;
+pub mod topcoat_select;

@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{View, component, view},
+    view::{View, attributes, component, view},
 };
 use super::topcoat_canvas::*;
 #[component]
@@ -10,11 +11,11 @@ pub async fn drawing_canvas(cx: &Cx, data: Surface) -> Result<impl View> {
         view! {
             <section class="rbcanvas">
                 <div class="tools">
-                    <select aria-label="Tool">
+                    select(attrs: attributes! { aria-label="Tool" },
                         for tool in ["Pen", "Line", "Rectangle", "Ellipse", "Eraser"] {
                             <option>(tool)</option>
                         }
-                    </select>
+                    )
                     <input type="color" aria-label="Stroke color" value="#165c83">
                     <label>
                         "Width "

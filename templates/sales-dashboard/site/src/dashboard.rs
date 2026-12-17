@@ -278,6 +278,7 @@ async fn css(cx: &Cx) -> Result<Response> {
                 crate::components::topcoat_pivot::CSS,
                 crate::components::topcoat_metrics::CSS,
                 crate::components::topcoat_report::CSS,
+                crate::components::topcoat_select::CSS,
                 crate::components::topcoat_sheet::CSS,
                 crate::components::topcoat_filters::CSS,
             ]
@@ -293,6 +294,7 @@ async fn js(cx: &Cx) -> Result<Response> {
                 crate::components::topcoat_pivot::JS,
                 crate::components::topcoat_metrics::JS,
                 crate::components::topcoat_report::JS,
+                crate::components::topcoat_select::JS,
                 crate::components::topcoat_sheet::JS,
                 crate::components::topcoat_filters::JS,
             ]

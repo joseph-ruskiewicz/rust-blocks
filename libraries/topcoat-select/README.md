@@ -44,6 +44,8 @@ view! {
 }
 ```
 
+Use native option children for dynamic choices and forward attributes such as `required` or `aria-label` through `attrs`. If you omit `label`, supply an accessible name or an enclosing label.
+
 Select submits the chosen value under its name and emits the native change event. Dropdown emits dropdownaction with the action ID in event.detail. Use the arrow keys to navigate and Escape to close. For search_select, set multiple to false for a single selection. Handle selectsearch with the query string and dispatch selectoptions with an array of group and label objects for remote results. selectionchange returns the labels. Labels serve as unique keys.
 
 

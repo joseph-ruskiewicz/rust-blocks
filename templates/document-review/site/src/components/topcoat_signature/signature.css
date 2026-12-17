@@ -120,3 +120,11 @@
   font-size: 13px;
   margin: 0;
 }
+
+.rbsignature .tb-action-dropdown { margin-inline-start: auto; }
+.rbsignature .tb-action-dropdown > div {
+  inset-inline: auto 0;
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.rbsignature .tb-action-dropdown button:disabled { opacity: .5; cursor: default; }

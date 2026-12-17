@@ -1,3 +1,4 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
@@ -77,7 +78,7 @@ pub async fn file_tree(
                 <form method="dialog">
                     <label>
                         "Move into"
-                        <select></select>
+                        select()
                     </label>
                     <button type="button" data-cancel="">"Cancel"</button>
                     <button type="submit">"Move"</button>

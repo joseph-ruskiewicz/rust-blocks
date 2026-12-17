@@ -2,3 +2,4 @@ version = 1
 
 [components.query_builder]
 source = "components/query_builder.rs"
+dependencies = ["select"]

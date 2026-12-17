@@ -25,18 +25,19 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     await p.mouse.up();
     assert.equal(await $(".surface polyline").count(), 1);
     await click("[data-undo]");
-    assert(await $("[data-png]").isDisabled());
+    assert(await $("[data-action=png]").isDisabled());
     await click("[data-type]");
     await $(".rbsignature input").fill("Test & Co");
     for (const ext of ["svg", "png"]) {
       const ev = p.waitForEvent("download");
-      await click("[data-" + ext + "]");
+      await click(".tb-action-dropdown summary");
+      await click("[data-action=" + ext + "]");
       const bytes = require("node:fs").readFileSync(await (await ev).path());
       if (ext === "svg") assert(bytes.toString().includes("Test &amp; Co"));
       else assert.equal(bytes.readUInt32BE(16), 1440);
     }
     await click("[data-clear]");
-    assert(await $("[data-svg]").isDisabled());
+    assert(await $("[data-action=svg]").isDisabled());
 
     await p.setViewportSize({ width: 375, height: 850 });
     await p.waitForTimeout(200);

@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{View, component, view},
+    view::{View, attributes, component, view},
 };
 use super::topcoat_files::Explorer;
 #[component]
@@ -32,7 +33,7 @@ pub async fn file_browser(cx: &Cx, title: String, explorer: Explorer) -> Result<
             </div>
             <div class="tfm-bottom">
                 <output aria-live="polite"></output>
-                <select aria-label="Destination folder"></select>
+                select(attrs: attributes! { aria-label="Destination folder" })
                 <button type="button">"Move"</button>
             </div>
         </section>

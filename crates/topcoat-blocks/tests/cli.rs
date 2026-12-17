@@ -95,6 +95,14 @@ fn editable_components_share_helpers_and_protect_changes() {
     fs::write(dir.join("Cargo.toml"), manifest).unwrap();
     assert!(cli(&dir, &["add", "data-grid", "bar_chart"]));
     assert!(components.join("topcoat_grid/grid.js").is_file());
+    assert!(components.join("select.rs").is_file());
+    assert!(cli(&dir, &["add", "signature_pad", "spreadsheet"]));
+    assert!(components.join("dropdown.rs").is_file());
+    assert!(cli(&dir, &["remove", "signature_pad"]));
+    assert!(components.join("dropdown.rs").is_file());
+    assert!(cli(&dir, &["remove", "spreadsheet"]));
+    assert!(!components.join("dropdown.rs").exists());
+    assert!(components.join("topcoat_select/select.js").is_file());
     assert!(components.join("chart_axis.rs").is_file());
     assert!(!components.join("pie_chart.rs").exists());
     assert!(cli(&dir, &["add", "line_chart"]));

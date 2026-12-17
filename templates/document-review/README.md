@@ -22,7 +22,7 @@ The browser processes files in memory. Save your changes before opening another 
 
 ## Customize
 
-The eight editable components are in `site/src/components`. The review route combines their styles, loads the viewer, image, signature, file browser, diff and notification scripts, and uses local handlers in `review.js` for the upload and Markdown controls. Keep `pdf.rs` mounted at `/pdf` for the reader, worker and writer modules. The sample PDF and PNG are in `site/src`.
+The editable components are in `site/src/components`. The review route combines their styles, loads the viewer, image, Select, signature, file browser, diff and notification scripts, and uses local handlers in `review.js` for the upload and Markdown controls. Keep `pdf.rs` mounted at `/pdf` for the reader, worker and writer modules. The sample PDF and PNG are in `site/src`.
 
 In another Topcoat UI app, install these components with the Topcoat Blocks CLI.
 

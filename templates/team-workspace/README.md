@@ -25,12 +25,12 @@ The relay limits rooms to 12 participants and 200 changes. The process drops idl
 
 ## Customize
 
-The five editable components live under `site/src/components`. The template uses the Kanban markup and CSS with custom handlers for shared card creation and moves. Task IDs anchor comment threads. `init.js` chooses the board as the cursor surface before initializing Presence. `workspace.js` connects comment events to Activity and Notify. `relay.rs` serves POST /relay/sync. Serve over HTTPS or localhost for random IDs and clipboard access.
+The editable components live under `site/src/components`. The template uses the Kanban markup and CSS with custom handlers for shared card creation and moves. Task IDs anchor comment threads. `init.js` chooses the board as the cursor surface before initializing Presence. `workspace.js` connects comment events to Activity and Notify. `relay.rs` serves POST /relay/sync. Serve over HTTPS or localhost for random IDs and clipboard access.
 
 In another Topcoat UI app, install these components with the Topcoat Blocks CLI.
 
 ```sh
-topcoat-blocks add comment_thread presence_bar activity_feed kanban_board notification_center
+topcoat-blocks add comment_thread presence_bar activity_feed kanban_board notification_center select
 ```
 
 Run `cargo test --locked` to check relay validation, deduplication and room isolation.

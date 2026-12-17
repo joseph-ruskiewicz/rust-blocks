@@ -2,3 +2,4 @@ version = 1
 
 [components.kanban_board]
 source = "components/kanban_board.rs"
+dependencies = ["select"]

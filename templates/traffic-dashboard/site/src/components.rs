@@ -8,3 +8,5 @@ pub mod line_chart;
 pub mod topcoat_calendar;
 pub mod topcoat_graph;
 pub mod topcoat_grid;
+pub mod select;
+pub mod topcoat_select;

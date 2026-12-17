@@ -17,7 +17,7 @@ cargo install topcoat-blocks-cli --locked
 topcoat-blocks add signature_pad
 ```
 
-Import `crate::components::signature_pad::signature_pad`. Serve `crate::components::topcoat_signature::CSS` as a stylesheet and `crate::components::topcoat_signature::JS` as a deferred script. See the [demo routes](site/src/signature.rs).
+Import `crate::components::signature_pad::signature_pad`. The CLI includes Select and Dropdown. Load the CSS and deferred JS from `crate::components::topcoat_select` before the assets from `crate::components::topcoat_signature`. See the [demo routes](site/src/signature.rs).
 
 ```rust
 use crate::components::topcoat_signature::Signature;

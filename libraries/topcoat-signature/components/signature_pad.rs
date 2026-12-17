@@ -1,3 +1,5 @@
+use super::dropdown::dropdown;
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
@@ -15,11 +17,11 @@ pub async fn signature_pad(cx: &Cx, data: Signature) -> Result<impl View> {
                     <button type="button" data-type="">"Type"</button>
                     <label>
                         "Ink "
-                        <select>
+                        select(
                             <option value="#192e47">"Navy"</option>
                             <option value="#101010">"Black"</option>
                             <option value="#2555b5">"Blue"</option>
-                        </select>
+                        )
                     </label>
                 </div>
                 <div class="pad">
@@ -35,10 +37,10 @@ pub async fn signature_pad(cx: &Cx, data: Signature) -> Result<impl View> {
                 <div class="tools">
                     <button type="button" data-undo="">"Undo"</button>
                     <button type="button" data-clear="">"Clear"</button>
-                    <button type="button" data-svg="">"Save SVG"</button>
-                    <button type="button" data-png="" class="primary">
-                        "Save PNG"
-                    </button>
+                    dropdown(
+                        label: "Save".to_string(),
+                        actions: vec![("svg".into(), "Save SVG".into()), ("png".into(), "Save PNG".into())],
+                    )
                 </div>
                 <p>
                     "A visual mark only. This does not verify identity or digitally sign a document."

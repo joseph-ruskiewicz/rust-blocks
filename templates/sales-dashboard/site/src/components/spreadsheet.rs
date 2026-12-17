@@ -1,3 +1,4 @@
+use super::dropdown::dropdown;
 use topcoat::{
     Result,
     context::Cx,
@@ -13,9 +14,11 @@ pub async fn spreadsheet(cx: &Cx, title: String, sheet: Sheet) -> Result<impl Vi
                 <div>
                     <button type="button" data-do="undo" disabled=(true)>"Undo"</button>
                     <button type="button" data-do="reset">"Reset"</button>
-                    <button type="button" data-do="import">"Import CSV"</button>
+                    dropdown(
+                        label: "CSV".to_string(),
+                        actions: vec![("import".into(), "Import CSV".into()), ("export".into(), "Export CSV".into())],
+                    )
                     <input type="file" accept=".csv,text/csv" hidden=(true)>
-                    <button type="button" data-do="export">"Export CSV"</button>
                 </div>
             </div>
             <div class="tsh-box">

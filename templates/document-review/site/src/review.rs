@@ -33,6 +33,7 @@ async fn review_js(cx: &Cx) -> Result<Response> {
             [
                 crate::components::topcoat_pdf::JS,
                 crate::components::topcoat_image::JS,
+                crate::components::topcoat_select::JS,
                 crate::components::topcoat_signature::JS,
                 crate::components::topcoat_files::JS,
                 crate::components::topcoat_diff::JS,
@@ -50,6 +51,7 @@ async fn review_css(cx: &Cx) -> Result<Response> {
             [
                 crate::components::topcoat_pdf::CSS,
                 crate::components::topcoat_image::CSS,
+                crate::components::topcoat_select::CSS,
                 crate::components::topcoat_signature::CSS,
                 crate::components::topcoat_files::CSS,
                 crate::components::topcoat_upload::CSS,

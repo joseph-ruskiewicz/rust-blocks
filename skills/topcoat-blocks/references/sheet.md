@@ -12,7 +12,7 @@ Store raw sheetchange detail.rows for round trips. The browser evaluates formula
 topcoat-blocks add spreadsheet
 ```
 
-Serve `crate::components::topcoat_sheet::CSS` as a stylesheet and `crate::components::topcoat_sheet::JS` as a deferred script. Load both once per page.
+Load the CSS and deferred JS from `crate::components::topcoat_select` before the assets from `crate::components::topcoat_sheet`. Load both once per page.
 
 ## Page example
 

@@ -76,7 +76,7 @@
         date.end !== date.start ? Date.parse(date.end + "T" + date.time) : null;
     if (!date.valid || !Number.isFinite(start) || start <= Date.now()) {
       status("Choose a valid future start in Publication schedule.");
-      $("details:last-child").open = true;
+      $("#publication").open = true;
       return;
     }
     stop();
@@ -102,31 +102,31 @@
       }
     }, 500);
   };
-  for (const ext of ["css", "json"])
-    $("#" + ext).onclick = () => {
-      const t = draft(),
-        data =
-          ext === "json"
-            ? JSON.stringify(t, null, 2)
-            : ":root {\n  --ink: " +
-              t.ink +
-              ";\n  --paper: " +
-              t.paper +
-              ";\n  --font: " +
-              JSON.stringify(t.font) +
-              ";\n  --display-size: " +
-              t.size +
-              "px;\n  --gradient: " +
-              t.gradient +
-              ";\n}\n";
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(
-        new Blob([data], {
-          type: ext === "json" ? "application/json" : "text/css",
-        }),
-      );
-      a.download = "theme." + ext;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-    };
+  $(".bar .tb-action-dropdown").addEventListener("dropdownaction", ({ detail: ext }) => {
+    if (ext !== "css" && ext !== "json") return;
+    const t = draft(),
+      data =
+        ext === "json"
+          ? JSON.stringify(t, null, 2)
+          : ":root {\n  --ink: " +
+            t.ink +
+            ";\n  --paper: " +
+            t.paper +
+            ";\n  --font: " +
+            JSON.stringify(t.font) +
+            ";\n  --display-size: " +
+            t.size +
+            "px;\n  --gradient: " +
+            t.gradient +
+            ";\n}\n";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob([data], {
+        type: ext === "json" ? "application/json" : "text/css",
+      }),
+    );
+    a.download = "theme." + ext;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  });
 })();

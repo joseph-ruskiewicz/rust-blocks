@@ -23,3 +23,6 @@ pub mod topcoat_graph;
 #[allow(dead_code, unused_imports)]
 #[path = "../../../topcoat-grid/helpers/mod.rs"]
 pub mod topcoat_grid;
+
+#[path = "../../../topcoat-select/components/select.rs"]
+pub mod select;

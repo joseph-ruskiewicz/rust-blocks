@@ -392,7 +392,6 @@ document.querySelectorAll(".tsh").forEach((root) => {
   };
   root.onclick = (e) => {
     const action = e.target.dataset.do;
-    if (action === "import") file.click();
     if (action === "undo" && history.length) {
       change(history.pop(), false);
     }
@@ -416,6 +415,9 @@ document.querySelectorAll(".tsh").forEach((root) => {
       cursor = [0, rows[0].length];
       put([[""]]);
     }
+  };
+  root.addEventListener("dropdownaction", ({ detail: action }) => {
+    if (action === "import") file.click();
     if (action === "export") {
       const safe = values.map((row) =>
         row.map((v) =>
@@ -431,6 +433,6 @@ document.querySelectorAll(".tsh").forEach((root) => {
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
     }
-  };
+  });
   render(false);
 });

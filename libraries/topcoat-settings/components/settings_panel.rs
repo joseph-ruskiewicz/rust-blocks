@@ -1,3 +1,4 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
@@ -31,11 +32,11 @@ pub async fn settings_panel(cx: &Cx, data: Preferences) -> Result<impl View> {
                         </label>
                         <label>
                             "Theme"
-                            <select>
+                            select(
                                 for theme in ["System", "Light", "Dark"] {
                                     <option selected=(data.theme == theme)>(theme)</option>
                                 }
-                            </select>
+                            )
                         </label>
                         <label>
                             <input type="checkbox" checked=(data.digest)>

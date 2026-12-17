@@ -2,3 +2,4 @@ version = 1
 
 [components.image_editor]
 source = "components/image_editor.rs"
+dependencies = ["select"]

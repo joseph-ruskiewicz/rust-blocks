@@ -12,13 +12,13 @@ use crate::components::topcoat_sheet::*;
 async fn script(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "text/javascript")
-        .body(Body::from(JS))?)
+        .body(Body::from([crate::components::topcoat_select::JS, JS].join("\n;\n")))?)
 }
 #[route(GET "./sheet.css")]
 async fn stylesheet(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "text/css")
-        .body(Body::from(CSS))?)
+        .body(Body::from([crate::components::topcoat_select::CSS, CSS].join("\n")))?)
 }
 
 #[page]
@@ -80,7 +80,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     </code>
                                 </pre>
                                 <p>
-                                    "Serve crate::components::topcoat_sheet::CSS as a stylesheet and crate::components::topcoat_sheet::JS as a deferred script. "
+                                    "Serve the CSS and deferred JS from topcoat_select before topcoat_sheet. "
                                     <a
                                         href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-sheet/site/src/sheet.rs"
                                     >

@@ -1,3 +1,4 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
@@ -31,12 +32,12 @@ pub async fn image_editor(cx: &Cx, data: Picture) -> Result<impl View> {
                     <button type="button" data-back="">"Undo crop"</button>
                     <label>
                         "Filter "
-                        <select>
+                        select(
                             <option>"Original"</option>
                             <option>"Mono"</option>
                             <option>"Sepia"</option>
                             <option>"Vivid"</option>
-                        </select>
+                        )
                     </label>
                     <label>
                         "Width "

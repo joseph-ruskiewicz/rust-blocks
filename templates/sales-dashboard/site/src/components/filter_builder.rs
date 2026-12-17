@@ -1,3 +1,4 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
@@ -18,6 +19,7 @@ pub async fn filter_builder(
                 <h1>(title)</h1>
                 <button type="button">"Reset filters"</button>
             </div>
+            <template data-field="">select()</template>
             <div class="tfb-editor"></div>
             <output aria-live="polite"></output>
             <div class="tfb-results">

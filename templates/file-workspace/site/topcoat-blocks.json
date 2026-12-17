@@ -4,12 +4,17 @@
     "markdown_editor"
   ],
   "hashes": {
-    "file_tree.rs": "f9b60e2313622cc0a7e5fde516a6deaf601e654146319663a04c432dce61b3ca",
+    "file_tree.rs": "effa5d1f5935646ebf7120b01434084d5f1cdf354f4b5b368a3be3d339f34bb8",
     "markdown_editor.rs": "f206c4c8f8660430be2cf1d525629a6890aa74219a7dd7e2819245c86551191d",
+    "select.rs": "16f12794164a60ea581d2873fd25663161183d3f82dc821d13fed59c41d6a378",
     "topcoat_editor/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
     "topcoat_editor/editor.css": "63e3ef859fab05822e198b929076f3bed89a1ac7afdd49b0de25eb0f908e4aa6",
     "topcoat_editor/editor.js": "f7e5fba11f2395df69b24186f614d8464864af962899a8b82b707f7ee533c2a7",
     "topcoat_editor/mod.rs": "c56874c47777e8d69ade1a0ceaee47b998aff8fd79f23a88969fdc3c84f9fcb6",
+    "topcoat_select/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
+    "topcoat_select/mod.rs": "08617cb80e85c5ff9bffd3b72878ee64301e2f66934bb879a9b33f1ae62528e7",
+    "topcoat_select/select.css": "6e4a6a5651ee8f79a00a6d7599812f1626920d0fa0f99e001b7b6a984ffc639e",
+    "topcoat_select/select.js": "14af4c7361267f6ea4e820832e0d1722c0708078f838c470ff383db33868352d",
     "topcoat_tree/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
     "topcoat_tree/mod.rs": "c327cb30dbf0cf883abfbfa1f94047ae57d6fc01ca7cd259cbfe4dbb0df4e91b",
     "topcoat_tree/tree.css": "8e1435f109c0427e8460ec42ceb5801a7d410653432365657623bd4fb9d687ac",

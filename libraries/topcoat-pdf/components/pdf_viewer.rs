@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{View, component, view},
+    view::{View, attributes, component, view},
 };
 use super::topcoat_pdf::*;
 #[component]
@@ -30,11 +31,11 @@ pub async fn pdf_viewer(cx: &Cx, data: Document) -> Result<impl View> {
                         aria-label="Search text"
                     >
                     <button type="button" data-find="">"Find next"</button>
-                    <select aria-label="Annotation">
+                    select(attrs: attributes! { aria-label="Annotation" },
                         <option>"Read"</option>
                         <option>"Note"</option>
                         <option>"Highlight"</option>
-                    </select>
+                    )
                     <button type="button" data-undo="">"Undo"</button>
                 </div>
                 <div class="sheet"><canvas aria-label="Current PDF page"></canvas></div>

@@ -13,6 +13,7 @@ topcoat new demo --minimal --ui --interaction topcoat --tailwind --icons iconify
 cd demo
 topcoat-blocks add data-grid bar-chart
 test -f src/components/topcoat_grid/grid.js
+test -f src/components/select.rs
 test -f src/components/chart_axis.rs
 test ! -f src/components/line_chart.rs
 cargo check --quiet
@@ -22,6 +23,9 @@ test ! -f src/components/dropdown.rs
 topcoat-blocks add dropdown
 topcoat-blocks remove select
 test -f src/components/dropdown.rs
+# Grid still requires Select after its direct request is removed.
+test -f src/components/select.rs
+topcoat-blocks remove data-grid
 test ! -f src/components/select.rs
 topcoat-blocks add topcoat-select
 test -f src/components/search_select.rs

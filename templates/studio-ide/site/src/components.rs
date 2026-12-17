@@ -14,3 +14,5 @@ pub mod topcoat_files;
 pub mod topcoat_notify;
 pub mod topcoat_terminal;
 pub mod topcoat_tree;
+pub mod select;
+pub mod topcoat_select;

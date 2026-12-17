@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{View, component, view},
+    view::{View, attributes, component, view},
 };
 use super::topcoat_databuilder::*;
 #[component]
@@ -21,6 +22,13 @@ pub async fn data_builder(cx: &Cx, data: Dataset) -> Result<impl View> {
                     <button type="button" data-add="">"Add column"</button>
                     <button type="button" class="primary">"Save JSON"</button>
                 </div>
+                <template data-type="">
+                    select(attrs: attributes! { aria-label="Type" },
+                        for kind in ["text", "number", "boolean"] {
+                            <option>(kind)</option>
+                        }
+                    )
+                </template>
                 <div class="schema">
                     for (n, t) in data.fields {
                         <span data-kind=(t.label())>(n)</span>

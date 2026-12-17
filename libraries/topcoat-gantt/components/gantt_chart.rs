@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{View, component, view},
+    view::{View, attributes, component, view},
 };
 use super::topcoat_gantt::*;
 #[component]
@@ -11,10 +12,10 @@ pub async fn gantt_chart(cx: &Cx, data: Schedule) -> Result<impl View> {
             <section class="rbgantt">
                 <div class="tools">
                     <strong>"Project plan"</strong>
-                    <select aria-label="Zoom">
+                    select(attrs: attributes! { aria-label="Zoom" },
                         <option value="45">"Days"</option>
                         <option value="16">"Weeks"</option>
-                    </select>
+                    )
                     <button type="button">"Reset"</button>
                 </div>
                 <div hidden=(true)>

@@ -2,6 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 python3 tests/install-docs.py
+python3 tests/site-controls.py
 python3 tests/skills.py
 port=${PORT:-39765}
 base="http://127.0.0.1:$port"

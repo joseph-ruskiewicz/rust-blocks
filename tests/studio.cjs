@@ -38,7 +38,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
     );
     for (const ext of ["css", "json"]) {
       const ev = p.waitForEvent("download");
-      await click("#" + ext);
+      await click(".bar .tb-action-dropdown summary");
+      await click('[data-action="' + ext + '"]');
       const s = require("node:fs").readFileSync(
         await (await ev).path(),
         "utf8",

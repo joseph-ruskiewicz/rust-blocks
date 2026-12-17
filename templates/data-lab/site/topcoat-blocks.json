@@ -5,12 +5,13 @@
     "query_builder"
   ],
   "hashes": {
-    "data_builder.rs": "275e4143e936ac0a9800a99eee95401935adce10a723760e572b4b6ef7020997",
+    "data_builder.rs": "808711537b857b2e6a880f67a61ca5c57732dece76ee96f75ac662109ecee3a0",
     "json_inspector.rs": "3ae79a24dc0cb904b6de408fdbe1fec58b3b5fa1685de0a721f44a9578fc7c4c",
-    "query_builder.rs": "1669fd9b76a3c35d5bfb3ca44c7a742adcf6b568b4388bd55c206143f89ece1e",
+    "query_builder.rs": "5670f901a9742ae955bfa2058b02735c8fce2d0f4fe1b4c2f9ea757bfc41b586",
+    "select.rs": "16f12794164a60ea581d2873fd25663161183d3f82dc821d13fed59c41d6a378",
     "topcoat_databuilder/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
     "topcoat_databuilder/databuilder.css": "65b161098dbebd86522f66330e7669e13e11fdd4f0efe7d024f2dff17363a355",
-    "topcoat_databuilder/databuilder.js": "22265349bfb39b572b6822fc8d99ed59ec621061eb52b5ae119c3a9f84cccf97",
+    "topcoat_databuilder/databuilder.js": "2d44176b69770598e32f7fe161c9cd969bbafc9d4f18cf8da75b8982392a0dcd",
     "topcoat_databuilder/mod.rs": "fe854ea23bda9e5b3332b48b018ca923aca1d2a6614886e2b729daa2399b6235",
     "topcoat_inspector/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
     "topcoat_inspector/inspector.css": "915055b93512b3d60434f2c9d1453c1ad40b094f52afea059245637df1d1bcb8",
@@ -19,6 +20,10 @@
     "topcoat_query/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
     "topcoat_query/mod.rs": "2c4511caf9c3773763d1c18191f0cc7603bb3fc65f0927e8a18570e80951897d",
     "topcoat_query/query.css": "5dec3638d81e44ab267c73d59ee69a4381a389dfc2efca3d113386e5909d1eae",
-    "topcoat_query/query.js": "12f8ab4aee52fb8ebc516e93054708a9a3af19cc5e3c8d35113e862729b94c5d"
+    "topcoat_query/query.js": "12f8ab4aee52fb8ebc516e93054708a9a3af19cc5e3c8d35113e862729b94c5d",
+    "topcoat_select/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
+    "topcoat_select/mod.rs": "08617cb80e85c5ff9bffd3b72878ee64301e2f66934bb879a9b33f1ae62528e7",
+    "topcoat_select/select.css": "6e4a6a5651ee8f79a00a6d7599812f1626920d0fa0f99e001b7b6a984ffc639e",
+    "topcoat_select/select.js": "14af4c7361267f6ea4e820832e0d1722c0708078f838c470ff383db33868352d"
   }
 }

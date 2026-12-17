@@ -36,7 +36,7 @@ document.querySelectorAll(".rbsignature").forEach((root) => {
     draw.setAttribute("aria-pressed", !typed);
     type.setAttribute("aria-pressed", typed);
     const empty = typed ? !name.value.trim() : !lines.length;
-    for (const s of ["[data-clear]", "[data-png]", "[data-svg]"])
+    for (const s of ["[data-clear]", "[data-action=png]", "[data-action=svg]"])
       $(s).disabled = empty;
     $("[data-undo]").disabled = typed || !lines.length;
     if (typed) {
@@ -137,11 +137,11 @@ document.querySelectorAll(".rbsignature").forEach((root) => {
         type: "image/svg+xml;charset=utf-8",
       }),
     );
-  $("[data-svg]").onclick = () => {
+  function saveSvg() {
     const url = source();
     download(url, "svg");
     setTimeout(() => URL.revokeObjectURL(url), 3000);
-  };
+  }
   async function png(save) {
     if (surface.dataset.empty === "true") return;
     const url = source();
@@ -162,7 +162,11 @@ document.querySelectorAll(".rbsignature").forEach((root) => {
       URL.revokeObjectURL(url);
     }
   }
-  $("[data-png]").onclick = () => png(true);
+  root.addEventListener("dropdownaction", ({ detail }) => {
+    if (surface.dataset.empty === "true") return;
+    if (detail === "png") png(true);
+    if (detail === "svg") saveSvg();
+  });
   root.addEventListener("signaturerequest", () => png(false));
   update();
 });

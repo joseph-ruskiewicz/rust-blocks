@@ -12,7 +12,7 @@ Draw with a mouse, pen or finger. Switch to Type to enter a name. The exported m
 topcoat-blocks add signature_pad
 ```
 
-Serve `crate::components::topcoat_signature::CSS` as a stylesheet and `crate::components::topcoat_signature::JS` as a deferred script. Load both once per page.
+Load the CSS and deferred JS from `crate::components::topcoat_select` before the assets from `crate::components::topcoat_signature`. Load both once per page.
 
 ## Page example
 

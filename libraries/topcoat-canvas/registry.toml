@@ -2,3 +2,4 @@ version = 1
 
 [components.drawing_canvas]
 source = "components/drawing_canvas.rs"
+dependencies = ["select"]

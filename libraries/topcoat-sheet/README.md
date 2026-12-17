@@ -17,7 +17,7 @@ cargo install topcoat-blocks-cli --locked
 topcoat-blocks add spreadsheet
 ```
 
-Import `crate::components::spreadsheet::spreadsheet`. Serve `crate::components::topcoat_sheet::CSS` as a stylesheet and `crate::components::topcoat_sheet::JS` as a deferred script. See the [demo routes](site/src/sheet.rs).
+Import `crate::components::spreadsheet::spreadsheet`. Load the CSS and deferred JS from `crate::components::topcoat_select` before the assets from `crate::components::topcoat_sheet`. See the [demo routes](site/src/sheet.rs).
 
 ```rust
 use crate::components::topcoat_sheet::Sheet;

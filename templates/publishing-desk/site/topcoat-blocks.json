@@ -5,8 +5,9 @@
     "slide_deck"
   ],
   "hashes": {
-    "drawing_canvas.rs": "02720fb6cfb3e9f5b0fb712558ec82254615601f1831d5c218e1a5106217780f",
+    "drawing_canvas.rs": "4e8d6a2e01e407419f6a4087299bc81a76ebffe83ad79090f0ae40500648ecdc",
     "markdown_reader.rs": "46ec314a9f76ce700c5d191b60fec360260c1d7609c2c090bdff504fff8f500e",
+    "select.rs": "16f12794164a60ea581d2873fd25663161183d3f82dc821d13fed59c41d6a378",
     "slide_deck.rs": "ed489ef60cc3556664478eb8b70350122f908821fc9621a9624ebe901a450966",
     "topcoat_canvas/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
     "topcoat_canvas/canvas.css": "fcb970846d4398d9912d988045de2a7a5aa9efc943fdac14d12fb37ecebef5ba",
@@ -20,6 +21,10 @@
     "topcoat_markdown/markdown.css": "4df1f32bd8b4b6b132a99ddf3c9c49d2b7b01281c2b89d05cf93b265975afc7d",
     "topcoat_markdown/markdown.js": "03633dcf7f8906fd58a9b761541d4be3fd2b1ab3425eb850a9e260b18ddc855c",
     "topcoat_markdown/mod.rs": "3b31e79a55f88e7004d38bbc525a5040dedc91948946f9cbd76752b538b7d1aa",
+    "topcoat_select/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
+    "topcoat_select/mod.rs": "08617cb80e85c5ff9bffd3b72878ee64301e2f66934bb879a9b33f1ae62528e7",
+    "topcoat_select/select.css": "6e4a6a5651ee8f79a00a6d7599812f1626920d0fa0f99e001b7b6a984ffc639e",
+    "topcoat_select/select.js": "14af4c7361267f6ea4e820832e0d1722c0708078f838c470ff383db33868352d",
     "topcoat_slides/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
     "topcoat_slides/mod.rs": "0ac2b369c3a9fe1393cf6c7c1d3569c4e5dffd6a4fab1e5e82a7329ac4e625c8",
     "topcoat_slides/slides.css": "fdaa86f7d1d555660dbb1f3301689af9d697f6158a24c5c28dd8750f5ac87f08",

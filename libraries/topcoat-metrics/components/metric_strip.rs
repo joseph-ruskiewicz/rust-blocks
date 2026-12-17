@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{View, component, view},
+    view::{View, attributes, component, view},
 };
 use super::topcoat_metrics::*;
 #[component]
@@ -13,7 +14,7 @@ pub async fn metric_strip(cx: &Cx, data: Metrics) -> Result<impl View> {
                     <strong>"Performance"</strong>
                     <label>
                         "Compare "
-                        <select aria-label="Period"></select>
+                        select(attrs: attributes! { aria-label="Period" })
                     </label>
                 </div>
                 <div class="strip" aria-live="polite">

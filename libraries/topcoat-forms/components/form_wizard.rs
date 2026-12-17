@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{View, component, view},
+    view::{View, attributes, component, view},
 };
 use super::topcoat_forms::{Form, Kind};
 #[component]
@@ -50,15 +51,12 @@ pub async fn form_wizard(
                                             }
                                         </span>
                                         if let Kind::Choice(items) = &f.kind {
-                                            <select
-                                                name=(format!("field_{}", f.key))
-                                                required=(f.required)
-                                            >
+                                            select(attrs: attributes! { name=(format!("field_{}", f.key)) required=(f.required) },
                                                 <option value="">"Choose one"</option>
                                                 for option in items {
                                                     <option value=(option)>(option)</option>
                                                 }
-                                            </select>
+                                            )
                                         } else {
                                             <input
                                                 type=(f.kind.input_type())

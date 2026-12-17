@@ -1,3 +1,4 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
@@ -16,11 +17,11 @@ pub async fn checkout_review(cx: &Cx, data: Order) -> Result<impl View> {
                 <div class="review">
                     <label>
                         "Delivery "
-                        <select>
+                        select(
                             for (name, cost) in data.shipping.iter() {
                                 <option value=(cost.to_string())>(name)</option>
                             }
-                        </select>
+                        )
                     </label>
                     <p aria-live="polite"></p>
                     <button type="button" class="primary">"Review"</button>

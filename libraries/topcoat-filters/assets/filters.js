@@ -48,7 +48,7 @@ for (const root of document.querySelectorAll(".tfb")) {
     return el;
   }
   function select(label, options, value, change) {
-    const el = document.createElement("select");
+    const el = root.querySelector("template[data-field]").content.firstElementChild.cloneNode(true);
     el.setAttribute("aria-label", label);
     for (const [id, name] of options) el.add(new Option(name, id));
     el.value = String(value);

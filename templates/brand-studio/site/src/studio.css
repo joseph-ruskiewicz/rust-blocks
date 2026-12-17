@@ -181,3 +181,9 @@ body {
 .work .bar input {
   accent-color: #0e7066;
 }
+
+.work .bar .tb-action-dropdown { margin-inline-start: auto; }
+.work .bar .tb-action-dropdown summary { padding: 9px 14px; background: #144c62; }
+.work .bar .tb-action-dropdown > div { inset-inline: auto 0; }
+.work .bar .tb-action-dropdown button { background: white; color: #144c62; }
+.work .bar .tb-action-dropdown button:hover { background: #edf5f8; }

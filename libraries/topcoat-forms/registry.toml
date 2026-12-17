@@ -2,3 +2,4 @@ version = 1
 
 [components.form_wizard]
 source = "components/form_wizard.rs"
+dependencies = ["select"]

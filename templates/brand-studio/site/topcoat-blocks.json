@@ -2,12 +2,15 @@
   "requested": [
     "color_picker",
     "date_picker",
+    "dropdown",
     "search_select"
   ],
   "hashes": {
     "color_picker.rs": "18a9a77b8991269cf97babcc2fd5662465486fa6268419aeec6efcb180c15532",
-    "date_picker.rs": "5681351f17b8d86d8f23215199504d32a219a7ffb2861ed4c0290f50710d8df4",
+    "date_picker.rs": "056e398ec9c54c0e47323ca0ed1fee302d947f281cb7abae209363af66ab07c1",
+    "dropdown.rs": "4c4aea1275bdc7eb009fa11eeb0675fb64524e32bf9d43ca20805fc3e48b68c2",
     "search_select.rs": "e07fe65ec8877304ae8fbbf765e05821d010228873fa756977e760ecc650066c",
+    "select.rs": "16f12794164a60ea581d2873fd25663161183d3f82dc821d13fed59c41d6a378",
     "topcoat_color/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
     "topcoat_color/color.css": "942a4fa66f288836c464c0ed00a12652305aa28f8f18e97dc22f7498c8ce64e8",
     "topcoat_color/color.js": "78fbccffab1178c8097dd5d52ddb006af2ab1b5a393c9bd540e6192b24d4f0a7",
@@ -17,8 +20,8 @@
     "topcoat_datepicker/datepicker.js": "a0ca9209b9e19690d5a609d5fe624cbfbf8ef84c0563ae54994d2025fe6414ca",
     "topcoat_datepicker/mod.rs": "981b3bcd2e2bf28d57d2186e25aa17d506fe26c45d1814c3cba8d9f82a74a028",
     "topcoat_select/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
-    "topcoat_select/mod.rs": "0b58a7650c77f7c4cbb01e46061ffc42f25bdf8f57b8a87d684442c0ea6fbd39",
-    "topcoat_select/select.css": "a415902a36339f7d97979d622ccfc8a63f462ec54611792c62a969f6ffad7120",
-    "topcoat_select/select.js": "c71ee106b2504b5d831362ea8ccb539a29494d93bdfb5b764781df2d3d8e1e28"
+    "topcoat_select/mod.rs": "08617cb80e85c5ff9bffd3b72878ee64301e2f66934bb879a9b33f1ae62528e7",
+    "topcoat_select/select.css": "6e4a6a5651ee8f79a00a6d7599812f1626920d0fa0f99e001b7b6a984ffc639e",
+    "topcoat_select/select.js": "14af4c7361267f6ea4e820832e0d1722c0708078f838c470ff383db33868352d"
   }
 }

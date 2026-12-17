@@ -12,13 +12,13 @@ use crate::components::topcoat_signature::*;
 async fn script(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "text/javascript")
-        .body(Body::from(JS))?)
+        .body(Body::from([crate::components::topcoat_select::JS, JS].join("\n;\n")))?)
 }
 #[route(GET "./signature.css")]
 async fn stylesheet(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "text/css")
-        .body(Body::from(CSS))?)
+        .body(Body::from([crate::components::topcoat_select::CSS, CSS].join("\n")))?)
 }
 
 #[page]
@@ -90,7 +90,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     </code>
                                 </pre>
                                 <p>
-                                    "Serve crate::components::topcoat_signature::CSS as a stylesheet and crate::components::topcoat_signature::JS as a deferred script. "
+                                    "Serve the CSS and deferred JS from topcoat_select before topcoat_signature. "
                                     <a
                                         href="https://github.com/joseph-ruskiewicz/topcoat-blocks/blob/main/libraries/topcoat-signature/site/src/signature.rs"
                                     >

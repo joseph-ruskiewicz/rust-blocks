@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{Child, View, component, view},
+    view::{Child, View, attributes, component, view},
 };
 use super::topcoat_grid::Grid;
 
@@ -42,11 +43,7 @@ pub async fn data_grid(
                     value=(&grid.search)
                 >
                 for facet in &grid.facets {
-                    <select
-                        name=(&facet.name)
-                        aria-label=(&facet.label)
-                        class="rounded-md border border-border bg-background px-3 py-2"
-                    >
+                    select(attrs: attributes! { name=(&facet.name) aria-label=(&facet.label) class="rounded-md border border-border bg-background px-3 py-2" },
                         <option value="">
                             ("All · ")
                             (facet.label)
@@ -56,7 +53,7 @@ pub async fn data_grid(
                                 (value)
                             </option>
                         }
-                    </select>
+                    )
                 }
                 <button
                     data-manual=""

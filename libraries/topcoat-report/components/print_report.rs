@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{View, component, view},
+    view::{View, attributes, component, view},
 };
 use super::topcoat_report::*;
 #[component]
@@ -11,14 +12,14 @@ pub async fn print_report(cx: &Cx, data: Report) -> Result<impl View> {
             <section class="rbreport">
                 <div class="tools">
                     <strong>"Print layout"</strong>
-                    <select aria-label="Paper size">
+                    select(attrs: attributes! { aria-label="Paper size" },
                         <option>"A4"</option>
                         <option>"Letter"</option>
-                    </select>
-                    <select aria-label="Orientation">
+                    )
+                    select(attrs: attributes! { aria-label="Orientation" },
                         <option>"Portrait"</option>
                         <option>"Landscape"</option>
-                    </select>
+                    )
                     <label>
                         "Rows "
                         <input

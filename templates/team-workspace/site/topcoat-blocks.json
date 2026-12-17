@@ -4,14 +4,16 @@
     "comment_thread",
     "kanban_board",
     "notification_center",
-    "presence_bar"
+    "presence_bar",
+    "select"
   ],
   "hashes": {
-    "activity_feed.rs": "44615da25a0437e5a56f649903eb7ead853a4501b88fd0a1f6feb3935fbcf3aa",
+    "activity_feed.rs": "374b2492f7a85e562eb751cf22821806c03e6ab4ee8a2e7e51332a84720e3d74",
     "comment_thread.rs": "d4c73467df8bf70759e4254200a1651d2d4d5dd43286c3cd44be3bcd8c2b6e7b",
-    "kanban_board.rs": "2aa62d1ad93f27cd59df8a6d62724c2319f508e3c6c0459b02a3e6cbd2134dfe",
+    "kanban_board.rs": "704e4362723fab399dc3c18881e34e054fd67f6f0607b0b45020a3abf0e230b7",
     "notification_center.rs": "03d07a8ba1a75f3905242f25e99cbab1a24fad3eb9625f47649ed98d33117990",
     "presence_bar.rs": "b2389d9c84d8bc56e48cb97d0272a06cdb270874fce57453091751b26d09253e",
+    "select.rs": "16f12794164a60ea581d2873fd25663161183d3f82dc821d13fed59c41d6a378",
     "topcoat_activity/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
     "topcoat_activity/activity.css": "d7bf29fd6b6e1889d77bb6af8c0acaf4a653c3ad8cdce6fc2b14abaeea00c9ed",
     "topcoat_activity/activity.js": "0a09d9d62d276389ad46cab544cbf74e37b190a89106966d4073579a06730bb6",
@@ -31,6 +33,10 @@
     "topcoat_presence/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
     "topcoat_presence/mod.rs": "e2cf0bd84a6dcfd4e0d1d605df7cce4226cb39ca7f349d2e48b10e3492113c02",
     "topcoat_presence/presence.css": "7a8e6cc93430780332d761ac43acb7f1398cbaea7885da1472d97aece798d2f5",
-    "topcoat_presence/presence.js": "08ee5ecb7e8c043b7977f60b4eb980678a50ab6c59d4a617b1e62a4f93628a7b"
+    "topcoat_presence/presence.js": "08ee5ecb7e8c043b7977f60b4eb980678a50ab6c59d4a617b1e62a4f93628a7b",
+    "topcoat_select/LICENSE": "31e6a219ae462f11990b9a3d354504ea14d40004b0a3864534b1b5e039650537",
+    "topcoat_select/mod.rs": "08617cb80e85c5ff9bffd3b72878ee64301e2f66934bb879a9b33f1ae62528e7",
+    "topcoat_select/select.css": "6e4a6a5651ee8f79a00a6d7599812f1626920d0fa0f99e001b7b6a984ffc639e",
+    "topcoat_select/select.js": "14af4c7361267f6ea4e820832e0d1722c0708078f838c470ff383db33868352d"
   }
 }

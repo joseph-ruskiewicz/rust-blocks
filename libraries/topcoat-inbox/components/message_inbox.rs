@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{View, component, view},
+    view::{View, attributes, component, view},
 };
 use super::topcoat_inbox::*;
 #[component]
@@ -15,11 +16,11 @@ pub async fn message_inbox(cx: &Cx, data: Inbox) -> Result<impl View> {
                         placeholder="Search inbox"
                         aria-label="Search inbox"
                     >
-                    <select aria-label="Mailbox">
+                    select(attrs: attributes! { aria-label="Mailbox" },
                         <option>"Inbox"</option>
                         <option>"Unread"</option>
                         <option>"Archived"</option>
-                    </select>
+                    )
                     <output></output>
                 </div>
                 for (title, text, unread) in data.messages.iter() {

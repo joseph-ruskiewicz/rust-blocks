@@ -8,3 +8,5 @@ pub mod topcoat_comments;
 pub mod topcoat_kanban;
 pub mod topcoat_notify;
 pub mod topcoat_presence;
+pub mod select;
+pub mod topcoat_select;

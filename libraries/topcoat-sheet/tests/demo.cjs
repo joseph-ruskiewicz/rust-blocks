@@ -45,7 +45,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
       );
     });
     assert.equal(await td("B11").innerText(), "40");
-    await $(".tsh input[type=file]").setInputFiles({
+    await click(".tsh-head .tb-action-dropdown summary");
+    const chooser = p.waitForEvent("filechooser");
+    await click("[data-action=import]");
+    await (await chooser).setFiles({
       name: "test.csv",
       mimeType: "text/csv",
       buffer: Buffer.from('Name,Count\r\n"A, B",3'),
@@ -54,7 +57,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core"),
       () => document.querySelector("[data-cell=A2]").textContent === "A, B",
     );
     const download = p.waitForEvent("download");
-    await click("[data-do=export]");
+    await click(".tsh-head .tb-action-dropdown summary");
+    await click("[data-action=export]");
     assert.match(
       require("node:fs").readFileSync(await (await download).path(), "utf8"),
       /"A, B",3/,

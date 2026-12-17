@@ -2,3 +2,4 @@ version = 1
 
 [components.gantt_chart]
 source = "components/gantt_chart.rs"
+dependencies = ["select"]

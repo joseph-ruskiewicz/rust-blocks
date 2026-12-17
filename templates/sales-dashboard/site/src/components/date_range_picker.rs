@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{View, component, view},
+    view::{View, attributes, component, view},
 };
 use super::topcoat_calendar::{Picker, Preset, month_cells};
 
@@ -151,17 +152,14 @@ pub async fn date_range_picker(cx: &Cx, state: Picker) -> Result<impl View> {
                 </label>
                 <label class="grid gap-1">
                     "Compare with"
-                    <select
-                        name="compare"
-                        class="rounded-lg border border-border bg-background p-2"
-                    >
+                    select(attrs: attributes! { name="compare" class="rounded-lg border border-border bg-background p-2" },
                         <option value="1" selected=(state.compare)>
                             "Previous period"
                         </option>
                         <option value="0" selected=(!state.compare)>
                             "No comparison"
                         </option>
-                    </select>
+                    )
                 </label>
                 <button
                     class="cursor-pointer rounded-lg bg-primary px-5 py-2.5 font-medium text-primary-foreground"

@@ -1,7 +1,8 @@
+use super::select::select;
 use topcoat::{
     Result,
     context::Cx,
-    view::{View, component, view},
+    view::{View, attributes, component, view},
 };
 use super::topcoat_query::*;
 #[component]
@@ -10,18 +11,18 @@ pub async fn query_builder(cx: &Cx, data: Table) -> Result<impl View> {
         view! {
             <section class="rbquery">
                 <div class="tools">
-                    <select aria-label="Column"></select>
-                    <select aria-label="Operator">
+                    select(attrs: attributes! { aria-label="Column" })
+                    select(attrs: attributes! { aria-label="Operator" },
                         for op in ["Contains", "Equals", "Greater than", "Less than"] {
                             <option>(op)</option>
                         }
-                    </select>
+                    )
                     <input aria-label="Value" placeholder="Filter value">
-                    <select aria-label="Order">
+                    select(attrs: attributes! { aria-label="Order" },
                         for o in ["Original", "Ascending", "Descending"] {
                             <option>(o)</option>
                         }
-                    </select>
+                    )
                     <button type="button">"Reset"</button>
                 </div>
                 <output></output>

@@ -5,3 +5,5 @@ pub mod topcoat_canvas;
 pub mod topcoat_editor;
 pub mod topcoat_markdown;
 pub mod topcoat_slides;
+pub mod select;
+pub mod topcoat_select;

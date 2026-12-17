@@ -16,13 +16,12 @@ document.querySelectorAll(".rbdatabuilder").forEach((root) => {
   function field(name, kind) {
     const line = el(schema, "div"),
       input = el(line, "input"),
-      type = el(line, "select"),
+      type = $("template[data-type]").content.firstElementChild.cloneNode(true),
       del = el(line, "button", "Remove");
     input.setAttribute("aria-label", "Column name");
     input.maxLength = 48;
     input.value = name;
-    type.setAttribute("aria-label", "Type");
-    for (const k of ["text", "number", "boolean"]) type.add(new Option(k, k));
+    del.before(type);
     type.value = kind;
     del.type = "button";
     del.onclick = () => {

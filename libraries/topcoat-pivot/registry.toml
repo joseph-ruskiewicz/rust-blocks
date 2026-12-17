@@ -2,3 +2,4 @@ version = 1
 
 [components.pivot_table]
 source = "components/pivot_table.rs"
+dependencies = ["select"]

@@ -2,3 +2,4 @@ version = 1
 
 [components.data_grid]
 source = "components/data_grid.rs"
+dependencies = ["select"]

@@ -1,4 +1,4 @@
-//! Search grouped options and select one or more tags.
+//! Select a value, open an action dropdown or search grouped options.
 pub const JS: &str = include_str!("select.js");
 pub const CSS: &str = include_str!("select.css");
 #[derive(Clone, Default)]
