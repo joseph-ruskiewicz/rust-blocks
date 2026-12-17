@@ -20,7 +20,17 @@ For extensions, run `topcoat-blocks add slider toast`. Serve `crate::components:
 ```rust
 use crate::components::{slider::slider, toast::toast};
 view! {
-    slider(label: "Volume", name: "volume", value: 65)
+    <div class="grid w-full gap-5">
+        slider(label: "Default slider", name: "default_slider", value: 65)
+        slider(
+            label: "Step slider", name: "stepped", value: 40,
+            step: 20, show_labels: true,
+        )
+        slider(
+            label: "Labeled slider", name: "labeled", value: 72,
+            step: 1, show_labels: true, label_step: 25,
+        )
+    </div>
     toast(trigger: "Show toast", message: "Draft saved")
 }
 ```
