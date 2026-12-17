@@ -19,7 +19,7 @@ h1{font-size:clamp(44px,5.6vw,80px);line-height:1.06;letter-spacing:-.045em;font
 .prompts button{border-radius:10px;background:var(--paper);border:1px solid var(--line);padding:11px 19px;font-size:15px;font-weight:550;gap:10px;box-shadow:0 2px 3px #00000009}
 .prompts button:hover{box-shadow:0 0 0 3px var(--line)}
 main>section{width:min(890px,92%);margin:auto}
-.demo,.graph,.terminal{border:1px solid var(--line);background:var(--paper);border-radius:18px;overflow:hidden}
+.demo,.graph{border:1px solid var(--line);background:var(--paper);border-radius:18px;overflow:hidden}
 .demo{box-shadow:0 18px 60px #2421280c,0 3px 9px #24212809,0 0 0 6px color-mix(in srgb,var(--soft) 78%,transparent)}
 .tools,.tools span,.graphHead,.legend,.toggle,h3{display:flex;align-items:center}
 .tools{height:54px;border-bottom:1px solid var(--line);padding:0 22px;gap:18px;color:var(--sub);font-size:13px;font-weight:500}
@@ -45,10 +45,11 @@ h2{font-size:36px;letter-spacing:-.035em;margin-bottom:20px}
 
 #start a{text-decoration:underline}
 #start .skills p{margin:12px 0 0;color:var(--sub)}
-#start .skills a{margin-top:12px;padding:8px 12px;background:var(--ink);color:var(--paper);border-radius:8px;text-decoration:none;font-size:14px}
-#start .skills a:hover{text-decoration:underline}
-.terminal{margin:20px 0;background:var(--soft);padding:16px;border-radius:12px;font-size:14px}
-#copy{float:right;padding:5px 10px;background:var(--paper);border-radius:6px}
+#start .skill-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#start .skill-actions a{flex:1 0 auto;display:flex;justify-content:center;padding:8px 12px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;text-decoration:none;font-size:14px}
+#start .skill-actions a:first-child{background:transparent;color:var(--ink);border-color:var(--line)}
+#start .skill-actions a:hover{text-decoration:underline}
+#cli [data-slot="code-block"]{margin:16px 0}
 pre{overflow:auto;line-height:2;margin:0}
 footer{border-top:1px solid var(--line);justify-content:space-between;margin-top:80px;padding:24px 0}
 @media(max-width:720px){

@@ -59,8 +59,7 @@ const BASE: StaticClass = class!(
     "border-transparent text-sm font-medium whitespace-nowrap transition-colors select-none",
     "text-muted-foreground hover:bg-foreground/5 hover:text-foreground",
     "has-[:checked]:bg-foreground/10 has-[:checked]:text-foreground",
-    "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
-    "has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background",
+    "has-[:focus-visible]:border-ring has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/15",
     "has-[:disabled]:pointer-events-none has-[:disabled]:opacity-50",
 );
 

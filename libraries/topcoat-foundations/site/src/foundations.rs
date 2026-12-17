@@ -39,7 +39,7 @@ use crate::components::direction::*;
 use crate::components::dropdown_menu::*;
 use crate::components::empty::*;
 use crate::components::field::*;
-use crate::components::floating::FloatingSide;
+use crate::components::floating::{FloatingAlign, FloatingSide};
 use crate::components::hover_card::*;
 use crate::components::input::*;
 use crate::components::input_group::*;
@@ -86,7 +86,10 @@ async fn demo(cx: &Cx) -> Result<Response> {
 
 #[component]
 async fn sample(cx: &Cx, name: &str, #[default] core: bool, child: Child<'_>) -> Result<impl View> {
-    let prefix = if core {
+    let module = if name == "select" { "foundation_select" } else { name };
+    let customized = include_str!("../../registry.toml")
+        .contains(&format!("[components.{module}]"));
+    let prefix = if core && !customized {
         "topcoat ui add"
     } else {
         "topcoat-blocks add"
@@ -101,7 +104,7 @@ async fn sample(cx: &Cx, name: &str, #[default] core: bool, child: Child<'_>) ->
                 class="fb-copy"
                 aria-label=(format!("Copy install command for {name}"))
             >
-                <code>(format!("{prefix} {name}"))</code>
+                <code>(format!("{prefix} {module}"))</code>
                 <span>"Copy"</span>
             </button>
         </section>
@@ -137,11 +140,11 @@ async fn home(cx: &Cx) -> Result<impl View> {
                         </nav>
                         <h1>"Foundations"</h1>
                         <p>
-                            "Try each control and copy its install command. Use the Topcoat CLI for built-ins and "
+                            "Try each control and copy its install command. Use the Topcoat CLI for unmodified controls and "
                             <a href="https://crates.io/crates/topcoat-blocks-cli">
                                 "topcoat-blocks-cli"
                             </a>
-                            " from GitHub for extensions. " <a href="/topcoat-blocks#cli">"CLI setup"</a>
+                            " for customized controls and extensions. " <a href="/topcoat-blocks#cli">"CLI setup"</a>
                         </p>
                         <details>
                             <summary>"Install the agent skill"</summary>
@@ -169,7 +172,17 @@ async fn home(cx: &Cx) -> Result<impl View> {
                             )
                             sample(
                                 name: "slider",
-                                slider(label: "Volume", name: "volume", value: 65)
+                                <div class="grid w-full gap-5">
+                                    slider(label: "Volume", name: "volume", value: 65)
+                                    slider(
+                                        label: "Step slider", name: "stepped", value: 40,
+                                        step: 20, show_labels: true,
+                                    )
+                                    slider(
+                                        label: "Brightness", name: "brightness", value: 72,
+                                        step: 1, show_labels: true, label_step: 25,
+                                    )
+                                </div>
                             )
                             sample(
                                 name: "input_group",
@@ -206,7 +219,22 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 name: "collapsible",
                                 collapsible(
                                     title: "Shipping options",
-                                    <p>"Standard delivery takes 3–5 days."</p>
+                                    open: true,
+                                    <dl class="grid gap-3 py-3 text-sm">
+                                        for (method, time, price) in [
+                                            ("Standard", "3–5 business days", "Free"),
+                                            ("Express", "1–2 business days", "$12"),
+                                            ("Overnight", "Next business day", "$24"),
+                                        ] {
+                                            <div class="flex items-center justify-between gap-4">
+                                                <dt>
+                                                    <strong>(method)</strong>
+                                                    <span class="block text-muted-foreground">(time)</span>
+                                                </dt>
+                                                <dd>(price)</dd>
+                                            </div>
+                                        }
+                                    </dl>
                                 )
                             )
                             sample(
@@ -223,6 +251,8 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     menus: &[
                                         ("File", &["New", "Open", "Save"]),
                                         ("Edit", &["Cut", "Copy", "Paste"]),
+                                        ("View", &["Zoom in", "Zoom out", "Actual size"]),
+                                        ("Help", &["Keyboard shortcuts", "About"]),
                                     ]
                                 )
                             )
@@ -295,10 +325,17 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     core: true,
                                     name: "accordion",
                                     accordion(
-                                        accordion_item(
-                                            accordion_trigger("How do I install?")
-                                            accordion_content("Copy the command below.")
-                                        )
+                                        for (question, answer) in [
+                                            ("When will my order ship?", "We ship orders within two business days. Orders placed on Friday ship by Tuesday."),
+                                            ("Can I change my address?", "Open your order and choose Edit address before the shipping label is printed."),
+                                            ("How do I track a package?", "Follow the tracking link in your shipping email. The first scan can take up to 24 hours."),
+                                            ("Can I return an item?", "Start a return from your order history within 30 days of delivery. We’ll email you a prepaid label."),
+                                        ] {
+                                            accordion_item(
+                                                accordion_trigger((question))
+                                                accordion_content((answer))
+                                            )
+                                        }
                                     )
                                 )
                                 sample(
@@ -317,6 +354,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     </button>
                                     alert_dialog(
                                         open: false,
+                                        close_on_backdrop: true,
                                         attrs: attributes! { aria-label="Preview" },
                                         dialog_content(
                                             <p>"Preview"</p>
@@ -327,7 +365,40 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 sample(
                                     core: true,
                                     name: "avatar",
-                                    avatar(avatar_fallback("JR"))
+                                    <div class="grid grid-flow-col auto-cols-max gap-3">
+                                        for (size, label, extra_class) in [
+                                            (AvatarSize::Sm, "Small", ""),
+                                            (AvatarSize::Md, "Medium", ""),
+                                            (AvatarSize::Lg, "Large", ""),
+                                            (AvatarSize::Md, "Custom", "profile-avatar"),
+                                        ] {
+                                            <div class="grid grid-rows-[4rem_4rem_auto] place-items-center gap-2">
+                                                avatar(
+                                                    size: size,
+                                                    attrs: attributes! {
+                                                        class=(extra_class)
+                                                        role="img" aria-label="Joseph Ruskiewicz"
+                                                    },
+                                                    avatar_image(
+                                                        attrs: attributes! {
+                                                            data-avatar-image=""
+                                                            src="https://avatars.githubusercontent.com/u/5123574?s=160"
+                                                        }
+                                                    )
+                                                    avatar_fallback("JR")
+                                                )
+                                                avatar(
+                                                    size: size,
+                                                    attrs: attributes! {
+                                                        class=(extra_class)
+                                                        role="img" aria-label="Joseph Ruskiewicz"
+                                                    },
+                                                    avatar_fallback("JR")
+                                                )
+                                                <span class="text-xs text-muted-foreground">(label)</span>
+                                            </div>
+                                        }
+                                    </div>
                                 )
                                 sample(core: true, name: "badge", badge("Published"))
                                 sample(
@@ -357,9 +428,9 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 sample(
                                     core: true,
                                     name: "checkbox",
-                                    <label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
                                         checkbox()
-                                        " Email updates"
+                                        <span>"Email updates"</span>
                                     </label>
                                 )
                                 sample(
@@ -368,6 +439,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     <button type="button" data-open="">"Open dialog"</button>
                                     dialog(
                                         open: false,
+                                        close_on_backdrop: true,
                                         attrs: attributes! { aria-label="Preview" },
                                         dialog_content(
                                             <p>"Preview"</p>
@@ -390,10 +462,70 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 sample(
                                     core: true,
                                     name: "field",
-                                    field(
-                                        field_label(attrs: attributes! { for="email" }, "Email")
-                                        input(
-                                            attrs: attributes! { id="email" type="email" placeholder="you@example.com" }
+                                    field_group(
+                                        attrs: attributes! { class="w-full" },
+                                        field(
+                                            field_label(attrs: attributes! { for="email" }, "Email")
+                                            input(
+                                                attrs: attributes! { id="email" type="email" placeholder="you@example.com" }
+                                            )
+                                        )
+                                        field(
+                                            orientation: FieldOrientation::Horizontal,
+                                            attrs: attributes! { class="@md/field-group:gap-4" },
+                                            field_label(
+                                                attrs: attributes! { for="field-name" class="@md/field-group:min-w-1/3" },
+                                                "Name"
+                                            )
+                                            input(
+                                                attrs: attributes! { id="field-name" placeholder="Alex Morgan" }
+                                            )
+                                        )
+                                        field(
+                                            orientation: FieldOrientation::Responsive,
+                                            field_label(
+                                                attrs: attributes! { for="field-company" class="@md/field-group:self-center" },
+                                                "Company"
+                                            )
+                                            input(
+                                                attrs: attributes! { id="field-company" autocomplete="organization" placeholder="Acme Studio" }
+                                            )
+                                        )
+                                        field(
+                                            field_label(attrs: attributes! { for="field-phone" }, "Phone")
+                                            input(
+                                                attrs: attributes! {
+                                                    id="field-phone" type="tel" autocomplete="tel"
+                                                    placeholder="+1 415 555 0123" aria-describedby="phone-help"
+                                                }
+                                            )
+                                            field_description(
+                                                attrs: attributes! { id="phone-help" },
+                                                "Include your country code."
+                                            )
+                                        )
+                                        field(
+                                            field_label(attrs: attributes! { for="field-password" }, "Password")
+                                            input(
+                                                password_toggle: true,
+                                                attrs: attributes! {
+                                                    id="field-password" autocomplete="current-password"
+                                                    placeholder="Enter your password"
+                                                }
+                                            )
+                                        )
+                                        field(
+                                            field_label(attrs: attributes! { for="field-website" }, "Website")
+                                            input(
+                                                attrs: attributes! {
+                                                    id="field-website" type="url" value="example.com"
+                                                    aria-invalid="true" aria-describedby="website-error"
+                                                }
+                                            )
+                                            field_error(
+                                                attrs: attributes! { id="website-error" },
+                                                "Enter a full URL, such as https://example.com."
+                                            )
                                         )
                                     )
                                 )
@@ -420,9 +552,32 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 sample(
                                     core: true,
                                     name: "input",
-                                    input(
-                                        attrs: attributes! { aria-label="Name" placeholder="Full name" }
-                                    )
+                                    <div class="grid w-full gap-3">
+                                        input(
+                                            attrs: attributes! {
+                                                aria-label="Full name" autocomplete="name" placeholder="Full name"
+                                            }
+                                        )
+                                        input(
+                                            attrs: attributes! {
+                                                type="email" aria-label="Email address" autocomplete="email"
+                                                placeholder="Email address"
+                                            }
+                                        )
+                                        input(
+                                            attrs: attributes! {
+                                                type="tel" aria-label="Phone number" autocomplete="tel"
+                                                placeholder="Phone number"
+                                            }
+                                        )
+                                        input(
+                                            password_toggle: true,
+                                            attrs: attributes! {
+                                                id="input-password" autocomplete="current-password"
+                                                aria-label="Password" placeholder="Password"
+                                            }
+                                        )
+                                    </div>
                                 )
                                 sample(core: true, name: "kbd", kbd(kbd_group("Ctrl + K")))
                                 sample(
@@ -435,16 +590,56 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     core: true,
                                     name: "navigation_menu",
                                     navigation_menu(
+                                        attrs: attributes! {
+                                            aria-label="Topcoat Blocks"
+                                            class="@container w-full justify-between rounded-xl border border-border bg-background p-2 shadow-xs"
+                                        },
+                                        <a
+                                            href="/#components" target="_top" aria-label="Topcoat Blocks home"
+                                            class="flex shrink-0 items-center gap-2 pl-1 font-semibold tracking-tight"
+                                        >
+                                            <img src="/mark.svg" width="24" height="24" alt="">
+                                            <span class="hidden @lg:inline">"Topcoat Blocks"</span>
+                                        </a>
                                         navigation_menu_list(
-                                            navigation_menu_item(
-                                                navigation_menu_link(
-                                                    attrs: attributes! { href="/docs" },
-                                                    "Docs"
+                                            attrs: attributes! { class="relative" },
+                                            for (title, links) in [
+                                                ("Components", [
+                                                    ("Foundations", "Buttons, inputs, and dialogs", "/#category/foundations"),
+                                                    ("Forms", "Selects and date pickers", "/#category/forms"),
+                                                    ("Charts", "Graphs, gauges, and maps", "/#category/charts"),
+                                                ]),
+                                                ("Resources", [
+                                                    ("Getting started", "Build your first Topcoat app", "/#docs/start"),
+                                                    ("Theming", "Customize colors and corners", "/#docs/themes"),
+                                                    ("Agent skill", "Install shared coding guides", "/#docs/skill"),
+                                                ]),
+                                            ] {
+                                                navigation_menu_item(
+                                                    attrs: attributes! {
+                                                        class="static! [&>div]:pt-4! [&:nth-child(2)>div]:right-0 [&:nth-child(2)>div]:left-auto!"
+                                                    },
+                                                    navigation_menu_trigger(
+                                                        attrs: attributes! { class="px-2!" },
+                                                        (title)
+                                                    )
+                                                    navigation_menu_content(
+                                                        attrs: attributes! { class="w-56 [&_a]:py-2!" },
+                                                        for (name, description, href) in links {
+                                                            navigation_menu_link(
+                                                                attrs: attributes! { href=(href) target="_top" },
+                                                                <span class="font-medium">(name)</span>
+                                                                <span class="text-xs text-muted-foreground">(description)</span>
+                                                            )
+                                                        }
+                                                    )
                                                 )
-                                            )
+                                            }
                                             navigation_menu_item(
+                                                attrs: attributes! { class="hidden @sm:block" },
                                                 navigation_menu_link(
-                                                    attrs: attributes! { href="/templates" },
+                                                    variant: NavigationMenuLinkVariant::Trigger,
+                                                    attrs: attributes! { href="/#templates" target="_top" },
                                                     "Templates"
                                                 )
                                             )
@@ -492,18 +687,17 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     core: true,
                                     name: "radio_group",
                                     radio_group(
-                                        <label>
-                                            radio_group_item(
-                                                attrs: attributes! { name="plan" value="monthly" checked=(true) }
-                                            )
-                                            " Monthly"
-                                        </label>
-                                        <label>
-                                            radio_group_item(
-                                                attrs: attributes! { name="plan" value="annual" }
-                                            )
-                                            " Annual"
-                                        </label>
+                                        attrs: attributes! { aria-label="Billing period" },
+                                        for (value, title) in [("monthly", "Monthly"), ("annual", "Annual")] {
+                                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                                radio_group_item(
+                                                    attrs: attributes! {
+                                                        name="plan" value=(value) checked=(value == "monthly")
+                                                    }
+                                                )
+                                                <span>(title)</span>
+                                            </label>
+                                        }
                                     )
                                 )
                                 sample(
@@ -530,6 +724,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     <button type="button" data-open="">"Open sheet"</button>
                                     sheet(
                                         open: false,
+                                        close_on_backdrop: true,
                                         attrs: attributes! { aria-label="Preview" },
                                         sheet_content(
                                             <p>"Preview"</p>
@@ -555,45 +750,120 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                     name: "skeleton",
                                     skeleton(attrs: attributes! { class="h-8 w-40" })
                                 )
-                                sample(core: true, name: "spinner", spinner())
+                                sample(
+                                    core: true,
+                                    name: "spinner",
+                                    <div class="grid grid-cols-4 gap-4">
+                                        for size in [16, 24, 32, 48] {
+                                            <div class="grid grid-rows-[3rem_auto] place-items-center gap-2">
+                                                spinner(size: topcoat::view::Length::px(size as f32))
+                                                <span class="text-xs text-muted-foreground">(size)"px"</span>
+                                            </div>
+                                        }
+                                    </div>
+                                )
                                 sample(
                                     core: true,
                                     name: "switch",
-                                    <label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
                                         switch()
-                                        " Notifications"
+                                        <span>"Notifications"</span>
                                     </label>
                                 )
                                 sample(
                                     core: true,
                                     name: "table",
-                                    table(
-                                        table_body(
-                                            table_row(
-                                                table_cell("Starter")
-                                                table_cell("$0")
+                                    <div class="w-full overflow-hidden rounded-lg border border-border">
+                                        table(
+                                            attrs: attributes! {
+                                                aria-label="Recent orders"
+                                                class="tabular-nums [&_td]:px-3! [&_td]:py-2! [&_th]:px-3! [&_th]:py-2!"
+                                            },
+                                            table_header(
+                                                table_row(
+                                                    table_head("Order")
+                                                    table_head("Status")
+                                                    table_head(attrs: attributes! { class="text-right!" }, "Total")
+                                                )
                                             )
-                                            table_row(
-                                                table_cell("Team")
-                                                table_cell("$20")
+                                            table_body(
+                                                for (order, method, status, total) in [
+                                                    ("#1048", "Express", "Shipped", 84),
+                                                    ("#1047", "Overnight", "Packing", 128),
+                                                    ("#1046", "Standard", "Delivered", 36),
+                                                ] {
+                                                    table_row(
+                                                        table_cell(
+                                                            <span class="font-medium">(order)</span>
+                                                            <span class="block text-xs text-muted-foreground">(method)</span>
+                                                        )
+                                                        table_cell(
+                                                            badge(
+                                                                variant: BadgeVariant::Outline,
+                                                                match status {
+                                                                    "Shipped" => <span class="size-2 rounded-full bg-blue-500"></span>,
+                                                                    "Packing" => <span class="size-2 rounded-full bg-amber-500"></span>,
+                                                                    _ => <span class="size-2 rounded-full bg-emerald-500"></span>,
+                                                                }
+                                                                (status)
+                                                            )
+                                                        )
+                                                        table_cell(
+                                                            attrs: attributes! { class="text-right" },
+                                                            (format!("${total}.00"))
+                                                        )
+                                                    )
+                                                }
+                                            )
+                                            table_footer(
+                                                table_row(
+                                                    table_cell(attrs: attributes! { colspan="2" }, "3 orders")
+                                                    table_cell(attrs: attributes! { class="text-right" }, "$248.00")
+                                                )
                                             )
                                         )
-                                    )
+                                    </div>
                                 )
                                 sample(
                                     core: true,
                                     name: "tabs",
                                     tabs(
+                                        attrs: attributes! { class="w-full max-w-xs" data-demo-tabs="" },
                                         tabs_list(
+                                            attrs: attributes! { role="tablist" aria-label="Component libraries" },
                                             tabs_trigger(
                                                 active: true,
-                                                attrs: attributes! { href="#extensions" },
+                                                attrs: attributes! {
+                                                    role="tab" id="blocks-tab" href="#blocks-panel"
+                                                    aria-controls="blocks-panel" aria-selected="true"
+                                                },
                                                 "Blocks"
                                             )
                                             tabs_trigger(
-                                                attrs: attributes! { href="#built-ins" },
+                                                attrs: attributes! {
+                                                    role="tab" id="ui-tab" href="#ui-panel"
+                                                    aria-controls="ui-panel" aria-selected="false" tabindex="-1"
+                                                },
                                                 "Topcoat UI"
                                             )
+                                        )
+                                        tabs_content(
+                                            attrs: attributes! {
+                                                role="tabpanel" id="blocks-panel" aria-labelledby="blocks-tab" tabindex="0"
+                                            },
+                                            <strong>"Topcoat Blocks"</strong>
+                                            <p class="mt-1 text-muted-foreground">
+                                                "Add a carousel, toast, or slider with the Topcoat Blocks CLI."
+                                            </p>
+                                        )
+                                        tabs_content(
+                                            attrs: attributes! {
+                                                role="tabpanel" id="ui-panel" aria-labelledby="ui-tab" tabindex="0" hidden=""
+                                            },
+                                            <strong>"Topcoat UI"</strong>
+                                            <p class="mt-1 text-muted-foreground">
+                                                "Use the Topcoat CLI for built-in components like buttons, tabs, and dialogs."
+                                            </p>
                                         )
                                     )
                                 )
@@ -608,10 +878,48 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 sample(
                                     core: true,
                                     name: "tooltip",
-                                    tooltip(
-                                        <button type="button">"Hover or focus"</button>
-                                        tooltip_content("Quick tip")
-                                    )
+                                    <div class="grid gap-4 text-center">
+                                        #[key(group)]
+                                        for (group, placements) in [
+                                            ("Side", &[
+                                                ("Top", FloatingSide::Top, FloatingAlign::Center, "Above"),
+                                                ("Left", FloatingSide::Left, FloatingAlign::Center, "Left"),
+                                                ("Right", FloatingSide::Right, FloatingAlign::Center, "Right"),
+                                                ("Bottom", FloatingSide::Bottom, FloatingAlign::Center, "Below"),
+                                            ][..]),
+                                            ("Alignment", &[
+                                                ("Start", FloatingSide::Bottom, FloatingAlign::Start, "Aligned to start"),
+                                                ("Center", FloatingSide::Bottom, FloatingAlign::Center, "Centered below"),
+                                                ("End", FloatingSide::Bottom, FloatingAlign::End, "Aligned to end"),
+                                            ][..]),
+                                        ] {
+                                            <div role="group" aria-label=(group) class="grid gap-2">
+                                                <span class="text-xs text-muted-foreground">(group)</span>
+                                                <div class="flex flex-wrap justify-center gap-2">
+                                                    #[key(label)]
+                                                    for &(label, side, align, hint) in placements {
+                                                        let id = topcoat::view::element_id(cx);
+                                                        tooltip(
+                                                            button(
+                                                                variant: ButtonVariant::Outline,
+                                                                size: ButtonSize::Sm,
+                                                                attrs: attributes! {
+                                                                    type="button" aria-describedby=(&id)
+                                                                },
+                                                                (label)
+                                                            )
+                                                            tooltip_content(
+                                                                side: side,
+                                                                align: align,
+                                                                attrs: attributes! { id=(&id) },
+                                                                (hint)
+                                                            )
+                                                        )
+                                                    }
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
                                 )
                             </div>
                         </div>

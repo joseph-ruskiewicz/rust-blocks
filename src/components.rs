@@ -31,6 +31,8 @@ pub mod tool_call;
 pub mod branch_picker;
 #[path = "../libraries/topcoat-prompt/components/copy_button.rs"]
 pub mod copy_button;
+#[path = "../libraries/topcoat-prompt/components/code_block.rs"]
+pub mod code_block;
 pub mod badge;
 pub mod card;
 #[path = "../libraries/topcoat-grid/components/data_grid.rs"]

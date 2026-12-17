@@ -174,9 +174,16 @@
 }
 .tb-action-dropdown button { display: block; width: 100%; border: 0; text-align: start; }
 .tb-action-dropdown button:is(:hover, :focus) { background: #eaf3f1; }
-.tb-native-select select:focus-visible, .tb-action-dropdown :focus-visible {
+.tb-native-select select:focus-visible,
+.tb-action-dropdown summary:focus-visible,
+.tb-select :is(input, select):focus-visible {
+  border-color: var(--ring, currentColor);
+  outline: 2px solid color-mix(in srgb, var(--ring, currentColor) 15%, transparent);
+  outline-offset: 0;
+}
+.tb-action-dropdown button:focus-visible {
   outline: 2px solid #008278;
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 .tb-type-demo {
   padding: 18px;

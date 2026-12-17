@@ -34,7 +34,9 @@
   const human = (id) =>
     special[id] || (id[0].toUpperCase() + id.slice(1)).replaceAll("_", " ");
   const entries = [];
-  function add(lib, id, builtin = false) {
+  const uiNames = new Set(root.dataset.builtins.split(" ").filter(Boolean));
+  function add(lib, module, builtin = false) {
+    const id = module === "foundation_select" ? "select" : module;
     const group = Object.keys(groups).find((key) =>
       groups[key].split(" ").includes(lib),
     );
@@ -43,19 +45,20 @@
       lib,
       id,
       builtin,
+      customized: foundation && !builtin && uiNames.has(id),
       group,
-      title: human(id),
+      title: module === "foundation_select" ? "Select (Foundations)" : human(id),
       demo: `/${lib}` + (foundation ? `#${id}` : ""),
       code: `/code/${{ graph: "forecast", prompt: "prompt" }[lib] || "topcoat-" + lib}.html`,
-      command: (builtin ? "topcoat ui add " : "topcoat-blocks add ") + id,
+      command: (builtin ? "topcoat ui add " : "topcoat-blocks add ") + module,
     });
   }
   for (const [lib, ids] of Object.entries(registry))
     ids.forEach((id) => add(lib, id));
-  root.dataset.builtins
-    .split(" ")
-    .filter(Boolean)
-    .forEach((id) => add("foundations", id, true));
+  for (const id of uiNames) {
+    if (!entries.some(row => row.lib === "foundations" && row.id === id))
+      add("foundations", id, true);
+  }
   const featured = [
     "select",
     "area_chart",
@@ -72,7 +75,7 @@
   ];
   function rank(row) {
     const i = featured.indexOf(row.id);
-    return row.builtin || i < 0 ? featured.length : i;
+    return row.builtin || row.customized || i < 0 ? featured.length : i;
   }
   entries.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
   const templates = [
@@ -460,20 +463,14 @@
     const { id, title, demo, code, command, builtin, image, lib } = row;
     const el = document.createElement("article");
     const label = title + (builtin ? " (Topcoat UI)" : "");
-    const note = builtin
-      ? "Topcoat UI"
-      : lib === "foundations"
-        ? "GitHub build"
-        : image
-          ? "Template"
-          : "";
+    const note = builtin ? "Topcoat UI" : image ? "Template" : "";
     el.innerHTML = `<button class="sample" aria-label="Preview ${label}">
         <span aria-hidden="true">${row.lib === "foundations" ? '<iframe loading="lazy" tabindex="-1" inert title="' + label + '" src="/modules/foundations/' + id + '.html"></iframe>' : thumbnail(row)}</span>
       </button>
       <div class="catalog-caption">
         <a href="${route(row)}" title="Open ${label} demo">${title}</a>
         ${note ? `<small>${note}</small>` : ""}
-        <a href="${route(row)}/code" title="View source" aria-label="View ${label} source">${source}</a>
+        <a href="${route(row)}/source" title="View source" aria-label="View ${label} source">${source}</a>
         ${
           image
             ? `<a download href="/${id}.zip" aria-label="Download ${title} ZIP" title="Download ZIP">${glyph('<path d="M12 3v13m-6-6 6 6 6-6M4 18v3h16v-3"/>')}</a>`
@@ -488,13 +485,7 @@
         try {
           await navigator.clipboard.writeText(command);
           button.innerHTML = check;
-          announce(
-            "Copied " +
-              command +
-              (lib === "foundations" && !builtin
-                ? " · Requires the CLI from GitHub"
-                : ""),
-          );
+          announce("Copied " + command);
           setTimeout(() => (button.innerHTML = copy), 1800);
         } catch {
           window.prompt("Copy the install command", command);
@@ -778,27 +769,7 @@
     .map(([key, text]) => `<a href="#docs/${key}">${text}</a>`)
     .join("");
   sidebar.append(docMenu);
-  const copyable = (text, lang = "sh") => {
-    const box = document.createElement("div");
-    box.className = "snippet";
-    box.innerHTML = "<button>Copy</button><pre><code></code></pre>";
-    const code = box.querySelector("code");
-    code.textContent = text;
-    if (lang === "rust")
-      import("/highlight.js")
-        .then((m) => m.highlight(code, text, "rust"))
-        .catch(() => {});
-    box.querySelector("button").onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(text);
-        announce("Copied to clipboard");
-      } catch {
-        getSelection().selectAllChildren(code);
-        announce("Selected text for copying");
-      }
-    };
-    return box;
-  };
+  const copyable = TopcoatCode.create;
   function syncFrame(frame) {
     const doc = frame.contentDocument;
     if (!doc || !doc.body) return;
@@ -843,8 +814,6 @@
     return frame;
   }
   const cargo = "cargo install topcoat-blocks-cli --locked";
-  const githubCLI =
-    "cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked";
   function docs(topic) {
     if (!Object.hasOwn(docLinks, topic)) topic = "start";
     title.textContent = docLinks[topic];
@@ -858,12 +827,12 @@
     reader.append(panel);
     if (topic === "install") {
       panel.innerHTML =
-        "<p>Use the GitHub build for Foundations extensions. Choose other blocks with the install builder below.</p>";
-      panel.append(copyable(githubCLI));
+        "<p>Install the CLI once, then choose the blocks to add to your project.</p>";
+      panel.append(copyable(cargo));
       embed(panel, "/topcoat-blocks", "Install builder", "guide");
     } else if (topic === "themes") {
       panel.innerHTML =
-        "<p>Choose colors and a corner radius, then export the theme for your project. You can also edit a component in its Code tab.</p>";
+        "<p>Choose colors and a corner radius, then export the theme for your project.</p>";
       embed(panel, "/themes?library=select", "Theme editor", "studio");
     } else if (topic === "skill") {
       panel.innerHTML =
@@ -902,7 +871,7 @@
       );
       panel.insertAdjacentHTML(
         "beforeend",
-        '<p>See <a href="#components/select/select/usage">Select usage</a> for the component example. For built-ins use <code>topcoat ui add</code>. The 15 Foundations extensions require the <a href="#docs/install">GitHub build</a>.</p><h2>Next steps</h2><p><a href="#docs/skill">Set up an agent skill</a> · <a href="#docs/themes">Customize a theme</a> · <a href="#docs/templates">Run a template</a></p>',
+        '<p>See <a href="#components/select/select/usage">Select usage</a> for the component example. Use <code>topcoat-blocks add input</code> for the password toggle or <code>topcoat-blocks add dialog</code> for backdrop dismissal. Unmodified Topcoat UI controls use <code>topcoat ui add</code>.</p><h2>Next steps</h2><p><a href="#docs/skill">Set up an agent skill</a> · <a href="#docs/themes">Customize a theme</a> · <a href="#docs/templates">Run a template</a></p>',
       );
     }
   }
@@ -971,23 +940,59 @@
       const label = document.createElement("h2");
       label.textContent = "Installation";
       panel.append(label, copyable(row.command));
-      if (foundation && !row.builtin)
-        panel.insertAdjacentHTML(
-          "beforeend",
-          '<p>Requires the <a href="#docs/install">GitHub build of the CLI</a>.</p>',
-        );
     }
   }
+  const supportsBackdrop = row =>
+    row.customized && ["dialog", "alert_dialog", "sheet"].includes(row.id);
+
   async function usage(row, ref, panel) {
     const heading = document.createElement("h2");
     heading.textContent = row.title + " in Rust";
     panel.append(heading);
-    if (ref.usage) panel.append(copyable(ref.usage, "rust"));
-    if (row.builtin) {
+    if (row.lib === "foundations" && row.id === "slider")
+      panel.insertAdjacentHTML("beforeend",
+        "<p>Volume has no scale. The stepped slider moves and labels every 20 units. Brightness moves by 1 but shows a label every 25 units.</p>");
+    if (ref.usageCss) {
       panel.insertAdjacentHTML(
         "beforeend",
-        "<p>Install the built-in module with the Topcoat CLI. Use the component inside a Rust <code>view!</code> block.</p>",
+        '<p>Pass a class through <code>attrs</code> on the outer avatar. The custom example overrides the medium preset for both the photo and the initials.</p>',
       );
+      panel.append(copyable('avatar(\n    attrs: attributes! { class="profile-avatar" },\n    avatar_fallback("JR")\n)', "rust"));
+      panel.insertAdjacentHTML(
+        "beforeend",
+        "<h2>Custom size in CSS</h2><p>Load this rule after the component styles. Keep width and height equal for a circle. Font size controls the initials.</p>",
+      );
+      panel.append(copyable(ref.usageCss, "css"));
+      panel.insertAdjacentHTML("beforeend", "<h2>All four sizes</h2>");
+    }
+    if (ref.usage) panel.append(copyable(ref.usage, "rust"));
+    if (row.lib === "foundations" && row.id === "field" && ref.assets?.javascript) {
+      panel.insertAdjacentHTML("beforeend", "<h2>Website validation</h2>");
+      panel.append(copyable(ref.assets.javascript, "js"));
+    }
+    if (row.builtin || row.customized) {
+      panel.insertAdjacentHTML("beforeend", "<h2>Installation</h2>");
+      if (row.id === "field") {
+        panel.insertAdjacentHTML("beforeend", "<p>The password example uses the Topcoat Blocks version of Input.</p>");
+        panel.append(copyable(row.command + "\ntopcoat-blocks add input", "sh"));
+        return;
+      }
+      if (row.id === "select")
+        panel.append(copyable("use crate::components::foundation_select::select;", "rust"));
+      if (row.id === "input")
+        panel.insertAdjacentHTML("beforeend", "<p>The optional eye button uses an inline click handler.</p>");
+      if (supportsBackdrop(row)) {
+        panel.insertAdjacentHTML(
+          "beforeend",
+          "<p>Set <code>close_on_backdrop: true</code> to allow outside clicks. Open the modal with <code>showModal()</code>.</p>",
+        );
+        panel.append(copyable(row.command));
+        panel.append(copyable(
+          'const trigger = document.querySelector("[data-open]");\ntrigger.addEventListener("click", () => trigger.nextElementSibling.showModal());',
+          "js",
+        ));
+        return;
+      }
       panel.append(copyable(row.command));
       return;
     }
@@ -1017,15 +1022,42 @@
       }
     }
   }
+  function showSource(panel, files) {
+    if (!files.css && !files.javascript) {
+      panel.append(copyable(files.rust, "rust"));
+      return;
+    }
+    const languages = document.createElement("div");
+    languages.className = "source-languages";
+    languages.setAttribute("role", "group");
+    languages.setAttribute("aria-label", "Source language");
+    const viewer = document.createElement("div");
+    panel.append(languages, viewer);
+    const labels = { rust: "Rust", css: "CSS", javascript: "JavaScript" };
+    for (const [lang, label] of Object.entries(labels)) {
+      if (!files[lang]) continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.onclick = () => {
+        for (const item of languages.children)
+          item.setAttribute("aria-pressed", String(item === button));
+        viewer.replaceChildren(copyable(files[lang], lang));
+      };
+      languages.append(button);
+    }
+    languages.firstElementChild.click();
+  }
+
   let currentRow;
-  let libraryIndex;
   let reference;
 
   async function detail(row, tab) {
     const path = route(row);
+    if (tab === "code") tab = "source";
     const tabs = row.image
-      ? ["preview", "code"]
-      : ["preview", "code", "usage", "api"];
+      ? ["preview", "source"]
+      : ["preview", "source", "usage", "api"];
     if (!tabs.includes(tab)) tab = "preview";
     if (currentRow !== row) {
       currentRow = row;
@@ -1056,13 +1088,7 @@
     panel.textContent = "Loading…";
     reader.querySelector(".panels").append(panel);
     try {
-      if (!row.image) libraryIndex ??= read("/docs-index.json");
-      const [ref, index] = row.image
-        ? [{}, {}]
-        : await Promise.all([
-            (reference ??= read(modulePath(row) + ".json")),
-            libraryIndex,
-          ]);
+      const ref = row.image ? {} : await (reference ??= read(modulePath(row) + ".json"));
       if (!panel.isConnected) return;
       if (!row.image) {
         const summary = reader.querySelector(".description");
@@ -1074,25 +1100,27 @@
       if (tab === "api") {
         panel.innerHTML =
           "<h2>Public Rust functions</h2><p>Arguments marked <code>#[default]</code> are optional.</p>";
+        if (row.lib === "foundations" && row.id === "slider")
+          panel.insertAdjacentHTML("beforeend",
+            "<p><code>show_labels</code> defaults to <code>false</code>. Set it to <code>true</code> to show a scale starting at <code>min</code>.</p>" +
+            "<p><code>label_step</code> sets the distance between labels. If omitted or zero, it uses <code>step</code>. Only <code>step</code> controls how far the thumb moves. The scale skips intermediate labels when they would overlap.</p>");
+        if (row.lib === "foundations" && row.id === "input")
+          panel.insertAdjacentHTML("beforeend",
+            "<p><code>password_toggle</code> defaults to <code>false</code>. Enable it to set the input type to password and add an eye button. It overrides any type in <code>attrs</code>. Use <code>type=&quot;password&quot;</code> alone for a masked input without a button. The eye button uses an inline click handler.</p>");
+        if (supportsBackdrop(row))
+          panel.insertAdjacentHTML(
+            "beforeend",
+            `<p><code>close_on_backdrop</code> defaults to <code>false</code>. Set it to <code>true</code> to dismiss the modal with an outside click or tap.</p>`,
+          );
         for (const fn of ref.api) panel.append(copyable(fn, "rust"));
       }
-      if (tab === "code") {
+      if (tab === "source") {
         if (row.image) embed(panel, row.code, "Template source", "guide");
         else {
-          if (index[row.lib].editable && !row.builtin) {
-            const intro = document.createElement("p");
-            intro.textContent =
-              "Edit the library example in the sandbox. Changes stay here until you leave this component.";
-            panel.append(intro);
-            embed(
-              panel,
-              `/playground?library=${row.lib}`,
-              row.title + " playground",
-              "studio",
-            );
-          }
-          panel.insertAdjacentHTML("beforeend", "<h2>Rust source</h2>");
-          panel.append(copyable(ref.source, "rust"));
+          const assets = ref.sharedAssets
+            ? await read('/modules/' + row.lib + '/_assets.json')
+            : ref.assets;
+          showSource(panel, { rust: ref.source, ...assets });
         }
       }
     } catch (error) {
@@ -1101,7 +1129,6 @@
       retry.textContent = "Retry";
       retry.onclick = () => {
         panel.remove();
-        libraryIndex = null;
         reference = null;
         detail(row, tab);
       };

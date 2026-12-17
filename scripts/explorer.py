@@ -1,4 +1,4 @@
-"""Publish per-module Rust references and standalone previews from the rendered gallery."""
+"""Publish per-module source references and standalone previews from the rendered gallery."""
 
 import json
 from pathlib import Path
@@ -16,6 +16,47 @@ def foundation_examples():
         name, example = re.search(r'name: "(\w+)",(.*)', call[:-1], re.S).groups()
         samples[name] = dedent(example).strip()
     return samples
+
+
+def foundation_assets(base):
+    # Foundations bundles flat CSS rules and one initializer per interactive control.
+    assets = base / "assets"
+    site = base / "site/src"
+    css = (assets / "foundations.css").read_text()
+    rules = re.findall(r"([^{}]+)(\{[^{}]*\})", css)
+    js = (assets / "foundations.js").read_text()
+    helper = re.search(r"^  const all = .*", js, re.M)[0]
+    loops = list(re.finditer(r'^  for .*? of all\("([^"]+)"\)\) \{.*?^  \}', js, re.M | re.S))
+    demo = (site / "demo.js").read_text()
+    snippets = re.split(r"^// Source: (.+)$", demo, flags=re.M)
+    examples = {}
+    for names, code in zip(snippets[1::2], snippets[2::2]):
+        for key in names.split():
+            examples.setdefault(key, []).append(code.strip())
+    avatar_css = re.search(r"\.profile-avatar \{[^}]+\}", (site / "demo.css").read_text())[0]
+
+    def collect(key):
+        selectors = {".tf-" + key}
+        if key == "slider":
+            selectors.add(".tf-range")
+        if key == "input_otp":
+            selectors.update({".tf-otp", ".tf-otp-boxes"})
+
+        def matches(selector):
+            return selectors.intersection(re.findall(r"\.tf-[\w-]+", selector))
+
+        styles = [selector.strip() + body for selector, body in rules if matches(selector)]
+        if key == "avatar":
+            styles.append(avatar_css)
+        scripts = []
+        for loop in loops:
+            if matches(loop[1]):
+                scripts.append("(() => {\n" + helper + "\n" + loop[0] + "\n})();")
+        if key in examples:
+            scripts.extend(examples[key])
+        return {"css": "\n".join(styles), "javascript": "\n\n".join(scripts)}
+
+    return collect
 
 
 def export_modules(dist, registry, index):
@@ -37,14 +78,28 @@ def export_modules(dist, registry, index):
         site = base / "site/src"
         folder = dist / "modules" / lib
         folder.mkdir(parents=True, exist_ok=True)
+        if lib == "foundations":
+            collect = foundation_assets(base)
+        else:
+            # Publish shared library assets once, fetched only on the Source tab.
+            assets = {}
+            for ext, lang in [("css", "css"), ("js", "javascript")]:
+                path = base / "assets" / f"{lib}.{ext}"
+                if path.exists():
+                    assets[lang] = path.read_text()
+            if assets:
+                (folder / "_assets.json").write_text(json.dumps(assets))
         catalog = (
             (site / "catalog.rs").read_text() if lib in ("graph", "prompt") else ""
         )
         for key in ids + index[lib].get("builtins", []):
             local = "file_upload" if key == "prompt_file_upload" else key
-            source = (
-                (base if key in ids else site) / "components" / (local + ".rs")
-            ).read_text()
+            if lib == "foundations" and key == "foundation_select":
+                key = local = "select"  # Preserve the original explorer URL.
+            path = base / "components" / (local + ".rs")
+            if lib == "foundations" and not path.exists():
+                path = site / "components" / (local + ".rs")
+            source = path.read_text()
             functions = re.findall(
                 r"^pub (?:async )?fn \w+[^{};]*?(?=\s*\{)", source, re.M
             )
@@ -79,14 +134,21 @@ def export_modules(dist, registry, index):
                     else "Part of the Foundations extensions."
                 )
                 reference["usage"] = samples[key]
+                reference["assets"] = collect(key)
+                if key == "avatar":
+                    reference["usageCss"] = reference["assets"]["css"]
                 (folder / (key + ".html")).write_text(
                     head
                     + """<link rel="stylesheet" href="/dropdowns.css">
                     <style>body{margin:0}.fb-gallery{padding:0;display:grid;place-items:center;min-height:100vh}
                     .fb-sample{width:min(100%,420px);border:0}.fb-preview{min-height:0;flex-wrap:wrap;padding:12px}
+                    #field.fb-sample{width:min(100%,540px)}
+                    #navigation_menu.fb-sample{width:min(100%,680px)}
                     </style></head><body><main class="fb-gallery">"""
                     + f'<section class="fb-sample" id="{key}">{controls[key]}</section></main></body></html>'
                 )
+            elif assets:
+                reference["sharedAssets"] = True
             (folder / (key + ".json")).write_text(json.dumps(reference))
             total += 1
     print(f"Exported {total} module references")

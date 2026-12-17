@@ -1,12 +1,12 @@
 //! Render the same blocks for the static site and the local Topcoat server.
-use crate::components::{dropdown::dropdown, select::select};
+use crate::components::{code_block::code_block, dropdown::dropdown, select::select};
 use topcoat::{
     Result,
     context::Cx,
     view::{ViewExt, view},
 };
 
-const CLIENTS: &[(&str, &str)] = &[
+pub(crate) const CLIENTS: &[(&str, &str)] = &[
     ("--global", "Shared global skill"),
     ("codex", "Codex skill"),
     ("claude", "Claude Code skill"),
@@ -80,11 +80,31 @@ pub async fn installer(cx: &Cx) -> Result<String> {
         ))
 }
 
+pub async fn code_script(cx: &Cx) -> Result<String> {
+    let block = view! { code_block(code: "", highlight: false) }
+        .single()
+        .await?
+        .render(cx);
+    Ok(include_str!("../static/code-block.js")
+        .replace(
+            "<!-- block-styles -->",
+            include_str!("../static/code-block.css"),
+        )
+        .replace(
+            "<!-- code-block -->",
+            &block
+                .replace('\\', "\\\\")
+                .replace('`', "\\`")
+                .replace("${", "\\${"),
+        ))
+}
+
 pub async fn examples(cx: &Cx) -> Result<String> {
     // Only static labels enter these JS templates. File names are added using Option in the browser.
     let client = field(cx, "client", "Skill client", CLIENTS).await?;
     let file = field(cx, "source", "Source file", &[]).await?;
-    Ok(include_str!("../static/example-tabs.js")
-        .replace("<!-- client -->", &client)
-        .replace("<!-- source -->", &file))
+    Ok(code_script(cx).await?
+        + &include_str!("../static/example-tabs.js")
+            .replace("<!-- client -->", &client)
+            .replace("<!-- source -->", &file))
 }

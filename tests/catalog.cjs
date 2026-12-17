@@ -23,6 +23,15 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core");
       await button.click();
       await el('[data-category="' + name + '"][aria-pressed=true]').waitFor();
     };
+    async function checkCopy(selector) {
+      const block = el(selector + " [data-slot=code-block]").first();
+      const copy = block.getByRole("button", { name: "Copy code", exact: true });
+      await copy.locator("svg:visible").waitFor();
+      await copy.click();
+      await block.getByRole("button", { name: "Copied" }).waitFor();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()),
+        await block.locator("code").textContent());
+    }
     const count = () => el(".catalog-info h2").textContent();
     const commands = () =>
       el("#cards .install").evaluateAll((nodes) =>
@@ -49,6 +58,16 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core");
         hash,
       );
       if (lib === "foundations") {
+        const { css, javascript } = reference.assets;
+        if (id === "button_group") {
+          assert(css.includes(".tf-button_group > button"));
+          assert(javascript.includes("aria-pressed"));
+          assert(!javascript.includes(".fb-copy"));
+        }
+        if (["slider", "toast", "carousel", "input_otp", "menubar", "context_menu"].includes(id)) {
+          assert(css && javascript.includes("const all ="), hash);
+        }
+        if (javascript) new Function(javascript); // Parse without running the demo.
         assert(fs.existsSync("dist/modules/foundations/" + id + ".html"));
         assert(reference.usage && !reference.usage.includes("sample("), hash);
         assert.equal(
@@ -56,12 +75,22 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core");
           reference.usage.split(")").length,
           hash,
         );
+      } else {
+        const assets = reference.sharedAssets
+          ? JSON.parse(fs.readFileSync("dist/modules/" + lib + "/_assets.json", "utf8"))
+          : {};
+        for (const [lang, ext] of [["css", "css"], ["javascript", "js"]]) {
+          const path = "libraries/topcoat-" + lib + "/assets/" + lib + "." + ext;
+          if (fs.existsSync(path)) assert.equal(assets[lang], fs.readFileSync(path, "utf8"), hash);
+        }
       }
     }
     assert.equal(
       all.filter((command) => command.startsWith("topcoat ui add ")).length,
-      34,
+      23,
     );
+    for (const id of ["input", "button", "checkbox", "dialog", "alert_dialog", "sheet", "toggle", "switch", "radio_group", "textarea", "foundation_select"])
+      assert(all.includes("topcoat-blocks add " + id), id);
     const collected = [];
     for (const name of await el("[data-category]").evaluateAll((ns) =>
       ns.map((n) => n.dataset.category).slice(1),
@@ -86,7 +115,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core");
     await find.fill("select");
     for (const [name, cmd] of [
       ["Select", "topcoat-blocks add select"],
-      ["Select (Topcoat UI)", "topcoat ui add select"],
+      ["Select (Foundations)", "topcoat-blocks add foundation_select"],
     ]) {
       await page
         .getByRole("button", {
@@ -100,18 +129,21 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core");
       );
     }
     await page
-      .getByRole("button", { name: "Preview Select (Topcoat UI)" })
+      .getByRole("button", { name: "Preview Select (Foundations)" })
       .click();
     await page
       .frameLocator("#reader iframe")
       .locator("#select.fb-sample")
       .waitFor();
+    await el("[data-view=preview] .tb-cli-command").waitFor();
+    assert.equal(await el("[data-view=preview] code").innerText(), "topcoat-blocks add foundation_select");
     await el("#reader .save-item").click();
     await el('.view-tabs a[href$="/api"]').click();
     await el("[data-view=api] pre").first().waitFor();
     assert((await el("[data-view=api]").textContent()).includes("fn select"));
     await page.reload({ waitUntil: "domcontentloaded" });
     await el("[data-view=api] pre").first().waitFor();
+    await checkCopy("[data-view=api]");
     await el("#favorites").click();
     await el("#favorites[aria-pressed=true]").waitFor();
     assert.equal(await count(), "1 favorite");
@@ -121,19 +153,25 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core");
     await page
       .getByRole("button", { name: "Preview Select", exact: true })
       .click();
-    await el('.view-tabs a[href$="/code"]').click();
-    const studio = page.frameLocator(".reader-frame.view-studio");
-    await studio.locator("#editor").waitFor();
-    await studio.locator("#editor").fill("<strong>Sandbox test</strong>");
-    await studio.locator("#run").click();
-    await studio.frameLocator("#preview").getByText("Sandbox test").waitFor();
+    const source = el("[data-view=source]");
+    await el('.view-tabs a[href$="/source"]').click();
+    await source.locator("pre").waitFor();
+    assert.equal(await source.locator("iframe").count(), 0);
+    for (const [label, path] of [
+      ["Rust", "components/select.rs"],
+      ["CSS", "assets/select.css"],
+      ["JavaScript", "assets/select.js"],
+    ]) {
+      await source.getByRole("button", {name: label, exact: true}).click();
+      const expected = fs.readFileSync("libraries/topcoat-select/" + path, "utf8");
+      assert.equal(await source.locator("code").textContent(), expected);
+      await checkCopy("[data-view=source]");
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
+    }
     await el('.view-tabs a[href$="/usage"]').click();
-    await el("[data-view=usage] pre").first().waitFor();
-    await el('.view-tabs a[href$="/code"]').click();
-    assert.equal(
-      await studio.locator("#editor").inputValue(),
-      "<strong>Sandbox test</strong>",
-    );
+    await checkCopy("[data-view=usage]");
+    await el('.view-tabs a[href$="/source"]').click();
+    assert.equal(await source.locator("[aria-pressed=true]").innerText(), "JavaScript");
     await el('.subitems a[href="#components/select/dropdown"]').click();
     await page.waitForURL("**/#components/select/dropdown");
     await el('a[data-page="docs"]').click();
@@ -153,7 +191,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright-core");
     await category("foundations");
     assert.equal(await count(), "49 components");
     await el("#cli summary").click();
-    await el("#copy").click();
+    await checkCopy("#cli");
     assert.equal(
       await page.evaluate(() => navigator.clipboard.readText()),
       "cargo install topcoat-blocks-cli --locked",

@@ -17,3 +17,18 @@
     background-position: left 12px center, left 17px center;
   }
 }
+
+/* Shared fields in the site, library demos and template previews.
+   Composite inputs draw focus on their own wrappers. */
+@media (forced-colors: none) {
+  html body :is(input, textarea, select, .tb-action-dropdown summary):focus-visible:where(
+    :not(.fb-preview *, .catalog-search *, .tcsh *, .tcp *, .sr-only, #editor,
+         [type="hidden"], [type="checkbox"], [type="radio"], [type="range"],
+         [type="submit"], [type="button"], [aria-invalid="true"])
+  ) {
+    --field-focus: var(--topcoat-focus, var(--ring, currentColor));
+    border-color: var(--field-focus);
+    outline: 2px solid color-mix(in srgb, var(--field-focus) 15%, transparent);
+    outline-offset: 0;
+  }
+}

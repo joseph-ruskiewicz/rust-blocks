@@ -14,6 +14,12 @@ const OVERLAY: StaticClass = class!(
     "open:flex",
 );
 
+// Native light dismissal needs the dialog box to stop at the panel edge.
+const PANEL: StaticClass = class!(
+    "fixed inset-0 z-50 m-auto w-[calc(100%-2rem)] max-w-lg max-h-[calc(100%-2rem)]",
+    "overflow-y-auto rounded-xl bg-transparent p-0 text-foreground backdrop:bg-black/50",
+);
+
 /// Classes that fade the overlay in and out.
 ///
 /// `allow-discrete` keeps it displayed through the exit transition. `@starting-style`
@@ -64,6 +70,10 @@ pub async fn dialog(
     /// Whether the dialog shows.
     #[into]
     open: Expr<bool>,
+    /// Allow an outside click or tap to dismiss the modal. Defaults to false.
+    /// Use showModal() to open it and the close event to sync controlled state.
+    #[default]
+    close_on_backdrop: bool,
     /// Extra attributes for the `<dialog>` element.
     #[default]
     mut attrs: Attributes,
@@ -71,10 +81,12 @@ pub async fn dialog(
     #[default]
     child: Child<'_>,
 ) -> Result<impl View> {
+    let layout = if close_on_backdrop { PANEL } else { OVERLAY };
     Ok(view! {
         <dialog
             :open=(open)
-            class=(class!(OVERLAY, FADE, attrs.remove("class")))
+            closedby=(close_on_backdrop.then_some("any"))
+            class=(class!(layout, FADE, attrs.remove("class")))
             (attrs)
         >
             (child)

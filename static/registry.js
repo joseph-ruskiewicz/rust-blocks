@@ -83,7 +83,18 @@ const registry = {
     "typography",
     "carousel",
     "context_menu",
-    "menubar"
+    "menubar",
+    "alert_dialog",
+    "button",
+    "checkbox",
+    "dialog",
+    "input",
+    "radio_group",
+    "foundation_select",
+    "sheet",
+    "switch",
+    "textarea",
+    "toggle"
   ],
   "gantt": [
     "gantt_chart"

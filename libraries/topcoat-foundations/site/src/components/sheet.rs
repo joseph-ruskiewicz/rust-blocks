@@ -12,6 +12,17 @@ const OVERLAY: StaticClass = class!(
     "bg-black/50 text-foreground open:flex",
 );
 
+// Native light dismissal needs the dialog box to stop at the panel edge.
+const PANEL: StaticClass = class!(
+    "fixed inset-0 z-50 m-0 max-h-full max-w-none overflow-hidden bg-transparent p-0",
+    "text-foreground open:flex backdrop:bg-black/50",
+    "has-[>[data-sheet-side=left]]:mr-auto has-[>[data-sheet-side=right]]:ml-auto",
+    "has-[>[data-sheet-side=top]]:mb-auto has-[>[data-sheet-side=bottom]]:mt-auto",
+    "has-[>[data-sheet-side=left]]:h-full has-[>[data-sheet-side=right]]:h-full",
+    "has-[>[data-sheet-side=left]]:w-[min(24rem,100%-3rem)] has-[>[data-sheet-side=right]]:w-[min(24rem,100%-3rem)]",
+    "has-[>[data-sheet-side=top]]:w-full has-[>[data-sheet-side=bottom]]:w-full",
+);
+
 /// Classes that fade the overlay in and out. `allow-discrete` keeps it displayed
 /// through the exit transition, and `@starting-style` supplies the entry opacity.
 const FADE: StaticClass = class!(
@@ -49,6 +60,10 @@ pub async fn sheet(
     /// Whether the sheet shows.
     #[into]
     open: Expr<bool>,
+    /// Allow an outside click or tap to dismiss the modal. Defaults to false.
+    /// Use showModal() to open it and the close event to sync controlled state.
+    #[default]
+    close_on_backdrop: bool,
     /// Extra attributes for the `<dialog>` element.
     #[default]
     mut attrs: Attributes,
@@ -56,10 +71,12 @@ pub async fn sheet(
     #[default]
     child: Child<'_>,
 ) -> Result<impl View> {
+    let layout = if close_on_backdrop { PANEL } else { OVERLAY };
     Ok(view! {
         <dialog
             :open=(open)
-            class=(class!(OVERLAY, FADE, attrs.remove("class")))
+            closedby=(close_on_backdrop.then_some("any"))
+            class=(class!(layout, FADE, attrs.remove("class")))
             (attrs)
         >
             (child)
@@ -144,6 +161,12 @@ pub async fn sheet_content(
 ) -> Result<impl View> {
     Ok(view! {
         <div
+            data-sheet-side=(match side {
+                SheetSide::Left => "left",
+                SheetSide::Right => "right",
+                SheetSide::Top => "top",
+                SheetSide::Bottom => "bottom",
+            })
             class=(class!(CONTENT, side.classes(), side.motion(), attrs.remove("class")))
             (attrs)
         >

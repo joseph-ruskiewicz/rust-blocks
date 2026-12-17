@@ -20,6 +20,19 @@ The installer expects `components.toml`, `src/components.rs` and `src/components
 
 For example, import `crate::components::data_grid::data_grid` and `crate::components::topcoat_grid::{Column, Grid}`. The helper module contains the grid logic and `GRID_JS`. Follow the [Grid guide](https://topcoat-blocks.dev/grid) to wire up the asset route. Each [component guide](https://topcoat-blocks.dev/docs) covers its own CSS, scripts and handlers.
 
+## Customized Foundations
+
+CLI 0.1.8 installs the same Rust modules shown in the explorer. Run `topcoat-blocks list` to check whether your installed version lists `input` under Foundations. From a checkout, install this build with `cargo install --locked --path crates/topcoat-blocks`.
+
+```sh
+topcoat-blocks add input checkbox button radio_group switch toggle textarea
+topcoat-blocks add dialog alert_dialog sheet foundation_select
+```
+
+Choose individual names or run `topcoat-blocks add topcoat-foundations` for all 26 modules. Alert Dialog and Sheet include Dialog automatically. Import the customized native Select as `crate::components::foundation_select::select`. The separate `select` block keeps its existing name. Use `topcoat-sheet` for the spreadsheet library.
+
+Run `topcoat-blocks update input` to refresh Input after upgrading the CLI. The installer recognizes pristine Topcoat UI 0.12.1 files and exact copies of the bundled source. It saves the original in `topcoat-blocks.json` and restores it on removal. It stops on conflicting edits. Keep that file in version control.
+
 ## Choose and maintain components
 
 Use hyphens or underscores in component names. A component name wins over a matching library name. For instance, `markdown` installs the Prompt message renderer and `markdown_reader` installs the standalone reader. Use `topcoat-graph` for the entire chart library or `all` for the complete catalog.
@@ -40,7 +53,9 @@ Removal keeps shared helpers needed by remaining components. It leaves Cargo dep
 
 Install one Topcoat Blocks skill for Codex, Claude Code and Antigravity CLI (`agy`). Codex and Antigravity read `~/.agents/skills/topcoat-blocks/` directly. The installer links `~/.claude/skills/topcoat-blocks` to that directory. If Claude Code already has a separate copy, move it aside and save any edits first.
 
-Version 0.1.6 adds 15 [Foundations blocks](https://topcoat-blocks.dev/#category/foundations), improves toast dismissal and updates the styling of 41 blocks. Run `topcoat-blocks add topcoat-foundations` for the full set or choose individual blocks such as `toast` and `slider`.
+Version 0.1.7 gives Button Group equal-width buttons, a single outline and a distinct pressed state. Run `topcoat-blocks update button_group` to refresh an existing installation.
+
+Version 0.1.6 added 15 [Foundations blocks](https://topcoat-blocks.dev/#category/foundations), improved toast dismissal and updated the styling of 41 blocks. Run `topcoat-blocks add topcoat-foundations` for the full set or choose individual blocks such as `toast` and `slider`.
 
 ```sh
 cargo install topcoat-blocks-cli --locked

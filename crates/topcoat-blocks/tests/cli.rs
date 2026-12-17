@@ -167,3 +167,60 @@ fn shared_global_skill() {
     assert_eq!(fs::read_to_string(dest.join("SKILL.md")).unwrap(), "custom");
     fs::remove_dir_all(home).unwrap();
 }
+
+#[test]
+fn customized_controls_preserve_user_edits_and_share_dialog() {
+    let dir = env::temp_dir().join(format!("topcoat-custom-{}", std::process::id()));
+    let components = dir.join("src/components");
+    fs::create_dir_all(&components).unwrap();
+    fs::write(dir.join("src/components.rs"), "").unwrap();
+    fs::write(
+        dir.join("components.toml"),
+        "components_dir = 'src/components'",
+    )
+    .unwrap();
+    fs::write(
+        dir.join("Cargo.toml"),
+        "[dependencies]\ntopcoat = {version='0.12', features=['runtime','icon-iconify']}\n",
+    )
+    .unwrap();
+    assert!(cli(
+        &dir,
+        &[
+            "add",
+            "input",
+            "alert-dialog",
+            "sheet",
+            "foundation_select",
+            "select"
+        ]
+    ));
+    assert!(components.join("foundation_select.rs").is_file());
+    assert!(components.join("select.rs").is_file());
+    let input = components.join("input.rs");
+    let dialog = components.join("dialog.rs");
+    assert!(
+        fs::read_to_string(&input)
+            .unwrap()
+            .contains("password_toggle: bool")
+    );
+    assert!(
+        fs::read_to_string(&dialog)
+            .unwrap()
+            .contains("close_on_backdrop: bool")
+    );
+    assert!(
+        !components
+            .join("topcoat_foundations/foundations.js")
+            .exists()
+    );
+    assert!(cli(&dir, &["remove", "alert-dialog"]));
+    assert!(dialog.exists());
+    assert!(cli(&dir, &["remove", "sheet"]));
+    assert!(!dialog.exists());
+    fs::write(&input, "// edited").unwrap();
+    assert!(!cli(&dir, &["update", "input"]));
+    assert!(!cli(&dir, &["remove", "input"]));
+    assert_eq!(fs::read_to_string(input).unwrap(), "// edited");
+    fs::remove_dir_all(dir).unwrap();
+}

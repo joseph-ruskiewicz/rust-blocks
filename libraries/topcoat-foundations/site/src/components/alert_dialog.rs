@@ -42,6 +42,10 @@ pub async fn alert_dialog(
     /// Whether the alert dialog shows.
     #[into]
     open: Expr<bool>,
+    /// Allow an outside click or tap to dismiss the modal. Defaults to false.
+    /// Use showModal() to open it and the close event to sync controlled state.
+    #[default]
+    close_on_backdrop: bool,
     /// Extra attributes for the `<dialog>` element.
     #[default]
     attrs: Attributes,
@@ -50,6 +54,11 @@ pub async fn alert_dialog(
     child: Child<'_>,
 ) -> Result<impl View> {
     Ok(view! {
-        dialog(open: open, attrs: attributes! { role="alertdialog" (attrs) }, (child))
+        dialog(
+            open: open,
+            close_on_backdrop: close_on_backdrop,
+            attrs: attributes! { role="alertdialog" (attrs) },
+            (child)
+        )
     })
 }

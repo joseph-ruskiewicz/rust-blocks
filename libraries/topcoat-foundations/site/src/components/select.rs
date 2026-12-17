@@ -8,10 +8,10 @@ use topcoat::{
 /// Classes for the select control, with space for a custom dropdown arrow.
 const SELECT: StaticClass = class!(
     "h-9 w-full appearance-none items-center rounded-lg border border-border",
-    "bg-transparent pr-8 pl-3 text-left text-sm transition-colors outline-none",
-    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-    "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive",
-    "focus-visible:ring-offset-background disabled:pointer-events-none",
+    "bg-transparent pr-8 pl-3 text-left text-sm transition-colors outline-hidden",
+    "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15",
+    "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive/15",
+    "disabled:pointer-events-none",
 );
 
 /// Classes for browsers that support customizable select pickers. Other browsers use

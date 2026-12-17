@@ -38,16 +38,73 @@
     input.addEventListener("input", sync);
     input.form?.addEventListener("reset", () => requestAnimationFrame(sync));
     sync();
+    const scale = input.parentElement.querySelector(".tf-slider-labels");
+    if (!scale || scale.children.length < 2) continue;
+    const labels = [...scale.children];
+    new ResizeObserver(() => {
+      const spacing = Math.abs(labels[1].offsetLeft - labels[0].offsetLeft);
+      if (!spacing) return;
+      const width = Math.max(...labels.map(label => label.offsetWidth)) + 8;
+      const stride = Math.ceil(width / spacing);
+      const last = labels.length - 1;
+      labels.forEach((label, index) => {
+        const visible = index === 0 || index === last ||
+          (index % stride === 0 && last - index >= stride);
+        label.style.visibility = visible ? "" : "hidden";
+      });
+    }).observe(scale);
   }
   for (const input of all(".tf-input_otp")) {
-    input.addEventListener("input", () => {
-      if (/\D/.test(input.value)) input.value = input.value.replace(/\D/g, "");
+    const boxes = input.nextElementSibling;
+    if (!boxes?.matches(".tf-otp-boxes")) continue;
+    const cells = [...boxes.children];
+    const digits = text => text.replace(/\D/g, "").slice(0, cells.length);
+    function render() {
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      cells.forEach((cell, i) => {
+        cell.textContent = input.value[i] ?? input.placeholder[i] ?? "";
+        cell.toggleAttribute("data-empty", i >= input.value.length);
+        cell.toggleAttribute("data-active", i === Math.min(start, cells.length - 1));
+        cell.toggleAttribute("data-selected", start <= i && i < end);
+      });
+    }
+    function sync() {
+      const clean = digits(input.value);
+      if (clean !== input.value) {
+        const caret = digits(input.value.slice(0, input.selectionStart)).length;
+        input.value = clean;
+        input.setSelectionRange(caret, caret);
+      }
+      render();
+    }
+    input.addEventListener("input", sync);
+    input.addEventListener("focus", sync);
+    input.addEventListener("selectionchange", render);
+    input.addEventListener("keyup", render);
+    input.addEventListener("click", event => {
+      if (!event.detail) return;
+      const index = cells.findIndex(cell => event.clientX <= cell.getBoundingClientRect().right);
+      const start = Math.min(index < 0 ? cells.length : index, input.value.length);
+      input.setSelectionRange(start, start + 1);
+      render();
     });
-    input.addEventListener("paste", e => {
-      e.preventDefault();
-      input.value = e.clipboardData.getData("text").replace(/\D/g, "").slice(0,input.maxLength);
+    input.addEventListener("paste", event => {
+      if (input.readOnly || !event.clipboardData) return;
+      event.preventDefault();
+      const code = digits(event.clipboardData.getData("text"));
+      if (!code) return;
+      if (code.length === cells.length) input.select();
+      const room = cells.length - input.value.length + input.selectionEnd - input.selectionStart;
+      if (!room) return;
+      input.setRangeText(code.slice(0, room), input.selectionStart, input.selectionEnd, "end");
       input.dispatchEvent(new Event("input", { bubbles:true }));
     });
+    input.form?.addEventListener("reset", () => requestAnimationFrame(sync));
+    window.addEventListener("pageshow", sync);
+    sync();
+    boxes.hidden = false;
+    input.parentElement.dataset.ready = "";
   }
   for (const root of all(".tf-carousel")) {
     const slides = [...root.querySelector("[data-slides]").children];
@@ -83,7 +140,12 @@
         const rect = trigger.getBoundingClientRect();
         const pointer = event?.type === "contextmenu" && event.button === 2;
         const x = pointer ? event.clientX : rect.left;
-        const y = pointer ? event.clientY : rect.bottom;
+        let y = pointer ? event.clientY : rect.bottom;
+        if (bar) {
+          const below = rect.bottom + 10;
+          const above = rect.top - 10 - menu.offsetHeight;
+          y = below + menu.offsetHeight > innerHeight && above >= 0 ? above : below;
+        }
         menu.style.left = Math.max(0,Math.min(x,innerWidth-menu.offsetWidth)) + "px";
         menu.style.top = Math.max(0,Math.min(y,innerHeight-menu.offsetHeight)) + "px";
         items.at(last ? -1 : 0).focus();

@@ -1,6 +1,7 @@
 """Read the library sources shared by the demos and the offline CLI."""
 from pathlib import Path
 import re
+from hashlib import sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -13,9 +14,20 @@ def load_catalog():
         name = library.name.removeprefix("topcoat-")
         registry[name] = []
         text = (library / "registry.toml").read_text()
+        customized = {}
+        if name == "foundations":
+            # Topcoat records the upstream digest at installation. Use it both
+            # to detect missing entries and to protect edited files on adoption.
+            state = (library / "site/components.toml").read_text()
+            for module, digest in re.findall(
+                r'\[registries\.topcoat\.components\.(\w+)\]\nhash = "sha256:([a-f0-9]{64})"', state
+            ):
+                path = f"site/src/components/{module}.rs"
+                if sha256((library / path).read_bytes()).hexdigest() != digest:
+                    customized["foundation_select" if module == "select" else module] = (path, digest)
         for section in re.split(r"(?m)^\[components\.", text)[1:]:
             local = section.split("]", 1)[0]
-            source = f"components/{local}.rs"
+            source, upstream = customized.pop(local, (f"components/{local}.rs", None))
             if f'source = "{source}"' not in section:
                 raise ValueError(f"Expected {source} in {library}")
             # Upload and Prompt each have a file_upload component.
@@ -24,8 +36,12 @@ def load_catalog():
                 raise ValueError(f"Duplicate component: {key}")
             registry[name].append(key)
             components[key] = dict(library=name, source=(library / source).read_text())
+            if upstream:
+                components[key]["upstream"] = upstream
             section = section.replace(local + "]", key + "]", 1)
             manifest.append("[components." + section.replace(source, f"components/{key}.rs").strip())
+        if customized:
+            raise ValueError(f"Missing customized Foundations modules: {list(customized)}")
         if not registry[name]:
             raise ValueError(f"No components in {library}")
     return registry, components, "\n\n".join(manifest) + "\n"

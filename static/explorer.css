@@ -232,6 +232,9 @@ header nav [aria-current="page"] {
 .reader-frame.view-control {
   height: 300px;
 }
+.reader-frame.view-control[src$="/foundations/field.html"] {
+  min-height: 39rem;
+}
 .reader-frame.view-studio,
 .reader-frame.view-guide,
 .reader-frame.view-app {
@@ -275,30 +278,27 @@ header nav [aria-current="page"] {
     Menlo,
     monospace;
 }
-.snippet {
-  position: relative;
-  background: #19202a;
-  color: #eef4fc;
-  padding: 18px 78px 18px 18px;
-  border-radius: 10px;
-  margin: 12px 0;
+#reader .source-languages {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-.snippet pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.6;
-  max-height: 65dvh;
-  overflow: auto;
+#reader .source-languages button {
+  padding: 7px 14px;
+  font-size: 14px;
+  color: var(--ink);
 }
-#reader .snippet button {
-  color: #fff;
-  background: #323b48;
-  padding: 5px 10px;
-  border-radius: 6px;
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  font-size: 13px;
+#reader .source-languages button + button {
+  border-inline-start: 1px solid var(--line);
+}
+#reader .source-languages button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+#reader .source-languages button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
 }
 @media (min-width: 841px) and (max-width: 1180px) {
   #cards {
@@ -420,9 +420,6 @@ header nav [aria-current="page"] {
   }
   #catalog aside button {
     padding: 7px 5px;
-  }
-  .snippet {
-    padding: 48px 12px 14px;
   }
   .catalog-head h1 {
     font-size: 28px;

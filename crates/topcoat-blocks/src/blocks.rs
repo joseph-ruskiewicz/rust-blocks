@@ -16,6 +16,9 @@ const STATE: &str = "topcoat-blocks.json";
 struct State {
     requested: BTreeSet<String>,
     hashes: BTreeMap<String, String>,
+    // Keep an exact copy only when taking over a pristine upstream module.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    originals: BTreeMap<String, String>,
 }
 
 fn select(data: &Value, names: &[String]) -> Result<BTreeSet<String>> {
@@ -49,6 +52,7 @@ fn plan(data: &Value, roots: &BTreeSet<String>) -> Result<Plan> {
     let manifest = toml::from_str::<toml::Value>(data["manifest"].as_str().unwrap())?;
     let mut todo: Vec<_> = roots.iter().cloned().collect();
     let mut p = Plan::default();
+    let mut needs_helpers = BTreeSet::new();
     while let Some(name) = todo.pop() {
         if !p.modules.insert(name.clone()) {
             continue;
@@ -58,6 +62,10 @@ fn plan(data: &Value, roots: &BTreeSet<String>) -> Result<Plan> {
             .as_str()
             .ok_or_else(|| format!("Unknown installed component {name}"))?;
         p.libraries.insert(group.to_string());
+        // Customized UI modules are standalone. Only extensions use shared assets.
+        if item["upstream"].is_null() {
+            needs_helpers.insert(group);
+        }
         p.files.insert(
             format!("{name}.rs"),
             item["source"].as_str().unwrap().into(),
@@ -79,10 +87,14 @@ fn plan(data: &Value, roots: &BTreeSet<String>) -> Result<Plan> {
     }
     if p.libraries.contains("markdown") {
         p.libraries.insert("editor".into());
+        needs_helpers.insert("editor");
     }
     for group in &p.libraries {
         let dir = format!("topcoat_{group}");
-        if let Some(files) = data["helpers"][group].as_object() {
+        if let Some(files) = data["helpers"][group]
+            .as_object()
+            .filter(|_| needs_helpers.contains(group.as_str()))
+        {
             p.modules.insert(dir.clone());
             for (path, body) in files {
                 p.files
@@ -130,8 +142,20 @@ fn dependencies(p: &Plan) -> Result<()> {
         run("cargo", &args)
     };
     let has = |name: &str| p.libraries.contains(name);
-    if has("graph") || has("prompt") {
-        ensure("topcoat", "0.12.1", &["runtime", "icon-iconify"])?;
+    let mut features = vec![];
+    if has("graph") || has("prompt") || p.modules.contains("dialog") {
+        features.push("runtime");
+    }
+    if has("graph")
+        || has("prompt")
+        || ["input", "checkbox", "foundation_select"]
+            .iter()
+            .any(|m| p.modules.contains(*m))
+    {
+        features.push("icon-iconify");
+    }
+    if !features.is_empty() {
+        ensure("topcoat", "0.12.1", &features)?;
     }
     if has("calendar") || has("timeline") || has("forms") {
         ensure("time", "0.3.55", &["macros", "parsing", "formatting"])?;
@@ -186,7 +210,7 @@ pub fn apply(action: &str, names: &[String], data: &Value) -> Result<()> {
         State::default()
     };
     let old = plan(data, &state.requested)?;
-    let targets = if action == "update" {
+    let mut targets = if action == "update" {
         let installed = selected
             .intersection(&old.modules)
             .cloned()
@@ -206,12 +230,42 @@ pub fn apply(action: &str, names: &[String], data: &Value) -> Result<()> {
     }
     let new = plan(data, &state.requested)?;
     let original = fs::read_to_string(INDEX)?;
+    targets.builtins.retain(|name| !new.modules.contains(name));
+    let mut adopted = BTreeSet::new();
+    let mut restored = BTreeSet::new();
     for name in new.modules.difference(&old.modules) {
-        if original
-            .lines()
-            .any(|l| l.trim() == format!("pub mod {name};") || l.trim() == format!("mod {name};"))
-        {
+        let public = format!("pub mod {name};");
+        let private = format!("mod {name};");
+        if original.lines().any(|l| l.trim() == private) {
             return Err(format!("Module {name} already exists").into());
+        }
+        if !original.lines().any(|l| l.trim() == public) {
+            continue;
+        }
+        let file = format!("{name}.rs");
+        let path = base.join(&file);
+        let upstream = data["components"][name]["upstream"].as_str();
+        if upstream.is_none() || !check_path(&path, false)? {
+            return Err(format!("Module {name} already exists").into());
+        }
+        let body = fs::read_to_string(&path)?;
+        let digest = hash(&body);
+        if Some(digest.as_str()) != upstream && body != new.files[&file] {
+            return Err(format!(
+                "Refusing to replace {}. It differs from both the bundled and upstream versions.",
+                path.display()
+            )
+            .into());
+        }
+        adopted.insert(file.clone());
+        state.hashes.insert(file.clone(), digest);
+        state.originals.insert(file, body);
+    }
+    for name in old.modules.difference(&new.modules) {
+        if state.originals.contains_key(&format!("{name}.rs")) {
+            restored.insert(name.clone());
+        } else if new.builtins.contains(name) {
+            return Err(format!("{name} is still required by another installed component").into());
         }
     }
     // Only paths derived from the bundled catalog can be written or removed.
@@ -227,12 +281,13 @@ pub fn apply(action: &str, names: &[String], data: &Value) -> Result<()> {
         let path = base.join(file);
         check_path(path.parent().unwrap(), true)?;
         let exists = check_path(&path, false)?;
-        let managed = old.files.contains_key(file) && state.hashes.contains_key(file);
+        let adopting = adopted.contains(file);
+        let managed = (adopting || old.files.contains_key(file)) && state.hashes.contains_key(file);
         if exists && !managed {
             return Err(format!("Refusing to replace {}", path.display()).into());
         }
         let update = action == "update" && targets.files.contains_key(file);
-        if managed && new.files.contains_key(file) && !update && exists {
+        if managed && !adopting && new.files.contains_key(file) && !update && exists {
             continue;
         }
         if exists && state.hashes.get(file) != Some(&hash(&fs::read_to_string(&path)?)) {
@@ -243,10 +298,12 @@ pub fn apply(action: &str, names: &[String], data: &Value) -> Result<()> {
             .into());
         }
         if let Some(body) = new.files.get(file) {
-            writes.push((path, body));
+            writes.push((path, body.clone()));
             state.hashes.insert(file.clone(), hash(body));
         } else {
-            if exists {
+            if let Some(original) = state.originals.remove(file) {
+                writes.push((path, original));
+            } else if exists {
                 deletes.push(path);
             }
             state.hashes.remove(file);
@@ -258,6 +315,9 @@ pub fn apply(action: &str, names: &[String], data: &Value) -> Result<()> {
     // Topcoat may have registered built-in modules during dependency installation.
     let mut index = fs::read_to_string(INDEX)?;
     for name in old.modules.difference(&new.modules) {
+        if restored.contains(name) {
+            continue;
+        }
         let line = format!("pub mod {name};");
         index = index
             .split_inclusive('\n')

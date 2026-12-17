@@ -4,9 +4,18 @@ description: "Browse Topcoat UI controls and add grouped inputs, menus, a slider
 
 # Foundations
 
-For the 15 extensions, install version 0.1.6 or later with `cargo install topcoat-blocks-cli --locked`. Run `topcoat-blocks add topcoat-foundations` to install all 15.
+CLI 0.1.8 includes 11 customized controls and 15 extensions. Check `topcoat-blocks list` for the installed catalog. Choose individual modules or use `topcoat-blocks add topcoat-foundations` for all 26.
 
-Use `topcoat ui add button` for built-in Topcoat UI components. Use `topcoat-blocks add slider toast` for extensions. Serve `crate::components::topcoat_foundations::CSS` as a stylesheet and `crate::components::topcoat_foundations::JS` as a deferred script once per page.
+```sh
+topcoat-blocks add input button checkbox radio_group switch toggle textarea
+topcoat-blocks add dialog alert_dialog sheet foundation_select
+```
+
+Input supports `password_toggle: true` with an inline click handler. Dialog, Alert Dialog and Sheet support `close_on_backdrop: true`. Alert Dialog and Sheet install Dialog automatically. Import the native Select from `crate::components::foundation_select::select`. The separate Select library uses `select`. Use `topcoat ui add field` for unmodified UI controls.
+
+Use `topcoat-blocks update input` to refresh a managed component. Preserve local edits. The CLI restores any pristine upstream file it replaced when you remove a component.
+
+For extensions, run `topcoat-blocks add slider toast`. Serve `crate::components::topcoat_foundations::CSS` as a stylesheet and `crate::components::topcoat_foundations::JS` as a deferred script once per page.
 
 ```rust
 use crate::components::{slider::slider, toast::toast};

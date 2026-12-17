@@ -5,8 +5,7 @@
 @import url("/dropdowns.css");
 
 .skill-command{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font:500 14px/1.5 system-ui;margin:14px 0}
-.skill-command :is(button,select){background:transparent;color:inherit;font:inherit;border:1px solid #87929880;border-radius:6px;padding:6px;cursor:pointer}
-.skill-command code{display:block;width:100%;padding:12px;border-radius:7px;background:#152332;color:#eef6ff;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 monospace}
+.skill-command > button,.skill-command select{background:transparent;color:inherit;font:inherit;border:1px solid #87929880;border-radius:6px;padding:6px;cursor:pointer}
 .tb-local{margin:16px 0}.tb-local summary{cursor:pointer;font-weight:600}
 .tb-home,.tb-related{font:500 14px/1.5 system-ui,sans-serif;letter-spacing:normal}
 .tb-home{display:inline-block;color:inherit;text-decoration:none;margin:0 0 20px}
@@ -61,11 +60,12 @@ main.h-dvh>.tb-example-tabs .tb-home{margin:0 auto 0 0}
     panel.className = "tb-code";
     panel.id = id + "-code";
     panel.setAttribute("role", "tabpanel");
-    panel.innerHTML =
-      `<div class="tb-file"><!-- source --><button type="button">Copy</button></div><pre tabindex="0"><code></code></pre>`;
+    panel.innerHTML = `<div class="tb-file"><!-- source --></div>`;
+    const block = TopcoatCode.create("", "plain", false);
+    panel.append(block);
     const file = panel.querySelector("select"),
-      copy = panel.querySelector("button"),
-      code = panel.querySelector("code");
+      copy = block.querySelector("button"),
+      code = block.querySelector("code");
     let loading = false;
     async function load() {
       if (loading) return;
@@ -93,10 +93,10 @@ main.h-dvh>.tb-example-tabs .tb-home{margin:0 auto 0 0}
           if (syntax) {
             picker?.remove();
             picker = syntax.languagePicker(code, source);
-            if (picker) copy.before(picker);
+            if (picker) panel.querySelector(".tb-file").append(picker);
           } else code.textContent = source.textContent;
           code.parentElement.scrollTo(0, 0);
-          copy.textContent = "Copy";
+          block.firstElementChild.firstElementChild.textContent = source.dataset.language || "plain";
         }
         const titles = docs.map(([title]) => title);
         if (syntax?.filePicker) {
@@ -112,16 +112,6 @@ main.h-dvh>.tb-example-tabs .tb-home{margin:0 auto 0 0}
         code.textContent = "Source unavailable. Reopen Code to retry.";
       }
     }
-    copy.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(code.textContent);
-        copy.textContent = "Copied";
-      } catch {
-        window.getSelection().selectAllChildren(code);
-        copy.textContent = "Selected";
-      }
-      setTimeout(() => (copy.textContent = "Copy"), 1600);
-    };
     const tabs = [...bar.querySelectorAll("button")];
     if (!preview[0].id) preview[0].id = id + "-preview";
     preview[0].before(bar, panel);
@@ -386,25 +376,35 @@ main.h-dvh>.tb-example-tabs .tb-home{margin:0 auto 0 0}
   }
   for (const row of document.querySelectorAll("[data-skill]")) {
     row.classList.add("skill-command");
-    row.innerHTML = `<!-- client -->`;
+    row.insertAdjacentHTML("afterbegin", `<!-- client -->`);
     const field = row.querySelector("label");
     const selector = field.querySelector("select");
-    const code = document.createElement("code"), copy = document.createElement("button");
-    copy.type = "button";
-    const update = () => {
+    const blocks = row.querySelectorAll('[data-slot="code-block"][data-client]');
+    if (blocks.length) {
+      row.prepend("Install Topcoat Blocks skill");
+      selector.onchange = () => {
+        for (const block of blocks) block.hidden = block.dataset.client !== selector.value;
+      };
+      selector.onchange();
+      continue;
+    }
+    const block = TopcoatCode.create("");
+    const code = block.querySelector("code");
+    selector.onchange = () => {
       code.textContent = "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- " + selector.value;
-      copy.textContent = "Copy command";
+      TopcoatCode.colorize(code, "sh");
     };
-    selector.onchange = update;
-    copy.onclick = async () => {
-      try { await navigator.clipboard.writeText(code.textContent); copy.textContent = "Copied"; }
-      catch { window.getSelection().selectAllChildren(code); copy.textContent = "Select and copy"; }
-    };
-    row.replaceChildren("Install Topcoat Blocks skill",field,copy,code);
-    update();
+    row.replaceChildren("Install Topcoat Blocks skill", field, block);
+    selector.onchange();
   }
   const name = location.pathname.split("/")[1];
-  if (name === "foundations") return; // The gallery has its own preview and source navigation.
+  if (name === "foundations") {
+    for (const install of document.querySelectorAll(".fb-sample > .fb-copy")) {
+      const command = install.querySelector("code").textContent;
+      install.replaceWith(TopcoatCode.create(command));
+    }
+    return;
+  }
   const template = document.querySelector("#demo > .work");
   if (template) {
     mount(name, [template], null, document.title.split(" · ")[0], []);
@@ -455,6 +455,13 @@ main.h-dvh>.tb-example-tabs .tb-home{margin:0 auto 0 0}
     promote(main, name);
     const end = nodes.findIndex((el) => el.matches("article,.docs,.guide"));
     if (end < 1) return;
+    // Only upgrade documentation, never a live editor or its preview.
+    for (const pre of main.querySelectorAll("article.guide > section > pre, article > pre, .docs > pre")) {
+      if (pre.querySelector("code")) {
+        const shell = pre.textContent.trimStart().startsWith("topcoat");
+        TopcoatCode.upgrade(pre, shell ? "sh" : "rust", true);
+      }
+    }
     const start = name === "grid" || name === "calendar" ? 2 : 0;
     mount(
       "topcoat-" + name,

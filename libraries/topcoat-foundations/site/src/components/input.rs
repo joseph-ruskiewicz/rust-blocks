@@ -1,19 +1,29 @@
 use topcoat::{
     Result,
     context::Cx,
+    icon::{icon, iconify::iconify_icon},
     view::{Attributes, StaticClass, View, class, component, view},
 };
 
 /// Classes for the input's dimensions, border, and interaction states.
 const INPUT: StaticClass = class!(
     "h-9 w-full min-w-0 rounded-lg border border-border bg-transparent px-3",
-    "text-sm transition-colors outline-none",
+    "text-sm transition-colors outline-hidden",
     "placeholder:text-muted-foreground",
     "file:mr-3 file:h-full file:border-0 file:bg-transparent file:text-sm file:font-medium",
-    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-    "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive",
-    "focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+    "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15",
+    "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive/15",
+    "disabled:pointer-events-none disabled:opacity-50",
 );
+
+// The button always controls its adjacent input, including in repeated forms.
+const TOGGLE_PASSWORD: &str = r#"
+    const input = this.previousElementSibling;
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    this.toggleAttribute('data-revealed', show);
+    this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+"#;
 
 /// A styled input.
 ///
@@ -21,12 +31,48 @@ const INPUT: StaticClass = class!(
 /// the input's classes. It fills its container by default. Set `aria-invalid="true"` to
 /// show the error border and focus ring.
 ///
+/// Set `password_toggle: true` to set the type to password and include an eye
+/// button. This overrides any type in `attrs`. The button uses an inline click
+/// handler. Leave this option off for a plain input.
+///
 /// ```ignore
 /// view! {
 ///     input(attrs: attributes! { type="email" placeholder="you@example.com" })
 /// }
 /// ```
 #[component]
-pub async fn input(cx: &Cx, #[default] mut attrs: Attributes) -> Result<impl View> {
-    Ok(view! { <input class=(class!(INPUT, attrs.remove("class"))) (attrs)> })
+pub async fn input(
+    cx: &Cx,
+    #[default] password_toggle: bool,
+    #[default] mut attrs: Attributes,
+) -> Result<impl View> {
+    let extra = attrs.remove("class");
+    if password_toggle {
+        attrs.insert(cx, "type", "password");
+    }
+    Ok(view! {
+        if password_toggle {
+            let id = attrs.get("id").cloned();
+            let disabled = attrs.get("disabled").cloned();
+            <span class="relative block w-full min-w-0">
+                <input class=(class!(INPUT, "pr-10", extra)) (attrs)>
+                <button
+                    type="button" aria-label="Show password"
+                    aria-controls=(id)
+                    disabled=(disabled)
+                    onclick=(TOGGLE_PASSWORD)
+                    class="group absolute inset-y-0.5 right-0.5 grid w-8 cursor-pointer place-items-center rounded-md text-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                    <span aria-hidden="true" class="group-data-revealed:hidden">
+                        icon(data: iconify_icon!("lucide:eye"))
+                    </span>
+                    <span aria-hidden="true" class="hidden group-data-revealed:block">
+                        icon(data: iconify_icon!("lucide:eye-off"))
+                    </span>
+                </button>
+            </span>
+        } else {
+            <input class=(class!(INPUT, extra)) (attrs)>
+        }
+    })
 }

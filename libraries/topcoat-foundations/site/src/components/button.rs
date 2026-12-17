@@ -32,6 +32,7 @@ impl ButtonVariant {
         match self {
             Self::Primary => class!(
                 "border-transparent bg-primary text-primary-foreground shadow-xs",
+                "focus-visible:inset-ring-1 focus-visible:inset-ring-primary-foreground",
                 "hover:bg-primary/90 active:bg-primary/80",
             ),
             Self::Secondary => class!(
@@ -47,6 +48,7 @@ impl ButtonVariant {
             ),
             Self::Destructive => class!(
                 "border-transparent bg-destructive text-destructive-foreground shadow-xs",
+                "focus-visible:inset-ring-1 focus-visible:inset-ring-destructive-foreground",
                 "hover:bg-destructive/90 active:bg-destructive/80",
             ),
         }
@@ -86,9 +88,9 @@ impl ButtonSize {
 /// every variant.
 const BASE: StaticClass = class!(
     "inline-flex shrink-0 items-center justify-center border",
-    "text-sm font-medium whitespace-nowrap transition-colors outline-none select-none",
-    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-    "focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+    "text-sm font-medium whitespace-nowrap transition-colors outline-hidden select-none",
+    "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15",
+    "disabled:pointer-events-none disabled:opacity-50",
 );
 
 /// Builds the full class list for a button of the given `variant` and `size`.

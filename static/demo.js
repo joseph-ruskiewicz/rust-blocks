@@ -52,17 +52,6 @@ $('#prompt form').onsubmit = event => {
   $('#prompt').scrollIntoView({block:'nearest'});
 };
 show(0, null, false);
-$('#copy').onclick=async()=>{
-  try{
-    await navigator.clipboard.writeText($('#start pre').textContent);
-    $('#copy').textContent='Copied';
-  }catch{
-    window.getSelection().selectAllChildren($('#start pre'));
-    $('#copy').textContent='Selected';
-  }
-  setTimeout(()=>$('#copy').textContent='Copy',1800);
-};
-
 const choices = [...document.querySelectorAll('.choices button')];
 for (const choice of choices) {
   choice.onclick = () => {

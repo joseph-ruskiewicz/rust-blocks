@@ -63,7 +63,7 @@ def publish(slug, title, files):
     for label, code in files:
         language = detect_language(label)
         panels.append(f"""<section>
-        <h2>{escape(label)} <button type="button">Copy</button></h2>
+        <h2>{escape(label)}</h2>
         <pre tabindex="0"><code data-language="{language}">{escape(code.strip())}</code></pre>
         </section>""")
     back = "/" + slug[8:] if slug.startswith("topcoat-") else "/#" + ("examples" if slug in ("versions","calendar-example") else slug)
@@ -97,19 +97,13 @@ pre{{overflow:auto;padding:20px;background:#192226;color:#edf4ef;border-radius:1
 <p>Install components with <a href="https://crates.io/crates/topcoat-blocks-cli">topcoat-blocks-cli</a>.
 <a href="/topcoat-blocks">Build an install command</a>.</p>
 {''.join(panels)}
+<script src="/code-block.js"></script>
 <script type="module">
 import {{ languagePicker }} from "/language-picker.js";
 for (const code of document.querySelectorAll("code[data-language]")) {{
-  const picker = languagePicker(code);
-  if (picker) code.closest("section").querySelector("button").before(picker);
-}}
-</script>
-<script>
-for(const button of document.querySelectorAll('button')) button.onclick=async()=>{{
- const code=button.closest('section').querySelector('code')
- try{{await navigator.clipboard.writeText(code.textContent);button.textContent='Copied'}}
- catch{{window.getSelection().selectAllChildren(code);button.textContent='Selected'}}
- setTimeout(()=>button.textContent='Copy',1600)
+  const block = TopcoatCode.upgrade(code.parentElement, code.dataset.language);
+  const picker = languagePicker(block.querySelector("code"));
+  if (picker) block.closest("section").querySelector("h2").append(picker);
 }}
 </script></body></html>""", encoding="utf-8")
 
@@ -129,7 +123,7 @@ selector = js.splitlines()[0] + "\n"
 publish("prompt", "Chat with charts", [
     ("Rust · inside view!", section(main, '        <section class="demo" id="prompt">', '        grid::daily_metrics()')),
     ("Rust · comparison charts", section(main, "#[component]\nasync fn comparison", "#[page]")),
-    ("JavaScript · prompts and chart controls", js[:js.index("$('#copy')")]),
+    ("JavaScript · prompts and chart controls", js[:js.index("const choices =")]),
     data,
 ])
 publish("grid", "Daily metrics", [

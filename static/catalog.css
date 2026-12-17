@@ -135,9 +135,11 @@ footer {
   color: var(--sub);
   opacity: 1;
 }
-.catalog-search:focus-within {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--tint);
+#catalog .catalog-search:focus-within,
+#catalog select:focus-visible {
+  border-color: var(--ink);
+  outline: 2px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  outline-offset: 0;
 }
 .catalog-search kbd {
   font: 500 12px system-ui;

@@ -11,18 +11,235 @@ const assert = require("node:assert/strict");
     await page.goto(process.argv[2] || "https://topcoat-blocks.dev/foundations");
     assert.equal(await $("#built-ins .fb-sample").count(),34);
     assert.equal(await $("#extensions .fb-sample").count(),15);
+    assert.deepEqual(await $("#spinner .fb-preview svg").evaluateAll(nodes =>
+      nodes.map(node => [node.clientWidth, node.clientHeight])), [[16,16],[24,24],[32,32],[48,48]]);
+    assert.equal(await $("#table tbody tr").count(), 3);
+    assert.equal(await $("#table tfoot td:last-child").innerText(), "$248.00");
+
+    const initialUrl = page.url();
+    const blocksTab = $("#tabs").getByRole("tab", {name:"Blocks"});
+    const uiTab = $("#tabs").getByRole("tab", {name:"Topcoat UI"});
+    await uiTab.click();
+    assert.match(await $("#tabs").getByRole("tabpanel").innerText(), /built-in/);
+    await uiTab.press("ArrowLeft");
+    assert.equal(await blocksTab.getAttribute("aria-selected"), "true");
+    assert.match(await $("#tabs").getByRole("tabpanel").innerText(), /carousel/);
+    assert.equal(page.url(), initialUrl);
+
+    const triggers = $("#tooltip .fb-preview button");
+    assert.equal(await triggers.count(), 7);
+    await $("#tooltip").evaluate(el => el.scrollIntoView({block:"center"}));
+    for (const trigger of await triggers.all()) {
+      const id = await trigger.getAttribute("aria-describedby");
+      const hint = $("#tooltip [role=tooltip][id='" + id + "']");
+      await trigger.hover();
+      await hint.waitFor();
+      const a = await trigger.boundingBox(), b = await hint.boundingBox();
+      const placement = await trigger.innerText();
+      if (placement === "Left") assert(b.x + b.width <= a.x);
+      else if (placement === "Right") assert(b.x >= a.x + a.width);
+      else if (placement === "Top") assert(b.y + b.height <= a.y);
+      else assert(b.y >= a.y + a.height);
+      if (placement === "Start") assert(Math.abs(b.x - a.x) < 1);
+      if (placement === "Center") assert(Math.abs(b.x + b.width/2 - a.x - a.width/2) < 1);
+      if (placement === "End") assert(Math.abs(b.x + b.width - a.x - a.width) < 1);
+    }
+    await page.mouse.move(0, 0);
+    await triggers.first().focus();
+    await $("#tooltip").getByRole("tooltip", { name: "Above" }).waitFor();
+
+    const items = $("#accordion .fb-preview details");
+    assert.equal(await items.count(), 4);
+    for (const summary of await items.locator("summary").all()) await summary.click();
+    assert.equal(await $("#accordion details[open]").count(), 4);
+    for (const [role, name] of [["checkbox", "Email updates"], ["switch", "Notifications"]]) {
+      const sample = $("#" + role);
+      const input = sample.getByRole(role, { name });
+      const caption = sample.getByText(name, { exact: true });
+      await caption.click();
+      assert(await input.isChecked());
+      const control = await input.boundingBox(), text = await caption.boundingBox();
+      assert(Math.abs(control.y + control.height / 2 - text.y - text.height / 2) < 1);
+      assert(text.x - control.x - control.width >= 8);
+    }
+    const plans = $("#radio_group").getByRole("radiogroup", {name:"Billing period"});
+    for (const name of ["Monthly", "Annual"]) {
+      const radio = plans.getByRole("radio", { name });
+      const label = plans.getByText(name, { exact:true });
+      await label.click();
+      assert(await radio.isChecked());
+      const circle = await radio.boundingBox(), text = await label.boundingBox();
+      assert(Math.abs(circle.y + circle.height / 2 - text.y - text.height / 2) < 1);
+      assert(text.x - circle.x - circle.width >= 8);
+    }
+    await plans.getByRole("radio", { name:"Annual" }).press("ArrowUp");
+    assert(await plans.getByRole("radio", { name:"Monthly" }).isChecked());
+    for (const id of ["input", "field", "select", "textarea", "checkbox", "radio_group", "switch", "toggle", "button", "slider"]) {
+      const preview = $(`#${id} .fb-preview`);
+      const control = preview.locator("input, select, textarea, button").first();
+      await control.focus();
+      const target = id === "toggle" ? preview.locator("label").first() : control;
+      const [offset, shadow] = await target.evaluate(async el => {
+        await Promise.all(el.getAnimations().map(animation => animation.finished));
+        const style = getComputedStyle(el);
+        return [style.getPropertyValue("--tw-ring-offset-width").trim() || "0px", style.boxShadow];
+      });
+      assert.equal(offset, "0px", id);
+      assert.match(shadow, /0px 0px 0px 2px/, id + " focus ring: " + shadow);
+    }
+    const fields = $("#field .fb-preview");
+    const email = await fields.getByLabel("Email").boundingBox();
+    const emailLabel = await fields.getByText("Email", {exact:true}).boundingBox();
+    assert(emailLabel.y + emailLabel.height < email.y);
+    const nameInput = fields.getByLabel("Name");
+    const nameLabel = fields.getByText("Name", {exact:true});
+    const box = await nameInput.boundingBox(), label = await nameLabel.boundingBox();
+    assert(label.x + label.width < box.x);
+    assert(Math.abs(label.y + label.height / 2 - box.y - box.height / 2) < 1);
+    await nameLabel.click();
+    assert(await nameInput.evaluate(el => el === document.activeElement));
+    const company = fields.getByLabel("Company");
+    const companyLabel = fields.getByText("Company", {exact:true});
+    for (const width of [540, 320]) {
+      await $("#field").evaluate((el, size) => el.style.width = size + "px", width);
+      const control = await company.boundingBox(), caption = await companyLabel.boundingBox();
+      if (width === 540) {
+        const nameBox = await nameInput.boundingBox();
+        assert.equal(control.x, nameBox.x);
+        assert.equal(control.width, nameBox.width);
+        assert(caption.x + caption.width < control.x);
+        assert(Math.abs(caption.y + caption.height / 2 - control.y - control.height / 2) < 1);
+      } else {
+        assert(caption.y + caption.height < control.y);
+        assert.equal(caption.x, control.x);
+      }
+    }
+    await $("#field").evaluate(el => el.style.removeProperty("width"));
+    assert.equal(await fields.getByLabel("Email").getAttribute("type"), "email");
+    const phone = fields.getByLabel("Phone");
+    assert.equal(await phone.getAttribute("type"), "tel");
+    assert.equal(await phone.getAttribute("aria-describedby"), "phone-help");
+    assert(await fields.locator("#phone-help").isVisible());
+    const website = fields.getByLabel("Website");
+    const error = fields.locator("#website-error");
+    assert(await error.isVisible());
+    await website.fill("https://example.com");
+    assert(await error.isHidden());
+    assert.equal(await website.getAttribute("aria-invalid"), "false");
+    assert.equal(await website.getAttribute("aria-describedby"), null);
+    await website.fill("example.com");
+    assert(await error.isVisible());
+    assert.equal(await website.getAttribute("aria-invalid"), "true");
+    assert.equal(await website.getAttribute("aria-describedby"), "website-error");
+    const inputs = $("#input .fb-preview");
+    const fullName = inputs.getByLabel("Full name");
+    for (const [label, type] of [["Email address", "email"], ["Phone number", "tel"]]) {
+      const control = inputs.getByLabel(label);
+      assert.equal(await control.getAttribute("type"), type);
+      assert.equal(await control.getAttribute("autocomplete"), type);
+    }
+    const password = inputs.getByLabel("Password", {exact:true});
+    assert.equal(await password.getAttribute("type"), "password");
+    await password.fill("demo-only");
+    const fieldPassword = fields.getByLabel("Password", {exact:true});
+    assert.equal(await fieldPassword.getAttribute("type"), "password");
+    await fieldPassword.fill("demo-only");
+    await fields.getByRole("button", {name:"Show password"}).press("Enter");
+    assert.equal(await fieldPassword.getAttribute("type"), "text");
+    assert.equal(await password.getAttribute("type"), "password");
+    await fields.getByRole("button", {name:"Hide password"}).click();
+    assert.equal(await fieldPassword.getAttribute("type"), "password");
+    assert.equal(await fieldPassword.inputValue(), "demo-only");
+    await fieldPassword.fill("");
+    const icons = inputs.locator('button[aria-controls="input-password"] svg');
+    assert(await icons.first().isVisible() && await icons.last().isHidden());
+    await inputs.getByRole("button", {name:"Show password"}).click();
+    assert(await icons.first().isHidden() && await icons.last().isVisible());
+    assert.equal(await password.getAttribute("type"), "text");
+    assert.equal(await password.inputValue(), "demo-only");
+    await inputs.getByRole("button", {name:"Hide password"}).press("Space");
+    assert.equal(await password.getAttribute("type"), "password");
+    assert.equal(await password.inputValue(), "demo-only");
+    assert(await icons.first().isVisible() && await icons.last().isHidden());
+    await password.fill("");
+    await fullName.fill("Jo");
+    assert.equal(await fullName.inputValue(), "Jo");
+    await fullName.fill("");
+    const address = $("#input_group .tf-input_group");
+    const workspace = address.getByRole("textbox", {name:"Workspace"});
+    await workspace.focus();
+    assert.equal(await workspace.evaluate(el => getComputedStyle(el).outlineStyle), "none");
+    assert.equal(await address.evaluate(el => getComputedStyle(el).outlineStyle), "solid");
+    assert.equal(await address.evaluate(el => getComputedStyle(el).outlineOffset), "0px");
+    await workspace.fill("studio");
+    assert.equal(await workspace.inputValue(), "studio");
+    await workspace.fill("");
+    const segments = $("#button_group .tf-button_group > button");
+    assert.deepEqual(await segments.evaluateAll(nodes => nodes.map(el => {
+      const style = getComputedStyle(el);
+      return [style.borderRadius, style.borderTopWidth, style.borderInlineStartWidth];
+    })), [["0px","0px","0px"],["0px","0px","1px"],["0px","0px","1px"]]);
+    await segments.nth(1).click();
+    assert.deepEqual(await segments.evaluateAll(nodes => nodes.map(el => el.ariaPressed)), ["false","true","false"]);
+    const avatar = $("#avatar .fb-preview");
+    const examples = avatar.locator('[role="img"]');
+    assert.deepEqual(await examples.evaluateAll(nodes => nodes.map(el => el.offsetWidth)), [32,32,40,40,48,48,64,64]);
+    assert.deepEqual(await examples.evaluateAll(nodes => nodes.map(el => el.offsetHeight)), [32,32,40,40,48,48,64,64]);
+    assert.equal(await examples.nth(7).evaluate(el => getComputedStyle(el).fontSize), "22px");
+    for (let i = 0; i < 8; i += 2) {
+      const photo = examples.nth(i).locator("img");
+      const initials = examples.nth(i + 1);
+      assert.equal(await initials.locator("img").count(), 0);
+      assert.equal(await initials.innerText(), "JR");
+      const source = await photo.getAttribute("src");
+      await photo.evaluate(el => { el.src = "data:,"; });
+      await photo.waitFor({state:"hidden"});
+      assert.equal(await examples.nth(i).innerText(), "JR");
+      await photo.evaluate((el, src) => { el.src = src; }, source);
+    }
     if (process.env.SHOT) await page.screenshot({path:process.env.SHOT});
-    for (const [id,cmd] of [["button","topcoat ui add button"],["toast","topcoat-blocks add toast"]]) {
-      await $("#"+id+" .fb-copy").click();
+    for (const [id,cmd] of [["input","topcoat-blocks add input"],["select","topcoat-blocks add foundation_select"],["label","topcoat ui add label"],["button","topcoat-blocks add button"],["toast","topcoat-blocks add toast"]]) {
+      await $("#"+id+" > [data-slot=code-block] button, #"+id+" > .fb-copy").click();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()),cmd);
     }
     await $(".fb-tools input").fill("input otp");
     assert.equal(await $(".fb-sample:visible").count(),1);
-    await $(".tf-input_otp").fill("12a34");
-    assert.equal(await $(".tf-input_otp").inputValue(),"1234");
+    const otp = page.getByRole("textbox", { name: "Verification code" });
+    const boxes = $("#input_otp .tf-otp-boxes > span");
+    assert.equal(await boxes.count(), 6);
+    await otp.fill("12a34");
+    assert.equal(await otp.inputValue(), "1234");
+    await otp.fill("");
+    await otp.pressSequentially("02");
+    assert.equal(await boxes.nth(2).getAttribute("data-active"), "");
+    assert.equal(await boxes.nth(2).evaluate(el => getComputedStyle(el).outlineOffset), "0px");
+    await otp.press("Backspace");
+    assert.equal(await boxes.nth(1).getAttribute("data-active"), "");
+    await page.evaluate(() => navigator.clipboard.writeText("012 345"));
+    await otp.press("ControlOrMeta+v");
+    assert.equal(await otp.inputValue(), "012345");
+    assert.deepEqual(await boxes.allTextContents(), [..."012345"]);
+    const digit = await boxes.nth(2).boundingBox();
+    await page.mouse.click(digit.x + digit.width / 2, digit.y + digit.height / 2);
+    await otp.press("9");
+    assert.equal(await otp.inputValue(), "019345");
+    assert(await otp.evaluate(input => input.checkValidity()));
     await $(".fb-tools input").fill("");
-    await $(".tf-range").press("ArrowRight");
-    assert.equal(await $(".tf-slider output").innerText(),"66");
+    const volume = $("#slider [name=volume]");
+    const stepped = $("#slider [name=stepped]");
+    assert((await stepped.boundingBox()).y > (await volume.boundingBox()).y);
+    const brightness = $("#slider [name=brightness]");
+    const scales = $("#slider .tf-slider-labels");
+    assert.equal(await scales.count(), 2);
+    assert.equal(await $("#slider label").first().locator(".tf-slider-labels").count(), 0);
+    assert.deepEqual(await scales.first().locator("span").allTextContents(), ["0","20","40","60","80","100"]);
+    assert.deepEqual(await scales.last().locator("span").allTextContents(), ["0","25","50","75","100"]);
+    await brightness.press("ArrowRight");
+    await volume.press("ArrowRight");
+    await stepped.press("ArrowRight");
+    assert.deepEqual(await $("#slider output").allTextContents(), ["66", "60", "73"]);
+    await stepped.press("ArrowLeft");
+    assert.deepEqual(await $("#slider output").allTextContents(), ["66", "40", "73"]);
     const toastButton = $("[data-show-toast]");
     const toastMessage = $(".tf-toast span");
     async function checkToast(visible) {
@@ -47,20 +264,53 @@ const assert = require("node:assert/strict");
     await page.keyboard.press("Escape");
     await checkToast(false);
     await $(".tf-collapsible summary").click();
-    assert(await $(".tf-collapsible p").isVisible());
+    assert(await $(".tf-collapsible dl").isHidden());
+    await $(".tf-collapsible summary").click();
+    assert(await $(".tf-collapsible dl").isVisible());
+    assert.equal(await $(".tf-collapsible dt").count(), 3);
     await $("[data-step='-1']").click();
     assert.equal(await $("[data-slides] > :visible").innerText(),"Winter");
     await $(".tf-context_menu > button").click({button:"right"});
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
     assert.equal(await $("#context_menu output").innerText(),"Duplicate selected");
-    await $(".tf-menubar button").first().press("ArrowDown");
+    const nav = $("#navigation_menu nav");
+    await nav.evaluate(el => el.scrollIntoView({block:"center"}));
+    for (const [title, target] of [["Components", "Foundations"], ["Resources", "Theming"]]) {
+      const trigger = nav.getByRole("button", {name:title});
+      await trigger.hover();
+      const link = nav.getByRole("link", {name:new RegExp(target)});
+      await link.hover();
+      assert.equal(await link.getAttribute("target"), "_top");
+      assert(await link.isVisible());
+    }
+    await page.mouse.move(0, 0);
+    await nav.getByRole("link", {name:"Topcoat Blocks home"}).focus();
+    await page.keyboard.press("Tab");
+    await nav.getByRole("link", {name:/Foundations/}).waitFor();
+    const menuButtons = $(".tf-menubar [aria-haspopup=menu]");
+    assert.deepEqual(await menuButtons.allTextContents(), ["File", "Edit", "View", "Help"]);
+    assert(await menuButtons.evaluateAll(nodes => nodes.every(el => getComputedStyle(el).borderTopWidth === "0px")));
+    await menuButtons.first().press("ArrowDown");
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("Enter");
     assert.equal(await $("#menubar output").innerText(),"Cut selected");
     for (const name of ["dialog","alert_dialog","sheet"]) {
-      await $("#"+name+" [data-open]").click();
-      await $("#"+name+" dialog button").click();
+      const trigger = $("#"+name+" [data-open]");
+      const modal = $("#"+name+" dialog");
+      const opened = $("#"+name+" dialog[open]");
+      await trigger.click();
+      await modal.locator("p").click();
+      assert(await modal.evaluate(el => el.open));
+      await page.mouse.click(5,5);
+      await opened.waitFor({state:"detached"});
+      assert(await trigger.evaluate(el => el === document.activeElement));
+      await trigger.click();
+      await page.keyboard.press("Escape");
+      await opened.waitFor({state:"detached"});
+      await trigger.click();
+      await modal.locator("button").click();
+      await opened.waitFor({state:"detached"});
     }
     for (const width of [1200,768,390,320]) {
       await page.setViewportSize({width,height:800});
@@ -72,7 +322,7 @@ const assert = require("node:assert/strict");
     await $("#guide").waitFor();
     assert.equal(await $("#modules button").count(),49);
     await $("#modules button").filter({hasText:/^button$/}).click();
-    assert.equal(await $("#commands").innerText(),"topcoat ui add button");
+    assert.equal(await $("#commands").innerText(),"topcoat-blocks add button");
     await $("#modules button").filter({hasText:/^button_group$/}).click();
     assert.equal(await $("#commands").innerText(),"topcoat-blocks add button_group");
     assert.deepEqual(errors,[]);

@@ -44,11 +44,12 @@ const fs = require("node:fs");
       });
       for (const client of ["--global", "codex", "claude", "agy"]) {
         await row.locator(".tb-native-select select").selectOption(client);
-        assert.equal(await row.locator("code").textContent(), command(client));
-        await row.locator("button").click();
-        await row
-          .getByText("Copied", { exact: true })
-          .waitFor({ timeout: 3000 });
+        const block = row.locator('[data-slot="code-block"]:visible');
+        assert.equal(await block.locator("code").textContent(), command(client));
+        const copy = block.getByRole("button", { name: "Copy code" });
+        await copy.locator("svg:visible").waitFor({ timeout: 3000 });
+        await copy.click();
+        await block.getByRole("button", { name: "Copied" }).waitFor({ timeout: 3000 });
         assert.equal(
           await page.evaluate(() => navigator.clipboard.readText()),
           command(client),

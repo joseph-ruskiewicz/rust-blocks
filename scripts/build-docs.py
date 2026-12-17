@@ -47,7 +47,9 @@ for name, components in registry.items():
     index[name] = {"summary": description, "source": code, "editable": editable}
     if name == "foundations":
         manifest = Path("libraries/topcoat-foundations/site/components.toml").read_text()
-        index[name]["builtins"] = re.findall(r"\[registries\.topcoat\.components\.(\w+)\]", manifest)
+        installed = re.findall(r"\[registries\.topcoat\.components\.(\w+)\]", manifest)
+        index[name]["builtins"] = [key for key in installed
+                                   if key not in components and "foundation_" + key not in components]
     if not editable:
         continue
     text = page.read_text()

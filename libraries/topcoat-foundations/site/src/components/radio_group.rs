@@ -46,9 +46,9 @@ pub async fn radio_group(
 /// Classes for the radio input and its selected border.
 const RADIO: StaticClass = class!(
     "peer size-4 shrink-0 appearance-none rounded-full border border-border",
-    "bg-background transition-colors outline-none checked:border-primary",
-    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-    "focus-visible:ring-offset-background disabled:pointer-events-none",
+    "bg-background transition-colors outline-hidden checked:border-primary",
+    "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15",
+    "disabled:pointer-events-none",
 );
 
 /// The classes for the dot marking the picked option.

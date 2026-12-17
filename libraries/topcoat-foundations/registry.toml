@@ -44,3 +44,38 @@ source = "components/context_menu.rs"
 
 [components.menubar]
 source = "components/menubar.rs"
+
+[components.alert_dialog]
+source = "site/src/components/alert_dialog.rs"
+dependencies = ["dialog"]
+
+[components.button]
+source = "site/src/components/button.rs"
+
+[components.checkbox]
+source = "site/src/components/checkbox.rs"
+
+[components.dialog]
+source = "site/src/components/dialog.rs"
+
+[components.input]
+source = "site/src/components/input.rs"
+
+[components.radio_group]
+source = "site/src/components/radio_group.rs"
+
+[components.foundation_select]
+source = "site/src/components/select.rs"
+
+[components.sheet]
+source = "site/src/components/sheet.rs"
+dependencies = ["dialog"]
+
+[components.switch]
+source = "site/src/components/switch.rs"
+
+[components.textarea]
+source = "site/src/components/textarea.rs"
+
+[components.toggle]
+source = "site/src/components/toggle.rs"

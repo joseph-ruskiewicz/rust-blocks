@@ -52,8 +52,7 @@
       .controls h2 {
         margin-right: auto;
       }
-      .controls button,
-      #copy-cmd {
+      .controls button {
         font-size: 14px;
         font-weight: 600;
         text-decoration: underline;
@@ -113,27 +112,6 @@
         top: 24px;
         min-width: 0;
       }
-      .shell {
-        background: #202125;
-        color: #fbfbfc;
-        border-radius: 13px;
-        padding: 20px;
-      }
-      .shell .controls {
-        color: #f8b18a;
-      }
-      .shell output {
-        margin-right: auto;
-      }
-      .shell pre {
-        line-height: 1.75;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-        font:
-          14px/1.8 ui-monospace,
-          monospace;
-        margin: 0;
-      }
       aside h2 {
         margin-top: 24px;
       }
@@ -158,12 +136,6 @@
       .notes {
         border-top: 1px solid var(--line);
         padding-top: 26px;
-      }
-      .notes pre {
-        background: var(--soft);
-        border-radius: 10px;
-        padding: 16px;
-        line-height: 1.6;
       }
       @media (max-width: 950px) {
         #features {
@@ -240,8 +212,7 @@
           <!-- format -->
           <div class="shell">
             <div class="controls">
-              <output id="count" aria-live="polite">2 selected</output
-              ><button id="copy-cmd">Copy commands</button>
+              <output id="count" aria-live="polite">2 selected</output>
             </div>
             <pre><code id="commands">topcoat-blocks add gantt_chart media_gallery</code></pre>
           </div>
@@ -256,12 +227,17 @@
         <h2 id="cli">Start a project with the CLI</h2>
         <p>Install Topcoat and <a href="https://crates.io/crates/topcoat-blocks-cli">topcoat-blocks-cli</a> once. Run the remaining commands in a directory where you want to create a project.</p>
         <pre><code>cargo install topcoat-cli --version 0.12.1 --locked
-cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked
+cargo install topcoat-blocks-cli --locked
 topcoat new my-app --minimal --ui --interaction topcoat --tailwind --icons iconify
 cd my-app
 topcoat-blocks add data_grid date_range_picker form_wizard
 topcoat dev</code></pre>
         <p>Run <code>topcoat-blocks list</code> to browse the catalog. Use <code>topcoat-blocks template dashboard</code> in a new location for a working example. Templates and the agent skill work offline. <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/crates/topcoat-blocks">Read the CLI guide</a>.</p>
+        <h2>Customized Foundations</h2>
+        <p>CLI 0.1.8 includes 11 customized controls. Install individual components or use <code>topcoat-blocks add topcoat-foundations</code> for all 26 Foundations modules. Use <code>foundation_select</code> for the native control and <code>select</code> for the separate Select block.</p>
+        <pre><code>topcoat-blocks add input checkbox dialog
+topcoat-blocks update input</code></pre>
+        <p>The CLI protects edited files. Keep <code>topcoat-blocks.json</code> so removal can restore replaced upstream files.</p>
         <h2>Use the Rust API</h2>
         <p>
           After installing <code>gantt_chart</code>, use its local helper module to
@@ -297,7 +273,12 @@ let plan = Schedule::new(vec![
       </div>
     </main>
     <script src="/registry.js"></script>
+    <script src="/code-block.js"></script>
     <script>
+      const shell = TopcoatCode.upgrade(document.querySelector(".shell pre"), "sh");
+      shell.querySelector("button").id = "copy-cmd";
+      for (const pre of document.querySelectorAll(".notes pre"))
+        TopcoatCode.upgrade(pre, pre.textContent.startsWith("use ") ? "rust" : "sh", true);
       for (const field of document.querySelectorAll(".tb-native-select select")) field.id = field.name;
       const $ = (id) => document.getElementById(id),
         fields = [];
@@ -346,16 +327,14 @@ let plan = Schedule::new(vec![
         const cli = format === "cli";
         $("count").textContent = cli ? selected.length + " selected" : "All library guides";
         $("copy-cmd").disabled = cli && !selected.length;
-        $("copy-cmd").textContent = "Copy commands";
         $("commands").textContent = !cli
           ? "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- " + format
           : selected.length
             ? "topcoat-blocks add " + (all ? "all" : selected.flatMap(k => registry[k]).join(" "))
             : "Select a library to generate commands.";
+        TopcoatCode.colorize($("commands"), "sh");
         $("hint").textContent = cli
-          ? selected.includes("foundations")
-            ? "Foundations requires the CLI from GitHub. Run the install command below first."
-            : "Run in a Topcoat UI app with the Topcoat Blocks CLI installed. This copies the selected components and their dependencies."
+          ? "Run in a Topcoat UI app with the Topcoat Blocks CLI installed. This copies the selected components and their dependencies."
           : format === "--global"
             ? "Install all 66 guides once for Codex, Claude Code and Antigravity CLI (agy). Claude Code links to the shared copy."
             : "Run once in your project directory. The skill includes all 66 references regardless of component selection.";
@@ -379,19 +358,6 @@ let plan = Schedule::new(vec![
           });
           update();
         };
-      $("copy-cmd").onclick = async () => {
-        try {
-          await navigator.clipboard.writeText($("commands").textContent);
-          $("copy-cmd").textContent = "Copied";
-        } catch {
-          const r = document.createRange();
-          r.selectNodeContents($("commands"));
-          const s = getSelection();
-          s.removeAllRanges();
-          s.addRange(r);
-          $("copy-cmd").textContent = "Text selected";
-        }
-      };
       update();
     </script>
   </body>

@@ -21,6 +21,8 @@ const HELP: &str = "Topcoat Blocks
 Create an app with topcoat new. Run component commands in a Topcoat UI app.
 Use --global once for Codex, Claude Code and Antigravity CLI (agy).
 A client name installs only in this project.
+Use topcoat-blocks add input dialog for customized controls or add topcoat-foundations for all 26.
+Use foundation_select for the native Select, select for the separate block and topcoat-sheet for spreadsheets.
 Use topcoat-<library> for a whole group. Component names accept hyphens or underscores.";
 
 fn run(tool: &str, args: &[&str]) -> Result<()> {

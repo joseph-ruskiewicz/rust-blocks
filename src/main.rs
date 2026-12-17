@@ -9,6 +9,7 @@ use components::{
     area_chart::area_chart,
     bar_chart::bar_chart,
     chart::ChartSeries,
+    code_block::code_block,
     conversation::{conversation, conversation_content},
     line_chart::line_chart,
     message::{MessageRole, message, message_content},
@@ -92,6 +93,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <link rel="stylesheet" href="/catalog.css">
             <link rel="stylesheet" href="/explorer.css">
             <script defer=(true) src="/registry.js"></script>
+            <script defer=(true) src="/code-block.js"></script>
             <script defer=(true) src="/catalog.js"></script>
             topcoat::runtime::script()
             <script defer=(true) src="/demo.js"></script>
@@ -147,13 +149,13 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 <div class="setup-body">
                                     <p>
                                         "Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a>
-                                        " once. For Foundations extensions, use the " <a href="#docs/install">"GitHub build"</a> "."
+                                        " once."
                                     </p>
-                                    <div class="terminal">
-                                        <button id="copy">"Copy"</button>
-                                        <pre><code>"cargo install topcoat-blocks-cli --locked"</code></pre>
-                                    </div>
-                                    <p>"Copy a component’s install command and run it in your Topcoat app. Use " <code>"topcoat ui add"</code> " for built-ins."</p>
+                                    code_block(
+                                        language: Some("sh"),
+                                        code: "cargo install topcoat-blocks-cli --locked",
+                                    )
+                                    <p>"Copy a component’s install command and run it in your Topcoat app. Use " <code>"topcoat-blocks add input"</code> " for customized Input. Unmodified controls use " <code>"topcoat ui add"</code> "."</p>
                                 </div>
                             </details>
                             <details class="skills">
@@ -161,9 +163,25 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 <div class="setup-body">
                                     <p>"Install all 66 guides once for Codex, Claude Code and Antigravity CLI (agy)."</p>
                                     <p>"The global installer links Claude Code to the shared skill. Choose a single client to install only in the current project."</p>
-                                    <div class="skill-command" data-skill="topcoat-blocks"><code>"curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- --global"</code></div>
-                                    <a href="/install.sh">"Inspect installer"</a>
-                                    <a href="https://topcoat-blocks.dev/skills/topcoat-blocks.zip">"Download the skill (ZIP)"</a>
+                                    <div class="skill-command" data-skill="topcoat-blocks">
+                                        #[key(client)]
+                                        for (client, command) in site_controls::CLIENTS.iter().map(|&(client, _)| {
+                                            (client, format!("curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- {client}"))
+                                        }) {
+                                            code_block(
+                                                language: Some("sh"),
+                                                code: &command,
+                                                attrs: attributes! {
+                                                    data-client=(client)
+                                                    hidden=(client != "--global")
+                                                },
+                                            )
+                                        }
+                                    </div>
+                                    <div class="skill-actions">
+                                        <a href="/install.sh">"Inspect installer"</a>
+                                        <a href="https://topcoat-blocks.dev/skills/topcoat-blocks.zip">"Download the skill (ZIP)"</a>
+                                    </div>
                                 </div>
                             </details>
                         </div>
@@ -268,6 +286,13 @@ async fn logo(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "image/svg+xml")
         .body(Body::from(include_str!("../static/mark.svg")))?)
+}
+
+#[route(GET "./code-block.js")]
+async fn code_script(cx: &Cx) -> Result<Response> {
+    Ok(Response::builder()
+        .header("Content-Type", "text/javascript")
+        .body(Body::from(site_controls::code_script(cx).await?))?)
 }
 
 #[route(GET "./example-tabs.js")]

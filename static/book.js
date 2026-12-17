@@ -1,6 +1,9 @@
 "use strict";
 for (const field of document.querySelectorAll(".tb-native-select select")) field.id = field.name;
 const $ = (id) => document.getElementById(id);
+for (const [id, lang] of [["commands", "sh"], ["snippet", "rust"], ["tokens", "css"]]) {
+  TopcoatCode.upgrade($(id), lang);
+}
 const mode = location.pathname.split("/")[1].split(".")[0],
   docs = mode === "docs";
 const display = (n) =>
@@ -70,7 +73,7 @@ function commands() {
   $("commands").textContent = method === "cli"
     ? (builtin ? "topcoat ui add " : "topcoat-blocks add ") + component
     : "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- " + method;
-  $("copy").textContent = "Copy commands";
+  TopcoatCode.colorize($("commands"), "sh");
   for (const b of $("modules").querySelectorAll("button"))
     b.setAttribute("aria-pressed", b.textContent === component);
 }
@@ -122,7 +125,7 @@ async function load() {
     $("usage").textContent =
       text.match(/^# [^\n]+\n+([\s\S]*?)(?:\n\n|$)/m)?.[1] || item.summary;
     const snippet = text.match(/\x60{3}rust\n([\s\S]*?)\x60{3}/)?.[1];
-    $("snippet").hidden = !snippet;
+    $("snippet").closest("[data-slot=code-block]").hidden = !snippet;
     if (highlight) highlight($("snippet"), snippet || "", "rust");
     else $("snippet").textContent = snippet || "";
     $("modules").replaceChildren();
@@ -431,6 +434,7 @@ function stylesheet() {
 .topcoat-theme main :is(h1,h2,strong,output,.scale):not(:where(.tce *)){color:var(--topcoat-ink)}
 .topcoat-theme main .tm-list button span,
 .topcoat-theme main button:is([aria-pressed],[aria-selected],.primary) :is(strong,small,span,h2) {color:inherit}
+.topcoat-theme main .tf-otp-boxes > span[data-empty],
 .topcoat-theme main :is(input,textarea)::placeholder {color:var(--topcoat-muted);opacity:1}
 .topcoat-theme main .tn [data-kind] button span {color:inherit}
 .topcoat-theme .ttl .ttl-bar[data-state=planned] span {background:#d4dff6;color:#15294c}
@@ -469,12 +473,18 @@ function stylesheet() {
 }
 /* Inset rings remain visible inside clipped panels and scrolling lists. */
 .topcoat-theme main :focus-visible,
-.topcoat-theme main :is(.tb-image .open,.tf-input_group):focus-within {
+.topcoat-theme main .tb-image .open:focus-within {
  outline:2px solid var(--topcoat-focus); outline-offset:-3px
 }
-.topcoat-theme main :is(a,summary,input[type=checkbox],input[type=radio],input[type=range]):focus-visible {outline-offset:2px}
-.topcoat-theme main :is(button.primary,button[aria-selected=true],button[aria-pressed=true],.tb-auth .providers button:first-child,.tb-action-dropdown summary):focus-visible {
+.topcoat-theme main :is(a,summary):focus-visible {outline-offset:2px}
+.topcoat-theme main :is(button.primary,button[aria-selected=true],button[aria-pressed=true],.tb-auth .providers button:first-child):focus-visible {
  outline-color:currentColor; outline-offset:-4px
+}
+.topcoat-theme main :is(input,select,textarea,.tb-action-dropdown summary):focus-visible:where(:not(.sr-only,.tcsh form input,.tf-input_group input,.tb-image .open input,[aria-invalid=true])),
+.topcoat-theme main .tf-input_group:focus-within {
+ border-color:var(--topcoat-focus);
+ outline:2px solid color-mix(in srgb,var(--topcoat-focus) 15%,transparent);
+ outline-offset:0;
 }
 .topcoat-theme main :is(.tcsh form,.tf-input_group,.tb-image .open) input:focus-visible {outline:none}
 .topcoat-theme main .tb-action-dropdown button:enabled:focus-visible {
@@ -554,6 +564,7 @@ function render() {
     );
   } catch {}
   $("tokens").textContent = stylesheet();
+  TopcoatCode.colorize($("tokens"), "css");
   mountPreview(page());
 }
 function preset() {
@@ -586,14 +597,6 @@ $("search").oninput = () => {
   if (index) filter();
 };
 $("method").onchange = commands;
-$("copy").onclick = async () => {
-  try {
-    await navigator.clipboard.writeText($("commands").textContent);
-    $("copy").textContent = "Copied";
-  } catch {
-    getSelection().selectAllChildren($("commands"));
-  }
-};
 for (const b of document.querySelectorAll("[data-tab]"))
   b.onclick = () => selectTab(b.dataset.tab);
 $("editor").oninput = () => {

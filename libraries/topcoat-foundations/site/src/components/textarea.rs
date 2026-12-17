@@ -8,11 +8,11 @@ use topcoat::{
 /// support keep the minimum height and scroll.
 const TEXTAREA: StaticClass = class!(
     "field-sizing-content min-h-16 w-full rounded-lg border border-border",
-    "bg-transparent px-3 py-2 text-sm transition-colors outline-none",
+    "bg-transparent px-3 py-2 text-sm transition-colors outline-hidden",
     "placeholder:text-muted-foreground",
-    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-    "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive",
-    "focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+    "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/15",
+    "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive/15",
+    "disabled:pointer-events-none disabled:opacity-50",
 );
 
 /// A text input for multiple lines.

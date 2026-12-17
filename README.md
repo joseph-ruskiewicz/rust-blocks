@@ -1,6 +1,6 @@
 # Topcoat Blocks
 
-Build [Topcoat](https://github.com/tokio-rs/topcoat) apps with **116 editable Rust components across 66 libraries**. Explore [12 app templates](#template-demos), try the [library demos](#library-demos) or [browse the guides](https://topcoat-blocks.dev/docs).
+Build [Topcoat](https://github.com/tokio-rs/topcoat) apps with **127 editable Rust components across 66 libraries**. Explore [12 app templates](#template-demos), try the [library demos](#library-demos) or [browse the guides](https://topcoat-blocks.dev/docs).
 
 ## Quick start
 
@@ -36,7 +36,7 @@ To start a local project with the CLI, run `topcoat-blocks template data-lab my-
 
 ## Foundations
 
-[Browse Foundations](https://topcoat-blocks.dev/foundations) for 34 built-in Topcoat UI entries and [15 Blocks extensions](libraries/topcoat-foundations). Use `topcoat ui add button` for a built-in control or `topcoat-blocks add slider` for an extension.
+[Browse Foundations](https://topcoat-blocks.dev/foundations) for 11 customized controls, [15 extensions](libraries/topcoat-foundations) and 23 unmodified Topcoat UI components. CLI 0.1.8 adds direct installation of the customized controls. Use `topcoat-blocks add input dialog` for the password toggle and backdrop dismissal. Use `topcoat ui add label` for an unmodified control.
 
 ## Library demos
 
@@ -163,7 +163,7 @@ Select a screenshot to try the live demo on [topcoat-blocks.dev](https://topcoat
 
 The [CLI guide](crates/topcoat-blocks) covers project setup, editable components, offline templates and the agent skill. To build from this checkout, run `cargo install --path crates/topcoat-blocks --locked`.
 
-Before releasing a CLI update, run `python3 scripts/sync-registry.py`, `python3 package-templates.py`, `python3 package-skills.py` and `python3 scripts/bundle-cli.py` in order. Test with `cargo test --manifest-path crates/topcoat-blocks/Cargo.toml --locked`. Run `sh tests/standalone.sh` to compile a clean Topcoat project with two components, all 116, and finally none.
+Before releasing a CLI update, run `python3 scripts/sync-registry.py`, `python3 package-templates.py`, `python3 package-skills.py` and `python3 scripts/bundle-cli.py` in order. Test with `cargo test --manifest-path crates/topcoat-blocks/Cargo.toml --locked`. Run `sh tests/standalone.sh` to compile a clean Topcoat project with customized controls, all 127 components, and finally only the original Topcoat UI files.
 
 ## Component sources
 
@@ -179,7 +179,9 @@ curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- --global
 
 [Review the script](https://topcoat-blocks.dev/install.sh) before running it. The script uses `unzip` and checks the ZIP against its SHA-256 digest. For a project install, replace `--global` with `codex`, `agy` or `claude`. The installer stops if an existing file differs. Back up customizations before using `--force`. [ZIP fallback](https://topcoat-blocks.dev/skills/topcoat-blocks.zip).
 
-Version 0.1.6 adds 15 [Foundations blocks](https://topcoat-blocks.dev/#category/foundations), improves toast dismissal and updates the styling of 41 blocks. Run `topcoat-blocks add topcoat-foundations` for the full set or choose individual blocks such as `toast` and `slider`.
+Version 0.1.7 gives Button Group equal-width buttons, a single outline and a distinct pressed state. Run `topcoat-blocks update button_group` to refresh an existing installation.
+
+Version 0.1.6 added 15 [Foundations blocks](https://topcoat-blocks.dev/#category/foundations), improved toast dismissal and updated the styling of 41 blocks. Run `topcoat-blocks add topcoat-foundations` for the full set or choose individual blocks such as `toast` and `slider`.
 
 ```sh
 cargo install topcoat-blocks-cli --locked
@@ -282,7 +284,7 @@ Run `python3 package-templates.py` to build the 12 downloadable workspaces from 
 
 ## Example source and library navigation
 
-The homepage and library pages use Preview and Code tabs. The Code tab loads the source on demand and keeps the preview in place. Graph and Prompt use Topcoat tabs in their documentation. The full-page Prompt demos and the other library sites load `static/example-tabs.js` when hosted on Topcoat Blocks. The script also links related libraries. Embedded demos leave navigation to their parent.
+The component explorer’s Source tab shows the Rust component and any separate CSS and JavaScript. Components in the same library can share styles and scripts. The explorer loads shared files on demand and keeps the preview in place. Graph and Prompt use Topcoat tabs in their documentation. The full-page Prompt demos and the other library sites load `static/example-tabs.js` when hosted on Topcoat Blocks. The script also links related libraries. Embedded demos leave navigation to their parent.
 
 Run `sh export.sh` from this checkout. The export builds source pages in `dist/code` from the demo files listed in `export-examples.py`. Only include files intended for public display. After deployment run `node tests/examples.cjs https://topcoat-blocks.dev` with playwright-core and Chromium installed. Set PLAYWRIGHT_PATH and CHROMIUM for custom paths.
 

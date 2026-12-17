@@ -11,6 +11,29 @@ export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$root/target/registry-test}"
 cd "$temp"
 topcoat new demo --minimal --ui --interaction topcoat --tailwind --icons iconify --no-git
 cd demo
+topcoat ui add input
+cp src/components/input.rs ../original.rs
+printf '\n// local edit\n' >> src/components/input.rs
+if topcoat-blocks add input checkbox; then exit 1; fi
+grep -q 'local edit' src/components/input.rs
+test ! -f src/components/checkbox.rs
+cp ../original.rs src/components/input.rs
+topcoat-blocks add input alert-dialog sheet
+grep -q password_toggle src/components/input.rs
+test ! -f src/components/topcoat_foundations/foundations.js
+grep -q close_on_backdrop src/components/dialog.rs
+test "$(grep -c '^pub mod input;' src/components.rs)" = 1
+topcoat-blocks update input
+topcoat-blocks remove alert_dialog
+test -f src/components/dialog.rs
+topcoat-blocks remove sheet input
+cmp ../original.rs src/components/input.rs
+test ! -f src/components/dialog.rs
+topcoat-blocks add topcoat-foundations
+test -f src/components/foundation_select.rs
+cargo check --quiet
+topcoat-blocks remove topcoat-foundations
+cmp ../original.rs src/components/input.rs
 topcoat-blocks add data-grid bar-chart
 test -f src/components/topcoat_grid/grid.js
 test -f src/components/select.rs
@@ -35,7 +58,7 @@ python3 - <<'PY'
 import json
 from pathlib import Path
 state = json.loads(Path('topcoat-blocks.json').read_text())
-assert len(state["requested"]) == 116
+assert len(state["requested"]) == 127
 for name in state["hashes"]:
     assert (Path("src/components") / name).is_file(), name
 manifest = Path("Cargo.toml").read_text()

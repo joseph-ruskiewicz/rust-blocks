@@ -2,15 +2,15 @@ import Prism from "./prism.js";
 
 const style = document.createElement("style");
 style.textContent = `
-.tb-syntax .tb-operator,.tb-syntax .tb-punctuation {color:#b2c6d2}
-.tb-syntax .tb-inserted,.tb-syntax .tb-value,.tb-syntax .tb-symbol {color:#ade6ac}
-.tb-syntax .tb-deleted,.tb-syntax .tb-important,.tb-syntax .tb-regex {color:#ff99ae}
-.tb-syntax .tb-comment,.tb-syntax .tb-doctype {color:#a1b2bc}
-.tb-syntax .tb-keyword,.tb-syntax .tb-atrule,.tb-syntax .tb-tag,.tb-syntax .tb-title {color:#ff99ae}
-.tb-syntax .tb-string,.tb-syntax .tb-char,.tb-syntax .tb-attr-value,.tb-syntax .tb-selector {color:#ade6ac}
-.tb-syntax .tb-function,.tb-syntax .tb-macro,.tb-syntax .tb-attr-name {color:#cbb4ff}
-.tb-syntax .tb-number,.tb-syntax .tb-boolean,.tb-syntax .tb-constant {color:#ffbf85}
-.tb-syntax .tb-class-name,.tb-syntax .tb-builtin,.tb-syntax .tb-property,.tb-syntax .tb-key,.tb-syntax .tb-variable,.tb-syntax .tb-url {color:#85dbff}
+.tb-syntax .tb-operator,.tb-syntax .tb-punctuation {color:var(--cb-punctuation, #b2c6d2)}
+.tb-syntax .tb-inserted,.tb-syntax .tb-value,.tb-syntax .tb-symbol {color:var(--cb-string, #ade6ac)}
+.tb-syntax .tb-deleted,.tb-syntax .tb-important,.tb-syntax .tb-regex {color:var(--cb-keyword, #ff99ae)}
+.tb-syntax .tb-comment,.tb-syntax .tb-doctype {color:var(--cb-comment, #a1b2bc)}
+.tb-syntax .tb-keyword,.tb-syntax .tb-atrule,.tb-syntax .tb-tag,.tb-syntax .tb-title {color:var(--cb-keyword, #ff99ae)}
+.tb-syntax .tb-string,.tb-syntax .tb-char,.tb-syntax .tb-attr-value,.tb-syntax .tb-selector {color:var(--cb-string, #ade6ac)}
+.tb-syntax .tb-function,.tb-syntax .tb-macro,.tb-syntax .tb-attr-name {color:var(--cb-function, #cbb4ff)}
+.tb-syntax .tb-number,.tb-syntax .tb-boolean,.tb-syntax .tb-constant {color:var(--cb-number, #ffbf85)}
+.tb-syntax .tb-class-name,.tb-syntax .tb-builtin,.tb-syntax .tb-property,.tb-syntax .tb-key,.tb-syntax .tb-variable,.tb-syntax .tb-url {color:var(--cb-type, #85dbff)}
 `;
 document.head.append(style);
 
@@ -30,7 +30,13 @@ function append(parent, tokens) {
 }
 
 export function highlight(element, source, language) {
-  const grammar = Prism.languages[language];
+  // Shell grammars don't know the Topcoat executables or their subcommands.
+  const grammar = language === "sh" ? {
+    "cli-command": {pattern: /^(?:topcoat-blocks|topcoat|cargo|curl|cd|git)\b/m, alias: "function"},
+    "cli-action": {pattern: /\b(?:add|install|remove|update|new|ui|skills|template|bundle|dev|run)\b/, alias: "keyword"},
+    "cli-flag": {pattern: /(^|\s)--?[\w-]+/, lookbehind: true, alias: "constant"},
+    ...Prism.languages.bash,
+  } : Prism.languages[language];
   if (!grammar) {
     element.textContent = source;
     return;

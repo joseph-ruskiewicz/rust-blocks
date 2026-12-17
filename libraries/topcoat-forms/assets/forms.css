@@ -104,7 +104,9 @@
 }
 .tfm input:focus,
 .tfm select:focus {
-  outline: 2px solid #398363;
+  border-color: var(--ring, currentColor);
+  outline: 2px solid color-mix(in srgb, var(--ring, currentColor) 15%, transparent);
+  outline-offset: 0;
 }
 .tfm input::file-selector-button {
   cursor: pointer;

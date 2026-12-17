@@ -1,0 +1,92 @@
+[data-slot="code-block"].tb-snippet {
+  --cb-punctuation: #495973;
+  --cb-keyword: #b1174c;
+  --cb-function: #6d28d9;
+  --cb-string: #08723e;
+  --cb-number: #b04004;
+  --cb-comment: #59677a;
+  --cb-type: #005aa8;
+  --cb-bg: #fafbfc;
+  --cb-head: #eff1f4;
+  --cb-line: #dce0e5;
+  --cb-text: #161b23;
+  --cb-muted: #535d6b;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--cb-line);
+  border-radius: 9px;
+  overflow: hidden;
+  margin: 12px 0;
+  color: var(--cb-text);
+  background: var(--cb-bg);
+}
+:is(.dark,.explorer-dark,.tb-code) [data-slot="code-block"].tb-snippet {
+  --cb-punctuation: #b2c6d2;
+  --cb-keyword: #ff99ae;
+  --cb-function: #cbb4ff;
+  --cb-string: #ade6ac;
+  --cb-number: #ffbf85;
+  --cb-comment: #a1b2bc;
+  --cb-type: #85dbff;
+  --cb-bg: #19202a;
+  --cb-head: #242e3a;
+  --cb-line: #384454;
+  --cb-text: #eef4fc;
+  --cb-muted: #c2ccd7;
+}
+.tb-snippet[data-slot] > div:first-child {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:40px;
+  padding:0 3px 0 16px;
+  color:var(--cb-muted);
+  background:var(--cb-head);
+  border-bottom:1px solid var(--cb-line);
+  font:12px/1.4 ui-monospace,monospace;
+}
+.tb-snippet[data-slot] button {
+  display:grid;
+  place-items:center;
+  color:inherit;
+  padding:0;
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  cursor:pointer;
+}
+.tb-snippet[data-slot] button:hover {background:var(--cb-line)}
+.tb-snippet[data-slot] button:focus-visible {outline:2px solid currentColor;outline-offset:-2px}
+.tb-snippet[data-slot] button:disabled {opacity:.45;cursor:default}
+.tb-snippet[data-slot] button svg {width:16px;height:16px}
+.tb-snippet button[aria-label="Copied"] svg:first-child,
+.tb-snippet button:not([aria-label="Copied"]) svg:last-child {display:none}
+.tb-snippet[data-slot] pre {
+  margin:0;
+  padding:16px;
+  max-height:65dvh;
+  overflow:auto;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  background:transparent;
+  border:0;
+  color:inherit;
+  font:14px/1.65 ui-monospace,monospace;
+}
+.tb-snippet[data-slot] pre code {
+  display:block;
+  background:transparent;
+  color:inherit;
+  padding:0;
+  font:inherit;
+  white-space:inherit;
+  overflow-wrap:inherit;
+}
+.skill-command .tb-snippet[data-slot] {margin:0}
+.tb-code .tb-snippet[data-slot] {margin:0;border:0;border-radius:0}
+.tb-code .tb-snippet[data-slot] pre {white-space:pre}
+.fb-sample > .tb-snippet[data-slot] {margin:0;border:0;border-top:1px solid var(--cb-line);border-radius:0 0 12px 12px}
+.fb-sample > .tb-snippet[data-slot] pre {font-size:13px;padding:12px}
