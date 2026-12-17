@@ -3,18 +3,32 @@
   for (const root of all(".tf-toast")) {
     const panel = root.querySelector("[role=status] > div");
     const trigger = root.querySelector("[data-show-toast]");
+    const showLabel = trigger.textContent;
     let timer;
     function dismiss() {
       clearTimeout(timer);
+      trigger.textContent = showLabel;
       if (panel.contains(document.activeElement)) trigger.focus();
       panel.hidden = true;
     }
     function schedule() {
       clearTimeout(timer);
-      if (+root.dataset.duration && !panel.matches(":hover, :focus-within"))
+      if (!panel.hidden && +root.dataset.duration && !panel.matches(":hover, :focus-within"))
         timer = setTimeout(dismiss, +root.dataset.duration);
     }
-    trigger.onclick = () => { panel.hidden = false; schedule(); };
+    trigger.onclick = () => {
+      if (!panel.hidden) return dismiss();
+      panel.hidden = false;
+      trigger.textContent = "Hide toast";
+      schedule();
+    };
+    document.addEventListener("click", event => {
+      if (!panel.hidden && !panel.contains(event.target) && !trigger.contains(event.target))
+        dismiss();
+    }, true);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !event.defaultPrevented && !panel.hidden) dismiss();
+    });
     panel.querySelector("button").onclick = dismiss;
     panel.onmouseenter = panel.onfocusin = () => clearTimeout(timer);
     panel.onmouseleave = panel.onfocusout = () => queueMicrotask(schedule);
