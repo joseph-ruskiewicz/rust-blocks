@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import json
 import re
 from base64 import b64encode
+from explorer import export_modules
 
 dist = Path("dist")
 registry = json.loads(
@@ -78,3 +79,4 @@ for name, components in registry.items():
 print(
     f"Indexed {len(index)} libraries and {sum(x['editable'] for x in index.values())} editable examples"
 )
+export_modules(dist, registry, index)

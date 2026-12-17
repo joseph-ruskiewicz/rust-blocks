@@ -143,6 +143,10 @@ async fn home(cx: &Cx) -> Result<impl View> {
                             </a>
                             " from GitHub for extensions. " <a href="/topcoat-blocks#cli">"CLI setup"</a>
                         </p>
+                        <details>
+                            <summary>"Install the agent skill"</summary>
+                            <p><a href="https://topcoat-blocks.dev/skills/topcoat-blocks.zip">"Download skill ZIP"</a></p>
+                        </details>
                         <div class="fb-tools">
                             <input
                                 type="search"
@@ -613,10 +617,6 @@ async fn home(cx: &Cx) -> Result<impl View> {
                         </div>
                     }
                     if !embedded {
-                        <details>
-                            <summary>"Install the agent skill"</summary>
-                            <p><a href="https://topcoat-blocks.dev/skills/topcoat-blocks.zip">"Download skill ZIP"</a></p>
-                        </details>
                         if std::env::var_os("RUST_BLOCKS_EXPORT").is_some() {
                             <script defer=(true) src="/example-tabs.js"></script>
                         }

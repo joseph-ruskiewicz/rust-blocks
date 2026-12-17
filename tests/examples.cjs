@@ -153,7 +153,7 @@ const base = process.argv[2] || "https://topcoat-blocks.dev";
         if (code.textContent !== original) throw Error("Changed source in " + value);
       }
     });
-    await p.goto(base);
+    await p.goto(base + "/#examples");
     await p.locator("#prompt textarea").first().fill("Show signups");
     await verify(p.locator("#prompt"), "prompt");
     assert.equal(

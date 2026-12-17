@@ -52,10 +52,6 @@ $('#prompt form').onsubmit = event => {
   $('#prompt').scrollIntoView({block:'nearest'});
 };
 show(0, null, false);
-$('#theme').onclick=()=>{
-  const dark=document.documentElement.classList.toggle('dark');
-  $('#theme').setAttribute('aria-pressed',dark);
-};
 $('#copy').onclick=async()=>{
   try{
     await navigator.clipboard.writeText($('#start pre').textContent);

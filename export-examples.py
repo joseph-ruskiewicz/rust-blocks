@@ -129,7 +129,7 @@ selector = js.splitlines()[0] + "\n"
 publish("prompt", "Chat with charts", [
     ("Rust · inside view!", section(main, '        <section class="demo" id="prompt">', '        grid::daily_metrics()')),
     ("Rust · comparison charts", section(main, "#[component]\nasync fn comparison", "#[page]")),
-    ("JavaScript · prompts and chart controls", js[:js.index("$('#theme')")]),
+    ("JavaScript · prompts and chart controls", js[:js.index("$('#copy')")]),
     data,
 ])
 publish("grid", "Daily metrics", [

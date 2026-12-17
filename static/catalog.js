@@ -1,0 +1,1193 @@
+(function catalog() {
+  const root = document.querySelector("#catalog");
+  const find = root.querySelector("#find");
+  const cards = root.querySelector("#cards");
+  const more = root.querySelector("#more");
+  const next = root.querySelector("#next-page");
+  const filters = [...root.querySelectorAll("[data-category]")];
+  const groups = {
+    foundations: "foundations",
+    forms:
+      "select calendar datepicker color forms auth settings upload onboarding signature",
+    navigation: "breadcrumbs command sidebar tabs tour tree",
+    data: "grid filters databuilder query inspector pivot sheet report files",
+    charts: "graph gauge heatmap metrics sparkline map gantt",
+    layout: "layout dock drawer popover modal",
+    feedback: "notify reactions",
+    editors:
+      "flow editor code diff markdown slides canvas image media pdf terminal whiteboard",
+    ai: "prompt agent artifacts reasoning",
+    commerce: "pricing cart checkout",
+    collaboration: "activity comments presence mentions inbox kanban timeline",
+  };
+  const special = {
+    input_otp: "OTP input",
+    json_inspector: "JSON inspector",
+    kbd: "Keyboard shortcut",
+    pdf_viewer: "PDF viewer",
+    spark_line: "Sparkline",
+    heat_map: "Heatmap",
+    side_nav: "Side navigation",
+    textarea: "Text area",
+    menubar: "Menu bar",
+  };
+  const human = (id) =>
+    special[id] || (id[0].toUpperCase() + id.slice(1)).replaceAll("_", " ");
+  const entries = [];
+  function add(lib, id, builtin = false) {
+    const group = Object.keys(groups).find((key) =>
+      groups[key].split(" ").includes(lib),
+    );
+    const foundation = lib === "foundations";
+    entries.push({
+      lib,
+      id,
+      builtin,
+      group,
+      title: human(id),
+      demo: `/${lib}` + (foundation ? `#${id}` : ""),
+      code: `/code/${{ graph: "forecast", prompt: "prompt" }[lib] || "topcoat-" + lib}.html`,
+      command: (builtin ? "topcoat ui add " : "topcoat-blocks add ") + id,
+    });
+  }
+  for (const [lib, ids] of Object.entries(registry))
+    ids.forEach((id) => add(lib, id));
+  root.dataset.builtins
+    .split(" ")
+    .filter(Boolean)
+    .forEach((id) => add("foundations", id, true));
+  const featured = [
+    "select",
+    "area_chart",
+    "date_picker",
+    "data_grid",
+    "prompt_input",
+    "slider",
+    "kanban_board",
+    "color_picker",
+    "bar_chart",
+    "file_upload",
+    "tab_group",
+    "command_palette",
+  ];
+  function rank(row) {
+    const i = featured.indexOf(row.id);
+    return row.builtin || i < 0 ? featured.length : i;
+  }
+  entries.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
+  const templates = [
+    "sales-dashboard:dashboard",
+    "studio-ide:ide",
+    "team-workspace:workspace",
+    "document-review:review",
+    "publishing-desk",
+    "data-lab",
+    "traffic-monitor",
+    "account-center",
+    "brand-studio",
+    "traffic-dashboard:calendar",
+    "file-workspace:tree",
+    "support-inbox:layout",
+  ].map((pair) => {
+    const [id, path = id] = pair.split(":");
+    return {
+      id,
+      title: human(id.replaceAll("-", "_")).replace("Ide", "IDE"),
+      group: "templates",
+      demo: `/${path}`,
+      code: `/code/${["layout", "tree", "calendar"].includes(path) ? "topcoat-" + path : id}.html`,
+      image: `/${id}.jpg`,
+    };
+  });
+
+  const glyph = (path) =>
+    `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+  const source = glyph('<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>');
+  const copy = glyph(
+    '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/>',
+  );
+  const arrow = glyph('<path d="M6 18 18 6M6 6h12v12"/>');
+  const check = glyph('<path d="m4 12 5 5L20 6"/>');
+  const down = glyph('<path d="m6 9 6 6 6-6"/>');
+
+  function thumbnail({ id, image }) {
+    if (image) return `<img loading="lazy" src="${image}" alt="">`;
+    const plate = (inner) => `<div class="plate">${inner}</div>`;
+    const line = (text, right = "") =>
+      `<div class="mini-row">${text}<span>${right}</span></div>`;
+    const list = (...items) =>
+      plate(items.map((item) => line(...item)).join(""));
+    const chip = (text) => `<b class="mini-tag">${text}</b>`;
+    const bars = [30, 57, 39, 72, 50, 81, 65, 96, 70, 88, 59, 95];
+    const colors = [
+      "#f54916",
+      "#f7a224",
+      "#12ae87",
+      "#339dec",
+      "#6366f1",
+      "#b66ad9",
+      "#eb6298",
+    ];
+    switch (id) {
+      case "select":
+      case "search_select":
+      case "model_selector":
+      case "branch_picker":
+        return `<div class="mini-select">${plate(line(id === "model_selector" ? "Choose model" : id === "branch_picker" ? "Branch" : "Framework", down))}${list(["Topcoat", check], ["Leptos"], ["Dioxus"])}</div>`;
+      case "date_picker":
+      case "date_range_picker":
+        return plate(
+          line("December 2026", "‹　 ›") +
+            `<div class="mini-days">${["S", "M", "T", "W", "T", "F", "S", "", "", ...Array.from({ length: 31 }, (_, i) => i + 1)].map((n) => `<span class="${n === 17 ? "picked" : id === "date_range_picker" && n > 17 && n < 22 ? "range" : ""}">${n}</span>`).join("")}</div>`,
+        );
+      case "area_chart":
+      case "line_chart":
+      case "chart":
+      case "spark_line":
+        return `<div class="mini-plot">${line("Weekly visitors", chip("+18.4%"))}<strong>24,816</strong><svg viewBox="0 0 220 70" aria-hidden="true">
+          <path d="M0 57Q12 56 21 45T44 41T66 33T88 29T108 39T132 23T154 19T176 24T196 15T220 4${id === "line_chart" ? "" : "V70H0Z"}" fill="${id === "line_chart" ? "none" : "currentColor"}" fill-opacity=".13" stroke="none"/>
+          <path d="M0 57Q12 56 21 45T44 41T66 33T88 29T108 39T132 23T154 19T176 24T196 15T220 4"/></svg></div>`;
+      case "bar_chart":
+      case "chart_axis":
+      case "chart_tooltip":
+      case "chart_legend":
+        return `<div class="mini-plot">${line("Downloads", "Last 12 months")}<div class="mini-bars">${bars.map((h) => `<i style="height:${h}%"></i>`).join("")}</div></div>`;
+      case "radial_gauge":
+      case "pie_chart":
+        return `<div class="mini-pie"><b>72%</b></div>`;
+      case "heat_map":
+        return `<div class="mini-heat">${Array.from({ length: 84 }, (_, i) => `<i style="opacity:${(((i * 13) % 19) + 2) / 21}"></i>`).join("")}</div>`;
+      case "color_picker":
+        return plate(
+          `<div class="mini-color"></div>${line("#FC5A1B", colors.map((c) => `<i style="background:${c}"></i>`).join(""))}`,
+        );
+      case "slider":
+      case "progress":
+      case "context_meter":
+        return plate(
+          line(id === "slider" ? "Volume" : "Progress", "65%") +
+            `<div class="mini-track ${id}"></div>`,
+        );
+      case "prompt_input":
+      case "mention_input":
+      case "message_edit":
+      case "textarea":
+        return plate(
+          `<p>Ask a question…</p><br>${line("＋　 Attach", '<b class="mini-send">↑</b>')}`,
+        );
+      case "input_otp":
+        return `<div class="mini-otp">${[4, 2, 8, "", "", ""].map((n) => `<b>${n}</b>`).join("")}</div>`;
+      case "kanban_board":
+      case "project_timeline":
+      case "gantt_chart":
+        return `<div class="mini-board">${["To do", "In progress", "Done"].map((t, i) => `<div>${t}${plate(["Design", "Review", "Build"][i] + `<i style="background:${colors[i]}"></i>`)}${i === 1 ? "" : plate(i ? "Plan" : "Write")}</div>`).join("")}</div>`;
+      case "data_grid":
+      case "table":
+      case "spreadsheet":
+      case "pivot_table":
+        return list(
+          ["Project　 ↓", "Status"],
+          ["Website", chip("Active")],
+          ["Studio", chip("Active")],
+          ["Research", "Draft"],
+        );
+      case "file_upload":
+      case "prompt_file_upload":
+      case "attachment":
+        return `<div class="mini-drop">${glyph('<path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5"/>')}Drop files here</div>`;
+      case "button_group":
+      case "tabs":
+      case "tab_group":
+      case "navigation_menu":
+      case "menubar":
+        return plate(
+          `<b class="mini-action">Overview</b>　　 Activity　　 Team`,
+        );
+      case "switch":
+      case "toggle":
+      case "checkbox":
+      case "radio_group":
+        return plate(line("Notifications", `<b class="mini-${id}">✓</b>`));
+      case "button":
+      case "copy_button":
+        return `<b class="mini-action">${id === "button" ? "Save changes" : "Copy code"}</b>`;
+      case "command_palette":
+        return list(
+          ["⌕　Search…", "Esc"],
+          ["New file", "⌘ N"],
+          ["Open project", "⌘ O"],
+          ["Settings", "⌘ ,"],
+        );
+      case "dropdown":
+      case "dropdown_menu":
+      case "context_menu":
+      case "action_popover":
+      case "popover":
+        return list(["Edit", "⌘ E"], ["Duplicate", "⌘ D"], ["Delete", "⌫"]);
+      case "collapsible":
+      case "accordion":
+      case "scroll_area":
+        return list(
+          ["Getting started", down],
+          ["Configuration", down],
+          ["Deployment", down],
+        );
+      case "breadcrumb":
+      case "breadcrumb_trail":
+        return plate("Home　 /　 Projects　 /　 Studio");
+      case "pagination":
+      case "carousel":
+        return plate(`‹　　 1　 <b class="mini-action">2</b>　 3　　 ›`);
+      case "avatar":
+      case "presence_bar":
+      case "hover_card":
+        return `<div class="mini-people">${["JD", "AM", "RL"]
+          .slice(0, id === "avatar" ? 1 : 3)
+          .map((n, i) => `<b style="background:${colors[i + 2]}">${n}</b>`)
+          .join("")}</div>`;
+      case "badge":
+      case "item":
+        return chip("●　Active");
+      case "kbd":
+        return plate("⌘　 K");
+      case "toast":
+      case "alert":
+      case "notification_center":
+        return plate(line("✓　Changes saved", "×"));
+      case "confirm_modal":
+      case "alert_dialog":
+      case "dialog":
+      case "tool_approval":
+        return plate(
+          "Confirm changes?<br><br>Cancel　　 <b class='mini-action'>Confirm</b>",
+        );
+      case "file_tree":
+      case "file_browser":
+      case "side_nav":
+      case "sidebar":
+        return list(
+          ["⌄　Workspace"],
+          ["　　 Assets", "12"],
+          ["　　 Projects", "3"],
+          ["　　 Archive", "8"],
+        );
+      case "spinner":
+      case "loader":
+        return '<div class="mini-spinner"></div>';
+      case "skeleton":
+        return plate("━━━━━━<br>━━━━━━━━━━━━━━<br>━━━━━━━━━");
+      case "reaction_bar":
+      case "feedback_bar":
+        return plate("♡　12　　 +1　 4　　 ＋");
+      case "input_group":
+      case "field":
+      case "input":
+      case "label":
+      case "floating":
+        return `<div>Email address${plate("name@example.com")}</div>`;
+      case "separator":
+        return "━━━━━━　 or　 ━━━━━━";
+      case "typography":
+      case "direction":
+        return '<strong style="font-size:46px">Aa</strong>';
+      case "aspect_ratio":
+      case "image":
+      case "media_gallery":
+      case "image_editor":
+        return '<div class="mini-landscape">16 ∶ 9</div>';
+      case "tooltip":
+        return '<b class="mini-action">Add to favorites</b>';
+      case "empty":
+        return plate("No results found");
+      case "code_editor":
+      case "code_block":
+      case "terminal_console":
+      case "code_diff":
+      case "diff":
+      case "json_inspector":
+        return plate(
+          `<code>${id === "terminal_console" ? "$ topcoat dev<br>  Ready on localhost" : id.includes("diff") ? "− let count = 1;<br>+ let count = 2;" : "fn main() {<br>　 render(view);<br>}"}</code>`,
+        );
+
+      case "activity_feed":
+        return list(
+          ["Alex joined", "Now"],
+          ["Sam shared a file", "2m"],
+          ["Draft saved", "8m"],
+        );
+      case "auth_panel":
+        return list(
+          ["Sign in"],
+          ["name@example.com"],
+          ["••••••••", chip("Continue")],
+        );
+      case "settings_panel":
+        return list(
+          ["Preferences", down],
+          ["Language", "English"],
+          ["Theme", "System"],
+        );
+      case "form_wizard":
+        return list(["Account", "1 of 3"], ["Name", "Alice"], ["Next", arrow]);
+      case "onboarding_checklist":
+        return list(
+          ["✓　Create project"],
+          ["✓　Add a file"],
+          ["○　Invite teammates"],
+        );
+      case "guided_tour":
+        return list(
+          ["Explore your project", "1 / 4"],
+          ["Skip tour", chip("Next")],
+        );
+      case "flow_canvas":
+        return `<div class="mini-flow">${plate("Start")} → ${plate("Review")}</div>`;
+      case "drawing_canvas":
+      case "drawing_board":
+      case "signature_pad":
+        return plate(
+          `<svg class="sketch" viewBox="0 0 160 78"><path d="${id === "signature_pad" ? "M10 48Q52 -10 38 30T55 38T64 48Q84 8 76 46T118 38Q87 68 148 39L28 59" : "M28 51L47 18L66 51ZM82 18H116V51H82Z"}"/></svg>`,
+        );
+      case "marker_map":
+        return `<div class="mini-landscape street-map">${glyph('<path d="M12 22Q4 13 4 9a8 8 0 1 1 16 0q0 4-8 13Z"/><circle cx="12" cy="9" r="3"/>')}</div>`;
+      case "shopping_cart":
+        return list(
+          ["Your cart", "2 items"],
+          ["Sketchbook", "−　1　+"],
+          ["Pencil", "−　1　+"],
+        );
+      case "checkout_review":
+        return list(["Subtotal", "$42"], ["Shipping", "$6"], ["Total", "$48"]);
+      case "plan_picker":
+        return list(
+          ["Starter", "Free"],
+          ["Pro", chip("$24 / mo")],
+          ["Team", "$60 / mo"],
+        );
+      case "comment_thread":
+      case "conversation":
+        return list(["Jo", "Ready to ship?"], ["Alex", chip("Looks good!")]);
+      case "message_inbox":
+        return list(
+          ["Inbox", chip("2 unread")],
+          ["Alex　 Design review", "9:21"],
+          ["May　 Launch", "8:30"],
+        );
+      case "data_builder":
+        return list(
+          ["Field", "Type"],
+          ["Title", "Text"],
+          ["Price", "Number"],
+          ["+ Add field"],
+        );
+      case "query_builder":
+      case "filter_builder":
+        return list(
+          ["Where", "＋"],
+          ["Status　 is", chip("Active")],
+          ["Owner　 is", "Sam"],
+        );
+      case "dock_workspace":
+      case "side_drawer":
+      case "split_layout":
+        return plate(
+          `<div class="mini-panes"><i></i><i></i>${id === "dock_workspace" ? "<i></i>" : ""}</div>`,
+        );
+      case "markdown_editor":
+        return plate("<code># Hello world<br><br>**Edit** your draft.</code>");
+      case "markdown_reader":
+      case "markdown":
+        return plate(
+          "<strong>Getting started</strong><br><br>1.　Create a project<br>2.　Install a block",
+        );
+      case "metric_strip":
+        return list(
+          ["Visitors", "14,290"],
+          ["Conversion", chip("+4.6%")],
+          ["Sales", "$42,900"],
+        );
+      case "pdf_viewer":
+      case "print_report":
+      case "slide_deck":
+        return list(
+          ["Quarterly report", id === "pdf_viewer" ? "PDF" : "Q4"],
+          ["Revenue", "$20,440"],
+          ["Expenses", "$8,200"],
+          ["‹　　 1 / 5　　 ›"],
+        );
+      case "agent_run":
+      case "steps":
+      case "chain_of_thought":
+      case "reasoning":
+      case "decision_log":
+        return list(
+          ["✓　Read project"],
+          ["✓　Compare options"],
+          ["○　Review results", id === "agent_run" ? "Pause" : ""],
+        );
+      case "sources":
+        return list(
+          ["Sources", "2"],
+          ["1. Topcoat docs", arrow],
+          ["2. Rust reference", arrow],
+        );
+      case "system_message":
+        return plate("Conversation started");
+      case "suggestion":
+        return plate("Summarize this chat　 ↗");
+      case "text_shimmer":
+      case "thinking_bar":
+        return plate("Thinking　 • • •");
+      case "message":
+        return plate("How can I help?");
+      case "tool_call":
+        return list(["Search files", chip("Done")], ["12 results", down]);
+      case "token_usage":
+        return list(
+          ["Input", "512"],
+          ["Output", "824"],
+          ["Total", "1,336 tokens"],
+        );
+      case "artifact_viewer":
+      case "artifact":
+        return list(["Project brief", "v2"], ["Draft.md", arrow]);
+      default:
+        return plate(human(id));
+    }
+  }
+
+  function card(row) {
+    const { id, title, demo, code, command, builtin, image, lib } = row;
+    const el = document.createElement("article");
+    const label = title + (builtin ? " (Topcoat UI)" : "");
+    const note = builtin
+      ? "Topcoat UI"
+      : lib === "foundations"
+        ? "GitHub build"
+        : image
+          ? "Template"
+          : "";
+    el.innerHTML = `<button class="sample" aria-label="Preview ${label}">
+        <span aria-hidden="true">${row.lib === "foundations" ? '<iframe loading="lazy" tabindex="-1" inert title="' + label + '" src="/modules/foundations/' + id + '.html"></iframe>' : thumbnail(row)}</span>
+      </button>
+      <div class="catalog-caption">
+        <a href="${route(row)}" title="Open ${label} demo">${title}</a>
+        ${note ? `<small>${note}</small>` : ""}
+        <a href="${route(row)}/code" title="View source" aria-label="View ${label} source">${source}</a>
+        ${
+          image
+            ? `<a download href="/${id}.zip" aria-label="Download ${title} ZIP" title="Download ZIP">${glyph('<path d="M12 3v13m-6-6 6 6 6-6M4 18v3h16v-3"/>')}</a>`
+            : `<button class="install" aria-label="Copy install command for ${label}" title="${command}">${copy}</button>`
+        }
+      </div>`;
+    el.querySelector(".sample").onclick = () => (location.hash = route(row));
+    el.querySelector(".catalog-caption").append(star(row));
+    if (command) {
+      const button = el.querySelector(".install");
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(command);
+          button.innerHTML = check;
+          announce(
+            "Copied " +
+              command +
+              (lib === "foundations" && !builtin
+                ? " · Requires the CLI from GitHub"
+                : ""),
+          );
+          setTimeout(() => (button.innerHTML = copy), 1800);
+        } catch {
+          window.prompt("Copy the install command", command);
+        }
+      };
+    }
+    return el;
+  }
+
+  const status = document.createElement("div");
+  status.role = "status";
+  status.className = "catalog-status";
+  root.append(status);
+  let timeout;
+  function announce(text) {
+    clearTimeout(timeout);
+    status.textContent = text;
+    timeout = setTimeout(() => (status.textContent = ""), 3000);
+  }
+  let category = "all",
+    limit = 12;
+  const normalize = (text) => text.toLowerCase().replace(/[_-]/g, " ").trim();
+  function render(append = false, restore = 12) {
+    const q = normalize(find.value);
+    const terms = q.split(/\s+/);
+    const matches = (row) => {
+      const haystack = normalize(
+        [
+          row.title,
+          row.id,
+          row.lib,
+          row.group,
+          row.builtin ? "topcoat ui built-in" : "topcoat blocks",
+          filters.find((btn) => btn.dataset.category === row.group)
+            ?.textContent,
+          row.command,
+        ].join(" "),
+      );
+      return terms.every((term) => haystack.includes(term));
+    };
+    const blocks = entries.filter(
+      (row) =>
+        (category === "all" ||
+          row.group === category ||
+          (category === "favorites" && favorites.has(route(row)))) &&
+        matches(row),
+    );
+    const apps =
+      category === "favorites"
+        ? templates.filter((row) => favorites.has(route(row)) && matches(row))
+        : category === "templates" || (category === "all" && q)
+          ? templates.filter(matches)
+          : [];
+    const rows = [...blocks, ...apps];
+    if (q)
+      rows.sort(
+        (a, b) =>
+          Number(normalize(b.title) === q) - Number(normalize(a.title) === q),
+      );
+    const heading = root.querySelector(".catalog-info h2");
+    heading.textContent = q
+      ? `${rows.length} result${rows.length === 1 ? "" : "s"}`
+      : category === "templates"
+        ? `${apps.length} templates`
+        : category === "favorites"
+          ? `${rows.length} favorite${rows.length === 1 ? "" : "s"}`
+          : `${blocks.length} component${blocks.length === 1 ? "" : "s"}`;
+    more.href = category === "templates" ? "#docs/templates" : "#docs/install";
+    more.innerHTML =
+      (category === "templates" ? "Run a template" : "Build install command") +
+      arrow;
+    root.querySelector("#no-match p").textContent =
+      category === "favorites" && !q
+        ? "Star a component or template to save it here."
+        : "No matches in this category.";
+    if (!append) {
+      limit = restore;
+      cards.replaceChildren();
+    }
+    const start = cards.childElementCount;
+    rows.slice(start, limit).forEach((row) => cards.append(card(row)));
+    if (append) cards.children[start]?.querySelector("button").focus();
+    next.hidden = rows.length <= limit;
+    next.textContent = `Show more (${rows.length - limit} remaining)`;
+    root.querySelector("#no-match").hidden = rows.length > 0;
+  }
+  if (!/Mac|iPhone|iPad/.test(navigator.platform))
+    root.querySelector("kbd").textContent = "Ctrl K";
+  const setup = root.querySelectorAll("#start details");
+  for (const panel of setup)
+    panel.ontoggle = () => {
+      if (panel.open)
+        for (const other of setup) if (panel !== other) other.open = false;
+    };
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#start"))
+      setup.forEach((panel) => (panel.open = false));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setup.forEach((panel) => (panel.open = false));
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      find.focus();
+      find.select();
+    }
+  });
+
+  const title = root.querySelector("h1");
+  const reader = root.querySelector("#reader");
+  const results = root.querySelector(".results");
+  const sidebar = root.querySelector("aside");
+  const fav = root.querySelector("#favorites");
+  const browse = document.createElement("button");
+  browse.id = "browse";
+  browse.textContent = "Categories";
+  browse.setAttribute("aria-expanded", "false");
+  browse.onclick = () =>
+    browse.setAttribute("aria-expanded", sidebar.classList.toggle("expanded"));
+  fav.after(browse);
+  const all = [...entries, ...templates];
+  const groupsByName = new Map(
+    filters.map((btn) => [btn.dataset.category, btn.textContent.trim()]),
+  );
+  groupsByName.set("favorites", "Favorites");
+  const route = (row) =>
+    row.image ? `#templates/${row.id}` : `#components/${row.lib}/${row.id}`;
+  const modulePath = (row) => `/modules/${row.lib}/${row.id}`;
+  const storage = {
+    get(key) {
+      try {
+        return JSON.parse(localStorage.getItem("tb-" + key));
+      } catch {
+        return null;
+      }
+    },
+    set(key, value) {
+      try {
+        localStorage.setItem("tb-" + key, JSON.stringify(value));
+      } catch {
+        announce("Preferences are available for this session only.");
+      }
+    },
+  };
+  const favorites = new Set(storage.get("favorites") || []);
+  function star(row) {
+    const btn = document.createElement("button");
+    btn.className = "save-item";
+    btn.innerHTML = glyph(
+      '<path d="m12 2 3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z"/>',
+    );
+    const key = route(row);
+    const sync = () => {
+      btn.setAttribute("aria-pressed", favorites.has(key));
+      btn.title = favorites.has(key)
+        ? "Remove from favorites"
+        : "Add to favorites";
+      btn.setAttribute("aria-label", btn.title + ": " + row.title);
+    };
+    sync();
+    btn.onclick = () => {
+      if (favorites.has(key)) favorites.delete(key);
+      else favorites.add(key);
+      storage.set("favorites", [...favorites]);
+      sync();
+      if (category === "favorites" && !results.hidden) render(false, limit);
+    };
+    return btn;
+  }
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle("dark", dark);
+    document.getElementById("theme").setAttribute("aria-pressed", dark);
+    for (const frame of reader.querySelectorAll("iframe")) syncFrame(frame);
+  }
+  applyTheme(storage.get("dark") === true);
+  document.getElementById("theme").addEventListener("click", () => {
+    const dark = !document.documentElement.classList.contains("dark");
+    storage.set("dark", dark);
+    applyTheme(dark);
+  });
+  const galleryLink = (key) =>
+    key === "templates"
+      ? "#templates"
+      : key === "all"
+        ? "#components"
+        : "#category/" + key;
+
+  function openGallery(key) {
+    find.value = "";
+    sidebar.classList.remove("expanded");
+    browse.setAttribute("aria-expanded", "false");
+    const hash = galleryLink(key);
+    if (expanded === key && location.hash === hash && key !== "all") {
+      const list = sidebar.querySelector(".subitems");
+      if (list) {
+        list.hidden = !list.hidden;
+        filters
+          .find((btn) => btn.dataset.category === key)
+          .setAttribute("aria-expanded", String(!list.hidden));
+        return;
+      }
+    }
+    if (location.hash === hash) {
+      history.replaceState(null, "");
+      showPage();
+    } else location.hash = hash;
+  }
+  for (const btn of filters)
+    btn.onclick = () => openGallery(btn.dataset.category);
+  fav.onclick = () => openGallery("favorites");
+  next.onclick = () => {
+    limit += 12;
+    render(true);
+    remember();
+  };
+  root.querySelector("#no-match button").onclick = () => {
+    openGallery("all");
+    find.focus();
+  };
+  function remember() {
+    history.replaceState({ ...history.state, limit, search: find.value }, "");
+  }
+  find.oninput = () => {
+    if (results.hidden || category !== "all") {
+      history.pushState({ search: find.value }, "", "#components");
+      showPage();
+    } else {
+      render();
+      remember();
+      window.scrollTo(0, 0);
+    }
+  };
+  let expanded;
+  function outline(selected, active) {
+    fav.setAttribute("aria-pressed", selected === "favorites");
+    const old = sidebar.scrollTop;
+    if (expanded !== selected) sidebar.querySelector(".subitems")?.remove();
+    for (const btn of filters) {
+      const key = btn.dataset.category;
+      btn.setAttribute("aria-pressed", key === selected);
+      if (key === "all") continue;
+      btn.setAttribute("aria-expanded", key === selected);
+      if (key !== selected || expanded === selected) continue;
+      const list = document.createElement("div");
+      list.className = "subitems";
+      for (const row of all
+        .filter((r) => r.group === key)
+        .sort((a, b) => a.title.localeCompare(b.title))) {
+        const link = document.createElement("a");
+        link.href = route(row);
+        link.textContent = row.title;
+        list.append(link);
+      }
+      btn.after(list);
+    }
+    const children = sidebar.querySelector(".subitems");
+    if (children) children.hidden = false;
+    expanded = selected;
+    sidebar.scrollTop = old;
+    for (const link of sidebar.querySelectorAll(".subitems a")) {
+      if (active && link.hash === route(active)) {
+        link.setAttribute("aria-current", "page");
+        if (innerWidth > 840) {
+          const box = link.getBoundingClientRect(),
+            rail = sidebar.getBoundingClientRect();
+          if (box.top < rail.top + 65 || box.bottom > rail.bottom)
+            sidebar.scrollTop += box.top - rail.top - 110;
+        }
+      } else link.removeAttribute("aria-current");
+    }
+  }
+  const docLinks = {
+    start: "Getting started",
+    install: "Installation",
+    skill: "Agent skill",
+    themes: "Theming",
+    templates: "Run a template",
+  };
+  const docMenu = document.createElement("div");
+  docMenu.className = "doc-menu";
+  docMenu.innerHTML = Object.entries(docLinks)
+    .map(([key, text]) => `<a href="#docs/${key}">${text}</a>`)
+    .join("");
+  sidebar.append(docMenu);
+  const copyable = (text, lang = "sh") => {
+    const box = document.createElement("div");
+    box.className = "snippet";
+    box.innerHTML = "<button>Copy</button><pre><code></code></pre>";
+    const code = box.querySelector("code");
+    code.textContent = text;
+    if (lang === "rust")
+      import("/highlight.js")
+        .then((m) => m.highlight(code, text, "rust"))
+        .catch(() => {});
+    box.querySelector("button").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        announce("Copied to clipboard");
+      } catch {
+        getSelection().selectAllChildren(code);
+        announce("Selected text for copying");
+      }
+    };
+    return box;
+  };
+  function syncFrame(frame) {
+    const doc = frame.contentDocument;
+    if (!doc || !doc.body) return;
+    const dark = document.documentElement.classList.contains("dark");
+    if (frame.dataset.native) {
+      const family = getComputedStyle(document.body).fontFamily;
+      doc.documentElement.style.setProperty("--font-sans", family);
+      doc.body.style.fontFamily = family;
+      doc.documentElement.classList.toggle("dark", dark);
+    }
+    if (frame.dataset.shell) {
+      if (doc.getElementById("features"))
+        doc.documentElement.classList.toggle("dark", dark);
+      doc.documentElement.classList.toggle("explorer-dark", dark);
+      if (!doc.querySelector("#frame-style")) {
+        const css = doc.createElement("style");
+        css.id = "frame-style";
+        css.textContent = `body>header,body>nav,main>aside,#head,#description,body>a:first-child,body>h1,#rust{display:none!important}
+          body,main,main>article{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
+          main{display:block!important}body{padding:14px!important;box-sizing:border-box}
+          .explorer-dark body{background:#171719;color:#eee;--line:#444;color-scheme:dark}
+          .explorer-dark :is(h1,h2,h3,p,summary,label,a){color:inherit}
+          .explorer-dark :is(button,select,input,#palette,#palette .tb-action-dropdown > div){background:#252528;color:#fafafa}
+          .explorer-dark #tabs button[aria-pressed=true],.explorer-dark #run{background:#b93706;color:#fff}
+          .explorer-dark #studio :is(p,output){color:#ccc}
+          main:has(#features)>:is(h1,p){display:none}
+          main:has(#features) .builder{margin-top:0}
+          #studio #panes{height:auto}
+          @media(min-width:760px){#studio #panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.themes #studio #panes{grid-template-columns:1fr}}`;
+        doc.head.append(css);
+      }
+    }
+  }
+  function embed(panel, url, label, kind = "demo") {
+    const frame = document.createElement("iframe");
+    frame.className = "reader-frame view-" + kind;
+    frame.title = label;
+    if (kind === "studio" || kind === "guide") frame.dataset.shell = kind;
+    frame.onload = () => syncFrame(frame);
+    frame.src = url;
+    panel.append(frame);
+    return frame;
+  }
+  const cargo = "cargo install topcoat-blocks-cli --locked";
+  const githubCLI =
+    "cargo install --git https://github.com/joseph-ruskiewicz/topcoat-blocks topcoat-blocks-cli --locked";
+  function docs(topic) {
+    if (!Object.hasOwn(docLinks, topic)) topic = "start";
+    title.textContent = docLinks[topic];
+    for (const a of docMenu.children)
+      a.setAttribute(
+        "aria-current",
+        a.hash === "#docs/" + topic ? "page" : "false",
+      );
+    const panel = document.createElement("div");
+    panel.className = "prose";
+    reader.append(panel);
+    if (topic === "install") {
+      panel.innerHTML =
+        "<p>Use the GitHub build for Foundations extensions. Choose other blocks with the install builder below.</p>";
+      panel.append(copyable(githubCLI));
+      embed(panel, "/topcoat-blocks", "Install builder", "guide");
+    } else if (topic === "themes") {
+      panel.innerHTML =
+        "<p>Choose colors and a corner radius, then export the theme for your project. You can also edit a component in its Code tab.</p>";
+      embed(panel, "/themes?library=select", "Theme editor", "studio");
+    } else if (topic === "skill") {
+      panel.innerHTML =
+        "<p>Install the shared Topcoat Blocks skill for Codex, Claude Code and Antigravity CLI. Use Install agent skill above to select just one client.</p>";
+      panel.append(
+        copyable(
+          "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- --global",
+        ),
+      );
+      panel.insertAdjacentHTML(
+        "beforeend",
+        '<a href="/install.sh">Inspect installer</a> · <a href="/skills/topcoat-blocks.zip">Download ZIP</a>',
+      );
+    } else if (topic === "templates") {
+      panel.innerHTML =
+        '<p>Open a <a href="#templates">template</a> to try the app and download its ZIP. Extract the project, then run these commands in its root directory.</p>';
+      panel.append(
+        copyable(
+          "cd site\ntopcoat asset bundle\nHOST=127.0.0.1 PORT=4000 cargo run --locked",
+        ),
+      );
+    } else {
+      panel.innerHTML =
+        '<p>Browse the <a href="#components">component gallery</a> to preview a block, see its Rust API and copy its install command.</p><h2>Start a Topcoat app</h2>';
+      panel.append(
+        copyable(
+          "topcoat new demo --minimal --ui --interaction topcoat --tailwind --icons iconify\ncd demo",
+        ),
+      );
+      panel.insertAdjacentHTML(
+        "beforeend",
+        "<h2>Add a block</h2><p>Install the CLI once. Run the add command in your app directory to get editable Rust files in <code>src/components</code>.</p>",
+      );
+      panel.append(
+        copyable(cargo + "\ntopcoat-blocks add select\ntopcoat dev"),
+      );
+      panel.insertAdjacentHTML(
+        "beforeend",
+        '<p>See <a href="#components/select/select/usage">Select usage</a> for the component example. For built-ins use <code>topcoat ui add</code>. The 15 Foundations extensions require the <a href="#docs/install">GitHub build</a>.</p><h2>Next steps</h2><p><a href="#docs/skill">Set up an agent skill</a> · <a href="#docs/themes">Customize a theme</a> · <a href="#docs/templates">Run a template</a></p>',
+      );
+    }
+  }
+
+  async function read(path, json = true) {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`Could not load ${path}`);
+    return json ? response.json() : response.text();
+  }
+  function preview(row, ref, panel) {
+    const foundation = row.lib === "foundations";
+    const native = ref.examples?.length;
+    const url = foundation
+      ? modulePath(row) + ".html"
+      : row.image
+        ? row.demo
+        : native
+          ? `/${row.lib}/docs/${row.id.replace(/^prompt_file_upload$/, "file_upload")}`
+          : `${row.demo}?embed=1`;
+    const frame = embed(
+      panel,
+      url,
+      row.title + " preview",
+      foundation ? "control" : row.image ? "app" : "demo",
+    );
+    if (row.lib === "select") {
+      frame.onload = () => {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        const sheet = doc.createElement("style");
+        sheet.textContent =
+          "body.embed{padding:20px;background:transparent}main>h1{display:none}main{display:grid;gap:12px}";
+        doc.head.append(sheet);
+      };
+    }
+    if (native) {
+      frame.dataset.native = row.lib;
+      const picker = document.createElement("select");
+      picker.setAttribute("aria-label", "Example");
+      for (const [key, label] of ref.examples)
+        picker.add(new Option(label, key));
+      if (picker.length > 1) panel.prepend(picker);
+      function focusExample() {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        syncFrame(frame);
+        const section = doc.getElementById(picker.value);
+        if (!section) return;
+        // Leave runtime bindings intact. Limit the native docs view to this example.
+        doc.querySelector("#current-example")?.remove();
+        const style = doc.createElement("style");
+        style.id = "current-example";
+        style.textContent = `body :is(main,main *):has(#${picker.value}){width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+          :is(body,body *):has(#${picker.value}) > :not(:has(#${picker.value})):not(#${picker.value}){display:none!important}
+          #${picker.value}{padding:1rem!important;margin:0!important}
+          #${picker.value}>:is(h3,a),#${picker.value} [role="tablist"]:first-of-type{display:none!important}`;
+        doc.head.append(style);
+        frame.contentWindow.scrollTo(0, 0);
+        frame.style.height =
+          Math.min(780, Math.max(320, section.offsetHeight + 4)) + "px";
+      }
+      picker.onchange = focusExample;
+      frame.onload = focusExample;
+    }
+    if (row.command) {
+      const label = document.createElement("h2");
+      label.textContent = "Installation";
+      panel.append(label, copyable(row.command));
+      if (foundation && !row.builtin)
+        panel.insertAdjacentHTML(
+          "beforeend",
+          '<p>Requires the <a href="#docs/install">GitHub build of the CLI</a>.</p>',
+        );
+    }
+  }
+  async function usage(row, ref, panel) {
+    const heading = document.createElement("h2");
+    heading.textContent = row.title + " in Rust";
+    panel.append(heading);
+    if (ref.usage) panel.append(copyable(ref.usage, "rust"));
+    if (row.builtin) {
+      panel.insertAdjacentHTML(
+        "beforeend",
+        "<p>Install the built-in module with the Topcoat CLI. Use the component inside a Rust <code>view!</code> block.</p>",
+      );
+      panel.append(copyable(row.command));
+      return;
+    }
+    const text = await read(
+      `/skills/topcoat-blocks/references/${row.lib}.md`,
+      false,
+    );
+    for (const [i, part] of text
+      .replace(/^---[\s\S]*?---\s*/, "")
+      .split("```")
+      .entries()) {
+      if (i % 2) {
+        const [lang, ...lines] = part.split("\n");
+        panel.append(copyable(lines.join("\n").trim(), lang));
+        continue;
+      }
+      for (const paragraph of part.trim().split(/\n\n+/)) {
+        if (!paragraph || paragraph.startsWith("# ")) continue;
+        const el = document.createElement(
+          paragraph.startsWith("##") ? "h2" : "p",
+        );
+        el.textContent = paragraph
+          .replace(/^#+ /, "")
+          .replace(/`|\*\*/g, "")
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+        panel.append(el);
+      }
+    }
+  }
+  let currentRow;
+  let libraryIndex;
+  let reference;
+
+  async function detail(row, tab) {
+    const path = route(row);
+    const tabs = row.image
+      ? ["preview", "code"]
+      : ["preview", "code", "usage", "api"];
+    if (!tabs.includes(tab)) tab = "preview";
+    if (currentRow !== row) {
+      currentRow = row;
+      reference = null;
+      title.textContent = row.title;
+      reader.innerHTML = `<div class="byline"><a href="${galleryLink(row.group)}">${groupsByName.get(row.group)}</a> / ${row.builtin ? "Topcoat UI" : row.image ? "Starter app" : "Topcoat Blocks"}</div>
+        <p class="description"></p>
+        <div class="view-tabs">${tabs.map((t) => `<a href="${path}/${t}">${t === "api" ? "API" : human(t)}</a>`).join("")}
+        <a class="open-original" href="${row.demo}" target="_blank" rel="noopener">Open demo ${arrow}</a></div>
+        <div class="panels"></div>`;
+      reader.querySelector(".byline").append(star(row));
+      if (row.image)
+        reader.querySelector(".description").innerHTML =
+          `<a download href="/${row.id}.zip">Download ZIP</a> · <a href="#docs/templates">Run locally</a>`;
+    }
+    const tabsBar = reader.querySelector(".view-tabs");
+    for (const a of tabsBar.children)
+      a.setAttribute(
+        "aria-current",
+        a.hash === path + "/" + tab ? "page" : "false",
+      );
+    for (const child of reader.querySelector(".panels").children)
+      child.hidden = child.dataset.view !== tab;
+    if (reader.querySelector(`[data-view="${tab}"]`)) return;
+    const panel = document.createElement("div");
+    panel.className = "prose";
+    panel.dataset.view = tab;
+    panel.textContent = "Loading…";
+    reader.querySelector(".panels").append(panel);
+    try {
+      if (!row.image) libraryIndex ??= read("/docs-index.json");
+      const [ref, index] = row.image
+        ? [{}, {}]
+        : await Promise.all([
+            (reference ??= read(modulePath(row) + ".json")),
+            libraryIndex,
+          ]);
+      if (!panel.isConnected) return;
+      if (!row.image) {
+        const summary = reader.querySelector(".description");
+        summary.textContent = ref.description;
+      }
+      panel.replaceChildren();
+      if (tab === "preview") preview(row, ref, panel);
+      if (tab === "usage") await usage(row, ref, panel);
+      if (tab === "api") {
+        panel.innerHTML =
+          "<h2>Public Rust functions</h2><p>Arguments marked <code>#[default]</code> are optional.</p>";
+        for (const fn of ref.api) panel.append(copyable(fn, "rust"));
+      }
+      if (tab === "code") {
+        if (row.image) embed(panel, row.code, "Template source", "guide");
+        else {
+          if (index[row.lib].editable && !row.builtin) {
+            const intro = document.createElement("p");
+            intro.textContent =
+              "Edit the library example in the sandbox. Changes stay here until you leave this component.";
+            panel.append(intro);
+            embed(
+              panel,
+              `/playground?library=${row.lib}`,
+              row.title + " playground",
+              "studio",
+            );
+          }
+          panel.insertAdjacentHTML("beforeend", "<h2>Rust source</h2>");
+          panel.append(copyable(ref.source, "rust"));
+        }
+      }
+    } catch (error) {
+      panel.textContent = "This reference couldn’t load. ";
+      const retry = document.createElement("button");
+      retry.textContent = "Retry";
+      retry.onclick = () => {
+        panel.remove();
+        libraryIndex = null;
+        reference = null;
+        detail(row, tab);
+      };
+      panel.append(retry);
+      console.error(error);
+    }
+  }
+  function showPage() {
+    const [page, lib, id, tab] = location.hash.slice(1).split("/");
+    setup.forEach((panel) => (panel.open = false));
+    const row =
+      page === "templates"
+        ? templates.find((x) => x.id === lib)
+        : page === "components"
+          ? entries.find((x) => x.lib === lib && x.id === id)
+          : null;
+    const guide = page === "docs";
+    const target = document.getElementById(page);
+    const legacy = target?.closest("#examples,#grid,#prompt");
+    root.parentElement.classList.toggle("legacy", !!legacy);
+    if (legacy) requestAnimationFrame(() => target.scrollIntoView());
+    const inReader = !!row || guide;
+
+    reader.hidden = !inReader;
+    results.hidden = inReader;
+    root.classList.toggle("reading", inReader);
+    sidebar.classList.toggle("guides", guide);
+    const nav = guide
+      ? "docs"
+      : page === "templates"
+        ? "templates"
+        : "components";
+    for (const link of document.querySelectorAll("[data-page]"))
+      link.setAttribute(
+        "aria-current",
+        link.dataset.page === nav ? "page" : "false",
+      );
+    category =
+      row?.group ||
+      (page === "category" && groupsByName.has(lib)
+        ? lib
+        : page === "templates"
+          ? "templates"
+          : "all");
+    outline(category, row);
+    if (inReader) cards.replaceChildren();
+    if (!row) {
+      reader.replaceChildren();
+      currentRow = null;
+    }
+    if (guide) docs(lib);
+    else if (row) detail(row, row.image ? id : tab);
+    else {
+      title.textContent =
+        category === "all"
+          ? "UI components for Topcoat"
+          : groupsByName.get(category);
+      find.value = history.state?.search || "";
+      render(false, history.state?.limit || 12);
+    }
+    document.title = title.textContent + " · Topcoat Blocks";
+    if (
+      ["", "components", "templates", "docs", "category", "home"].includes(page)
+    ) {
+      if (!inReader && history.state?.scroll)
+        window.scrollTo(0, history.state.scroll);
+      else window.scrollTo(0, 0);
+    }
+  }
+  root.addEventListener(
+    "click",
+    (e) => {
+      if (!results.hidden && e.target.closest("#cards .sample,#cards a")) {
+        history.replaceState({ ...history.state, scroll: window.scrollY }, "");
+      }
+    },
+    true,
+  );
+  document
+    .querySelector('[data-page="components"]')
+    .addEventListener("click", (e) => {
+      if (location.hash === "#components" && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        openGallery("all");
+      }
+    });
+  window.addEventListener("hashchange", showPage);
+  showPage();
+})();

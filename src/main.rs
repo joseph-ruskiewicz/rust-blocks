@@ -73,6 +73,12 @@ async fn comparison(cx: &Cx, index: usize) -> Result<impl View> {
 }
 #[page]
 async fn home(cx: &Cx) -> Result<impl View> {
+    let builtins = include_str!("../libraries/topcoat-foundations/site/components.toml")
+        .lines()
+        .filter_map(|line| line.strip_prefix("[registries.topcoat.components.")?.strip_suffix(']'))
+        .filter(|name| !name.contains('.'))
+        .collect::<Vec<_>>()
+        .join(" ");
     Ok(view! {
         <!DOCTYPE html>
         <html lang="en">
@@ -83,6 +89,10 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <link rel="icon" href="/mark.svg">
             <link rel="stylesheet" href=(tailwind::stylesheet!())>
             <link rel="stylesheet" href="/style.css">
+            <link rel="stylesheet" href="/catalog.css">
+            <link rel="stylesheet" href="/explorer.css">
+            <script defer=(true) src="/registry.js"></script>
+            <script defer=(true) src="/catalog.js"></script>
             topcoat::runtime::script()
             <script defer=(true) src="/demo.js"></script>
             <script defer=(true) src="/example-tabs.js"></script>
@@ -90,101 +100,88 @@ async fn home(cx: &Cx) -> Result<impl View> {
         <body>
         <header><nav>
             <a class="brand" href="#home"><img src="/mark.svg" width="33" alt="">"Topcoat Blocks"</a>
-            <a href="/docs">"Docs"</a>
-            <a href="/foundations">"Foundations"</a>
-            <a href="/playground">"Playground"</a>
-            <a href="/templates">"Templates"</a>
-            <a href="#examples">"Examples"</a>
-            <a href="#start">"Get started"</a>
+            <a data-page="components" href="#components">"Components"</a>
+            <a data-page="templates" href="#templates">"Templates"</a>
+            <a data-page="docs" href="#docs">"Docs"</a>
             <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks">"GitHub ↗"</a>
             <button id="theme" aria-label="Dark mode" aria-pressed="false">icon(data:iconify_icon!("lucide:moon"))</button>
         </nav></header>
         <main id="home">
-        <section class="hero">
-            <h1>"UI components for Topcoat"</h1>
-            <p>"Build Topcoat apps with 66 Rust libraries, from chat and charts to forms and editors." <br class="wide">" Install editable components individually or " <a class="bundle-link" href="/topcoat-blocks">"build an install command"</a>"."</p>
-            <div class="actions">
-                for (href, glyph, label) in [
-                    ("/foundations", iconify_icon!("lucide:layers"), "Foundations"),
-                    ("/prompt", iconify_icon!("lucide:message-square"), "topcoat-prompt"),
-                    ("/graph", iconify_icon!("lucide:chart-column"), "topcoat-graph"),
-                    ("/grid", iconify_icon!("lucide:table-2"), "topcoat-grid"),
-                    ("/calendar", iconify_icon!("lucide:calendar-days"), "topcoat-calendar"),
-                    ("/flow", iconify_icon!("lucide:workflow"), "topcoat-flow"),
-                    ("/forms", iconify_icon!("lucide:clipboard-list"), "topcoat-forms"),
-                    ("/kanban", iconify_icon!("lucide:columns-3"), "topcoat-kanban"),
-                    ("/editor", iconify_icon!("lucide:square-pen"), "topcoat-editor"),
-                    ("/tree", iconify_icon!("lucide:folder-tree"), "topcoat-tree"),
-                    ("/timeline", iconify_icon!("lucide:chart-gantt"), "topcoat-timeline"),
-                    ("/command", iconify_icon!("lucide:command"), "topcoat-command"),
-                    ("/layout", iconify_icon!("lucide:panels-left-bottom"), "topcoat-layout"),
-                    ("/upload", iconify_icon!("lucide:upload"), "topcoat-upload"),
-                    ("/diff", iconify_icon!("lucide:git-compare"), "topcoat-diff"),
-                    ("/sheet", iconify_icon!("lucide:sheet"), "topcoat-sheet"),
-                    ("/map", iconify_icon!("lucide:map-pin"), "topcoat-map"),
-                    ("/notify", iconify_icon!("lucide:bell"), "topcoat-notify"),
-                    ("/dock", iconify_icon!("lucide:panels-top-left"), "topcoat-dock"),
-                    ("/filters", iconify_icon!("lucide:list-filter"), "topcoat-filters"),
-                    ("/tour", iconify_icon!("lucide:route"), "topcoat-tour"),
-                    ("/terminal", iconify_icon!("lucide:terminal"), "topcoat-terminal"),
-                    ("/code", iconify_icon!("lucide:code-xml"), "topcoat-code"),
-                    ("/files", iconify_icon!("lucide:folder-open"), "topcoat-files"),
-                    ("/pivot", iconify_icon!("lucide:table-properties"), "topcoat-pivot"),
-                    ("/metrics", iconify_icon!("lucide:trending-up"), "topcoat-metrics"),
-                    ("/report", iconify_icon!("lucide:printer"), "topcoat-report"),
-                    ("/gantt", iconify_icon!("lucide:chart-gantt"), "topcoat-gantt"),
-                    ("/whiteboard", iconify_icon!("lucide:pencil-ruler"), "topcoat-whiteboard"),
-                    ("/media", iconify_icon!("lucide:gallery-horizontal"), "topcoat-media"),
-                    ("/pdf", iconify_icon!("lucide:file-text"), "topcoat-pdf"),
-                    ("/image", iconify_icon!("lucide:image"), "topcoat-image"),
-                    ("/signature", iconify_icon!("lucide:pen-tool"), "topcoat-signature"),
-                    ("/comments", iconify_icon!("lucide:messages-square"), "topcoat-comments"),
-                    ("/presence", iconify_icon!("lucide:users"), "topcoat-presence"),
-                    ("/activity", iconify_icon!("lucide:history"), "topcoat-activity"),
-                    ("/select", iconify_icon!("lucide:list-checks"), "topcoat-select"),
-                    ("/datepicker", iconify_icon!("lucide:calendar-days"), "topcoat-datepicker"),
-                    ("/color", iconify_icon!("lucide:palette"), "topcoat-color"),
-                    ("/auth", iconify_icon!("lucide:log-in"), "topcoat-auth"),
-                    ("/settings", iconify_icon!("lucide:settings"), "topcoat-settings"),
-                    ("/onboarding", iconify_icon!("lucide:list-checks"), "topcoat-onboarding"),
-                    ("/heatmap", iconify_icon!("lucide:grid-3x3"), "topcoat-heatmap"),
-                    ("/gauge", iconify_icon!("lucide:gauge"), "topcoat-gauge"),
-                    ("/sparkline", iconify_icon!("lucide:chart-line"), "topcoat-sparkline"),
-                    ("/databuilder", iconify_icon!("lucide:database"), "topcoat-databuilder"),
-                    ("/query", iconify_icon!("lucide:list-filter"), "topcoat-query"),
-                    ("/inspector", iconify_icon!("lucide:scan-search"), "topcoat-inspector"),
-                    ("/markdown", iconify_icon!("lucide:file-text"), "topcoat-markdown"),
-                    ("/slides", iconify_icon!("lucide:presentation"), "topcoat-slides"),
-                    ("/canvas", iconify_icon!("lucide:pencil"), "topcoat-canvas"),
-                    ("/sidebar", iconify_icon!("lucide:panel-left"), "topcoat-sidebar"),
-                    ("/tabs", iconify_icon!("lucide:panels-top-left"), "topcoat-tabs"),
-                    ("/breadcrumbs", iconify_icon!("lucide:chevrons-right"), "topcoat-breadcrumbs"),
-                    ("/agent", iconify_icon!("lucide:bot"), "topcoat-agent"),
-                    ("/artifacts", iconify_icon!("lucide:files"), "topcoat-artifacts"),
-                    ("/reasoning", iconify_icon!("lucide:list-checks"), "topcoat-reasoning"),
-                    ("/pricing", iconify_icon!("lucide:tags"), "topcoat-pricing"),
-                    ("/cart", iconify_icon!("lucide:shopping-cart"), "topcoat-cart"),
-                    ("/checkout", iconify_icon!("lucide:credit-card"), "topcoat-checkout"),
-                    ("/inbox", iconify_icon!("lucide:inbox"), "topcoat-inbox"),
-                    ("/mentions", iconify_icon!("lucide:at-sign"), "topcoat-mentions"),
-                    ("/reactions", iconify_icon!("lucide:smile"), "topcoat-reactions"),
-                    ("/modal", iconify_icon!("lucide:square"), "topcoat-modal"),
-                    ("/drawer", iconify_icon!("lucide:panel-right"), "topcoat-drawer"),
-                    ("/popover", iconify_icon!("lucide:message-square"), "topcoat-popover"),
-                    ("/brand-studio", iconify_icon!("lucide:panels-top-left"), "Brand studio"),
-                    ("/account-center", iconify_icon!("lucide:panels-top-left"), "Account center"),
-                    ("/traffic-monitor", iconify_icon!("lucide:panels-top-left"), "Traffic monitor"),
-                    ("/data-lab", iconify_icon!("lucide:panels-top-left"), "Data lab"),
-                    ("/publishing-desk", iconify_icon!("lucide:panels-top-left"), "Publishing desk"),
-                    ("/workspace", iconify_icon!("lucide:panels-top-left"), "Team workspace"),
-                    ("/review", iconify_icon!("lucide:file-check"), "Document review"),
-                    ("/ide", iconify_icon!("lucide:app-window"), "Studio IDE"),
-                    ("/dashboard", iconify_icon!("lucide:layout-dashboard"), "Sales dashboard"),
-                ] {
-                    <a href=(href)>icon(data:glyph) (label)</a>
-                }
+        <div id="catalog" data-builtins=(&builtins)>
+            <div class="directory">
+                <aside aria-label="Filter components">
+                    <label class="catalog-search">
+                        icon(data:iconify_icon!("lucide:search"))
+                        <input id="find" type="search" autocomplete="off" aria-label="Search components and templates" placeholder="Search…">
+                        <kbd>"⌘ K"</kbd>
+                    </label>
+                    for (key, glyph, label) in [
+                        ("all", iconify_icon!("lucide:layout-grid"), "All components"),
+                        ("foundations", iconify_icon!("lucide:layers"), "Foundations"),
+                        ("forms", iconify_icon!("lucide:text-cursor-input"), "Forms & inputs"),
+                        ("navigation", iconify_icon!("lucide:compass"), "Navigation"),
+                        ("data", iconify_icon!("lucide:table-2"), "Data display"),
+                        ("charts", iconify_icon!("lucide:chart-no-axes-combined"), "Charts & analytics"),
+                        ("layout", iconify_icon!("lucide:panels-top-left"), "Layout"),
+                        ("feedback", iconify_icon!("lucide:bell"), "Feedback"),
+                        ("editors", iconify_icon!("lucide:pencil-ruler"), "Editors & media"),
+                        ("ai", iconify_icon!("lucide:message-square"), "AI & conversation"),
+                        ("commerce", iconify_icon!("lucide:shopping-bag"), "Commerce"),
+                        ("collaboration", iconify_icon!("lucide:users"), "Collaboration"),
+                        ("templates", iconify_icon!("lucide:panels-top-left"), "Templates"),
+                    ] {
+                        <button data-category=(key) aria-pressed=(if key=="all" {"true"} else {"false"})>
+                            icon(data:glyph) (label)
+                        </button>
+                        if key=="all" {
+                            <button id="favorites" aria-pressed="false">icon(data:iconify_icon!("lucide:star")) "Favorites"</button>
+                        }
+                    }
+                </aside>
+                <div class="workbench">
+                    <div class="catalog-head">
+                        <h1>"UI components for Topcoat"</h1>
+                        <div id="start">
+                            <details id="cli">
+                                <summary>icon(data:iconify_icon!("lucide:terminal")) "Install CLI"</summary>
+                                <div class="setup-body">
+                                    <p>
+                                        "Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a>
+                                        " once. For Foundations extensions, use the " <a href="#docs/install">"GitHub build"</a> "."
+                                    </p>
+                                    <div class="terminal">
+                                        <button id="copy">"Copy"</button>
+                                        <pre><code>"cargo install topcoat-blocks-cli --locked"</code></pre>
+                                    </div>
+                                    <p>"Copy a component’s install command and run it in your Topcoat app. Use " <code>"topcoat ui add"</code> " for built-ins."</p>
+                                </div>
+                            </details>
+                            <details class="skills">
+                                <summary>icon(data:iconify_icon!("lucide:sparkles")) "Install agent skill"</summary>
+                                <div class="setup-body">
+                                    <p>"Install all 66 guides once for Codex, Claude Code and Antigravity CLI (agy)."</p>
+                                    <p>"The global installer links Claude Code to the shared skill. Choose a single client to install only in the current project."</p>
+                                    <div class="skill-command" data-skill="topcoat-blocks"><code>"curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- --global"</code></div>
+                                    <a href="/install.sh">"Inspect installer"</a>
+                                    <a href="https://topcoat-blocks.dev/skills/topcoat-blocks.zip">"Download the skill (ZIP)"</a>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                    <div id="reader" hidden=(true)></div>
+                    <div class="results">
+                        <div class="catalog-info">
+                            <h2 aria-live="polite"></h2>
+                            <a id="more" href="/topcoat-blocks">"Build install command" icon(data:iconify_icon!("lucide:arrow-up-right"))</a>
+                        </div>
+                        <div id="cards"></div>
+                        <button id="next-page" hidden=(true)>"Show more"</button>
+                        <div id="no-match" hidden=(true)><p>"No matches in this category."</p><button>"Show all components"</button></div>
+                    </div>
+                    <a class="see-examples" href="#examples">"Browse interactive examples"</a>
+                </div>
             </div>
-        </section>
+        </div>
         <details class="sources">
             <summary>"Component source and demos"</summary>
             <div class="repos">
@@ -239,23 +236,6 @@ async fn home(cx: &Cx) -> Result<impl View> {
         </section>
         grid::daily_metrics()
         examples::gallery()
-        <section id="start">
-        <h2>"Get started"</h2>
-        <p>"Install " <a href="https://crates.io/crates/topcoat-blocks-cli">"topcoat-blocks-cli"</a> " once. In a Topcoat UI app, choose from 116 editable components across 66 libraries. " <a href="/topcoat-blocks">"Build your install command"</a>"."</p>
-        <div class="terminal"><pre><code>"cargo install topcoat-blocks-cli --locked"</code></pre></div>
-        <div class="terminal"><button id="copy">"Copy"</button><pre><code>"topcoat-blocks add data_grid bar_chart date_range_picker"</code></pre></div>
-        <p>"Open the " <a href="/docs">"component guides"</a> " for setup, examples and asset routes. Foundations requires the " <a href="/topcoat-blocks">"GitHub build"</a> "."</p>
-        <details class="skills">
-            <summary>"Install the Topcoat Blocks skill"</summary>
-            <p>"Install all 66 guides once for Codex, Claude Code and Antigravity CLI (agy)."</p>
-            <p>"The global installer links Claude Code to the shared skill. Choose a single client to install only in the current project."</p>
-            <div class="skill-command" data-skill="topcoat-blocks"><code>"curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- --global"</code></div>
-            <a href="/install.sh">"Inspect installer"</a>
-            <a href="https://topcoat-blocks.dev/skills/topcoat-blocks.zip">"Download the skill (ZIP)"</a>
-        </details>
-        <p>"Start with a working application from the " <a href="/templates">"Topcoat Blocks template gallery"</a>"."</p>
-        <p>"The CLI puts the Rust files in " <code>"src/components/"</code> ". Edit them to fit your app."</p>
-        </section>
         </main>
         <footer>"Topcoat Blocks · MIT license"<span>"Demo uses simulated data"</span></footer>
         </body></html>
@@ -309,4 +289,32 @@ async fn installer(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "text/html; charset=utf-8")
         .body(Body::from(site_controls::installer(cx).await?))?)
+}
+
+#[route(GET "./catalog.css")]
+async fn catalog_css(cx: &Cx) -> Result<Response> {
+    Ok(Response::builder()
+        .header("Content-Type", "text/css")
+        .body(Body::from(include_str!("../static/catalog.css")))?)
+}
+
+#[route(GET "./registry.js")]
+async fn registry_js(cx: &Cx) -> Result<Response> {
+    Ok(Response::builder()
+        .header("Content-Type", "text/javascript")
+        .body(Body::from(include_str!("../static/registry.js")))?)
+}
+
+#[route(GET "./catalog.js")]
+async fn catalog_js(cx: &Cx) -> Result<Response> {
+    Ok(Response::builder()
+        .header("Content-Type", "text/javascript")
+        .body(Body::from(include_str!("../static/catalog.js")))?)
+}
+
+#[route(GET "./explorer.css")]
+async fn explorer_css(cx: &Cx) -> Result<Response> {
+    Ok(Response::builder()
+        .header("Content-Type", "text/css")
+        .body(Body::from(include_str!("../static/explorer.css")))?)
 }

@@ -12,6 +12,7 @@ server=$!
 trap 'kill "$server" 2>/dev/null || true; unlink "$log"' EXIT
 sleep 1
 kill -0 "$server"
+node tests/catalog.cjs "$base"
 node tests/book.cjs "$base"
 node tests/installer.cjs "$base/topcoat-blocks"
 STATIC_ONLY=1 node tests/skill-commands.cjs "$base"
