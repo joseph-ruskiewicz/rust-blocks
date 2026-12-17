@@ -168,7 +168,7 @@
       case "progress":
       case "context_meter":
         return plate(
-          line(id === "slider" ? "Volume" : "Progress", "65%") +
+          line(id === "slider" ? "Default slider" : "Progress", "65%") +
             `<div class="mini-track ${id}"></div>`,
         );
       case "prompt_input":
@@ -951,7 +951,7 @@
     panel.append(heading);
     if (row.lib === "foundations" && row.id === "slider")
       panel.insertAdjacentHTML("beforeend",
-        "<p>Volume has no scale. The stepped slider moves and labels every 20 units. Brightness moves by 1 but shows a label every 25 units.</p>");
+        "<p>Default slider has no scale. Step slider moves in increments of 20, with a label at each step. Labeled slider moves by 1 and shows a label every 25 units.</p>");
     if (ref.usageCss) {
       panel.insertAdjacentHTML(
         "beforeend",
