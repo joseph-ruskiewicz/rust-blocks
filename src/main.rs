@@ -87,7 +87,9 @@ async fn home(cx: &Cx) -> Result<impl View> {
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
             <title>"Topcoat Blocks · UI components for Topcoat"</title>
-            <link rel="icon" href="/mark.svg">
+            <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+            <link rel="icon" type="image/svg+xml" sizes="any" href="/mark.svg">
+            <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
             <link rel="stylesheet" href=(tailwind::stylesheet!())>
             <link rel="stylesheet" href="/style.css">
             <link rel="stylesheet" href="/catalog.css">
@@ -280,6 +282,20 @@ async fn dropdowns(cx: &Cx) -> Result<Response> {
     Ok(Response::builder()
         .header("Content-Type", "text/css")
         .body(Body::from(include_str!("../static/dropdowns.css")))?)
+}
+
+#[route(GET "./apple-touch-icon.png")]
+async fn touch_icon(cx: &Cx) -> Result<Response> {
+    Ok(Response::builder()
+        .header("Content-Type", "image/png")
+        .body(Body::from(&include_bytes!("../static/apple-touch-icon.png")[..]))?)
+}
+
+#[route(GET "./favicon.ico")]
+async fn favicon(cx: &Cx) -> Result<Response> {
+    Ok(Response::builder()
+        .header("Content-Type", "image/x-icon")
+        .body(Body::from(&include_bytes!("../static/favicon.ico")[..]))?)
 }
 
 #[route(GET "./mark.svg")]
