@@ -2,6 +2,8 @@ use std::{env, fs, path::Path, process::Command};
 fn cli(dir: &Path, args: &[&str]) -> bool {
     Command::new(env!("CARGO_BIN_EXE_topcoat-blocks"))
         .current_dir(dir)
+        .env("HOME", dir.join("test-home"))
+        .env("USERPROFILE", dir.join("test-home"))
         .args(args)
         .output()
         .unwrap()
@@ -61,6 +63,8 @@ fn offline_workflows() {
 fn standalone_commands() {
     let run = |args: &[&str]| {
         Command::new(env!("CARGO_BIN_EXE_topcoat-blocks"))
+            .env("HOME", env::temp_dir().join("topcoat-empty-home"))
+            .env("USERPROFILE", env::temp_dir().join("topcoat-empty-home"))
             .args(args)
             .output()
             .unwrap()
@@ -223,4 +227,50 @@ fn customized_controls_preserve_user_edits_and_share_dialog() {
     assert!(!cli(&dir, &["remove", "input"]));
     assert_eq!(fs::read_to_string(input).unwrap(), "// edited");
     fs::remove_dir_all(dir).unwrap();
+}
+
+#[cfg(unix)]
+#[test]
+fn upgrade_runs_the_replacement_only_after_success() {
+    use std::os::unix::fs::PermissionsExt;
+    let home = env::temp_dir().join(format!("topcoat-upgrade-{}", std::process::id()));
+    let bin = home.join("bin");
+    fs::create_dir_all(&bin).unwrap();
+    let exe = bin.join("topcoat-blocks");
+    fs::copy(env!("CARGO_BIN_EXE_topcoat-blocks"), &exe).unwrap();
+    let cargo = bin.join("cargo");
+    fs::write(
+        &cargo,
+        r#"#!/bin/sh
+set -eu
+test "$1 $2 $3 $4 $5" = "install topcoat-blocks-cli --locked --registry crates-io"
+test "$8" = "--root"
+test "$9" -ef "$HOME"
+if test "$FAIL" = yes; then exit 1; fi
+printf '%s\n' '#!/bin/sh' 'echo "new binary: $1"' > "$HOME/bin/next"
+chmod +x "$HOME/bin/next"
+mv "$HOME/bin/next" "$HOME/bin/topcoat-blocks"
+"#,
+    )
+    .unwrap();
+    fs::set_permissions(&cargo, fs::Permissions::from_mode(0o700)).unwrap();
+    let run = |fail| {
+        Command::new(&exe)
+            .env("PATH", format!("{}:/usr/bin:/bin", bin.display()))
+            .env("HOME", &home)
+            .env("FAIL", fail)
+            .arg("upgrade")
+            .output()
+            .unwrap()
+    };
+    assert!(!run("yes").status.success());
+    let output = run("no");
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert_eq!(output.stdout, b"new binary: --version\n");
+    assert!(!home.join(".agents").exists());
+    fs::remove_dir_all(home).unwrap();
 }

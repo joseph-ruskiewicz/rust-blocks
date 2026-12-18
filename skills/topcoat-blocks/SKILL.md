@@ -13,6 +13,8 @@ For chat input and streaming, start with Prompt. For a searchable dropdown use S
 
 Check the app's installed components and preserve local edits. If needed, install the [CLI](https://crates.io/crates/topcoat-blocks-cli) with `cargo install topcoat-blocks-cli --locked`. Run `topcoat-blocks list` to see component names. In a Topcoat UI app with Tailwind, run the relevant `topcoat-blocks add` command to copy editable Rust into `src/components/`. Use `prompt_file_upload` for chat attachments and `file_upload` for standalone uploads.
 
+With CLI 0.1.10 or later, `topcoat-blocks upgrade` upgrades the CLI and refreshes an existing shared skill. After a direct Cargo upgrade, the next CLI command checks the shared skill offline. Preserve edited files and project-local skills.
+
 The examples assume a Topcoat handler with `cx` and the `view!` macro in scope. Validate user input before rendering. Load shared assets once per page.
 
 ## Library references

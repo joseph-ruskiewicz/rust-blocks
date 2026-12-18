@@ -47,6 +47,18 @@ Commit `topcoat-blocks.json` alongside your code. It tracks requests and file ha
 
 Removal keeps shared helpers needed by remaining components. It leaves Cargo dependencies, Topcoat built-ins and your own imports or routes in place. Review those after removal.
 
+## Automatic shared skill updates
+
+Starting with CLI 0.1.10, install the shared skill once with `topcoat-blocks skills install --global`. Codex, Claude Code and Antigravity CLI (agy) use the same copy.
+
+```sh
+topcoat-blocks upgrade
+```
+
+This command uses Cargo to install the latest stable CLI from crates.io in the same installation directory, then runs the new binary to refresh the shared skill. If you upgrade with `cargo install topcoat-blocks-cli --locked`, the next CLI command, including `topcoat-blocks --version`, refreshes the skill offline. No background service is required.
+
+The CLI recognizes unmodified shared releases from 0.1.5 onward, including matching website installs. It leaves project skills alone and never creates a global skill during an upgrade. If it warns about local edits or an unknown version, back up the shared folder at `~/.agents/skills/topcoat-blocks`, move it aside, then run `topcoat-blocks skills install --global`. Review and merge your edits separately. To update the Rust files in a project, use `topcoat-blocks update` with component names.
+
 ## Templates and the agent skill
 
 `topcoat-blocks template dashboard` creates a dashboard directory. Use `topcoat-blocks template data-lab my-lab` to choose another destination. Follow the generated README to run the app. Some templates customize installed components, such as the dashboard grid. The update command protects those edits too. The destination must be new.

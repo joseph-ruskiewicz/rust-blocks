@@ -233,6 +233,10 @@ cd my-app
 topcoat-blocks add data_grid date_range_picker form_wizard
 topcoat dev</code></pre>
         <p>Run <code>topcoat-blocks list</code> to browse the catalog. Use <code>topcoat-blocks template dashboard</code> in a new location for a working example. Templates and the agent skill work offline. <a href="https://github.com/joseph-ruskiewicz/topcoat-blocks/tree/main/crates/topcoat-blocks">Read the CLI guide</a>.</p>
+        <h2>Keep the shared skill current</h2>
+        <p>Starting with CLI 0.1.10, run this command to upgrade the CLI and refresh the global skill for Codex, Claude Code and Antigravity CLI.</p>
+        <pre><code>topcoat-blocks upgrade</code></pre>
+        <p>If you upgrade through Cargo, the next CLI command refreshes the shared skill offline. Edited files and project skills stay untouched.</p>
         <h2>Customized Foundations</h2>
         <p>CLI 0.1.8 includes 11 customized controls. Install individual components or use <code>topcoat-blocks add topcoat-foundations</code> for all 26 Foundations modules. Use <code>foundation_select</code> for the native control and <code>select</code> for the separate Select block.</p>
         <pre><code>topcoat-blocks add input checkbox dialog

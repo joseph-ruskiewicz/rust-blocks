@@ -165,6 +165,8 @@ The [CLI guide](crates/topcoat-blocks) covers project setup, editable components
 
 Before releasing a CLI update, run `python3 scripts/sync-registry.py`, `python3 package-templates.py`, `python3 package-skills.py` and `python3 scripts/bundle-cli.py` in order. Test with `cargo test --manifest-path crates/topcoat-blocks/Cargo.toml --locked`. Run `sh tests/standalone.sh` to compile a clean Topcoat project with customized controls, all 127 components, and finally only the original Topcoat UI files.
 
+Starting with CLI 0.1.10, run `topcoat-blocks upgrade` to upgrade the CLI and refresh your shared skill together. After a direct Cargo upgrade the next CLI command checks the shared skill offline. Project skills and local edits are preserved. See [automatic skill updates](crates/topcoat-blocks/README.md#automatic-shared-skill-updates).
+
 ## Component sources
 
 The [66 libraries](libraries/) share their `components/`, `helpers/` and `assets/` files with the demos and the CLI. Each library’s `registry.toml` lists its components and dependencies. Run `sh tests/registry.sh` to compare the bundled catalog with the sources.

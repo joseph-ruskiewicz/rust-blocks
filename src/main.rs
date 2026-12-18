@@ -163,6 +163,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
                                 <div class="setup-body">
                                     <p>"Install all 66 guides once for Codex, Claude Code and Antigravity CLI (agy)."</p>
                                     <p>"The global installer links Claude Code to the shared skill. Choose a single client to install only in the current project."</p>
+                                    <p>"With CLI 0.1.10 or later, run " <code>"topcoat-blocks upgrade"</code> " to upgrade the CLI and refresh the shared skill. Local edits are preserved."</p>
                                     <div class="skill-command" data-skill="topcoat-blocks">
                                         #[key(client)]
                                         for (client, command) in site_controls::CLIENTS.iter().map(|&(client, _)| {

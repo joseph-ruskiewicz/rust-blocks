@@ -1,5 +1,6 @@
 """Run after package-templates.py and package-skills.py to pin offline assets."""
 import gzip
+from hashlib import sha256
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -13,6 +14,15 @@ skills = {"SKILL.md": (skill / "SKILL.md").read_text()}
 for name in registry:
     path = f"references/{name}.md"
     skills[path] = (skill / path).read_text()
+# Retain old release fingerprints so the CLI can recognize pristine global
+# installs without sending files anywhere or trusting a user-writable marker.
+cli = root / "crates/topcoat-blocks"
+history = cli / "src/skill-releases.txt"
+digest = sha256(json.dumps(skills, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+if history.read_text().splitlines()[-1].split()[0] != digest:
+    version = (cli / "Cargo.toml").read_text().split('version = "', 1)[1].split('"', 1)[0]
+    with history.open("a") as out:
+        out.write(f"{digest} {version}\n")
 templates = {}
 for slug in sorted(["traffic-dashboard","support-inbox","file-workspace","sales-dashboard",
                     "document-review","team-workspace","studio-ide"] +

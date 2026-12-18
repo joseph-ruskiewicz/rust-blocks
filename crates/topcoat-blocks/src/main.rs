@@ -1,4 +1,5 @@
 mod blocks;
+mod skill_sync;
 use flate2::read::GzDecoder;
 use serde_json::Value;
 use std::{
@@ -11,6 +12,7 @@ use std::{
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 const HELP: &str = "Topcoat Blocks
   topcoat-blocks list
+  topcoat-blocks upgrade
   topcoat-blocks add <component...|all>
   topcoat-blocks update <component...|all>
   topcoat-blocks remove <component...|all>
@@ -20,6 +22,8 @@ const HELP: &str = "Topcoat Blocks
 
 Create an app with topcoat new. Run component commands in a Topcoat UI app.
 Use --global once for Codex, Claude Code and Antigravity CLI (agy).
+Run upgrade to update the CLI and shared skill. After cargo install, the first
+CLI command refreshes an unmodified shared skill offline. Local edits are preserved.
 A client name installs only in this project.
 Use topcoat-blocks add input dialog for customized controls or add topcoat-foundations for all 26.
 Use foundation_select for the native Select, select for the separate block and topcoat-sheet for spreadsheets.
@@ -108,7 +112,12 @@ fn install(client: &str, names: &[String], skills: &Value) -> Result<()> {
             return Err(format!("Unknown library {name}. Run the list command.").into());
         }
     }
-    write_skill(base, skills)
+    write_skill(base, skills)?;
+    println!(
+        "Topcoat Blocks skill ready at {}",
+        base.join("skills/topcoat-blocks").display()
+    );
+    Ok(())
 }
 
 fn write_skill(base: &Path, skills: &Value) -> Result<()> {
@@ -131,7 +140,6 @@ fn write_skill(base: &Path, skills: &Value) -> Result<()> {
     for (file, body) in plan {
         fs::File::create_new(&file)?.write_all(body.as_bytes())?;
     }
-    println!("Topcoat Blocks skill ready at {}", dest.display());
     Ok(())
 }
 
@@ -168,6 +176,15 @@ fn template(name: &str, dest: &str, templates: &Value) -> Result<()> {
 
 fn execute(args: &[String]) -> Result<()> {
     let argv: Vec<_> = args.iter().map(String::as_str).collect();
+    if argv == ["upgrade"] {
+        return skill_sync::upgrade();
+    }
+    if let Err(error) = skill_sync::refresh() {
+        if argv == ["skills", "install", "--global"] {
+            return Err(error);
+        }
+        eprintln!("topcoat-blocks: shared skill unchanged: {error}");
+    }
     match argv.as_slice() {
         [] | ["help" | "--help" | "-h"] => {
             println!("{HELP}");

@@ -829,6 +829,7 @@
       panel.innerHTML =
         "<p>Install the CLI once, then choose the blocks to add to your project.</p>";
       panel.append(copyable(cargo));
+      panel.insertAdjacentHTML("beforeend", '<p>Starting in 0.1.10, <code>topcoat-blocks upgrade</code> updates the CLI and the <a href="#docs/skill">shared agent skill</a>.</p>');
       embed(panel, "/topcoat-blocks", "Install builder", "guide");
     } else if (topic === "themes") {
       panel.innerHTML =
@@ -842,6 +843,11 @@
           "curl -fsSL https://topcoat-blocks.dev/install.sh | sh -s -- --global",
         ),
       );
+      panel.insertAdjacentHTML("beforeend",
+        "<h2>Automatic updates</h2><p>With CLI 0.1.10 or later, upgrade the CLI and refresh your shared skill together.</p>");
+      panel.append(copyable("topcoat-blocks upgrade", "sh"));
+      panel.insertAdjacentHTML("beforeend",
+        "<p>After a direct Cargo upgrade, the next CLI command checks the shared skill offline. The CLI leaves project skills and edited files untouched.</p>");
       panel.insertAdjacentHTML(
         "beforeend",
         '<a href="/install.sh">Inspect installer</a> · <a href="/skills/topcoat-blocks.zip">Download ZIP</a>',
